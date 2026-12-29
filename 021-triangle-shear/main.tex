@@ -1,0 +1,193 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=30mm,vmargin=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{RGB}{20,63,86}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Equilateral point lenses}}
+\fancyhead[R]{\small\color{ink}Aligned shear}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\linespread{1.04}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\newcommand{\parthead}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip\noindent}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cplx}{\mathbb C}
+\newtheorem*{mainthm}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\LARGE\bfseries Twelve images for an equilateral triple lens\\[3pt]
+with aligned external shear\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We consider a source behind the centre of an equilateral triangle formed by
+three equal point masses. For positive subcritical shear along a vertex axis
+we prove a sharp upper bound of twelve distinct finite images. An angular
+coordinate parametrizes the off-axis conjugate pairs by roots of a sextic.
+Counting critical points of a rational function bounds the number of relevant roots by four.
+We give strict polynomial inequalities defining an open set of equality
+and a Lean proof starting from the three separate deflection terms.
+
+\parthead{1. Model and result}
+Let $a>0$ be the circumradius and $0<g<1$ the real shear. Place masses
+of size $1/3$ at the three points
+\[
+ p_0=a,\qquad p_{\pm}=\frac{a}{2}(-1\pm\ii\sqrt3).
+\]
+With the source at zero we use the conjugated form of the lens equation
+in S\`ete, Luce and Liesen~\cite{SLL},
+\begin{equation}
+ \bar z-gz=\frac13\sum_{j\in\{0,+,-\}}\frac1{z-p_j},
+ \qquad z\in\Cplx\setminus\{p_0,p_+,p_-\}.                 \tag{1}
+\end{equation}
+This fixes the sign convention for alignment. Moving the real vertex to
+$-a$ amounts to changing all positions and $z$ by a factor of $-1$.
+We count distinct solutions, including singular images, without multiplicity.
+
+\begin{mainthm}
+The number $N(a,g)$ of solutions of (1) is at most $12$. It equals $12$
+throughout the open set in Section 4, which contains $(3/5,1/5)$.
+\end{mainthm}
+
+The general bound $5n-1$ for nonzero shear~\cite{AE,SLL} gives $14$
+when $n=3$. The rational function on the right after moving $gz$ has
+numerator and denominator degrees $(4,3)$, for which the degree bound
+in~\cite{LZ} also gives $14$. The regular polygon construction without
+shear and its perturbation by a central mass~\cite{LSL} address different
+families. We keep the mass distribution fixed up to scale.
+
+\parthead{2. Reduction to two real polynomials}
+Put $b=a^3$ and $h=1+g$. The logarithmic derivative of $z^3-b$ turns
+the sum in (1), including its factor $1/3$, into $z^2/(z^3-b)$. Thus
+\begin{equation}
+ E=(\bar z-gz)(z^3-b)-z^2=0.                            \tag{2}
+\end{equation}
+At a pole $E=-z^2\ne0$, so clearing denominators preserves the set of images.
+On the real axis (2) becomes $x f(x)=0$, where
+\[
+ f(x)=(1-g)(x^3-b)-x.
+\]
+Since $f(0)<0$, this accounts for the origin and at most three further images.
+
+\newpage
+\noindent Write $z=x+\ii y$ and $s=x^2+y^2$. Then
+$E=(s-1)z^2-gz^4-2bx+hbz$. Reducing with $z^2=2xz-s$ gives
+$E=Cz+B$, with real coefficients
+\[
+ C=2x\big((1+2g)s-1-4gx^2\big)+hb,\qquad
+ B=s(1-hs+4gx^2)-2bx .
+\]
+For $y\ne0$ equation (2) is equivalent to $C=B=0$. Hence $x\ne0$,
+since otherwise $C=hb$. Introduce
+\[
+ u=\frac{4x^2}{s}\in(0,4),\qquad
+ D(u)=(h-gu)(u-h)+gu.
+\]
+First, $sC+2xB=s(2gxs-b(u-h))$ yields $2gxs=b(u-h)$ and $u\ne h$.
+With this identity, $2bx(u-h)=4gx^2s=gu s^2$, so that
+\[
+ (u-h)B=s\big(u-h-sD(u)\big).
+\]
+It follows that $sD(u)=u-h$ and $2gx=bD(u)$. Substituting in $4x^2=us$
+gives the equation
+\begin{equation}
+ K(u)=b^2D(u)^3-g^2u(u-h)=0.                              \tag{3}
+\end{equation}
+
+Conversely, $D(h)=gh>0$, so (3) excludes $h$. For any root in $(0,4)$,
+$D(u)$ and $u-h$ have the same nonzero sign. Set
+\begin{equation}
+ s=\frac{u-h}{D(u)},\qquad x=\frac{bD(u)}{2g},\qquad
+ y=\pm\sqrt{s-x^2}.                                      \tag{4}
+\end{equation}
+Now $s>0$ and (3) gives $4x^2=us<4s$. These are two distinct points
+with $2gxs=b(u-h)$. The two preceding identities for $(u-h)B$ and
+$sC+2xB$ force $B=C=0$ in that order. Recovering $u$ from each point
+proves disjointness across roots. Consequently, writing $Z_I$ for the
+number of distinct real roots in $I$, we have
+\begin{equation}
+ N(a,g)=1+Z_{\R}(f)+2Z_{(0,4)}(K).                        \tag{5}
+\end{equation}
+The strict upper endpoint in (5) prevents counting a real image twice.
+
+\parthead{3. Why the sextic contributes at most four pairs}
+For $D(u)\ne0$ define
+\[
+ F(u)=\frac{g^2u(u-h)}{D(u)^3},\qquad
+ P(u)=(2u-h)D(u)-3u(u-h)D'(u).
+\]
+At each relevant root $F(u)=b^2$, and $F'=g^2P/D^4$.
+If two roots lie to the left of $h$, then $D$ is negative between them.
+Indeed, $D$ is negative at both roots and
+$D'(u)=1+3g+g^2-2gu\ge 1+g-g^2>0$ on $[0,h]$.
+To the right of $h$ the two endpoint values are positive and concavity
+keeps $D$ positive between them. Thus every pair on the same side of $h$
+encloses a zero of $P$ by Rolle's theorem.
+
+\newpage
+\noindent The leading coefficient of the cubic $P$ is $4g$ and the
+constant is $h^3$. It cannot have three distinct positive roots, since
+their product would have to be $-h^3/(4g)$. Equivalently, direct expansion gives
+\[
+ \begin{aligned}
+ &yz(y-z)P(x)-xz(x-z)P(y)+xy(x-y)P(z)\\
+ &\hspace{18mm}=(x-y)(x-z)(y-z)(h^3+4gxyz),
+ \end{aligned}
+\]
+whose right side is nonzero at any three distinct positive arguments.
+Together, $h$ and the positive zeros of $P$ form a set of at most three
+points. Between any two relevant roots of $K$ there is at least one of
+these points. The number of such points strictly below a root therefore
+labels the roots injectively by elements of $\{0,1,2,3\}$. Formula (5)
+now gives $N(a,g)\le 1+3+2\cdot4=12$.
+
+\parthead{4. An open set attaining the bound}
+Let $U$ consist of all $a>0$, $0<g<1$ with the following strict signs.
+The last column gives exact scaled evaluations at $a=3/5$, $g=1/5$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Arguments & Required signs & Witness values\\
+\midrule
+$-2,-1,0,2$ & $f:\ {-},{+},{-},{+}$ & $625f:\ -2858,17,-108,2642$\\
+$0,6/5,7/5,3,4$ & $K:\ {-},{+},{-},{+},{-}$ &
+$125D:\ -180,30,58,210,240$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the witness, $K=(729/15625)D^3-u(u-6/5)/25$, which gives the indicated
+signs from the last row. These tests are strict polynomial inequalities
+in the parameters, so $U$ is open and nonempty. On $U$ the intermediate
+value theorem gives a distinct root in each interval between consecutive
+arguments in each row. This yields three real roots of $f$ and four
+roots of $K$ in $(0,4)$, proving equality in (5). \hfill$\square$
+
+\parthead{5. Formal verification}
+The file \texttt{TriangleShear.lean} defines (1) as \texttt{Triangle.images}.
+In that namespace, \texttt{off\_to\_root} and \texttt{pair\_spec} verify both
+directions of (4). The theorems \texttt{axis\_roots} and \texttt{angular\_roots}
+construct finite root sets with the required bounds. Theorem \texttt{count}
+proves (5) for those sets. Theorem \texttt{sharp} includes finiteness, the
+uniform bound, openness of \texttt{region}, membership of the rational
+witness and equality everywhere in the region.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\bibitem{AE} J. An and N.~W. Evans, The Chang--Refsdal lens revisited,
+\emph{MNRAS} \textbf{369} (2006), 317--334. arXiv:astro-ph/0601457.
+\bibitem{LZ} J. Liesen and J. Zur, The maximum number of zeros of
+$r(z)-\bar z$ revisited, \emph{Comput. Methods Funct. Theory} \textbf{18} (2018), 463--472. arXiv:1706.04102.
+\bibitem{LSL} R. Luce, O. S\`ete and J. Liesen, Sharp parameter bounds for
+certain maximal point lenses, \emph{Gen. Relativ. Gravit.} \textbf{46}
+(2014), 1736. arXiv:1312.4778.
+\bibitem{SLL} O. S\`ete, R. Luce and J. Liesen, Creating images by adding
+masses to gravitational point lenses, arXiv:1405.2785.
+\end{thebibliography}
+\endgroup
+\end{document}
