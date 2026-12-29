@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,url}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Two ways to obtain 25 images with two equilateral triangles)}
+\definecolor{ink}{RGB}{21,64,85}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Two ways to obtain 25 images\\[3pt]
+with two equilateral triangles}
+\end{center}
+\smallskip
+\noindent\textbf{Abstract.}
+Six point masses at the vertices of two concentric equilateral triangles
+can produce 25 distinct images of a central source. We count all the
+images using a real sextic and a constrained cubic. Two admissible
+cubic roots force the sextic to have at most four real roots. This
+gives an elementary proof of the sharp bound for this family. We exhibit
+two open parameter sets realizing the two possible distributions of
+maximal images relative to the reflection axes. The count, bound and
+open sets are formalized in Lean 4.
+
+\heading{1.\quad The lens and the sharp bound}
+\noindent
+Write $\omega=(-1+i\sqrt3)/2$. Place masses $m>0$ at $\omega^j$ and
+masses $q>0$ at $-R\omega^j$, for $j=0,1,2$ and $R>1$.
+Negating a triangle rotates its vertex set by $\pi/3$.
+The inner radius fixes the unit of length. With zero shear and a
+central source, the images are the distinct finite points $z\in\C$ away from
+the six masses satisfying
+\[
+ \overline z=m\sum_{j=0}^2\frac1{z-\omega^j}
+       +q\sum_{j=0}^2\frac1{z+R\omega^j}. \tag{1}
+\]
+Use the parameters
+\[
+ A=3(m+q),\qquad B=R^3,\qquad C=3(mB-q),\qquad D=B-1 .
+\]
+An axial point lies on one of the three reflection lines through the origin,
+equivalently $z^3\in\R$. We count the central image separately.
+
+\medskip
+\noindent\textbf{Theorem.}
+The number of images in (1) is finite and at most $25$.
+At equality the numbers of noncentral axial and off-axis images are
+either $(12,12)$ or $(18,6)$. Both occur throughout the respective
+nonempty open sets below. All interval endpoints are exact.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Set & $A$ & $B$ & $C$ & Axial, off-axis\\
+\midrule
+$U$ & $(15.999,16.001)$ & $(1.27,1.28)$ & $(4.3,4.4)$ & $(12,12)$\\
+$V$ & $(99.99,100.01)$ & $(399,401)$ & $(849,851)$ & $(18,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The entries describe sufficient regions in the physical parameter
+space. The root test in Section 2 decides equality for any triple.
+The general bound of Khavinson and Neumann [1] already gives $25$ for
+a rational function of degree six. The issue here is attainability
+under the imposed geometry and the distribution of images at equality.
+
+\newpage
+\heading{2.\quad Counting the rotation orbits}
+\noindent
+The logarithmic derivative of $z^3-r^3$ gives the sum of the three
+reciprocals for the triangle $r\omega^j$. Thus (1) becomes
+\[
+ \overline z=\frac{3mz^2}{z^3-1}+\frac{3qz^2}{z^3+B}.
+\]
+This proves that $0$ is an image. For $z\ne0$, multiply by $z$, clear
+the denominators and put $w=z^3$, $t=|z|^2$. The result is
+\[
+ Q_t(w)=(t-A)w^2+(Dt-C)w-Bt=0,\qquad |w|^2=t^3,\quad t>0. \tag{2}
+\]
+Indeed $Q_t(1)=-3m(1+B)$ and $Q_t(-B)=-3qB(1+B)$, so clearing
+denominators introduces no poles. Each eligible $w$ determines $t$
+uniquely. Its three distinct cube roots have squared modulus $t$ and
+solve (1). This gives one orbit under multiplication by $\omega$.
+
+\heading{Real values of the cube}
+\noindent
+Write $w=x^3$ with $x$ real. Then $t=x^2$ and $Q_{x^2}(x^3)=x^2 P(x)$,
+where
+\[
+ P(x)=x^6-Ax^4+Dx^3-Cx-B. \tag{3}
+\]
+Since $P(0)=-B$, every real root gives an orbit, and the real cube
+map separates distinct roots. Denote their number by $n$.
+
+\heading{Nonreal values of the cube}
+\noindent
+If $w$ is nonreal, then $t\ne A$, since the constant term of $Q_t$
+is nonzero. The two roots are $w$ and $\overline w$. Their product
+is $t^3=-Bt/(t-A)$, and their sum is $2\operatorname{Re} w$.
+Consequently
+\[
+ g(t)=t^3-At^2+B=0,\qquad u=\operatorname{Re}w=\frac{(Dt-C)t^2}{2B}.
+\]
+The necessary and sufficient test for an off-axis layer is
+\[
+ t>0,\qquad g(t)=0,\qquad t(Dt-C)^2<4B^2. \tag{4}
+\]
+Indeed the inequality says $u^2<t^3$. Conversely, for a $t$ passing
+(4), the numbers $u\pm i\sqrt{t^3-u^2}$ have precisely the sum and
+product prescribed by $Q_t$. Each contributes three points. Equality
+in the last test would give a real cube, already handled by (3).
+
+Let $h$ count distinct $t$ passing (4). Different $t$ give disjoint
+layers. We have proved the exact formula
+\[
+ \boxed{\ N=1+3n+6h\ }. \tag{5}
+\]
+All counts disregard multiplicity. In particular the formula remains
+valid at parameters with multiple polynomial roots.
+
+\newpage
+\heading{3.\quad How two off-axis layers restrict the axial count}
+\noindent
+For two different positive roots $s<k$ of $g$, subtraction yields
+\[
+ A(s+k)=s^2+sk+k^2,\qquad 3s<2A<3k. \tag{6}
+\]
+For the inequalities, multiply through by $s+k$ and use the positive
+products $(k-s)(2k+s)$ and $(k-s)(k+2s)$. Three positive roots are
+impossible since the middle one would have to lie on both sides of
+$2A/3$. Thus $h\le2$. For $h\le1$, the degree bound $n\le6$ gives
+$N\le25$ immediately.
+
+Assume $h=2$, write $s<k$ for the two admissible roots, and put
+$a=\sqrt k$. Since $B=k^2(A-k)$, (6) gives $k^3\ge2B$. By (4),
+$a(Dk-C)<2B$. For $0<x\le a$ put $y=x/a$. As $D>0$,
+\[
+ x(Dx^2-C)\le y\,a(Dk-C)<2By .
+\]
+Substituting $Ak^2=k^3+B$ into (3) gives
+\begin{align*}
+ P(x)&<-k^3(1-y^2)y^4-By^4+2By-B\\
+     &\le -B(1-2y+3y^4-2y^6).
+\end{align*}
+The last parenthesis factors as
+\[
+ (1-y)\big[1-y-(1+y)y^2(1-2y^2)\big].
+\]
+This is nonnegative for $0\le y\le1$. Indeed, when $2y^2\ge1$ the
+bracket is at least $1-y$. Otherwise $y<3/4$ and
+$y^2(1-2y^2)=1/8-2(y^2-1/4)^2\le1/8$, while
+$1-y\ge1/4$ and $1+y\le2$. Hence $P(x)<0$ up to and including $a$.
+For $x\ge a$,
+\[
+ \frac{d}{dx}\frac{P(x)}x=x^2(5x^2-3A)+2Dx+B/x^2>0,
+\]
+using $2A<3k$. Thus there is at most one positive root.
+
+Four distinct negative roots would give two distinct negative
+roots of $P''$ by Rolle's theorem applied twice. But
+\[
+ P''(x)=6x(5x^3-2Ax+D).
+\]
+A negative root $-v$ requires $5v^2=2A+D/v$ with $v>0$. The left
+side increases strictly and the right side decreases strictly.
+This proves $n\le4$ when $h=2$. By (5), $N\le25$ in all cases.
+The equality $n+2h=8$ now holds precisely for
+$(n,h)=(4,2)$ or $(6,1)$.
+
+\newpage
+\heading{4.\quad Two certificates of attainment}
+\noindent
+Evaluate (3) at the following test points. Each sign follows by taking
+endpoint bounds, since $P(x)$ is affine in $A,B,C$.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Set & Test points in increasing order & Signs of $P$\\
+\midrule
+$U$ & $-5,\ -1,\ -2/5,\ 0,\ 5$ & $+,-,+,-,+$\\
+$V$ & $-15,\ -2,\ -3/4,\ 0,\ 3,\ 5,\ 15$ & $+,-,+,-,+,-,+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For example, on $U$ we have
+$P(-2/5)>0.004096-16.001(0.0256)-0.28(0.064)+4.3(0.4)-1.28>0$.
+The intermediate value theorem gives $n\ge4$ on $U$ and $n\ge6$ on $V$.
+For $g(t)=B+(t-A)t^2$, the analogous tests are
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Set & Interval $(l,r)$ & Signs at $l,r$ & Bound $|Dt-C|<d$\\
+\midrule
+$U$ & $(0.28,0.30)$ & $+,-$ & $4.4$\\
+$U$ & $(15.99,16.01)$ & $-,+$ & $0.2$\\
+$V$ & $(2,2.1)$ & $+,-$ & $60$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Bound $Dt-C$ by monotonicity in $B,t,C$.
+In every row $rd^2<4B_{\min}^2$, where $B_{\min}$ is the lower endpoint
+of the corresponding box. Thus the roots pass (4). The upper bound
+forces both asserted distributions. All defining inequalities are
+strict and continuous in $(R,m,q)$. To see nonemptiness use
+\[
+ m=\frac{A+C}{3(B+1)},\qquad q=\frac{AB-C}{3(B+1)}
+\]
+with $(R,A,C)=(13/12,16,87/20)$ for $U$ and $(737/100,100,850)$ for $V$.
+Both yield positive masses. This completes the proof.
+
+\heading{Context and formal verification}
+\noindent
+The polygon with a central mass [2] and small-mass perturbations [3]
+provide related constructions. Geyer [4] also exhibits a maximal
+degree-six example. Our results concern a prescribed three-parameter
+family and make no priority claim for a six-mass example.
+In \texttt{Triangles.lean}, \texttt{Lens.formula} proves (5) for (1),
+\texttt{Lens.maximum\_and\_types} proves the bound and equality test,
+and \texttt{Lens.double\_triangle} includes both open sets.
+The formal proof uses a positive finite difference for the monotonicity
+of $P(x)/x$ on the outer interval.
+
+\heading{References}
+\begingroup\small\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
+[1] D. Khavinson and G. Neumann. On the number of zeros of certain rational
+harmonic functions. \emph{Proc. Amer. Math. Soc.} 134 (2006), 1077--1085.
+
+[2] R. Luce, O. Sète and J. Liesen. Sharp parameter bounds for certain
+maximal point lenses. \emph{Gen. Relativ. Gravit.} 46 (2014), 1736.
+
+[3] O. Sète, R. Luce and J. Liesen. Creating images by adding masses
+to gravitational point lenses. \emph{Gen. Relativ. Gravit.} 47 (2015), 42.
+
+[4] L. Geyer. Classifying Maximal Lensing Configurations. SIAM CS 2023,
+slides, Tischler Graphs and Lensing Maps II.\\
+\url{https://www.math.k-state.edu/~pietro/Conferences/2023SIAMCS/Lukas-Geyer.pdf}
+\endgroup
+\end{document}
