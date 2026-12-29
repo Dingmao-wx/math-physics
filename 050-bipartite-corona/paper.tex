@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{163E55}
+\definecolor{sea}{HTML}{11685F}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,pdfauthor={},pdftitle={Normalized-Laplacian state transfer between two hubs with private leaves}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\topic}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\topline}[1]{{\small\color{sea}\textsc{Spectral graph theory}\hfill #1}\par\vspace{5pt}{\color{sea}\hrule}\vspace{10pt}}
+\begin{document}
+\topline{01 \quad Classification}
+{\LARGE\bfseries\color{ink}Normalized-Laplacian state transfer\\[3pt]between two hubs with private leaves\par}
+\medskip
+\topic{Abstract}Attach $k$ leaves to each vertex in the two-vertex part of $K_{2,m}$.
+We classify perfect and pretty good state transfer between those two vertices.
+The reduced fraction $k/(m+k)$ decides both questions. Two square tests
+determine whether the transfer modulus is periodic. In the periodic case, the parity
+of the two square roots decides whether transfer occurs. We give all perfect
+transfer times and a Lean verification starting from the full matrix exponential.
+
+\head{1\quad The integer test}
+Write $a,b$ for the hubs. They have $m\geq 1$ common neighbors of degree two.
+Each hub also has $k\geq 0$ private neighbors of degree one. There are no other
+edges. For adjacency matrix $A$ and degree matrix $D$, set
+\[
+ R=D^{-1/2}AD^{-1/2},\qquad L=I-R,\qquad U(t)=\exp(-\ii tL).
+\]
+Perfect state transfer (PST) means $|U(t)_{ba}|=1$ for some $t>0$.
+Pretty good state transfer (PGST) means that for each $\varepsilon>0$ some
+$t>0$ satisfies $|U(t)_{ba}|>1-\varepsilon$. Thus PST implies PGST.
+
+\topic{Theorem}Put $d=m+k$, $g=\gcd(k,d)$, $A_0=k/g$ and $B_0=d/g$.
+If both $A_0$ and $B_0$ are squares, write $A_0=p^2$ and $B_0=q^2$
+with $0\le p<q$. The complete classification is
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Reduced data & PST & PGST & Positive PST times\\
+\midrule
+At least one nonsquare & No & Yes & None\\
+Both squares, $p+q$ odd & Yes & Yes & $(2j+1)q\pi$, $j\ge 0$ integer\\
+Both squares, $p,q$ odd & No & No & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+The roots are coprime, so they cannot both be even. When $k=0$ the roots
+are $0,1$ and the first perfect transfer occurs at $\pi$. If $m=0$ is allowed,
+the hubs are in different components and the transition entry vanishes.
+The choice of diagonal convention for isolated vertices does not affect this fact.
+
+\head{Relation to spectral criteria}
+Coutinho and Baptista give a general normalized-Laplacian PST criterion
+[1, Theorem 5]. Their tree obstruction [1, Corollary 8] applies here when
+$m=1$ and $k>0$. Polli's tree family [2, Theorem 4.2] transfers between
+two leaves with a common parent. In that family the antisymmetric vector
+has zero normalized-adjacency frequency. Here the corresponding frequency is positive
+whenever $k>0$. For $m\ge2$ the common neighbors already create a four-cycle.
+We evaluate the two relevant frequencies directly, which also permits an
+elementary proof of PGST without the general phase criterion [3, Lemma 2.10].
+
+\newpage
+\topline{02 \quad Proof}
+\head{2\quad The two frequencies}
+Order the hubs first and all their neighbors last. Then
+\[
+ R=\begin{pmatrix}0&C\\ C^{\mathsf T}&0\end{pmatrix},
+ \qquad CC^{\mathsf T}=\frac{k}{d}I_2+\frac{m}{2d}J_2,
+\]
+where $J_2$ has every entry equal to one. Each common neighbor contributes a
+column $(1,1)^{\mathsf T}/\sqrt{2d}$ to $C$. Each private leaf contributes the
+corresponding coordinate vector divided by $\sqrt d$. This gives the displayed
+product and its two eigenvalues $1$ and $\alpha^2=k/d$, on the symmetric
+and antisymmetric directions, respectively. Take $\alpha\ge0$.
+
+The hub block of $R^{2n}$ equals $(CC^{\mathsf T})^n$ for $n\ge0$, and the
+hub block of every odd power vanishes. In the absolutely convergent exponential
+series for $e^{-\ii t}\exp(\ii tR)$, the two directions therefore acquire hub
+coefficients $e^{-\ii t}\cos t$ and $e^{-\ii t}\cos(\alpha t)$.
+Their projectors have off-diagonal entries $1/2$ and $-1/2$. Hence
+\begin{equation}
+ U(t)_{ba}=\frac{e^{-\ii t}}{2}\big(\cos t-\cos(\alpha t)\big).
+\end{equation}
+
+\topic{Exact transfer}Two real numbers in $[-1,1]$ differ in absolute value by
+two precisely when they are opposite endpoints. Thus perfect transfer at $t>0$
+is equivalent to
+\[
+ t=n\pi,\qquad \alpha t=\ell\pi,\qquad n+\ell\ \text{odd},
+ \qquad n\in\mathbb Z_{>0},\quad\ell\in\mathbb Z_{\ge0}.
+\]
+In particular $\alpha$ must be rational. Write it as $p/q$ in lowest terms.
+Then $(n,\ell)=r(q,p)$ for a positive integer $r$. The parity condition is exactly
+that both $r$ and $p+q$ are odd. This proves the assertion about every perfect
+transfer time. The modulus in (1) has period $2q\pi$, so it attains its global
+maximum on a compact interval. If this maximum is one, periodicity gives a
+positive time attaining it. Thus PGST and PST coincide for rational $\alpha$.
+
+\topic{Irrational frequency}Suppose $\alpha$ is irrational. For an integer $N>2$,
+put the fractional parts of $0,\alpha,\dots,N\alpha$ into $N$ half-open intervals
+of equal length in $[0,1)$. Two fall in the same interval. Subtracting them
+gives integers $s,u$ with $1\le s\le N$ and $0<\delta=|s\alpha-u|<1/N$.
+Let $h$ be a nearest integer to $1/(2\delta)$. Then $h\ge1$ and
+\[
+ \left|h\delta-\tfrac12\right|\le \tfrac{\delta}{2}.
+\]
+At $t=2\pi hs$ the first cosine in (1) equals one and the second is
+$\cos(2\pi h\delta)$, which tends to $-1$ as $N$ grows. The times escape
+every bounded interval since $h\to\infty$. This also yields the large-time
+definition of PGST in [3, Definition 2.9]. Exact transfer is impossible, so the modulus cannot be periodic by the compactness argument above.
+
+Finally, squaring a reduced nonnegative fraction preserves coprimality.
+Consequently $\alpha=\sqrt{A_0/B_0}$ is rational precisely when both integers
+are squares, and its reduced numerator and denominator are their respective
+roots. This completes the proof. \hfill$\square$
+
+\newpage
+\topline{03 \quad Families and verification}
+\head{3\quad Parameter families}
+The periodic cases have the parametrization
+\[
+ (m,k)=\big(g(q^2-p^2),\,gp^2\big),\qquad
+ g\ge 1,\quad 0\le p<q,\quad \gcd(p,q)=1 .
+\]
+Indeed, the ratio reduces to $p^2/q^2$, and conversely $g$ is recovered as
+$\gcd(m,k)$. The first transfer time, when finite, depends only on $q$.
+For example $(m,k)=(3,1)$ gives $2\pi$, whereas $(8,1)$ gives no PGST.
+
+\topic{Distinct reduced ratios}Fix $p=g=1$. For every $j\ge 1$ the pair
+$(4j^2-1,1)$ has first perfect transfer at $2j\pi$, and
+$((2j+1)^2-1,1)$ has no PGST. For a family with PGST alone take $(1,j)$.
+The reduced fraction is $j/(j+1)$. Two consecutive positive integers cannot
+both be squares, since $(r+1)^2-r^2\ge 3$ for $r\ge 1$.
+
+\topic{Scaling}Multiplying $m,k$ by the same positive integer preserves (1).
+The three rays $(3s,s)$, $(s,s)$ and $(8s,s)$ for $s\ge1$ therefore realize
+PST, PGST alone and absence of PGST, respectively. On each ray the vertex
+count $2+m+2k$ increases strictly with $s$.
+
+\head{4\quad Formal verification}
+The accompanying module \texttt{Corona.lean} uses the namespace
+\texttt{TwoHubs}. The matrix \texttt{graph} is $R$ on the full vertex set.
+The definition \texttt{evo} uses the complex matrix exponential and
+\texttt{mag} takes the norm of its entry from $a$ to $b$.
+
+The formal proof of \texttt{amplitude} constructs pairs of vectors $c,w$ with
+$Rc=\lambda w$ and $Rw=\lambda c$. It applies the exponential to $c+w$ and
+$c-w$ and adds the two identities. The resulting theorem gives the modulus
+in (1), including $k=0$. The proof of \texttt{irr\_pretty} uses density of
+$\mathbb Z\alpha+\mathbb Z$ in $\mathbb R$ in place of the interval argument.
+
+The theorems \texttt{square\_case} and \texttt{nonsquare\_case} give the
+frequency cases and the exact times. The theorem \texttt{classification}
+combines them into the gcd test. The theorem \texttt{no\_common} treats
+$m=0$. The theorem \texttt{families} verifies the three scaling rays. The examples with distinct ratios follow in Section 3 directly from the theorem on page 1.
+
+\head{References}
+\small\raggedright
+[1] G. Coutinho and P. F. Baptista. \emph{Quantum Walks in the Normalized
+Laplacian}. 2022.\\ \arx{2209.04668}.
+
+[2] L. Polli. \emph{Perfect state transfer on trees in the normalized Laplacian
+quantum walk}. 2026.\\ \arx{2611.28984}.
+
+[3] O. Eisenberg, M. Kempton and G. Lippner. \emph{Pretty good quantum state
+transfer in asymmetric graphs via potential}. 2018.\\ \arx{1804.01645}.
+\end{document}
