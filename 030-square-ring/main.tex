@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The two-parameter square ring}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{Equilibria of a square ring with independent\\central mass and rotation rate}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Four equal Newtonian sources on a square and a central source generate
+a planar potential with a positive isotropic quadratic term. We vary
+the central mass and the quadratic coefficient independently. A single
+one-variable function parametrizes the radial folds. Its positive part
+has one peak, and the two folds meet at a cubic degeneracy. The exact
+numbers of distinct equilibria are 12, 16 and 20. We give a counting
+rule with a radial cutoff, including equality cases. The sharp maxima
+inside the open square and the open circumdisk are 12 and 16.
+A Lean certificate accompanies the counting results.
+\end{abstract}
+
+\section{Parameters and main result}
+
+Let $a$ be half the side length. For $z\in\R^2$ away from the five
+sources consider
+\[
+ \mathcal V(z)=\frac{\kappa}{2}|z|^2+\frac{\mu}{|z|}
+       +\sum_{\epsilon,\delta=\pm1}\frac1{|z-a(\epsilon,\delta)|},
+       \qquad \kappa,\mu>0 .
+\]
+We count distinct critical points. Replacing $\mathcal V(z)$ by
+$a\mathcal V(az)$ gives the square with vertices $(\pm1,\pm1)$ and
+parameters $m=\mu$, $k=a^3\kappa$. Thus $k=\kappa/8$ for side length one.
+For circumradius one the conversion is $k=\kappa/(2\sqrt2)$.
+
+A physical relative equilibrium of the primaries would tie the rotation
+rate to their masses, as in the Maxwell ring of Garc\'ia-Azpeitia and
+Ize \cite{GI}. Here the quadratic coefficient is prescribed externally.
+Kumar, Idrisi and Ullah \cite{KIU} describe the 12- and 20-point regimes
+numerically for a square configuration. Arustamyan et al.\ \cite{AC}
+prove a lower bound of $5n-5$ for the maximum over configurations with
+$n$ sources using regular rings with a central mass. Our upper bound is
+specific to the square family. We seek the full diagram in its two
+parameters, including the transition values and the location of the roots.
+
+Write $A(x)=(x-1)^2+1$ and $B(x)=A(-x)$. For $x>0$ define
+\begin{align}
+ f(x)&=\frac2x\left(\frac{x-1}{A(x)^{3/2}}+
+                         \frac{x+1}{B(x)^{3/2}}\right),&
+ K_m(x)&=\frac{m}{x^3}+f(x), \label{eq:k}\\
+ E(x)&=\frac{x^4}{3}f'(x),&
+ K_m'(x)&=\frac{3}{x^4}(E(x)-m). \label{eq:e}
+\end{align}
+The positive horizontal axis is a midpoint ray. Each such ray contains
+as many equilibria as there are positive solutions of $K_m(x)=k$.
+
+\begin{theorem}\label{thm:main}
+There are unique $1<c<6/5$ and $c<b<2$ such that $E$ is positive
+exactly on $(0,b)$ and has its maximum $M=E(c)$ there. It increases
+strictly on $(0,c)$ and decreases strictly on $(c,b)$.
+The total count is $8+4N$, where $N=1$ for $m\ge M$.
+For $0<m<M$ let $p<c<q$ be the two solutions of $E(x)=m$.
+Set $L=K_m(p)$ and $U=K_m(q)$. Then $L<U$, $U>0$, and
+\[
+ N=\begin{cases}
+ 3 & L<k<U,\\
+ 2 & k=L\ \text{or}\ k=U,\\
+ 1 & k<L\ \text{or}\ k>U.
+ \end{cases}
+\]
+All three counts occur. The radial multiple-root locus in the positive
+parameter quadrant is precisely its intersection with
+\begin{equation}\label{eq:curve}
+ (m,k)=\bigl(E(x),K_{E(x)}(x)\bigr),\qquad 0<x<b .
+\end{equation}
+\end{theorem}
+
+\section{Reduction to the symmetry rays}
+
+Use vertex coordinates $(u,v)$, so that the point in half-side units is
+$(u+v,u-v)$. Multiplication of the potential by $\sqrt2$ gives
+unit-radius axial sources and quadratic coefficient $2\sqrt2\,k$.
+Put $d=1+u^2+v^2$, and, at fixed $d$, let
+\[
+ h(s)=(d-2s)^{-3/2}-(d+2s)^{-3/2},\qquad
+ j(s)=(d-2s)^{-3/2}+(d+2s)^{-3/2}.
+\]
+With $D=m/(u^2+v^2)^{3/2}+j(u)+j(v)-2\sqrt2\,k$ the two
+gradient equations are $uD=h(u)$ and $vD=h(v)$. They imply
+$u h(v)=v h(u)$. To see the consequence, write
+$\alpha=\sqrt{d-2s}$, $\beta=\sqrt{d+2s}$ and $w=\alpha\beta$.
+Both radicals are positive at the arguments of interest. Factoring
+the difference of cubes gives
+\[
+ h(s)=\frac{4s}{\alpha+\beta}\left(\frac{2d}{w^3}+\frac1{w^2}\right).
+\]
+As $|s|$ increases, $w^2=d^2-4s^2$ and $(\alpha+\beta)^2=2d+2w$
+decrease strictly. Thus the multiplier of $s$ is strictly increasing
+in $|s|$. Either $uv=0$ or $|u|=|v|$.
+Reflection symmetry makes the transverse equation automatic on each
+of these rays.
+
+On the vertex ray $(t,t)$ in half-side units, $t>0$, $t\ne1$,
+the radial equation is
+\[
+ 2\sqrt2\,k=\frac m{t^3}+\frac{2}{(1+t^2)^{3/2}}
+ +\begin{cases}
+ -4/(1-t^2)^2 & 0<t<1,\\[2pt]
+ 1/(t(t-1)^2)+1/(t(t+1)^2)&t>1 .
+ \end{cases}
+\]
+Every summand decreases strictly on its interval. The right side falls
+from $+\infty$ to $-\infty$ inside and from $+\infty$ to $0$ outside.
+This gives one inner and one outer equilibrium per vertex ray.
+
+On the midpoint ray $(x,0)$ the four distances occur in pairs
+$\sqrt A,\sqrt B$. Differentiation along the ray gives \eqref{eq:k}.
+The function $K_m$ tends to $+\infty$ at zero since $x^3K_m(x)\to m$.
+It is positive on $[1,\infty)$ and tends to zero at infinity.
+Thus every midpoint ray contributes at least one equilibrium.
+
+\section{A sign certificate}
+
+\begin{lemma}\label{lem:peak}
+The function $E$ extends to $E(0)=0$. Its derivative changes sign
+exactly once on $(0,2)$, from positive to negative at a point
+$c\in(1,6/5)$ with $E''(c)<0$. Moreover $E(x)<0$ for $x\ge2$.
+\end{lemma}
+
+\begin{proof}
+Use the polynomials
+\[
+ P(x)=-3x^3+7x^2-5x+2,\qquad
+ T(x)=8x^4-41x^3+55x^2-28x+8.
+\]
+Direct differentiation yields
+\begin{align*}
+ E(x)&=\frac{2x^2}{3}
+       \left(\frac{P(x)}{A^{5/2}}-\frac{P(-x)}{B^{5/2}}\right),\\
+ E'(x)&=\frac{2x}{3}
+       \left(\frac{T(x)}{A^{7/2}}-\frac{T(-x)}{B^{7/2}}\right).
+\end{align*}
+Indeed $P=A-3x(x-1)^2$ and $T=(2P+xP')A-5x(x-1)P$.
+The first display gives the value at zero. For $x\ge2$,
+\[
+ P(x)=-3(x-2)^3-11(x-2)^2-13(x-2)-4<0<P(-x).
+\]
+It remains to determine the sign of
+$Q(x)=T(x)B^{7/2}-T(-x)A^{7/2}$ up to $2$.
+
+\paragraph{From zero to one.}
+For $0<x\le1$ put $S=x^2+2$ and $z=x^2$. Expanding gives
+\begin{align*}
+ &T(x)B^3(S+x)-T(-x)A^3(S-x)\\
+ &\hspace{2em}=6x^3(5z^4-71z^3-178z^2+196z+168).
+\end{align*}
+The parenthesis is at least $168-53z\ge115$.
+Since $T(-x)>0$ and $S-x>0$, this proves $T(x)>0$ as well.
+The remaining square root is controlled by
+\[
+ B(S-x)^2-A(S+x)^2=4x^3>0 .
+\]
+Consequently $\sqrt{B/A}>(S+x)/(S-x)$, and the two comparisons give
+$Q(x)>0$.
+
+\paragraph{From one to two.}
+For $w=x-1$ we have
+$T(x)=2-9w-20w^2-w^3(9-8w)$.
+On $1\le x\le6/5$ this gives $T\le2$ and $T'\le-9$.
+The derivative of $T(x)B^{7/2}$ is
+$B^{5/2}(T'B+7(x+1)T)$, whose parenthesis is at most
+$-45+14\cdot11/5<0$. The derivative of $T(-x)A^{7/2}$ is positive,
+as $T(-x)$ has positive coefficients and $A$ is nondecreasing there.
+Hence $Q'<0$. For $6/5\le x\le2$,
+$T(x)\le2-9/5-20/25<0$, so $Q<0$.
+The intermediate value theorem and strict decrease in the middle
+interval give a unique zero $c$ on $(0,2)$. Since
+$E'=2xQ/(3A^{7/2}B^{7/2})$, we also have $E''(c)<0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Lemma \ref{lem:peak} gives $M>0$ and a unique zero $b\in(c,2)$ of $E$
+on the positive axis. For $m\ge M$, \eqref{eq:e} gives strict decrease
+of $K_m$, splitting at $c$ in the equality case. For $0<m<M$ there is
+one crossing of level $m$ on either side of $c$. It follows that
+$K_m$ decreases on $(0,p]$, increases on $[p,q]$, and decreases on
+$[q,\infty)$. In particular $L<U$ and $U>0$ since $q>1$.
+Counting on the disjoint intervals $(0,p]$, $(p,q)$ and $[q,\infty)$
+gives
+\[
+ N=\ind{L\le k}+\ind{L<k<U}+\ind{k\le U},
+\]
+where brackets denote indicators. Each count in the theorem is attained
+by taking $m>M$, or by fixing $0<m<M$ and choosing $k=U$ or
+$\max(0,L)<k<U$. Finally the two equations $K_m=k$ and $K_m'=0$
+are equivalent to \eqref{eq:curve}. The ray reduction exhausts the plane.
+\end{proof}
+
+\paragraph{Geometry of the transition.}
+At a stationary radius, $K_m''=3E'/x^4$. This gives ordinary double roots
+except at $c$, where $K_M'=K_M''=0$ and $K_M'''=3E''(c)/c^4<0$.
+The parameters unfold the cubic since $\partial_k(K_m-k)=-1$ and
+$\partial_m K_m'=-3/x^4$. More explicitly, the two branches have
+slopes $dL/dm=p^{-3}$ and $dU/dm=q^{-3}$ by the chain rule.
+They have common limiting slope $c^{-3}$. In coordinates
+$(m,k-c^{-3}m)$, the first component of \eqref{eq:curve} has
+nonzero second derivative at $c$ and the derivative of the second
+component is $(x^{-3}-c^{-3})E'(x)$, with a double zero at $c$.
+This is an ordinary cusp. The lower branch crosses $k=0$ once.
+Indeed the numerator in \eqref{eq:k} defining $f$ vanishes at zero,
+giving an analytic extension with $f(0)=-1/\sqrt2$.
+Thus $E(x)/x^3=xf'(x)/3\to0$ there, whereas $K_M(c)>0$.
+Strict increase of $L$ proves the assertion.
+
+
+\section{Inner branches}
+
+\begin{theorem}\label{thm:cut}
+Include the inner vertex roots and the midpoint roots with $0<x<R$.
+Write $B_R=K_m(R)$. The count is $4(1+N_R)$.
+For $m\ge M$ one has $N_R=\ind{B_R<k}$.
+For $0<m<M$ the complete rule is
+\[
+ N_R=\begin{cases}
+ \ind{B_R<k} & R\le p,\\
+ \ind{L\le k}+\ind{L<k<B_R} & p<R\le q,\\
+ \ind{L\le k}+\ind{L<k<U}+\ind{B_R<k\le U} & q<R .
+ \end{cases}
+\]
+The open square has sharp maximum 12, and the open circumdisk has
+sharp maximum 16.
+\end{theorem}
+
+\begin{proof}
+Intersect the three disjoint monotonicity intervals with $(0,R)$ and
+use their endpoint values. For example, when $q<R$, the last interval
+is $[q,R)$ and its image is $(B_R,U]$. This also explains why the
+strict comparison with $B_R$ is needed. Besides the interior part
+$x<R$ of \eqref{eq:curve}, the cutoff introduces the straight line
+$k=m/R^3+f(R)$. A closed midpoint cutoff adds $\ind{k=B_R}$ per ray.
+
+For the square $R=1<c$. If $m\ge E(1)$, $K_m$ decreases strictly up to
+the cutoff and there is one root precisely for $k>B_1$.
+If $0<m<E(1)$ then $p<1<q$, and any
+$\max(0,L)<k<B_1$ gives two roots. This interval is nonempty by
+strict increase and $B_1>0$.
+
+For the circumdisk $R=\sqrt2\in(c,2)$. Choose
+$\max(0,E(R))<m<M$. Strict decrease of $E$ from $c$ to $2$ gives
+$q<R$. We have $\max(0,L,B_R)<U$, so a level strictly between these
+values gives three inner midpoint roots. There can be no more by
+Theorem \ref{thm:main}.
+\end{proof}
+
+\clearpage\section{Verification scope}
+
+The accompanying \code{SquareRing.lean} starts at the two Cartesian
+force equations in vertex coordinates. Every nonzero point has a unique
+representation by a quarter-turn index and a point with $u>0$, $v\ge0$.
+The four rotated half-open quadrants partition the punctured plane.
+The collision checks in \code{Balance} exclude all remaining sources.
+The predicate \code{Count} requires a finite set of the given size
+and pointwise equivalence of membership with the defining predicate.
+The results below are in namespace \code{Square}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Lean declarations\\
+\midrule
+Ray reduction & \code{rays}, \code{axis}, \code{diag}, \code{vertexCount}\\
+Differentiation and peak & \code{kd}, \code{ed}, \code{peak\_exists}, \code{Peak.only}\\
+Stationary locus & \code{foldCurve}, \code{Peak.stationary}, \code{Turns.stat}\\
+Total counts & \code{classification}, \code{bound}, \code{sharp}\\
+Cutoffs and sharp examples & \code{truncated}, \code{insideSquare}, \code{squareMax}, \code{diskMax}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The count theorems include the equality cases through indicators.
+The conversion from the potential to force equations, the geometric
+interpretation of the sector encoding and the discussion of higher
+derivatives and slopes are arguments in the text. No assertion about
+dynamical stability is needed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AC}
+N. Arustamyan, C. Cox, E. Lundberg, S. Perry and Z. Rosen,
+On the number of equilibria balancing Newtonian point masses with a central force,
+\emph{J. Math. Phys.} \textbf{62} (2021), 112901.
+\href{https://doi.org/10.1063/5.0060237}{doi:10.1063/5.0060237}.
+
+\bibitem{GI}
+C. Garc\'ia-Azpeitia and J. Ize,
+Global bifurcation of planar and spatial periodic solutions in the restricted
+$n$-body problem, \emph{Celest. Mech. Dyn. Astron.} \textbf{110} (2011),
+217--237. \href{https://doi.org/10.1007/s10569-011-9354-2}{doi:10.1007/s10569-011-9354-2}.
+
+\bibitem{KIU}
+V. Kumar, M. J. Idrisi and M. S. Ullah,
+Unpredictable basin boundaries in restricted six-body problem with square
+configuration, \emph{New Astronomy} \textbf{82} (2021), 101451.
+\href{https://doi.org/10.1016/j.newast.2020.101451}{doi:10.1016/j.newast.2020.101451}.
+\end{thebibliography}
+\end{document}
