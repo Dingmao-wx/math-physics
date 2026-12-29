@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Stationary orbits of the exponential distance potential on a regular polygon},pdfauthor={},pdfsubject={Potential theory and discrete geometry}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{22,63,83}
+\definecolor{teal}{RGB}{0,93,98}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Exponential distance potentials}}
+\fancyhead[R]{\small\color{ink}Regular polygons}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\V}{\mathrm{V}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\hspace{2pt}#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\scshape Discrete geometry and potential theory}\par
+\vspace{5pt}
+\noindent{\Large\bfseries\color{ink}Stationary orbits of the exponential distance\\[3pt]
+potential on a regular polygon\par}
+\medskip
+\noindent\textbf{Abstract.}
+For equal sources at the vertices of a regular polygon, we locate every
+noncentral stationary point of the sum of exponential distance kernels.
+A ray towards an edge midpoint supports such a point exactly when the
+decay parameter times the circumradius exceeds one. We prove this sharp
+threshold by a rational bound and a differentiated discrete Poisson sum.
+Vertex rays have a bounded interval of admissible scales. We give its
+endpoint rule, a finite counting procedure for every scale, and the full
+transition diagram for a square.
+
+\head{The orbit problem}
+Let $v_0,\ldots,v_{n-1}$ be the vertices of a regular $n$-gon of circumradius
+$R>0$, with $n\ge3$ and centre $0$. For $\kappa>0$ consider
+\[
+ P(x)=\sum_{j=0}^{n-1}\exp(-\kappa |x-v_j|).
+\]
+We exclude the vertices and the centre. Divide lengths by $R$, put
+$k=\kappa R$, and write $r=|x|/R$. An orbit means an orbit under the
+dihedral group. Choose the angular representative $0\le t\le\pi/n$ and set
+\[
+ \theta_j=t+2\pi j/n,\qquad c_j=\cos\theta_j,\qquad
+ d_j=(1+r^2-2rc_j)^{1/2},\qquad
+ F_t(r,k)=\sum_j (c_j-r)e^{-kd_j}/d_j .
+\]
+The two boundary directions are $\V$ at $t=0$ and $\E$ at $t=\pi/n$.
+Write $b_t=\cos t$. For $0<r<b_t$ let $K_t(r)$ be the unique positive
+zero in $k$ of $F_t(r,k)$, whose existence is proved below.
+
+\begin{theorem}\label{main}
+Each stationary orbit has $n$ points and is represented uniquely by a
+direction $t\in\{0,\pi/n\}$ and a radius $0<r<b_t$ with $K_t(r)=k$.
+There are finitely many such radii for every $k>0$.
+The edge direction occurs exactly for $k>1$.
+The vertex direction occurs throughout $(L_n,U_n)$, where
+\[
+ L_n=\inf_{0<r<1} K_{\V}(r),\qquad U_n=\sup_{0<r<1} K_{\V}(r)<\infty .
+\]
+An endpoint is included precisely if attained at an interior radius.
+Section~\ref{count} gives a finite test for every level, including endpoints.
+\end{theorem}
+\noindent
+For a square each direction gives at most one orbit.
+The vertex interval is $(q_4,1)$ with $q_4$ specified in
+Section~\ref{square}. For $n\ge5$ both directions occur for $k$ just above one.
+
+\newpage
+\head{Localization and inversion of the scale}
+At a smooth stationary point the vector equation for the gradient writes
+$x$ as a barycentre of all the vertices with strictly positive weights
+proportional to $e^{-\kappa|x-v_j|}/|x-v_j|$. Thus $x$ lies in the relative
+interior of the polygon, even if the ambient space has higher dimension.
+In particular $0<r<1$. The radial derivative in normalized coordinates is
+$k F_t$. It is strictly negative for $r\ge b_t$ at smooth points since
+$c_j\le b_t$ and at least one inequality is strict.
+
+\para{No stationary angle in the open chamber}
+Fix $0<t<\pi/n$ and write $w_j=\sin\theta_j$.
+The numbers $c_j$ are distinct. Indeed, equality of two cosines forces
+either equal indices modulo $n$ or $nt\in\pi\mathbb Z$. For $0\le m\le n-2$,
+\[
+ \sum_j w_j c_j^m=0.
+\]
+The summand is a linear combination of sine harmonics of orders
+$1,\ldots,m+1$, each with zero sum by the geometric series.
+For $d=(1+r^2-2rc)^{1/2}$ let $W(c)=e^{-kd}/d$. Every derivative
+of $W$ is positive on $[-1,1]$, by the identity
+\[
+ \frac{d}{dc}(e^{-kd}d^{-a})
+ =r e^{-kd}(kd^{-a-1}+a d^{-a-2})\qquad(a>0).
+\]
+The angular derivative is $-kr\sum_j w_j W(c_j)$. If it vanished, the
+polynomial of degree at most $n-2$ interpolating $W$ at $c_1,\ldots,c_{n-1}$
+would also agree at $c_0$ by the moment identities and $w_0\ne0$.
+Repeated Rolle would give a zero of $W^{(n-1)}$, a contradiction.
+On both boundary rays reflection cancels the angular derivative.
+The two directions are inequivalent, and each has exactly $n$ rotations.
+
+\para{One scale at each radius}
+Fix either ray and $0<r<b_t$. Put $s=\sqrt{1-r^2}$. The scaled radial force satisfies
+\[
+ \frac{\partial}{\partial k}\big(e^{ks} F_t(r,k)\big)
+ =\sum_j\frac{(s-d_j)^2(s+d_j)}{2rd_j}e^{k(s-d_j)}>0
+\]
+Here
+$2r(c_j-r)=s^2-d_j^2$. At $k=0$, $F_t(0,0)=0$ and
+$\partial_r F_t(r,0)=-\sum_j(1-c_j^2)/d_j^3<0$.
+As $k\to\infty$, the terms with $c_j=b_t$ grow without bound in the
+tilted sum and the negative terms tend to zero. This proves existence
+and uniqueness of $K_t(r)$, as well as
+\[
+ \operatorname{sgn} F_t(r,k)=\operatorname{sgn}(k-K_t(r)).
+\]
+The implicit function theorem gives real analyticity. In particular
+each image is an interval. Endpoint behavior is addressed below.
+
+\newpage
+\head{The sharp edge threshold}
+\begin{lemma}
+For $0<r<1$ and $-1\le c\le1$ write $d^2=1+r^2-2rc$ and $s^2=1-r^2$
+with positive square roots. Then
+\[
+ (c-r)\frac{e^{-d}}{d}
+ \le \frac{s e^{-s}}{2}
+ \left(\frac{c-r}{d^2}+s^2\frac{c-r}{(1-rc)^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $u=d/s$ and
+$H(u)=(1+6u^2+u^4)/(2(1+u^2)^2)$.
+Since $d^2-(1-rc)^2=r^2(1-c^2)\ge0$ and $s^2+d^2=2(1-rc)$, one has
+$s\le2u/(1+u^2)$ and $2H(u)=1+s^2d^2/(1-rc)^2$.
+The function $G(u)=\log u+2u(1-u)/(1+u^2)-\log H(u)$ vanishes at one and
+\[
+ G'(u)=\frac{(u-1)^2(u+1)\{u^3[(u-1)^2+u+11]+3u+1\}}
+ {u(1+u^2)^2(1+6u^2+u^4)}\ge0.
+\]
+For $u\le1$ it follows that $\log u+s(1-u)\le\log H(u)$, and for
+$u\ge1$ the inequality reverses. Exponentiate and use that $c-r$
+has the sign of $1-u$ to obtain the claim.
+\end{proof}
+
+\para{Two discrete sums}
+Here $\theta_j=(2j+1)\pi/n$. For $0<x<1$ the geometric series yields
+\begin{equation}\label{poisson}
+ \sum_j\frac{1-x^2}{1+x^2-2xc_j}
+ = n\,\frac{1-x^n}{1+x^n}.
+\end{equation}
+Indeed the summand is the real part of $(1+z)/(1-z)$ for
+$z=xe^{i\theta_j}$. Only multiples of $n$ survive summation and
+$e^{in\theta_j}=-1$. Subtract $n$ and divide by $2x$ at $x=r$ to
+see that $\sum_j(c_j-r)/d_j^2<0$. Differentiating \eqref{poisson} gives
+\[
+ \sum_j \frac{2[(1+x^2)c_j-2x]}{(1+x^2-2xc_j)^2}
+ =-\frac{2n^2x^{n-1}}{(1+x^n)^2}<0 .
+\]
+Take $x=r/(1+s)$ so that $2x/(1+x^2)=r$. This proves
+$\sum_j(c_j-r)/(1-rc_j)^2<0$ as well. The lemma gives $F_{\E}(r,1)<0$.
+Scale monotonicity excludes all $k\le1$.
+
+For $k>1$, using $\sum c_j=0$ and $\sum c_j^2=n/2$ gives
+$F_t(0,k)=0$ and $\partial_r F_t(0,k)=ne^{-k}(k-1)/2>0$.
+On the edge ray $F_{\E}(b_{\E},k)<0$. Continuity gives an interior zero.
+
+
+\newpage
+\head{The square for all scales}\label{square}
+Let $q_4$ denote the unique positive solution of
+\begin{equation}\label{four}
+ \sqrt2\,e^{(\sqrt2-1)q_4}\sinh q_4=1 .
+\end{equation}
+As a function of the unknown, the left side increases from zero and
+exceeds one at unity. Thus $0<q_4<1$.
+The table counts orbits. Each nonzero entry represents four points.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Scale & $0<k\le q_4$ & $q_4<k<1$ & $k=1$ & $k>1$\\
+\midrule
+Vertex rays & 0 & 1 & 0 & 0\\
+Edge rays & 0 & 0 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Vertex rays}
+Here $c_j$ run through $1,0,-1,0$. Write $D=\sqrt{1+r^2}$. Then
+\[
+ F_{\V}(r,k)/2=e^{-k}\sinh(kr)-\frac rD e^{-kD}.
+\]
+Multiplying by $D e^{kD}$ gives $V(r)=D e^{k(D-1)}\sinh(kr)-r$.
+The derivative of $V$ is strictly increasing on $[0,1]$.
+Indeed, each of the three factors in its product is positive, increasing
+and convex for $r>0$, with strictly positive first derivatives.
+Now $V(0)=0$, $V'(0)=k-1$, and
+$V(1)=\sqrt2\,e^{(\sqrt2-1)k}\sinh k-1$.
+An interior zero exists exactly if $V'(0)<0<V(1)$ and is then unique.
+For necessity, Rolle gives a zero of $V'$ before any positive root,
+after which $V'$ is positive. Sufficiency follows by continuity.
+The value at $r=1$ uses continuation from inside the square.
+
+\para{Edge rays}
+Set $a=1/\sqrt2$, $D(x)=\sqrt{x^2+a^2}$ and
+$\ell(x)=\log(x/D(x))-kD(x)$ for $x>0$. The equation on $0<r<a$
+is $E(r)=\ell(a+r)-\ell(a-r)=0$. Direct differentiation gives
+\[
+ \ell''(x)=-\frac{a^2(3+a^2/x^2)}{D(x)^4}
+           -\frac{k a^2}{D(x)^3}.
+\]
+Both summands are strictly increasing in $x$, so $E''(r)>0$.
+Since $E(0)=0$, there is at most one positive zero.
+The preceding section proves existence exactly for $k>1$.
+Equivalently $E'(0)=2a(1-k)$ and $E(r)\to+\infty$ as $r\uparrow a$.
+
+\para{Why the two endpoint equalities differ}
+The zero of $V(1)$ corresponds to an excluded source. At $k=1$ the
+initial radial slope vanishes, and strict convexity excludes a second
+zero on either ray. Thus neither equality produces an admissible orbit.
+
+\newpage
+\head{A finite rule for every prescribed level}\label{count}
+We next give an exact count for arbitrary $n$ and $k$. It uses comparisons
+of real numbers and inversions on strictly monotone intervals. In particular
+one must be able to distinguish equality at a turning point. The rule
+does not assert that equality of arbitrary computable reals is decidable.
+
+\para{Continuation}
+On either ray fix $k>0$. Extend $F_t(\,\cdot\,,k)$ from $(0,b_t)$ to a
+real analytic function $f$ on the whole line by using
+\[
+ c_j=1:\quad e^{-k(1-r)},\qquad
+ c_j=-1:\quad -e^{-k(1+r)}
+\]
+for the corresponding summands. Each remaining distance is the square
+root of $(r-c_j)^2+1-c_j^2>0$. If $c_j=1$ occurs, its extended term
+tends to infinity as $r\to+\infty$ while all others decay. If it does
+not occur, $f(2)<0$. Consequently $f$ has only finitely many zeros
+in $[0,1]$. Removing the endpoints of $(0,b_t)$ is essential.
+
+\begin{theorem}\label{blocks}
+There is a finite cover of $[0,1]$ by open intervals such that on each
+closed interval a specified derivative $f^{(m)}$, $m\ge0$, is nowhere zero.
+On each block, descend from $m$ to zero as follows.
+Given the zeros of $f^{(j+1)}$, insert the two endpoints and sort the
+distinct entries. Include every entry where $f^{(j)}=0$. For each consecutive
+pair $u<v$, include exactly one further zero in $(u,v)$ if
+\[
+                     f^{(j)}(u)f^{(j)}(v)<0 .
+\]
+Otherwise include none in that gap. The union of the resulting radius
+sets, with repeats discarded and restricted to $(0,b_t)$, gives precisely
+the stationary orbits of type $t$.
+\end{theorem}
+\begin{proof}
+At every point some derivative is nonzero, since a vanishing Taylor series
+would force $f$ to vanish identically. Continuity gives the intervals and
+compactness gives a finite subcover. At the top order the zero set is
+empty. In any open gap the next derivative is continuous and nonzero, so
+the function in question is strictly monotone. The intermediate value
+theorem proves the sign test and uniqueness. Checking entries separately
+retains all multiple roots. Descending induction proves the result.
+\end{proof}
+
+Such blocks can be found by subdivision. On each successive refinement
+increase the allowed derivative order and precision of interval bounds.
+The continued expressions use only arithmetic, positive square roots and
+exponentials of smooth arguments. At any fixed order the bounds converge
+as the input boxes shrink. An infinite chain of failed subdivisions
+would have a common limit point where some fixed order succeeds in a
+neighbourhood. This contradicts failure at every depth. The argument
+uses finite branching and gives no uniform complexity bound in $n$.
+
+\newpage
+\head{A table of transition values}\label{table}
+The preceding test works at one level at a time. The following analytic
+refinement gives a table for all levels for each fixed polygon.
+
+\para{Endpoints}
+At $r=0$ divide $F_t$ by $r$ and use the analytic extension
+$H_t(0,k)=ne^{-k}(k-1)/2$. Since $\partial_k H_t(0,1)>0$, $K_t$
+extends analytically with $K_t(0)=1$.
+On a vertex ray, the signed continuation of Section~\ref{count} gives
+$K_{\V}(1)=q_n$, where
+\[
+ \sum_{j=1}^{n-1}\sin(\pi j/n)
+            e^{-2q_n\sin(\pi j/n)}=1 .
+\]
+At zero the sum exceeds one since $\sum_{j=1}^{n-1}\sin^2(\pi j/n)=n/2$.
+It decreases strictly to zero and has negative derivative, so the
+implicit extension through $1$ is analytic. Thus the minimum and maximum
+over $[0,1]$ give $L_n,U_n$ and $0<L_n\le1\le U_n<\infty$.
+The extended endpoints can contribute a value to the range on $(0,1)$
+only if it is repeated in the interior.
+
+\para{The edge tail}
+For any fixed $k>0$ the edge force at $b=b_{\E}$ is strictly negative.
+Hence $K_{\E}(r)\to\infty$ as $r\uparrow b$. To prove eventual strict
+increase, write $d_b$ for the nearest distance and choose $a<b$ positive
+and larger than all projections other than $b$. On $[a,b]$ put
+\[
+ J=e^{kd_b}F_{\E}=\frac{2(b-r)}{d_b}
+       -\sum_{c_j<b}B_j e^{-kD_j},\qquad
+ B_j=\frac{r-c_j}{d_j},\quad D_j=d_j-d_b .
+\]
+Here $0<B_j\le1$, $B'_j\ge0$, $0<D'_j\le2$ and $D_j\ge\delta>0$,
+where $\delta=\min_{c_j<b}D_j(a)$. Therefore
+\[
+ J_r\le -2(1-b^2)/8+2nk e^{-k\delta}.
+\]
+Choose $M>1/\delta$ with this bound negative and $J(a,M)>0$.
+There is a unique $z\in(a,b)$ with $J(z,M)=0$. For $r>z$ the
+root scale exceeds $M$ and $J_k>0$ there, so $K_{\E}'>0$ on the tail.
+
+\para{Counting from the table}
+List all interior zeros of $K'_t$ and both endpoints in radius order.
+There are finitely many by analyticity, the tail argument and nonconstancy
+from Section~\ref{count}. Write $h_i$ for the scale at entry $i$, using
+$+\infty$ at the edge endpoint. Count one orbit per adjacent pair whose
+values strictly straddle $k$, plus one for each \emph{interior} entry
+with $h_i=k$. This gives an implicit transition table with no assumptions
+about the number or multiplicity of turning points.
+
+\newpage
+\head{Consequences and verification}
+\para{Constructing the table}
+On the compact parts use $H=F_t/r$ with its filled value at zero.
+Along the graph $H_k>0$. Starting with $A_1=-H_r/H_k$, form
+$A_{j+1}=\partial_r A_j+A_1\partial_k A_j$.
+Then $K_t^{(j)}(r)=A_j(r,K_t(r))$. Every point has a neighbourhood with
+$H_k>0$, a fixed strict sign of some $A_m$ with $m\ge1$, and a vertical
+bracket with $H$ negative below and positive above. Compactness yields
+finitely many such boxes. They can be sought using interval subdivision
+as in Section~\ref{count}, with rational bracket endpoints. At zero,
+bounds for mixed derivatives of $H$ follow by differentiating
+$H(r,k)=\int_0^1\partial_r F_t(vr,k)\,dv$ under the integral.
+Descend to order one by the same gap test, evaluating each $K_t$ by
+strictly monotone scale inversion. This constructs the entries in Section~\ref{table}.
+
+\para{Simultaneous occurrence}
+For $n\ge5$, averaging any polynomial of degree at most four in the
+direction cosines gives the circular average since the first four
+nonconstant harmonics vanish. For $u(x)=e^{-|x|}$ the quadratic and
+quartic terms in the mean potential at $k=1$ are $r^2\Delta u/4$
+and $r^4\Delta^2u/64$ evaluated at unit distance. These coefficients
+follow from the averages of $\cos^2,\cos^4,\cos^2\sin^2$, namely
+$1/2,3/8,1/8$. With $\Delta u=e^{-d}(1-1/d)$ in the plane,
+$\Delta^2u|_{d=1}=-3/e$. Differentiation and implicit inversion give
+\[
+ F_t(r,1)=-3nr^3/(16e)+O(r^4),\qquad K_t(r)=1+3r^2/8+O(r^3).
+\]
+In particular $U_n>1$. Both types occur just above one, so each such polygon has at least $2n$ noncentral stationary points at these scales.
+
+\para{Scope and related work}
+Bilogliadov~\cite{B} studies the same source geometry for Riesz powers.
+Moran and Cordella~\cite{M} treat Riesz charges on a simplex.
+Gaussian mixture mode counts~\cite{G} concern a different distance law,
+and polarization~\cite{P} concerns extrema on a sphere.
+The present edge threshold uses the exponential of the distance itself.
+
+The accompanying Lean file proves Theorem~\ref{main} in a fundamental
+chamber, the square diagram and the finite cover and gap test of
+Theorem~\ref{blocks}. The change of units and the interpretation of the
+chamber by rotations and reflections are elementary geometric conventions.
+The simultaneous table construction and the expansion above are
+additional analytic results outside the machine-checked assertions.
+
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{B} M. Bilogliadov. Equilibria of the field generated by point charges. 2014. \arx{1404.7198}.
+\bibitem{M} S. Moran and F. Cordella. A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex. 2026. \arx{2612.22234}.
+\bibitem{G} C. Am\'endola, A. Engstr\"om and C. Haase. Maximum number of modes of Gaussian mixtures. 2019. \arx{1702.05066}.
+\bibitem{P} S. Borodachov. Min-max polarization for certain classes of sharp configurations on the sphere. 2022. \arx{2203.13756}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+
+
