@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz,fancyhdr}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (The alternating radial mode of a free Mie hexagon)}
+\definecolor{ink}{HTML}{153E52}
+\definecolor{warm}{HTML}{AB491E}
+\definecolor{teal}{HTML}{00726B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}The alternating radial mode of a free Mie hexagon}
+\fancyhead[R]{\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small 1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\color{ink}\LARGE The alternating radial mode\\[3pt] of a free Mie hexagon\par}
+\vspace{4pt}
+{\color{teal}\hrule height 1pt}
+\medskip
+\textbf{Abstract.}
+Six identical particles at the vertices of a regular hexagon can move alternately
+inward and outward. We show that this mode has strictly negative curvature
+at the unique equilibrium radius for every pair of inverse powers with
+repulsive exponent greater than attractive exponent. The sign follows from
+a comparison of the curvature and the scale derivative for a single inverse
+power. It rules out a local branch of equilibria formed by two equilateral
+triangles of unequal radii, even when their relative angle varies.
+
+\head{1\quad The equilibrium question}
+Let $x_0,\ldots,x_5$ be distinct points in $\R^2$. The energy is
+\[
+ \E(x)=\sum_{0\le i<j\le 5} V(|x_i-x_j|),\qquad
+ V(r)=r^{-P}-c r^{-Q}, \qquad P>Q>0,\quad c>0 .
+\]
+Equilibrium means vanishing of the full gradient. No confinement, prescribed
+moment of inertia or rotation is imposed. Write $e(\phi)=(\cos\phi,\sin\phi)$
+and put $e_j=e(j\pi/3)$. At the hexagon $x_j=R e_j$ we study
+$v_j=(-1)^j e_j$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.91]
+\foreach \offset/\amp/\caption in {0/0/{Equal radii},6/0.22/{Alternating displacement}}{
+\begin{scope}[xshift=\offset cm]
+\draw[gray!60,densely dashed] (0,0) circle (1.29);
+\foreach \i in {0,1,...,5}{
+ \pgfmathsetmacro{\r}{1.29*(1+(-1)^\i*\amp)}
+ \coordinate (p\i) at ({60*\i}:\r);
+}
+\draw[gray!60] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+\draw[teal,thick] (p0)--(p2)--(p4)--cycle;
+\draw[warm,thick] (p1)--(p3)--(p5)--cycle;
+\foreach \i in {0,2,4}{\fill[teal] (p\i) circle (2.25pt);}
+\foreach \i in {1,3,5}{\fill[warm] (p\i) circle (2.25pt);}
+\fill[ink] (0,0) circle (1.05pt);
+\node[font=\sffamily\small,text=ink] at (0,-1.79) {\caption};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\textbf{Theorem 1.}
+Set $D_s=2+2\cdot 3^{-s/2}+4^{-s/2}$. There is exactly one regular
+equilibrium radius $R_*$, given by
+\[
+ R_*^{P-Q}=\frac{P D_P}{c Q D_Q}.
+\]
+The Hessian eigenvalue along $v$ is strictly negative. For two concentric
+equilateral triangles with radii $R(1+t)$ and $R(1-t)$, the total energy
+satisfies $t\,\partial_t\E<0$ for $t\ne0$ sufficiently small, uniformly in
+a neighborhood of $(P,Q,c,R_*,\pi/3)$ in the exponents, coefficient, mean
+radius and relative angle.
+
+In particular, for $P=2p$, $Q=p$ and $c=2$, one has $R_*^p=D_{2p}/D_p$.
+There is no positive critical exponent at which this mode vanishes. Both
+signs of the displacement lower the energy, and neither gives a nearby
+unequal-radius equilibrium branch.
+
+\newpage
+\head{2\quad The five classes of pairs}
+Write $R=e^L$ and take the two triples to be
+\[
+ R(1+t)e(2k\pi/3),\quad R(1-t)e(\theta+2k\pi/3),\qquad k=0,1,2,
+\]
+where $|t|<1$. For $\delta=\theta,\theta-2\pi/3,\theta+2\pi/3$, let
+$m_1,m_2,m_3$ be the corresponding values of $2-2\cos\delta$.
+The cosine rule gives the normalized squared cross distance
+\[
+ (1+t)^2+(1-t)^2-(2-m_i)(1+t)(1-t)=m_i+(4-m_i)t^2.
+\]
+Each of the three cross distances occurs once for each vertex of the first
+triangle. The normalized squared distances $w$ and their contributions
+at $\theta=\pi/3$ are as follows. Write $x_s=3^{-s/2}$ and $y_s=4^{-s/2}$.
+The last two columns give values per pair.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$w=|x_i-x_j|^2/R^2$ & Count & $w^{-s/2}|_{t=0}$ &
+$\left.\partial_t^2(w^{-s/2})\right|_{t=0}$\\
+\midrule
+$3(1+t)^2$ & 3 & $x_s$ & $s(s+1)x_s$\\
+$3(1-t)^2$ & 3 & $x_s$ & $s(s+1)x_s$\\
+$1+3t^2$ \ (two classes) & 6 & $1$ & $-3s$\\
+$4$ & 3 & $y_s$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Divide the total energy by three and denote the result by $E$. Then
+\begin{align*}
+ S_s(t,m)&=x_s\big[(1+t)^{-s}+(1-t)^{-s}\big]
+              +\sum_{i=1}^3 [m_i+(4-m_i)t^2]^{-s/2},\\
+ E&=e^{-PL}S_P-ce^{-QL}S_Q .
+\end{align*}
+The first derivative in $t$ vanishes at zero for every admissible $m$.
+At $m_*=(1,1,4)$ the table gives
+\[
+ S_s(0,m_*)=D_s,\qquad \partial_t^2 S_s(0,m_*)=2sN_s,\qquad
+ N_s=(s+1)x_s-3 .
+\]
+
+\head{Scale and mode}
+At a regular hexagon each gradient component is radial by reflection and
+all six radial coefficients agree by rotation. Thus $E_L=0$ is necessary
+and sufficient for equilibrium. It gives the radius in Theorem 1 and
+\[
+ P R_*^{-P}D_P=cQ R_*^{-Q}D_Q=:K>0,\qquad E_{LL}=(P-Q)K .
+\]
+The Hessian commutes with each symmetry fixing the labeled configuration
+after relabeling. Rotation by $2\pi/3$ and reflection in the line through
+vertices $0$ and $3$ have a two-dimensional common fixed space. Indeed,
+the displacements at these vertices are radial and determine the others by
+rotation. Rotation by $\pi/3$ interchanges the two radial coefficients.
+Its antisymmetric line in this space is spanned by $v$, hence is invariant
+under the Hessian. Since $\partial_t x=R_*v$ and $|v|^2=6$, its eigenvalue is
+\[
+ \lambda_{\rm alt}=\frac{3 E_{tt}}{6 R_*^2}
+ =\frac{K}{R_*^2}\big[H(P)-H(Q)\big],\qquad H(s)=\frac{N_s}{D_s}.
+\]
+
+\newpage
+\head{3\quad A comparison for single powers}
+The scale equation balances two positive weights. It therefore suffices to
+order the ratios $H(s)$, each of which involves only one exponent.
+
+\textbf{Lemma 2.} \emph{The function $H$ is strictly decreasing on $(0,\infty)$.}
+
+\begin{proof}
+Put $a=(\log 3)/2$, $b=\log 2$, $x=e^{-as}$ and $y=e^{-bs}$. We use
+\[
+ \tfrac12<a<b<\tfrac34 .
+\]
+Indeed $e<3$ follows by summing $1/n!\le 2^{1-n}$ for $n\ge 2$ with strict
+inequality for $n\ge 3$. Also $3<4$ and
+$e^{3/4}>1+3/4+(3/4)^2/2>2$. It follows that
+\[
+ 0<x^2\le y\le x<1,\qquad (s+1)y\le 2,
+\]
+since $b<2a$ and $e^{bs}\ge 1+bs\ge (s+1)/2$.
+
+Differentiating $N_s=(s+1)x-3$ and $D_s=2+2x+y$ yields
+\begin{align*}
+ D_s^2 H'(s)
+ &=xD_s-a(2s+8)x+(b-a)(s+1)xy-3by .
+\end{align*}
+Here $D_s\le 2+3x$, $a(2s+8)>4$, and the positive mixed term is at most
+$x/2$ because $b-a<1/4$. The final term is less than $-3x^2/2$.
+Consequently
+\[
+ D_s^2 H'(s)
+ < x(2+3x)-4x+\frac{x}{2}-\frac{3x^2}{2}
+ =\frac32 x(x-1)<0 .\qedhere
+\]
+\end{proof}
+
+\head{Excluding an unequal-radius branch}
+\begin{proof}[Completion of the proof of Theorem 1]
+Since $P>Q$, Lemma 2 gives $\lambda_{\rm alt}<0$. The positive scale
+curvature on the preceding page shows that the hexagon is a saddle.
+
+For the local assertion, let $z=(P,Q,c,L,m)$ and allow the three entries
+of $m$ to vary independently. All five squared lengths are positive at
+$(z_*,0)$, where $z_*=(P,Q,c,\log R_*,m_*)$. Hence the formula for $E$
+is smooth on a neighborhood of this point. As $E_{tt}(z_*,0)<0$, there
+are an open neighborhood $U$ of $z_*$ and an interval $I$ about zero
+on which $E_{tt}(z,t)<0$ for all $(z,t)\in U\times I$.
+
+Fix $z\in U$. By evenness $E_t(z,0)=0$. For $t\in I\setminus\{0\}$ the
+mean value theorem gives a $\xi$ between $0$ and $t$ such that
+\[
+ t\,\partial_t\E(z,t)=3t^2 E_{tt}(z,\xi)<0 .
+\]
+The map from $\theta$ to $m$ is continuous. Restricting to the actual
+angles gives the claimed neighborhood. Any free equilibrium must be
+stationary along the variation in $t$, which excludes even a sequence
+of unequal-radius equilibria converging to this hexagon.
+\end{proof}
+
+\newpage
+\head{4\quad Allowing the centers to separate}
+The exclusion extends to two nearby equilateral triangles whose centers
+are free to move independently. Translate the second triple by $d\in\R^2$.
+At $d=0$, simultaneous rotation by $2\pi/3$ permutes both triples.
+Consequently the gradient in $d$ vanishes there for all nearby parameters,
+and the symmetric Hessian in $d$ is a scalar matrix.
+
+At the regular equilibrium only cross pairs contribute to this Hessian.
+Since $\Delta r^{-s}=s^2 r^{-s-2}$ in two dimensions, its trace equals
+\[
+ \frac{3}{R_*^2}\left[P^2 R_*^{-P}(2+y_P/4)
+       -cQ^2 R_*^{-Q}(2+y_Q/4)\right]
+ =\frac{3K}{R_*^2}\big[P g(P)-Q g(Q)\big],
+ \quad g(s)=\frac{2+y_s/4}{D_s}.
+\]
+With the notation of Lemma 2,
+\[
+ D_s^2g'(s)=2ax(2+y/4)+by(3/2-x/2)>0 .
+\]
+Thus the trace is positive. The implicit function theorem applied to
+$\nabla_d\E=0$ gives local uniqueness of the solution $d=0$. Theorem 1
+now applies. This argument concerns two equilateral triangles and makes
+no classification of unrestricted deformations or distant stationary points.
+
+\head{Context and verification}
+Polygonal equilibria and general Hessian blocks appear in [1, Propositions
+4 and 9]. Dihedral molecular vibrations with bonding terms are studied in
+[2]. Our comparison orders the alternating curvatures after normalization
+by the scale force for arbitrary positive powers. The four-particle
+minimization and constrained hysteresis problems in [3,4] have different
+admissible configurations.
+
+The accompanying Lean 4 proof uses the three chord parameters. In
+\code{MieHex.lean}, \code{chords} checks the length identities and
+\code{pair\_sum} checks the fifteen-term formula. The lemma
+\code{ratio\_strict} proves Lemma 2. The theorem \code{physical} verifies
+scale uniqueness, the zero first derivative, the negative second derivative
+and the joint local sign for the total energy. The theorem \code{mie}
+specializes the normalized result to $(2p,p,2)$. The geometric interpretation
+by symmetry, the passage from angles to chord parameters and the extension
+to separate centers are analytic arguments in this paper.
+
+\head{References}
+\small
+\newcommand{\entry}[2]{\par\hangindent=1.7em\noindent\makebox[1.7em][l]{[#1]}#2\par}
+\entry{1}{C. Garc\'ia-Azpeitia and M. Tejada-Wriedt.
+Molecular chains interacting by Lennard-Jones and Coulomb forces.
+arXiv:1512.06318 (2015).}
+\entry{2}{I. Berezovik, W. Krawcewicz and Q. Hu.
+Dihedral molecular configurations interacting by Lennard-Jones and Coulomb forces.
+\emph{Discrete Contin. Dyn. Syst. S} (2019). DOI 10.3934/dcdss.2019124.}
+\entry{3}{S. Luo. How to arrange four points in the plane.
+arXiv:2611.16990 (2026).}
+\entry{4}{D. Rachinskii, A. Zagvozdkin and O. Gendelman.
+Hysteresis resulting from Lennard-Jones interactions.
+arXiv:2309.09356 (2023).}
+\end{document}
