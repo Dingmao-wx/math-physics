@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+ pdfauthor={},pdftitle={Off-equatorial equilibria of six Coulomb charges on a square bipyramid}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\third}{\tfrac13}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-2.1em}Off-equatorial equilibria of six Coulomb charges\\on a square bipyramid}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Six equal charges occupy the vertices of a square bipyramid of equatorial
+radius one and half-height $h$. We classify the zeros of their electric
+field away from the equatorial plane. There is a single orbit of eight
+points for $h_*<h<1$ and a single orbit of two points for $h>1$.
+All other heights give none. A strictly monotone scalar equation determines
+$h_*$. Every off-equatorial zero is simple. We prove uniqueness by
+comparing the contributions of antipodal pairs to the total inverse-cube
+weight along a curve of equal component ratios. A Lean 4 proof accompanies
+the classification.
+\end{abstract}
+
+\section{The two transitions}
+
+Let $\mathcal Q_h=\{\pm e_1,\pm e_2,\pm he_3\}$, where $e_i$ are the
+standard basis vectors of $\R^3$ and $h>0$. We study the field
+\[
+ E(p)=\sum_{q\in\mathcal Q_h}\frac{p-q}{|p-q|^3}
+ =-\nabla V(p),\qquad V(p)=\sum_{q\in\mathcal Q_h}|p-q|^{-1}
+\]
+off the sources. Write $p=(x,y,z)$ and $H=h^2$. The group preserving
+the marked equator acts by independent sign changes and the interchange of
+$x$ and $y$. A simple zero has invertible field derivative.
+
+For $0\le t<1$ put
+\[
+ M(t)=\frac{2}{(1-t)^2}-(1+t)^{-3/2},\qquad
+ P(t)=\frac{1+t/3}{(1-t)^3}.
+\]
+\begin{theorem}\label{th}
+There is exactly one $\tau\in(0,1)$ satisfying
+\begin{equation}\label{eqcut}
+ \frac{M(\tau)-P(\tau)}{\tau}=M(\tau)^{5/3}.
+\end{equation}
+Set $T=M(\tau)^{-2/3}-\tau$ and $h_*=\sqrt T$. Then $0<T<1$.
+The following table lists all equilibria with $z\ne0$ up to symmetry.
+All are simple. Each displayed representative is unique with the indicated
+positive coordinates.
+\begin{center}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Height & Representative & Conditions & Orbits & Points\\
+\midrule
+$0<h\le h_*$ & none & & 0 & 0\\
+$h_*<h<1$ & $(x,0,z)$ & $x,z>0$ & 1 & 8\\
+$h=1$ & none & & 0 & 0\\
+$h>1$ & $(0,0,z)$ & $0<z<h$ & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $h_*$ the eight points meet the equator in pairs at the images of
+$(\sqrt\tau,0,0)$. At $h=1$ both branches limit to the origin.
+These limiting equilibria have a zero vertical eigenvalue.
+\end{theorem}
+
+The regular octahedron occurs in the numerical table for Platonic solids
+of Edelsbrunner, Fillmore and Oliveira~\cite{efo}. Their triangular
+antiprism family varies height along a threefold axis. Our deformation
+preserves a fourfold axis. Bounds for critical points on a fixed
+line~\cite{duan} do not locate the varying meridional direction here.
+The simplex hypothesis in the positive-charge results of Moran and
+Cordella~\cite{mc} excludes these six affinely dependent sources.
+Our scope is the off-equatorial locus and its points of attachment.
+
+\section{Weights of opposite pairs}
+
+Let $s=x^2+y^2+z^2$, $A=1+s$, $B=H+s$ and $W=\sum_q |p-q|^{-3}$.
+For one pair at distance $\ell$ from the origin, write $b$ for the
+corresponding coordinate and set $C=\ell^2+s$, $u=\ell^2 b^2/C^2$.
+Both squared distances $C\mp2\ell b$ are positive, so $0\le u<1/4$.
+Use the functions
+\[
+ w=\sqrt{1-4u},\quad d=\sqrt{(1+w)/2},\quad
+ f(u)=\frac{2+w}{3w^3d},\quad g(u)=\frac12-\frac{w^2}{2(2+w)},
+ \quad c(u)=g(u)+\frac1{3f(u)} .
+\]
+The component of $\nabla V$ is $b(T_b-W)$, and this pair contributes
+$T_b(C/\ell^2)g(u)$ to $W$, where
+\begin{equation}\label{pair}
+ T_b=6\ell^2 C^{-5/2} f(u).
+\end{equation}
+Indeed the two distances have product $Cw$ and sum $2\sqrt C\,d$.
+Factoring the sum and difference of their cubes yields the two identities,
+including the case $b=0$.
+
+\begin{lemma}\label{bounds}
+On $[0,1/4)$ we have $f(0)=1$, $g(0)=1/3$, and $L=(\log f)'$ is
+positive and strictly increasing. Moreover
+\[
+ g'>1/2,\qquad c>4/9,\qquad c'>-3/2,\qquad
+ c\ge 2/3-3u/2.
+\]
+For $u\le 3/16$ we also have $c'<0$.
+\end{lemma}
+\begin{proof}
+Direct differentiation gives
+\[
+ L=\frac6{w^2}-\frac1{(2+w)(1+w)},\qquad
+ g'=\frac{4+w}{(2+w)^2},\qquad c'=g'-\frac{L}{3f}.
+\]
+As a function of $w\in(0,1]$, $L$ has derivative at most
+$-12/w^3+5/4<0$. Also $L/(3f)<6wd/(2+w)\le2$, giving the lower
+derivative bound and hence the tangent estimate at zero. Since
+$d\ge(2+w)/4$,
+\[
+ c\ge\frac12-\frac{w^2(1-w)}4\ge\frac12-\frac1{27}>\frac49 .
+\]
+When $w\ge1/2$, $d\ge4/5$ and
+\[
+ \frac{L}{3f}=\frac{wd}{2+w}
+ \left(6-\frac{w^2}{(2+w)(1+w)}\right)\ge\frac{22}{25},
+ \qquad g'\le \frac{18}{25}.
+\]
+This proves the last assertion.
+\end{proof}
+
+If all coordinates are nonzero at an equilibrium then each $T_b=W$.
+Each pair would account for more than a third of $W$ by~\eqref{pair},
+which is impossible. By symmetry we may take $y=0$, $z>0$, $x\ge0$.
+
+On the polar axis there is no equilibrium beyond the positive source.
+For $0<z<h$ direct substitution gives
+\[
+ V_z=4z\left(\frac{h}{(H-s)^2}-\frac1{(1+s)^{3/2}}\right).
+\]
+The expression in parentheses increases with positive derivative from
+$h^{-3}-1$ to infinity. This proves the axial count and gives $V_{zz}>0$
+at an axial zero. By symmetry and harmonicity the transverse eigenvalues
+are both $-V_{zz}/2$.
+
+
+\section{The meridional curve}
+
+For $x,z>0$ put $u=x^2/A^2$, $v=Hz^2/B^2$, $D=B^2/H$. The
+two component equations are equivalent to
+\begin{align}
+ A^2u+Dv&=s, \label{geometry}\\
+ f(u)/f(v)&=K(s):=H(A/B)^{5/2}, \label{balance}\\
+ R(s,u,v)&:=A c(u)+(B/H)g(v)=1. \label{res}
+\end{align}
+Indeed~\eqref{balance} says $T_x=T_z$.
+Dividing $W$ by this common value gives~\eqref{res}, with
+$A/(3f(u))$ coming from the inactive pair on the $y$-axis.
+We also allow $v=0$ in the system to detect attachment to the equator.
+
+At any solution with $s>0$, the bounds on $c,g$ give
+$s<S:=H/(1+H)$ from~\eqref{res}. In particular $s<\min(1,H)$.
+The identity $B^2-HA^2=(H-1)(H-s^2)$ shows that for $H\ge1$
+we have $K\le1$, whence $u\le v$. Thus
+$s\ge(A^2+D)u\ge 2ABu/\sqrt H$. But then
+\[
+ R-1\ge(2+1/H)s/3-3Au/2>0
+\]
+by $B\ge H$ and $(2+1/H)\sqrt H\ge3$. This eliminates $H\ge1$.
+
+Assume $0<H<1$ from now on. On $0<s\le S$, $K>1$ by the same
+identity, and $K$ is strictly decreasing. In particular $u>v$ on
+the curve defined by~\eqref{geometry}--\eqref{balance}. For fixed $s$,
+move along~\eqref{geometry} from $v=0$ to $v=u$. The ratio
+$f(u)/f(v)$ decreases strictly from $f(s/A^2)$ to $1$. All arguments
+are at most $s/A^2\le 2/9$ since $S<1/2$. Substituting
+$w=(1-s)/A$ gives $f(s/A^2)=A^{5/2}P(s)$. Consequently the curve
+has exactly one point above $s$ if
+\begin{equation}\label{criterion}
+ P(s)\ge J(s):=H/(H+s)^{5/2},
+\end{equation}
+and none otherwise. Equality corresponds to $v=0$.
+There is exactly one crossing $s_0\in(0,1)$ of $P$ and $J$ since
+$P$ increases from $1$ to infinity and $J$ decreases from $H^{-3/2}>1$.
+When $s_0<S$, the unique pair $(u,v)$ varies continuously on $[s_0,S]$.
+Indeed the graph there is closed in $[s_0,S]\times[0,2/9]^2$,
+so projection onto the interval is a continuous bijection from a compact
+space to a Hausdorff space.
+
+\begin{lemma}\label{rise}
+Along the curve, $R$ has positive derivative wherever $s\le1/3$ in
+the interior of the parameter interval. At every point where $R\le1$
+we have $s<1/3$.
+\end{lemma}
+\begin{proof}
+For the second assertion use $R>(1+s)(4/9+1/3)$.
+In the first assertion $u\le s/A^2\le3/16$. The Jacobian of
+\eqref{geometry} and the logarithm of~\eqref{balance} in $(u,v)$ has
+determinant $-A^2L(v)-D L(u)<0$. The implicit function theorem gives
+\begin{align*}
+ A^2u'+D v'&=1-2Au-2Bv/H\ge 1-2s/B>0,\\
+ L(u)u'-L(v)v'&=K'/K<0.
+\end{align*}
+Thus $v'>0$. If $u'>0$ then $v'>u'$ by Lemma~\ref{bounds}, and
+$Au'\le A/(A^2+D)\le1/(1+H)$ because $B\ge HA$.
+If $u'\le0$ then $c'u'\ge0$. In both cases
+\[
+ R'=c+g/H+A c'u'+(B/H)g'v'
+ >\frac49+\frac1{3H}-\frac{3}{2(1+H)}>0 .
+\]
+The last expression has numerator $8H^2-13H+6$ over $18H(1+H)$.
+\end{proof}
+
+It follows that an off-equatorial solution exists exactly when
+\begin{equation}\label{start}
+ R(s_0,s_0/(1+s_0)^2,0)<1,
+\end{equation}
+and then it is unique. In fact this inequality implies $s_0<S$,
+while $R>1$ at $s=S$. Any crossing lies below $1/3$, where
+Lemma~\ref{rise} forces strict increase. If $s_0\ge S$, the bound
+from~\eqref{res} excludes a solution and~\eqref{start} fails.
+
+At the solution the two meridional equations have full rank.
+To see this, use $(s,u,v)$ with~\eqref{geometry} imposed. Differentiating
+along the curve of the first two equations gives $R'>0$, and the
+two-by-two determinant in Lemma~\ref{rise} is nonzero.
+The coordinates $(s,v)$ are locally invertible in $(x,z)$ for $xz>0$.
+Moreover
+\[
+ \frac{W}{T_x}=A c(u)+\frac{T_z}{T_x}\frac BH g(v).
+\]
+Taking the difference of the two gradient components after division
+by $x,z$ gives $T_x-T_z$. The displayed identity then identifies
+the other differential with a nonzero multiple of $\dd R$ modulo
+$\dd(T_x-T_z)$. Reflection separates the $y$ direction, in which
+$V_{yy}=T_y-W<0$ by $f(0)<f(u)$. This proves simplicity.
+
+
+\section{The equatorial comparison}
+
+At $(\sqrt t,0,0)$ for $0<t<1$, direct differentiation gives
+\[
+ \frac{V_x}{2\sqrt t}=M(t)-(H+t)^{-3/2}.
+\]
+The right side increases with strictly positive derivative from a
+negative value to infinity. Denote its root by $e(H)$. At $s_0$,
+$T_x=T_z=6P(s_0)$ by~\eqref{criterion}. Hence~\eqref{start}
+is equivalent to $s_0>e(H)$, or
+\[
+ P(e)<J(e)=M(e)-e M(e)^{5/3},\qquad e=e(H).
+\]
+To test this last inequality, decompose
+\[
+ N(t):=\frac{M(t)-P(t)}t=
+ \frac{2/3-3t+t^2}{(1-t)^3}+
+ \frac{1-(1+t)^{-3/2}}t .
+\]
+The first term has derivative $(-1-4t+t^2)/(1-t)^4<0$.
+The second is strictly decreasing by strict concavity of
+$1-(1+t)^{-3/2}$. Thus $N$ decreases from $13/6$ to negative
+infinity while $M^{5/3}$ increases from $1$. The unique solution
+$\tau$ of~\eqref{eqcut} lies below $1/2$ since $N(1/2)<0$.
+The identity $\tau M(\tau)^{5/3}=M(\tau)-P(\tau)<M(\tau)$ gives
+$T>0$, and $M(\tau)>1$ gives $T<1$. Since $e(H)$ strictly decreases
+with $H$ and $e(T)=\tau$, the existence condition is $T<H<1$.
+
+At $H=T$ we have $s_0=e(T)=\tau$ and $T_z=T_x=W$, so $V_{zz}=0$
+there. The radial second derivative is positive by the equatorial
+equation and the transverse horizontal derivative is negative as before.
+At $H=1$ symmetry and harmonicity force the entire Hessian at the
+origin to vanish.
+
+To check the limiting locations, let $H$ decrease to $T$ along the
+eight-point branch. Every subsequential limit satisfies
+\eqref{geometry}--\eqref{res} by compactness of the normalized parameter
+box, with $s\ge s_0(T)>0$ by continuity of the unique crossing.
+The classification forces $v=0$, hence $s=\tau$.
+As $H$ increases to $1$ the same compactness argument excludes a
+limit with $s>0$. On the polar branch $(H-s)^2=h(1+s)^{3/2}$
+likewise forces $s\to0$ as $h$ decreases to $1$.
+This completes the proof of Theorem~\ref{th}.
+
+\section{Verification}
+
+The accompanying Lean file \code{Meridian.lean} defines the physical
+field using paired inverse cubes and excludes all six sources by
+strict positivity of the six squared distances. The theorem
+\code{Bip.bipyramid} gives the unique threshold, the full coordinate
+sets and triviality of the directional kernel. The squared-coordinate
+description leaves the independent signs free. The theorems
+\code{Bip.boundary} and \code{Bip.center} certify a vertical null
+direction at the two attachment heights. The limiting argument and
+the additional Hessian signs at the attachments are given analytically
+above.
+
+For uniqueness Lean uses a finite-difference version of Lemma~\ref{rise}.
+For two curve points at $s<t$, let $\Delta u,\Delta v$ be the
+increments. The strict increase of $s/A^2$ and $s/D$ gives
+$0<A^2\Delta u+D\Delta v\le t-s$ with coefficients at $s$.
+If $\Delta u\ge0$, log-convexity of $f$ and strict decrease of $K$
+force $\Delta v>\Delta u$. Thus $\Delta v>0$ in either case and
+$A\max(\Delta u,0)\le(t-s)/(1+H)$. The same positive lower bound
+as in Lemma~\ref{rise} applies to the difference quotient of $R$
+when $t\le1/3$. For simplicity, Lean differentiates the equations
+along a putative null direction and proves that all increments vanish.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{efo}
+H. Edelsbrunner, C. Fillmore and G. Oliveira,
+\emph{Counting equilibria of the electrostatic potential},
+\href{https://arxiv.org/abs/2501.05315}{arXiv:2501.05315v2} (2025),
+Table 1 and the discussion of antiprisms.
+\bibitem{duan}
+X. Duan, \emph{Critical points of line restrictions of signed point-charge
+potentials}, \href{https://arxiv.org/abs/2608.28376}{arXiv:2608.28376v2} (2026).
+\bibitem{mc}
+S. Moran and F. Cordella,
+\emph{A sharp four-equilibrium bound for three positive Riesz charges and
+uniqueness of the minimum on a simplex},
+\href{https://arxiv.org/abs/2612.22234}{arXiv:2612.22234v1} (2026).
+\end{thebibliography}
+\end{document}
+
