@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=14pt]{geometry}
+\linespread{1.085}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The extra mode of a Gaussian simplex with one variable weight}]{hyperref}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\definecolor{ink}{HTML}{174D57}
+\definecolor{muted}{HTML}{465A61}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Gaussian modes on a regular simplex}
+\fancyhead[R]{\small\sffamily\color{muted}One variable weight}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\newcommand{\sect}[1]{\par\addvspace{11pt}{\noindent\large\sffamily\bfseries\color{ink}#1\par}\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\lo}{Q_{\mathrm{low}}}
+\newcommand{\hi}{Q_{\mathrm{high}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textcolor{ink}{arXiv:#1}}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\rule{\linewidth}{1.15pt}}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries The extra mode of a Gaussian simplex\\[3pt] with one variable weight\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+Put identical spherical Gaussians at the vertices of a regular $d$-simplex,
+give one vertex weight $q>0$, and give the others unit weight. For $d\ge3$
+we determine exactly when the mixture has $d+2$ local maxima. In inverse
+variance coordinates the region lies between two continuous graphs meeting
+at two equal-weight points. The boundary requires only scalar functions
+and extrema on compact intervals. The key step bounds the number of
+off-axis maxima by proving that every critical point of a scalar mass
+function is a strict minimum. The proof includes degenerate parameters.
+
+\sect{1\quad Model and boundary functions}
+Let $v_0,\ldots,v_d$ be the vertices of a regular simplex in $\R^d$ with
+circumradius one. For $\sigma>0$ consider
+\[
+ p(u)=\sum_{i=0}^d w_i\exp\!\left(-\frac{\|u-v_i\|^2}{2\sigma^2}\right),
+ \qquad w_0=q,\qquad w_1=\cdots=w_d=1 .
+\]
+Positive normalization does not affect the set of modes. We count distinct
+local maxima, without a strictness or Hessian assumption. Call vertex $0$
+special and the remaining vertices ordinary. Write
+\[
+ B=\frac{d+1}{d\sigma^2},\qquad h=\log q,\qquad
+ f(t)=t e^{-t},\qquad g(t)=\log t-t\quad(t>0),
+\]
+where $f$ also has $f(0)=0$. For $b\ge1$ let $a(b)\in(0,1]$ be the unique
+solution of $f(a)=f(b)$ in that interval. Set
+\[
+ B_*=\min_{1\le b\le d+1}\{b+d\,a(b)\},\qquad B_c=\frac{4d}{d+1}.
+\]
+For $B_*\le B\le d+1$ define
+\[
+ z_\pm=\frac{B\pm\sqrt{B^2-BB_c}}{2},\qquad
+ \ell=\max(0,B-d),\qquad K_B(z)=\frac{f(z)}{f((B-z)/d)}\quad(0\le z<B).
+\]
+Define $\clip(s)=\min(1,\max(0,s))$. The off-axis constraint is given by
+\[
+ P(B)=\max_{1\le b\le d+1}
+    \frac{f\big(\clip(B-b-(d-1)a(b))\big)}{f(b)} .
+\]
+The two boundary weights are
+\[
+ \boxed{\quad\lo(B)=\max\{K_B(\ell),K_B(z_+)\},\qquad
+ \hi(B)=\min\{K_B(z_-),P(B)\}.\quad}
+\]
+All four quantities inside the extrema are on the original weight scale.
+The inverse of $f$ on $[0,1]$ is continuous, so $a$ extends continuously
+to $a(1)=1$ and the extrema above are attained.
+
+\newpage
+\sect{2\quad The phase diagram}
+\head{Theorem 1}For $d\ge3$ one has $B_c<B_*<d+1$. The number of modes
+is finite and at most $d+2$. It equals $d+2$ precisely when
+\[
+           B_*<B<d+1,\qquad \lo(B)<q<\hi(B).
+\]
+Both boundary functions are continuous on $[B_*,d+1]$. They equal $1$ at
+each endpoint and satisfy $\lo(B)<1<\hi(B)$ in the interior.
+The topological boundary in the $(q,\sigma)$ plane consists of
+\[
+ \left(Q(B),\sqrt{\frac{d+1}{dB}}\right),\qquad
+ B_*\le B\le d+1,\qquad Q\in\{\lo,\hi\}.
+\]
+No boundary point has $d+2$ modes.
+
+For example, at $q=1$ the criterion reduces to
+$1/\sqrt d<\sigma<\sqrt{(d+1)/(dB_*)}$. At a fixed bandwidth strictly
+inside this interval, the two boundary weights quantify exactly how much
+one component can be suppressed or enhanced before a mode is lost.
+
+\head{Context}Carreira-Perpi\~n\'an and Williams [1] established the
+extra-mode phenomenon for the equally weighted regular simplex.
+In the mean-field Potts formulation our model has $d+1$ states, inverse
+temperature $B$ and a field $h$ on one state. Lee [2] analyzes the zero-field
+landscape. Gandolfo, Ruiz and Wouts [3] treat equilibrium and coexistence
+in an external field. K\"ulske and Meissner [4] classify local minima for
+three states with vector-valued fields. Okahara and Kobayashi [5] analyze
+three homoscedastic components and give a local free-energy correspondence,
+including degenerate points. We give the short version needed here.
+The issue for four or more states is to control the ordinary-vertex
+branches in a nonzero field and to intersect their existence region with
+that of the two axial modes.
+
+\sect{3\quad A separable energy on the simplex}
+Embed the physical space as the zero-sum subspace of $\R^{d+1}$.
+With $\bar e=\mathbf1/(d+1)$, take $v_i=\sqrt{(d+1)/d}(e_i-\bar e)$.
+The affine coordinates $u=\sqrt{(d+1)/d}(x/B-\bar e)$ range over the
+whole plane $\sum x_i=B$. Expanding the squares gives
+\[
+ p(u)=e^{-B/2}\rho(x),\qquad
+ \rho(x)=e^{-\sum x_i^2/(2B)}Z(x),\qquad Z(x)=\sum_i w_i e^{x_i}.
+\]
+For $y_i>0$ with $\sum y_i=B$, put
+\[
+ E(y)=\sum_i\big(y_i\log y_i-y_i-y_i^2/2-y_i\log w_i\big),
+ \qquad y_i(x)=B w_i e^{x_i}/Z(x).
+\]
+Then
+\[
+ B(\log B-1-\log\rho(x))=\min_y\{E(y)+\tfrac12\|x-y\|^2\}. \tag{1}
+\]
+Indeed, subtracting the left side from the expression in braces gives
+$\sum_i y_i\log(y_i/y_i(x))\ge0$ by $\log t\le t-1$. Equality holds just
+at the continuous optimizer $y(x)$.
+
+\newpage
+\sect{4\quad Which points can be modes?}
+A local minimum of the left side of (1) must satisfy $x=y(x)$. Otherwise
+moving toward $y(x)$ strictly decreases the quadratic term with $y$ held
+fixed, hence decreases the envelope. Comparing (1) with $y=x$ at nearby
+positive points now shows that $x$ locally minimizes $E$. Conversely,
+stationarity of a local minimum of $E$ under pairwise transfers gives
+\[
+       g(x_i)-\log w_i=\lambda\qquad(0\le i\le d). \tag{2}
+\]
+Exponentiating and summing gives $x=y(x)$. By continuity, $y(x')$ remains
+in the minimizing neighborhood when $x'$ is close to $x$. Equation (1)
+then gives a local minimum of the envelope.
+
+The second derivative along the transfer $e_i-e_j$ is
+$1/x_i+1/x_j-2$. If one coordinate exceeds $1$, every other coordinate
+must be below $1$. If all ordinary coordinates are at most $1$, they
+are equal by (2) and the strict increase of $g$ on $(0,1]$. When their
+common value is $1$, vary three of them by $(2t,-t,-t)$. The first two
+derivatives vanish and the third derivative is $-6$. This excludes a
+minimum and uses $d\ge3$.
+
+Thus either all ordinary coordinates are equal and below $1$ (the axis),
+or one ordinary coordinate is above $1$ and the other $d$ coordinates are
+below $1$. In either case, after fixing the exceptional coordinate, the
+remaining terms have strictly positive second derivatives nearby.
+Whenever their first derivatives agree, the tangent inequalities sum to
+give the unique minimum on that local slice. We can therefore test a
+candidate along a continuous family of these slice minima, provided the
+fixed coordinate parametrizes an interval about its candidate value.
+
+\sect{5\quad The two axial modes}
+Put $x_0=z$, with common ordinary coordinate $(B-z)/d$. Its required
+range gives $\ell<z<B$. The derivative of the restricted energy is
+$H_B(z)-h$, where
+\[
+ H_B(z)=\log K_B(z),\qquad
+ H'_B(z)=\frac{B}{z(B-z)}-\frac{d+1}{d}.
+\]
+For $B\le B_c$ the function is strictly increasing, even at equality
+where the derivative vanishes at a single point. For $B>B_c$ it increases,
+decreases and increases on $(0,B)$, turning at $z_-,z_+$. A root at a
+turn does not change the derivative of the energy from negative to positive.
+The left increasing interval meets $(\ell,B)$ exactly for $B<d+1$,
+since $z_-$ decreases with $B$ and equals $1$ at $d+1$. At the right
+endpoint $K_B$ tends to infinity. Hence there are at most two axial
+modes, with two exactly for
+\[
+ B_c<B<d+1,\qquad \max\{K_B(\ell),K_B(z_+)\}<q<K_B(z_-). \tag{3}
+\]
+
+\newpage
+\sect{6\quad One ordinary coordinate above one}
+Fix its label and put $m=d-1$. Use a parameter $b$ in the open interval
+$I=\{b>1:g(b)+h<-1\}$, which extends to infinity.
+Let $a=a(b)$ and take the unique $c=c(b)\in(0,1)$ with $g(c)=g(b)+h$.
+By (2) the possible stationary points have total mass
+\[
+              S(b)=b+ma+c=B .
+\]
+To test such a root, put $r=B-ma-c$ in the large coordinate, $c$ in the
+special coordinate and $a$ in the other $m$ positions. Both small roots
+have negative derivatives, so $r'>0$. Near the root, $r>1$ and these
+vectors are the slice minima of Section 4. Along this path the derivative
+of $E$ is
+\[
+                   r'(b)\big(g(r)-g(b)\big).
+\]
+Since $g$ decreases above $1$, this has the sign of $b-r=S(b)-B$.
+
+\head{Lemma 2}Every zero of $S'$ is a strict minimum with $S''>0$.
+Consequently there is at most one such zero.
+
+\begin{proof}
+Set $X=b/(b-1)$, $A=a/(1-a)$ and $C=c/(1-c)$. Differentiating the
+small-root equations yields
+\[
+ a'=-A/X,\quad c'=-C/X,\qquad S'=D/X,\qquad D=X-mA-C .
+\]
+First, $A>X-3/2$. For $0<u=b-1<2$ compare $a$ with $(2-u)/(2+u)$.
+The difference $g(1+u)-g((2-u)/(2+u))$ vanishes at zero and has derivative
+\[
+ u\left(\frac{1}{(1-u^2/4)(1+u/2)}-\frac{1}{1+u}\right)>0 .
+\]
+Thus $a>(2-u)/(2+u)$, which gives the claim. For $u\ge2$ it follows from
+$X\le3/2$. At a zero of $D$ we have $X>mA$, so
+\[
+ X<\frac{3m}{2(m-1)}\le 2+\frac2m,\qquad
+              1+\frac{X}{m+1}>X-1 .
+\]
+The second bound on $X$ uses $m\ge2$. With $F(t)=t(1+t)^2$, differentiation
+and convexity on $[0,\infty)$ now give
+\begin{align*}
+ XD'&=-X(X-1)^2+mF(A)+F(C)\\
+    &\ge -X(X-1)^2+X\left(1+\frac{X}{m+1}\right)^2>0 .
+\end{align*}
+Here the mean of the $m$ copies of $A$ and one copy of $C$ is $X/(m+1)$.
+Thus every zero sees $D$ cross from negative to positive. Two such zeros
+would force a first return to zero from positive values between them,
+contradicting the crossing direction. At a zero $S''=D'/X>0$.
+\end{proof}
+
+\newpage
+\sect{7\quad Combining the two types of modes}
+As $S(b)\to\infty$ for $b\to\infty$, Lemma 2 implies that $S$ either
+increases throughout or decreases to a minimum and then increases.
+At a tangency to $B$ the energy increases on both sides of the root.
+Consequently the chosen ordinary label contributes precisely one mode
+if $S(b)<B$ somewhere on $I$, and none otherwise. Summing over labels
+and using (3) proves the global bound $d+2$.
+
+\head{Eliminating the special root}For $B\le d+1$, the strict test
+$S(b)<B$ somewhere is equivalent to $q<P(B)$, with the same maximum
+formula also used below $B_*$. Indeed, a witness has $1<b<B$ and
+$c<\clip(B-b-ma)\le1$. Strict increase of $f$ gives a ratio larger
+than $f(c)/f(b)=q$. Conversely, if the maximum exceeds $q$, continuity
+allows a witness with $b>1$. Then $qf(b)<f(\clip(B-b-ma))\le f(1)$.
+The small root $c$ exists, is positive and lies strictly below the
+clipped argument, so $b+ma+c<B$.
+
+\head{The left endpoint}Write $V(b)=b+d\,a(b)$. This is $S$ at $h=0$.
+The expansion $g(1+s)=-1-s^2/2+O(s^3)$ gives
+$(1-a(b))/(b-1)\to1$ as $b\downarrow1$.
+Thus $V$ falls below $V(1)=d+1$. Since $V(b)>b$, its minimum over
+$b\ge1$ occurs at an interior $b_*\in(1,d+1)$.
+With $a_*=a(b_*)$, the equation $V'(b_*)=0$ says
+$b_* /(b_*-1)=d a_* /(1-a_*)$. Hence
+\[
+             H_{B_*}(b_*)=H'_{B_*}(b_*)=0 .
+\]
+In particular $B_*\ge B_c$. Equality contradicts strict monotonicity,
+as $B_* /(d+1)<1$ is a different zero. For $B_c<B<d+1$ the zero
+$B/(d+1)$ lies strictly between $\ell$ and $z_-$. Therefore
+$K_B(\ell)<1<K_B(z_-)$ and $b_*=z_+(B_*)$.
+
+Both turning values $H_B(z_\pm)$ decrease strictly on this interval.
+Their derivatives in $B$ equal $-g'((B-z_\pm)/d)/d<0$.
+For $B\le B_*$, (3) would thus require $q>1$, giving $c>a$ and
+$S>V\ge B_*$. Hence the full count requires $B>B_*$.
+
+\head{Closing the band}At $B_*$ the clipped coordinate is at most
+$a(b)$ for every $b$, with equality at $b_*$. Thus $P(B_*)=1$, and
+testing $b_*$ gives $P(B)>1$ for $B>B_*$. The compact maximum is
+continuous in $B$. Together with (3) this proves the strict inequalities
+of Theorem 1. At $B=d+1$ we have $\ell=z_-=1$ and $K_B(z_+)<1$.
+The graphs therefore meet at weight one at each end.
+
+\head{Reading the inequalities}
+In an interior slice the following four tests must hold simultaneously.
+The left and right axial tests come from the increasing intervals of $K_B$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Role in the count\\
+\midrule
+$q>K_B(\ell)$ & The left axial root has ordinary coordinates below one.\\
+$q<K_B(z_-)$ & The left axial root precedes the first turn.\\
+$q>K_B(z_+)$ & The right axial root follows the second turn.\\
+$q<P(B)$ & Each of the $d$ ordinary labels contributes a mode.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{8\quad Boundary and verification}
+At each interior $B$, approaching the two limiting weights from within
+the interval gives both boundary points. The endpoints are limits along
+$q=1$. Conversely, continuity puts every limit of the open band in the
+closed band. The coordinate change from $B$ to $\sigma$ is a homeomorphism
+of positive half-lines. The closed band is compact and stays inside the
+positive quadrant, so it acquires no further boundary points in the
+ambient plane. This completes the proof of Theorem 1.
+
+\head{Corollary 3}Each graph changes its defining branch exactly once.
+Indeed, $P$ is nondecreasing because the clipped argument is nondecreasing
+and $f$ increases on $[0,1]$. Meanwhile $K_B(z_-)$ decreases strictly from
+a value above one to one. Thus the upper graph starts at $P$ and switches
+once to $K_B(z_-)$. For the lower graph, $K_B(\ell)$ vanishes up to $B=d$
+and then increases strictly to one, whereas $K_B(z_+)$ decreases strictly
+from one. The lower graph starts at $K_B(z_+)$ and ends at $K_B(\ell)$.
+
+\head{Formalization}The accompanying Lean 4 file \texttt{SimplexModes.lean}
+uses the affine model of Section 3 directly. Its \texttt{distSq} is
+$((d+1)/d)\sum_j(x_j/B-\mathbf1_{j=i})^2$. The domain is the entire
+affine plane. Local maxima use the relative neighborhood filter.
+The first theorem below includes finiteness and the sharp bound. The
+second uses the topological frontier at positive parameters.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical statement & Declaration in \texttt{Modes}\\
+\midrule
+Exact region and count bound & \texttt{simplex\_modes}\\
+Two boundary graphs & \texttt{simplex\_boundary}\\
+Strict crossing and off-axis count & \texttt{bal\_cross}, \texttt{other\_count}\\
+Continuity and common endpoints & \texttt{contEdges}, \texttt{start\_edges}, \texttt{last\_edges}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof obtains the turning-point inequalities by comparison
+with $V$ and handles the excluded three-coordinate configuration by a
+one-sided curvature test. Corollary 3 and the identification of arbitrary
+congruent placements with the affine model are paper arguments.
+
+\sect{References}
+\begingroup\small
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\entry{1}{M. Carreira-Perpi\~n\'an and C. Williams.
+\href{https://www.cs.toronto.edu/~miguel/papers/ps/EDI-INF-RR-0185.pdf}{\emph{An isotropic Gaussian mixture can have more modes than components}}.
+University of Edinburgh, EDI-INF-RR-0185, 2003.}
+\entry{2}{J. Lee. \emph{Energy landscape and metastability of Curie-Weis-Potts model}.
+\arx{2110.03160}, 2021.}
+\entry{3}{D. Gandolfo, J. Ruiz and M. Wouts.
+\emph{Limit theorems and coexistence probabilities for the Curie-Weiss Potts model with an external field}.
+\arx{0811.2735}, 2008.}
+\entry{4}{C. K\"ulske and D. Meissner.
+\emph{Stable and metastable phases for the Curie-Weiss-Potts model in vector-valued fields via singularity theory}.
+\arx{2005.01405}, 2020.}
+\entry{5}{R. Okahara and K. Kobayashi.
+\emph{Three homoscedastic Gaussian components have at most four modes}.
+\arx{2610.15369}, 2026.}
+\endgroup
+\end{document}
