@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage{fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Local equilibria of six equal charges on a triangular prism)}
+\definecolor{ink}{HTML}{153F51}
+\definecolor{accent}{HTML}{146C70}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Electrostatic equilibria}
+\fancyhead[R]{\small\sffamily\color{ink}The aligned triangular prism}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newcommand{\sect}[2]{\par\medskip\noindent{\Large\sffamily\bfseries\color{ink}#1\quad #2}\par\smallskip}
+\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{accent}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\linespread{1.08}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\sffamily\bfseries\color{ink}Local equilibria of six equal charges\\[3pt]
+on a triangular prism\par}
+\medskip
+\lead{Abstract} As the separation between two aligned equilateral triangles increases, the Coulomb potential of their six vertices passes through a critical point with zero Hessian. We classify all equilibria near the center. Four points coalesce into one, from which twelve emerge. Six of the twelve lie off both the axis and the middle plane. Their heights agree to leading order with those of the two axial points. Strict convexity restricts every off-axis equilibrium to a mirror plane, where two analytic equations determine all the branches and their Morse indices.
+
+\sect{1}{The local classification}
+\noindent
+Put $v_j=(\cos(2\pi j/3),\sin(2\pi j/3))$ for $j=0,1,2$. Unit positive charges at $(v_j,\pm h)$, with $h>0$, give the potential
+\[
+ U(p,z)=\sum_{j=0}^2\sum_{\sigma=\pm1}
+   \bigl(|p-v_j|^2+(z-\sigma h)^2\bigr)^{-1/2},
+ \qquad p\in\R^2,\quad z\in\R.
+\]
+Write $d=h^2-1/2$ and $t=z^2$. The index counts negative eigenvalues of the Hessian of $U$. A signed $x$ describes the horizontal vector $xv_j$.
+
+\lead{Theorem} The center is degenerate exactly at $d=0$, where its Hessian vanishes. There exist a ball about the origin and $\epsilon>0$ such that for $|d|<\epsilon$ the equilibria in this ball are exactly those below. Each listed point for $d\ne0$ is nondegenerate. The entries for $x,t$ are the linear terms of real analytic functions of $d$ with remainders $O(d^2)$. A zero coordinate is exact.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Family & $x$ & $t$ & Condition & Multiplicity$^{*}$ & Index $(d<0,d>0)$\\
+\midrule
+Center & $0$ & $0$ & all & 1 & $1,\ 2$\\
+Planar & $4d/5$ & $0$ & $d\ne0$ & 3 & $2,\ 1$\\
+Axial & $0$ & $9d/7$ & $d>0$ & 2 & $-,\ 1$\\
+Mixed & $-8d/5$ & $9d/7$ & $d>0$ & 6 & $-,\ 2$\\
+\bottomrule
+\end{tabular}\par
+\footnotesize $^{*}$Number of distinct points in the family, including both signs of $z$ when $t>0$.
+\end{center}
+\noindent
+The two positive heights are both $3\sqrt{d/7}+O(d^{3/2})$. The negative sign of the mixed horizontal coordinate places these points on the side of each diameter opposite its vertex.
+
+\lead{Prior work} Edelsbrunner, Fillmore and Oliveira [1, Appendix C.2, Theorem 4] give the center transition and two axial saddles above it for rotated prisms. Their height is the full separation $2h$ and their radius is one here. We determine the planar and mixed branches, prove local exhaustiveness and compute leading terms and indices. No count outside the ball is asserted.
+\newpage
+\sect{2}{From three projections to two equations}
+\noindent
+Set $S=1+h^2$. Since $\sum_j v_j=0$ and $\sum_j v_jv_j^{\mathsf T}=(3/2)I_2$, the center is critical. The single-charge Hessian at displacement $r$ is $3rr^{\mathsf T}|r|^{-5}-I_3|r|^{-3}$. Summing gives
+\[
+ D^2 U(0,0)=6S^{-5/2}d\,\mathrm{diag}(-1,-1,2).
+\]
+
+\lead{Mirror planes} Fix a point away from the charges. Put $s_i=p\cdot v_i$ and
+\[
+ w(s)=\sum_{\sigma=\pm1}(1+|p|^2+(z-\sigma h)^2-2s)^{-3/2},
+ \qquad T_0=\sum_j w(s_j).
+\]
+The horizontal equation is $T_0p=\sum_j w(s_j)v_j$. Taking scalar products with the three vertices gives the equivalent equations
+\[
+                 3w(s_i)=T_0(1+2s_i),\qquad i=0,1,2.
+\]
+All denominators are positive throughout the interval spanned by the projections. There $w''>0$, so the graph of $3w$ meets the line on the right at most twice. Thus $s_i=s_k$ for some $i\ne k$. Both $p$ and the remaining vertex vector are perpendicular to $v_i-v_k$. It follows that $p=xv_j$ for some $j$, unique when $p\ne0$. This argument applies globally.
+
+\lead{The two factors} Rotate to $p=xv_0$. Reflection in the resulting vertical plane kills the transverse component of the gradient. Let $q_*=3/2$, $C=2q_*^{-3/2}$, $e=2hz$ and $f(q)=q^{-3/2}$. Define
+\[
+ W(q,e^2)=\frac{f(q-e)+f(q+e)}{C},\qquad
+ V(q,e^2)=\frac{f(q-e)-f(q+e)}{Ce}.
+\]
+Even power series in $e$ extend both functions analytically across $e=0$ in the variables $(q,e^2)$ near $(q_*,0)$. In particular, the equations below extend to small negative $t$. Suppress the common second argument $4h^2t$ and put
+\[
+ a=S+x^2+t-2x,\qquad b=S+x^2+t+x .
+\]
+Direct summation in the mirror plane yields
+\begin{align*}
+ C^{-1}U_x&=(1-x)W(a)-(1+2x)W(b)=xA,\\
+ C^{-1}U_z&=z\bigl[2h^2\{V(a)+2V(b)\}-W(a)-2W(b)\bigr]=zB .
+\end{align*}
+The first expression vanishes identically at $x=0$, so its quotient $A$ is analytic in $(x,t,d)$. The bracket $B$ is analytic in the same variables. An equilibrium therefore satisfies
+\[
+                 xA=0,\qquad tB=0,\qquad t\ge0 .
+\]
+Conversely these three conditions give equilibria for both real choices of $z$ with $z^2=t$, counted once at zero. Keeping the factors $x$ and $t$ preserves the axial and planar possibilities.
+\newpage
+\sect{3}{Tangents and inertia}
+\noindent
+Taylor expansion gives $CW=2f+f''e^2+O(e^4)$ and
+$CV=-2f'-f'''e^2/3+O(e^4)$. At $(q_*,0)$ we have
+\[
+ W=V=1,\quad W_q=-1,\quad W_{qq}=5/3,\quad V_q=-5/3.
+\]
+Along $(q,e^2)=(q_*+t,2t)$ the derivatives of $W,W_q,V$ at zero are $2/3,-20/9,-10/27$, respectively. Differentiating the horizontal equation gives $A(0,t,d)=-3(W_q+W)(S+t)$ and $A_x(0,0,0)=3W_{qq}/2$. The two linear shifts in $a,b$ cancel in $B_x(0,t,d)$. Hence, for $\rho=|x|+|t|+|d|$,
+\[
+ A=\tfrac52 x+\tfrac{14}3t-2d+O(\rho^2),\qquad
+ B=-\tfrac{28}9t+4d+O(\rho^2).
+\]
+
+\lead{Exhaustion} Besides the center, there are three possibilities. In the plane solve $A(x,0,d)=0$ for $x$. On the axis solve $B(0,t,d)=0$ for $t$. Off both, solve $(A,B)=0$ for $(x,t)$. The corresponding derivatives at zero are $5/2$, $-28/9$ and the triangular matrix
+\[
+ \begin{pmatrix}5/2&14/3\\0&-28/9\end{pmatrix}.
+\]
+All are invertible. The analytic implicit function theorem gives a unique graph for each system. Solving the displayed linear terms gives precisely the table. In particular both nonplanar graphs have $t<0$ for $d<0$. At $d=0$ all graphs pass through zero. Intersect the uniqueness neighborhoods and take a small ball and parameter interval mapping into this intersection under $(x,z,d)\mapsto(x,z^2,d)$. By continuity, shrinking the interval keeps every real branch inside the ball. The nonzero leading terms and the mirror-plane argument ensure distinctness.
+
+\lead{Indices} In the mirror plane the normalized Hessian block has diagonal entries $A+xA_x,B+2tB_t$ and off-diagonal entry $2xzA_t$. The transverse eigenvalue is minus the sum of these diagonal entries by harmonicity. In radial, transverse and vertical order the leading diagonal triples are
+\[
+ d(2,-6,4)\quad\text{(planar)},\qquad
+ d(4,4,-8)\quad\text{(axial)},\qquad
+ d(-4,12,-8)\quad\text{(mixed)} .
+\]
+The diagonal errors are $O(d^2)$ and the off-diagonal term is $O(|d|^{3/2})$. Dividing by $|d|$ thus gives nonsingular one-sided limits with the claimed indices. This proves the theorem. \hfill$\square$
+
+\lead{Local degree} Choose a small closed ball with no zero on its boundary at the transition. The boundary remains free of zeros for small $|d|$. Summing the signs of the Hessian determinants for $d<0$ gives the local degree $-1+3=2$ of $\nabla U$ at the transition. The electric field $-\nabla U$ has degree $-2$.\par\lead{Symmetry} At the transition, the restriction of $U/C$ to the vertex diameter has cubic term $5x^3/6$. In a triangular antiprism, central inversion exchanges the two layers and cancels every odd term. The nonzero derivative $A_x$ used above is specific to the aligned case in this comparison.
+\newpage
+\sect{4}{Separating the heights}
+\noindent
+Write $t_A,t_M$ for the squared axial and mixed heights, and $x_M$ for the mixed horizontal coordinate. Equality of the two mixed partials gives $B_x=2xA_t$ for $t>0$ and hence by continuity at $t=0$. Integration at fixed $(t,d)$ yields
+\[
+ B(x,t,d)-B(0,t,d)=x^2\bigl(14/3+O(\rho)\bigr).
+\]
+Using $B(x_M,t_M,d)=B(0,t_A,d)=0$ and applying the mean value theorem to $B(0,\cdot,d)$ gives
+\[
+ t_M-t_A=\frac{14/3}{28/9}\left(\frac85\right)^2d^2+O(d^3)
+         =\frac{96}{25}d^2+O(d^3).
+\]
+Thus the mixed pair lies farther from the middle plane on each diameter. Dividing by $\sqrt{t_M}+\sqrt{t_A}$ gives a height difference of $(16\sqrt7/25)d^{3/2}+O(d^{5/2})$.
+
+\sect{5}{Formal verification}
+\noindent
+The accompanying Lean 4 file \code{Prism.lean} proves \code{Tri.prism}. We describe how its coordinates and conclusions correspond to the classification.
+
+\lead{Input} The definition \code{Equil} uses the explicit six Coulomb forces in projection coordinates $a_j=2p\cdot v_j$. They sum to zero and $|p|^2=\sum_j a_j^2/6$. Every triple of sum zero represents a unique horizontal vector, with Cartesian coordinates $a_0/2$ and $(a_1-a_2)/(2\sqrt3)$. The squared distances are divided by $3/2$. Both the gradient and the Hessian entries use the common positive normalization $1/C$.
+
+\lead{Proof} The formal proof compares secant slopes to establish the mirror restriction. It replaces the power series by identities for sums and differences of square roots. The local inverse theorem produces graphs with prescribed derivatives in coordinates $(d,x,t)$. The predicate \code{Listed} describes their real parts, and \code{Data} gives signs and inertia. The set in the theorem pulls back to a neighborhood of the physical origin and contains all listed branches for small parameters.
+
+\lead{Scope} The starting formulas are the explicit field and Hessian, with the latter in a mirror-adapted frame. The predicates \code{One} and \code{Two} use the transverse sign and the determinant and first pivot of the symmetric two-dimensional block. The verified conclusions give the local set, tangents, and these index tests. The analytic regularity, higher-order remainder bounds, local degree and height separation are proved above.
+
+\medskip
+\noindent{\large\sffamily\bfseries\color{ink}Reference}\par
+\noindent [1] H. Edelsbrunner, C. Fillmore and G. Oliveira.
+Counting equilibria of the electrostatic potential.
+\emph{Proc. London Math. Soc.} \textbf{132} (2026), e70163.
+DOI 10.1112/plms.70163. Theorem numbering follows arXiv:2501.05315v2.
+\end{document}
+
