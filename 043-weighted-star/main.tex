@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=27mm,top=29mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174E63}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Perfect state transfer across a weighted double star},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Normalized Laplacian quantum walks}
+\fancyhead[R]{\small Weighted double stars}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\ii}{\mathrm i}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink} Perfect state transfer across a weighted double star\par}
+\medskip
+\noindent{\large Rational bridges and the fastest transfer at a fixed denominator\par}
+\bigskip
+
+\noindent\textbf{Abstract.}
+Join the centers of two stars with $m$ leaves each by an edge of weight $t$, keeping all leaf edges at unit weight. For the normalized Laplacian walk, transfer between the centers forces $t$ to be rational. In lowest terms $t=p/q$, transfer occurs exactly when $p$ has one more factor of two than $m$. We determine every transfer time. For each odd $q$, the unique fastest numerator is twice the largest divisor of $m$ coprime to $q$. The first transfer time has no upper bound at that denominator. We verify the classification and the extremal results in Lean starting from the full matrix exponential.
+
+\section*{1. The bridge design problem}
+Let $m\geq 1$ be an integer and $t>0$. Write $A$ for the weighted adjacency matrix of this double star and $D$ for the diagonal matrix of its row sums. The centers $L,R$ have degree $m+t$ and every leaf has degree one. We use
+\[
+   \Lop=I-D^{-1/2}AD^{-1/2},\qquad U(s)=\exp(\ii s\Lop).
+\]
+Perfect state transfer means $U(s)e_L=\gamma e_R$ at some $s>0$ with $|\gamma|=1$. Complex conjugation gives the same times for the opposite sign in the exponential. Write $\nu_2(c)$ for the exponent of two in a positive integer $c$.
+
+\begin{thm}[Classification]\label{class}
+Every bridge permitting transfer is rational. For coprime positive integers $p,q$, the bridge $t=p/q$ permits transfer if and only if
+\[
+                     \nu_2(p)=\nu_2(m)+1.
+\]
+The phase is then $1$ and the transfer times are the positive odd multiples of
+\[
+             \tau_m(p,q)=\frac{\pi}{2}\,\frac{mq+p}{\gcd(m,p)} .
+\]
+\end{thm}
+
+\noindent In particular, the unweighted bridge fails for every $m\geq1$, whereas $t=2m$ gives transfer at $3\pi/2$. Fixing the reduced denominator $q$ still leaves infinitely many possible numerators when $q$ is odd. The common factors of $m$ and $p$ determine which of those choices is fastest. Theorem~\ref{ext} gives the sharp bound.
+
+\newpage
+\section*{2. Four modes and two phases}
+Put $x=m/(m+t)$ and $w=1/\sqrt{m+t}$. Thus $mw^2=x$ and the normalized bridge entry is $1-x$. Denote by $(a,b,c,d)$ the vector with center coordinates $a,b$ and constant values $c,d$ on the left and right leaves, respectively. These are per-leaf coordinates. The action of $\Lop$ on this subspace is
+\[
+ (a,b,c,d)\longmapsto
+ \bigl(a-(1-x)b-mwc,\ b-(1-x)a-mwd,\ c-wa,\ d-wb\bigr).
+\]
+
+\begin{lemma}\label{phase}
+Transfer at $s>0$ occurs exactly when there are positive odd integers $n,k$ such that
+\begin{equation}\label{eq}
+                 s=\pi n/2,\qquad nt=2k(m+t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\sigma\in\{1,-1\}$, substitution gives two eigenvectors in each reflection subspace,
+\[
+\begin{array}{ll}
+ v_\sigma=(1,\sigma,\sigma w,w), & \Lop v_\sigma=(1-\sigma)v_\sigma,\\[2pt]
+ u_\sigma=(x,\sigma x,-\sigma w,-w), & \Lop u_\sigma=(1+\sigma x)u_\sigma.
+\end{array}
+\]
+The four eigenvalues are distinct since $0<x<1$. The identity
+\[
+        v_\sigma+u_\sigma=(1+x)(e_L+\sigma e_R)
+\]
+shows that both center vectors lie in their span and use all four modes. The coefficient of each mode in $e_R$ is $\sigma$ times its coefficient in $e_L$. The zero eigenvalue therefore forces $\gamma=1$. The remaining phases must satisfy
+\[
+ e^{2\ii s}=-1,\qquad e^{\ii s(1-x)}=-1,\qquad e^{\ii s(1+x)}=1 .
+\]
+The quotient of the first two exponentials gives the third. Since $1-x=t/(m+t)>0$, the first two equations are equivalent to~\eqref{eq}. These phases also suffice by the center expansions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{class}]
+Equation~\eqref{eq} gives $(n-2k)t=2km>0$, so $t$ is rational. Write it in lowest terms and set
+\[
+ g=\gcd(m,p),\qquad h=m/g,\qquad a=p/g,\qquad b=hq+a .
+\]
+Now $\gcd(a,hq)=1$, so $na=2kb$ forces $n=bj$ and $aj=2k$ for a positive integer $j$. Both $b$ and $j$ are odd. Thus $a$ is twice an odd integer and $hq$ is odd. Conversely, these conditions give a solution for every odd $j\geq1$ with $k=aj/2$.
+
+Since $\nu_2(g)=\min\{\nu_2(m),\nu_2(p)\}$, the conditions $h$ odd and $\nu_2(a)=1$ are equivalent to the stated valuation test. It forces $p$ even, hence $q$ odd by coprimality. Taking $j=1$ gives the first time $\pi b/2$.
+\end{proof}
+
+\newpage
+\section*{3. Fastest and lightest bridges}
+Keep $m$ and the reduced denominator $q$ fixed. Define
+\[
+  G=\max\{d\geq 1:d\mid m,\ \gcd(d,q)=1\},\qquad H=m/G.
+\]
+In the prime factorization of $m$, the factor $H$ collects precisely the full prime powers whose primes divide $q$.
+
+\begin{thm}[Fixed denominator]\label{ext}
+An even $q$ permits no transfer. For odd $q$, among all positive $p$ coprime to $q$ that permit transfer,
+\[
+  \min_p \tau_m(p,q)=\frac{\pi}{2}(Hq+2),
+  \qquad\text{attained exactly at }p=2G .
+\]
+The least feasible weight is $2^{\nu_2(m)+1}/q$. Both the first transfer time and the weight are unbounded above, even along a common sequence.
+\end{thm}
+\begin{proof}
+The parity restriction follows from Theorem~\ref{class}. Suppose $q$ is odd. Then $H$ is odd, since otherwise $2G$ would be a larger divisor coprime to $q$. With $g,h,a$ as in the proof of Theorem~\ref{class}, we have $\gcd(g,q)=1$ and hence $g\leq G$. Consequently
+\[
+               \frac{2\tau_m(p,q)}{\pi}=hq+a\ \geq\ Hq+2 .
+\]
+Equality requires $h=H$ and $a=2$, forcing $p=2G$.
+
+To see attainment and unboundedness together, for integers $r\geq0$ put
+\[
+             u_r=1+2rHq,\qquad p_r=2G u_r .
+\]
+Here $u_r$ is odd and coprime to $Hq$. Thus $\gcd(p_r,q)=1$ and $\gcd(p_r,m)=G\gcd(2u_r,H)=G$. The reduced parameters are $h=H$ and $a=2u_r$, so transfer occurs and the first time is $\pi(Hq+2u_r)/2$. At $r=0$ this attains the bound. As $r$ increases both $p_r/q$ and the first time tend to infinity.
+
+Finally, the valuation test requires $2^{\nu_2(m)+1}\mid p$. This power of two is itself admissible because $q$ is odd.
+\end{proof}
+
+\paragraph{Example.}
+Take $m=30$ and $q=3$. Then $G=10$ and $H=3$. The lightest bridge, $4/3$, has $g=2$ and first time $47\pi/2$. The fastest bridge, $20/3$, has $g=10$ and first time $11\pi/2$. Increasing the numerator here shortens the waiting time by increasing the common divisor in Theorem~\ref{class}.
+
+\newpage
+\section*{4. Relation to earlier work}
+Coutinho and Baptista \cite[Theorem 5]{CB} give a normalized Laplacian criterion in terms of strong cospectrality, rational support, and parity after clearing spectral denominators. The phase calculation above specializes this approach directly to the weighted matrix. Our optimization fixes the denominator of the physical edge weight. This constraint enters through $g=\gcd(m,p)$ after the spectral calculation.
+
+Polli \cite[Theorem 3.4]{P} shows that only $K_2$ admits transfer over odd distance in an unweighted tree for this walk. Changing the bridge alters the normalized entries of all leaf edges as well. For comparison, Fan and Godsil \cite{FG} study the adjacency walk on double stars. The parallel-edge construction in \cite[Section 4.4]{A} also uses adjacency dynamics. Replacing each weight by its multiple by $q$ realizes the present rational model as a multigraph only if one retains degree normalization.
+
+In the orthonormal basis of uniform left leaves, the two centers, and uniform right leaves, the normalized adjacency restricts to a path with edge weights $\sqrt{x},1-x,\sqrt{x}$. Weighted path results for adjacency and the ordinary Laplacian \cite{K} provide a related setting. The outer entries here can be irrational even when the bridge is rational.
+
+\section*{5. Formal verification}
+The Lean module \texttt{Bridge} indexes all $2m+2$ vertices and defines the normalized entries explicitly. It proves the exponential action on eigenvectors by mapping the convergent power series through matrix--vector multiplication. For necessity, it tests the center row using transpose symmetry. For sufficiency, it reconstructs the center vectors. The proof assumes no spectral criterion.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declarations in \texttt{Bridge}\\
+\midrule
+Lemma~\ref{phase} & \texttt{pst\_phases}, \texttt{real\_times}\\
+Theorem~\ref{class} & \texttt{classification}, \texttt{earliest}, \texttt{dyadic}\\
+Theorem~\ref{ext}, minimum time & \texttt{optimum}, \texttt{sharp\_bound}\\
+Weight and unboundedness & \texttt{least\_weight}, \texttt{family}, \texttt{unbounded}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The valuation test uses $m=2^e d$ with odd $d$. The rationality deduction from~\eqref{eq} and the numerical example are given in the text.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{A} E. Ackelsberg, Z. Brehm, A. Chan, J. Mundinger and C. Tamon. Quantum state transfer in coronas. \arx{1605.05260} (2016).
+\bibitem{CB} G. Coutinho and P. F. Baptista. Quantum walks in the normalized Laplacian. \arx{2209.04668} (2022).
+\bibitem{FG} X. Fan and C. Godsil. Pretty good state transfer on double stars. \arx{1206.0082} (2012).
+\bibitem{K} S. Kirkland, D. McLaren, R. Pereira, S. Plosker and X. Zhang. Perfect quantum state transfer in weighted paths with potentials (loops) using orthogonal polynomials. \arx{1708.03283} (2017).
+\bibitem{P} L. Polli. Perfect state transfer on trees in the normalized Laplacian quantum walk. \arx{2611.28984} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
