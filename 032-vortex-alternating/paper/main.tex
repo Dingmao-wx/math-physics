@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Stagnation points of a rotating four-vortex rhombus}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{14pt}
+\pagestyle{myheadings}
+\markright{\small Stagnation points of a rotating four-vortex rhombus}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Stagnation points of a rotating\\[4pt] four-vortex rhombus\par}
+\end{center}
+\begin{abstract}
+Four positive point vortices occupy the ends of two perpendicular diameters,
+with equal circulations at opposite ends. We count all finite fluid stagnation
+points in the co-rotating frame as the circulation ratio varies. There are
+two transitions up to exchange of the diagonals. A pair of axial points
+emerges from the origin, raising the count from 13 to 15. Four off-axis
+points then merge in pairs with the new axial points, leaving 11.
+The second transition follows from a product identity for a squared
+Cartesian coordinate at the two candidate radii. We also determine the
+local types of the points, including at the collisions.
+\end{abstract}
+
+\section{The count and the two transitions}
+Take circulations $1,q,1,q$ in cyclic order, with $q>0$. Throughout, the
+vortices rotate rigidly about their common midpoint. A stagnation point
+is a zero of the relative fluid velocity in the plane punctured at the
+four vortices. We count distinct points, including the origin, with no
+quotient by symmetry. Choose the stronger pair on the horizontal axis and
+put $m=\min(q,1/q)$. Normalize the squared half-diagonals to
+$A=1-h$ and $C=1+h$, respectively. Define
+\[
+ M(h)=\frac{1-h-2h^2}{1+h-2h^2},\qquad
+ I(h)=h^2+4h-\tfrac34,\qquad T(h)=9-6h-36h^2-40h^3.
+\]
+
+\begin{theorem}\label{thm:count}
+There is exactly one shape for each $q$, given by $m=M(h)$ with
+$0\le h<1/2$. The square occurs precisely for $q=1$. Let $\alpha$ and
+$\beta$ be the unique zeros of $I$ and $T$ on this interval. Then
+$0<\alpha<1/4<\beta<1/2$. The table gives the number of distinct points in each class.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Range & Origin & Outer axes & Inner axis & Off axes & Total\\
+\midrule
+$0\le h\le\alpha$ &1&4&0&8&13\\
+$\alpha<h<\beta$ &1&4&2&8&15\\
+$\beta\le h<1/2$ &1&4&2&4&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+As $h$ increases through $\alpha$, two points emerge on the longer
+diagonal. At $\beta$, two off-axis points meet each of these axial points.
+The separating coordinate has square-root scaling at both events.
+In terms of the original ratio, the four transition values in increasing
+order are
+\[
+ M(\beta),\qquad M(\alpha),\qquad 1/M(\alpha),\qquad 1/M(\beta).
+\]
+Sections 2--4 prove the count and the branch statements. Section 5 shows
+that there are no other local degeneracies. We do not classify global
+separatrix connections.
+
+\newpage
+\section{Balance and the relative velocity}
+The relative equilibrium of the four primary vortices is known. The
+polygonal setting was studied by Celli, Lacomba and P\'erez-Chavela
+\cite{celli}. In the notation of Hampton, Roberts and Santoprete
+\cite[Theorem 7.7]{hrs}, the squared diagonal ratio $t=C/A$ gives
+$m=t(3-t)/(3t-1)$. We derive the normalization here to specify the
+rotation term in the passive fluid problem. Angilella and Ravichandran
+\cite{ar} study fluid stagnation and particle trapping for regular polygons
+with an optional central vortex. We consider passive fluid points and allow
+the two opposite pairs to have different strengths.
+
+Write $J(x,y)=(-y,x)$ and absorb the Biot--Savart constant into time.
+A vortex of strength $\Gamma$ at $p$ induces the velocity
+$\Gamma J(z-p)/|z-p|^2$ at $z\ne p$. The opposite vortex contributes
+$1/(2A)$ to the angular speed of a horizontal vortex of strength one.
+The two vertical vortices contribute $2m/(A+C)=m$. Interchanging the
+pairs gives the balance equation
+\[
+ \frac1{2A}+m=\frac m{2C}+1,\qquad
+ mU=V,\qquad U=A(1+2h),\quad V=C(1-2h).
+\]
+Since $A,C>0$ and $m>0$, the last equation forces $|h|<1/2$.
+Here $U-V=2h$, so $m\le1$ gives $h\ge0$. On this half-interval
+$M=V/U$ decreases from one to zero, with
+$M'=-2(1+2h^2)/U^2$. This proves existence and uniqueness and accounts
+for the exchange of the two axes.
+
+Multiply both circulations and the angular speed by $U$. The strengths
+are now $U,V$, and the angular speed is $2w$, where
+\[
+ w=\tfrac34-h^2,\qquad k=AC=1-h^2.
+\]
+For a field point $(x,y)$ set $r=x^2+y^2$ (a squared radius) and
+$d=x^2-y^2$. The two products of squared distances are
+\[
+ D=(r+A)^2-4Ax^2=r^2+A^2-2Ad,\qquad
+ E=(r+C)^2-4Cy^2=r^2+C^2+2Cd .
+\]
+Both are positive on the punctured plane. Pairing opposite vortices
+and subtracting $2wJ(x,y)$ gives the relative velocity $2J(xF,yG)$,
+where
+\begin{equation}\label{eq:field}
+ F=\frac{(r-A)U}{D}+\frac{(r+C)V}{E}-w,\qquad
+ G=\frac{(r+A)U}{D}+\frac{(r-C)V}{E}-w .
+\end{equation}
+In particular $(xF,yG)=\nabla H$ for the potential
+\[
+ H=\tfrac14(U\log D+V\log E)-\tfrac12wr .
+\]
+The balance condition fixes the rotation term even when the shape is
+far from square.
+
+\newpage
+\section{Axial points and the radial equation}
+At the origin $F=-4h-w$ and $G=4h-w=I(h)$. For nonzero points on
+the horizontal and vertical axes the respective scalar equations are
+\[
+ f(r)=\frac U{r-A}+\frac V{r+C}-w=0,\qquad
+ g(r)=\frac U{r+A}+\frac V{r-C}-w=0 .
+\]
+Each derivative is strictly negative on either side of its positive
+pole. The limits at the pole are $-\infty$ from the left and $+\infty$
+from the right, and both functions tend to $-w$ at infinity. Thus each
+axis has one outer pair. Since $f(0)<0$, only the vertical axis can
+support a pair inside the vortices, precisely when $I(h)>0$.
+The polynomial $I$ increases strictly and changes sign in $(0,1/4)$.
+
+Let $i< C<j$ denote the roots of
+$w(r-C)(r+A)-V(r+A)-U(r-C)=0$. These roots are real and simple
+because the quadratic is negative at $C$ and opens upwards. They vary
+smoothly with $h$, and
+\begin{equation}\label{eq:axis}
+ i=\frac{k(4+h+\alpha)}{wj}(h-\alpha)
+\end{equation}
+by the constant term. This proves the first square-root law for
+$y=\pm\sqrt i$, including the coincidence with the origin at $\alpha$.
+
+\subsection*{Reduction away from the axes}
+For $xy\ne0$ we require $F=G=0$. Subtraction gives $AU/D=CV/E$,
+and addition gives $r(U/D+V/E)=w$. Thus both vanish exactly when
+\[
+ R=D-\frac{2Ur}{Cw}=0,\qquad S=E-\frac{2Vr}{Aw}=0 .
+\]
+For $r>0$ these equations force $D,E>0$, so the converse introduces
+no pole. Define
+\[
+ P(r)=w(r^2+k)-2(1-2h^2)r,\qquad
+ Z(h,r)=(kw-2h^3)r-hkw,\qquad X(h,r)=\frac{Z(h,r)}{2kw}.
+\]
+Direct expansion gives
+\[
+ CR+AS=2P(r)/w,\qquad
+ CwR=CP(r)+2\bigl(Z(h,r)-2kwx^2\bigr).
+\]
+The second identity with exchanged axes holds for $AwS$. Hence the
+complete off-axis test is
+\begin{equation}\label{eq:test}
+ P(r)=0,\qquad x^2=X(h,r)>0,\qquad y^2=X(-h,r)>0.
+\end{equation}
+The squared coordinates sum to $r$. Each admissible root gives exactly
+four points. Since $P(0)>0$ and $P(B)=2B(h^2-1/4)<0$ for $B=A,C$,
+the two simple roots satisfy
+\[
+ 0<\ell<A\le C<L,\qquad
+ \ell L=k,\qquad w(\ell+L)=2(1-2h^2).
+\]
+
+\newpage
+\section{Which candidate radii occur?}
+The reduction to two radii is related to the centered gravitational
+lens studied by Asada \cite[Sections 2.1--2.2]{asada}. Indeed, divide
+the individual strengths by $2(U+V)$ and scale the point and all four
+vortex positions by $\sqrt{w/(U+V)}$. The zero-velocity equation then
+becomes the lens equation for a source at zero. Asada treats four equal
+masses and also two opposite pairs with a fifth central mass. Setting
+the central mass to zero in the latter equation requires restoring the
+origin. The remaining issue here is the angular feasibility of each
+radius along the particular curve imposed by vortex balance.
+
+\begin{lemma}
+The larger root always gives four off-axis points. The smaller root
+gives four precisely for $T(h)>0$.
+\end{lemma}
+\begin{proof}
+For every $r>0$ we have $Z(-h,r)>0$. On the other coordinate,
+\[
+ Z(h,C)=C\bigl((1-h)w-2h^3\bigr)
+       =C(1-2h)\left(\tfrac12h^2+\tfrac34h+\tfrac34\right)>0.
+\]
+Since $Z(h,0)\le0$, this affine function is increasing in $r$, giving
+$Z(h,L)>0$. Put $B=kw-2h^3$. The sum and product of the two roots give
+\begin{align*}
+ Z(h,\ell)Z(h,L)
+ &= kB^2-2hkB(1-2h^2)+h^2k^2w^2\\
+ &= k^2(w^2-2hw+4h^4)\\
+ &= \frac{k^2}{16}(1-2h)T(h).
+\end{align*}
+All factors other than $T(h)$ in the last line are positive. This proves
+the claim by \eqref{eq:test}.
+\end{proof}
+The cubic decreases strictly on the half-interval and changes sign between
+$1/4$ and $1/2$. The product identity yields
+\[
+ X(h,\ell)=
+ \frac{k^2(1-2h)\bigl[6+36(\beta+h)+40(\beta^2+\beta h+h^2)\bigr]}
+      {32kw Z(h,L)}(\beta-h).
+\]
+The prefactor is smooth and strictly positive at $\beta$. At equality
+the limiting points have $x=0$ and $y^2=\ell$. The equations $R=S=0$
+still hold there, hence $g(\ell)=0$. As $\ell<C$, we have $\ell=i$.
+At each sign of $y$ the two signs of $x$ therefore coalesce on the
+persistent axial branch with square-root separation.
+
+The origin, four outer axial points and four outer off-axis points
+supply nine distinct points. Adding two when $I>0$ and four when
+$T>0$ proves Theorem~\ref{thm:count}, including both endpoints.
+
+\newpage
+\section{Local type and degeneracy}
+A nondegenerate extremum of $H$ is a center for the relative flow,
+and an indefinite Hessian gives a saddle. We determine the Hessian
+signs to rule out any additional degeneracies that preserve the count.
+
+\paragraph{Off the axes.}
+The vector $(F,G)$ equals
+\[
+ -\begin{pmatrix}r-A&r+C\\r+A&r-C\end{pmatrix}
+ \begin{pmatrix} U R/(D(D-R))\\ V S/(E(E-S))\end{pmatrix}.
+\]
+Indeed, replacing $D,E$ by $D-R,E-S$ in \eqref{eq:field} makes both
+components zero. At a common zero of $R,S$, the coefficient matrix of
+their differentials has negative determinant, since the displayed
+two-by-two matrix has determinant $-4r$. Moreover
+\[
+ \frac{\partial(R,S)}{\partial(r,d)}=\frac{4P'(r)}w,\qquad
+ \frac{\partial(r,d)}{\partial(x,y)}=-8xy ,
+\]
+where the fractions denote Jacobian determinants. The first identity
+uses $R_d=-2A$, $S_d=2C$ and $CR+AS=2P/w$. Multiplication by $x,y$
+in $\nabla H$ supplies a further factor $xy$. Thus $\det H''$ has
+the sign of $P'(r)$. The inner quartet consists of saddles and the
+outer quartet of centers.
+
+\paragraph{On the axes.}
+Away from zero the longitudinal curvature is $2rf'(r)$ or $2rg'(r)$,
+both negative, and the mixed derivative vanishes by reflection.
+At a horizontal outer point the transverse curvature is
+$2(AU/(r-A)^2-CV/(r+C)^2)>0$ because $AU-CV=4h^3$.
+At a vertical point it is
+\[
+ F=2\left(\frac{CV}{(r-C)^2}-\frac{AU}{(r+A)^2}\right).
+\]
+If this vanishes then $F=G=0$, so $R=S=0$. The preceding feasibility
+analysis allows this only at the inner collision at $\beta$. In
+particular both vertical outer points remain saddles by continuity
+from $h=0$.
+
+For the inner vertical pair set $s=\sqrt{CV/(AU)}$ and
+$r_*=(C-sA)/(1+s)$. Here $0<s<1$ and $0<r_*<C$. The sign of $F$
+is that of $r-r_*$ and hence that of
+\[
+ g(r_*)=h-w+h\sqrt{1-4h^2}.
+\]
+Multiplication by the positive factor $w-h+h\sqrt{1-4h^2}$ gives
+$-(w^2-2hw+4h^4)$. Consequently the inner pair consists of centers
+for $\alpha<h<\beta$ and saddles for $h>\beta$.
+At the origin the diagonal Hessian entries are $-4h-w$ and $I(h)$.
+It is a center before $\alpha$ and a saddle after $\alpha$.
+
+\newpage
+\paragraph{At the collisions.}
+At $\alpha$ the horizontal curvature at the origin is negative. The
+horizontal stationarity equation locally selects $x=0$ by the implicit
+function theorem. On this axis $H_y=yg(y^2)$, so the leading variation
+is $g'(0)y^4/4<0$ for nonzero $y$. The origin is a degenerate strict
+maximum.
+
+At $\beta$ use the smooth extension $\Phi(X,Y)$ of the potential in
+$X=x^2,Y=y^2$ near $(0,i)$. The logarithm arguments remain positive
+there and $\nabla\Phi=(F,G)/2$. The off-axis differential computation
+still applies to $F,G$ in these variables. The Jacobian of $(r,d)$
+with respect to $(X,Y)$ is $-2$, so $\det \Phi''$ has the sign of
+$P'(\ell)<0$. Also $\Phi_{YY}=g'(i)/2<0$. Solving $\Phi_Y=0$
+for $Y$ as a function of $X$ leaves a reduced potential with second
+derivative $\det\Phi''/\Phi_{YY}>0$. Returning to $x$ gives positive
+quartic variation transverse to a negative quadratic direction.
+These two points are degenerate saddles. The nonzero Hessian
+determinants elsewhere exclude any further local bifurcation.
+
+\section{Verification and scope}
+The accompanying Lean 4 file uses real coordinates and exact arithmetic.
+Its entry point \texttt{Vortex.classification} starts with the normalized
+angular balance and paired velocity formulas. It proves uniqueness of
+the shape and constructs a finite set whose membership is equivalent to
+vanishing of the relative field at a nonsingular point. Its cardinality
+is the piecewise count in Theorem~\ref{thm:count}. The proof includes
+the thresholds and the collision identities. The lemmas
+\texttt{ratio\_order} and \texttt{crossings} establish the ordering and
+the positive factors in the two squared-coordinate laws. The reduction
+from the physical Biot--Savart convention, the smoothness interpretation
+of these factors, and the Hessian analysis in Section 5 are analytic
+arguments in this paper.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ar}
+J.-R. Angilella and S. Ravichandran.
+Particle trapping in vortex crystals. \arxiv{2608.02779} (2026).
+\bibitem{asada}
+H. Asada.
+Five point mass gravitational lenses in a rhombus as a soluble model
+giving the maximum number of images. \arxiv{0904.1656} (2009).
+\bibitem{celli}
+M. Celli, E. A. Lacomba and E. P\'erez-Chavela.
+On polygonal relative equilibria in the $N$-vortex problem.
+\arxiv{0811.1785} (2008, revised 2011).
+\bibitem{hrs}
+M. Hampton, G. E. Roberts and M. Santoprete.
+Relative equilibria in the four-vortex problem with two pairs of equal
+vorticities. \emph{J. Nonlinear Sci.} \textbf{24} (2014), 39--92.
+\arxiv{1208.4204}.
+\end{thebibliography}
+\end{document}
