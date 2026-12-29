@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17465A}
+\definecolor{sea}{HTML}{0D6C6B}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={The first axial change in image count for a square point lens}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Square point lenses}}
+\fancyhead[R]{\small\color{ink}Axial image counts}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\key}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathcal I}
+\newcommand{\tagref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\small\bfseries GRAVITATIONAL LENSING \quad / \quad REAL ALGEBRAIC METHODS}\par
+\vspace{3mm}
+{\color{ink}\LARGE\bfseries The first axial change in image count\\[3pt]for a square point lens\par}
+\vspace{3mm}
+\key{Abstract}
+For four equal point masses at the ends of two perpendicular diameters, we give a piecewise algebraic formula for the first positive source distance at which the image count changes along a diameter. The same formula counts distinct finite images at every positive distance, including critical values. It uses the ordered real roots of one polynomial of degree 24, followed by arithmetic, square roots and comparisons. A quadratic equation in an angular variable makes the conjugate image pairs explicit. We prove that a change occurs for every positive radius and give a Lean verification of the counting and first-event theorems.
+
+\sect{1\quad The axial problem}
+Normalize the total mass to one and fix $a>0$. For a real source $s>0$ let $\I_a(s)$ consist of the distinct finite solutions away from the four poles of
+\begin{equation}
+ \overline z=s+\frac14\sum_{\xi\in\{a,-a,ia,-ia\}}\frac{1}{z-\xi}
+             =s+\frac{z^3}{z^4-A},\qquad A=a^4.
+ \label{eq:lens}
+\end{equation}
+The last equality follows by logarithmic differentiation of $z^4-A$. There is no external shear. We write $n_a(s)=\#\I_a(s)$, counting a multiple image once.
+
+\key{Two conventions}
+A crossing is a point where the two one-sided constant values of $n_a$ differ. An event is a point where $n_a$ fails to be locally constant, including the possibility of an exceptional value at the point itself. We compute the least positive distance for each convention. The restriction $s>0$ keeps any degeneracy at the central source out of the ordering.
+
+\key{Background}
+Mao, Petters and Witt \cite{mpw} give the regular-polygon lens law and a parametrization of the critical curves. Asada \cite{asada} solves centered rhombus models and treats small source displacements to first order. Other perturbations involve changing the lens by adding a central or small mass \cite{lsl,sll}. Liesen and Zur \cite{lz} analyze the effect of a constant shift on zeros of rational harmonic functions. Here the lens stays fixed while the source moves. The issue is to select the first change on the entire ray, allowing coincident critical values.
+
+\key{Strategy}
+Real images contribute a constant three. For each remaining conjugate pair we use $t=|z|^2$ and $v=2\operatorname{Re}(z^2)$. These coordinates separate the condition that the source be real from its distance. We compactify that distance by $h=s^2/(1+s^2)$, which increases from zero to one.
+\newpage
+
+\sect{2\quad The ordered-root formula}
+Use $A=a^4$ throughout. The following functions of $t$ specify the two rows and their source levels:
+\begin{align*}
+ L&=t^2-t+A, &P&=(t^2+A)L, &\Delta&=1+4P/A,\\
+ v_\pm&=(-1\pm\sqrt{\Delta})/2, &
+ D&=t(t^2+A)+Av, &N&=A\big(L+(t-1)v\big).
+\end{align*}
+Use a row only where $\Delta\geq0$. Put $W(t,v)=N/(N+D)$ and $W_\pm(t)=W(t,v_\pm(t))$ on the closed feasible set $|v|\leq 2t$. Define
+\begin{align*}
+ M&=t^3-At, & C&=-2t^3+3t^2+2At-A,\\
+ K&=t^3(t-1)-A^2, & U&=AM+2CP+P'K,\\
+ V&=A(2M-C), & R&=AU(U-V)-PV^2.
+\end{align*}
+Sort $0$, $T=4(A+1)$ and the distinct real roots in $(0,T)$ of
+\begin{equation}
+ Q_A(t)=(A+4P)\big[P-A(4t^2-2t)\big]\big[P-A(4t^2+2t)\big]R.
+ \label{eq:cut}
+\end{equation}
+Call this ordered set $E$. Form a list of open intervals and singletons, keeping repeated entries. Write $J(u,w)=(\min(u,w),\max(u,w))$.
+
+\key{Open intervals}
+For consecutive $\ell,r\in E$, test each row at $t=(\ell+r)/2$. If $\Delta>0$ and $-2t<v_\pm(t)<2t$, enter $J(W_\pm(\ell),W_\pm(r))$.
+
+\key{Singletons}
+At each $t\in E$, enter $\{W_\pm(t)\}$ for every real row satisfying the same strict bounds on $v$. Use just one row if $\Delta=0$.
+
+Let $c(h)$ count the list entries containing $h$. Sort all distinct interval endpoints and singleton levels in $(0,1)$, adjoining $0,1$ as sentinels. At each interior entry $b$ with neighbors $b_-,b_+$ write
+\[
+ p_b=c((b_-+b)/2),\qquad e_b=c(b),\qquad q_b=c((b+b_+)/2).
+\]
+
+\key{Theorem}
+For all $a,s>0$, the image count and the first distances are
+\begin{equation}
+ \boxed{\displaystyle n_a(s)=3+2c\left(\frac{s^2}{1+s^2}\right)}
+ \label{eq:count}
+\end{equation}
+\begin{equation}
+ \begin{aligned}
+ s_{\rm cross}(a)&=\sqrt{b_c/(1-b_c)}, & b_c&=\min\{b:p_b\ne q_b\},\\
+ s_{\rm event}(a)&=\sqrt{b_e/(1-b_e)}, & b_e&=\min\{b:p_b\ne q_b\ \text{or}\ p_b\ne e_b\}.
+ \end{aligned}
+ \label{eq:first}
+\end{equation}
+Both minima exist. All comparisons in this piecewise formula are exact, including ties. No branch is assigned priority when several entries meet at the same level.
+\newpage
+
+\sect{3\quad Proof of the counting formula}
+\key{Real images}
+On each of the intervals cut out by $\pm a$, the function $x-x^3/(x^4-A)$ runs from $-\infty$ to $+\infty$. Its derivative is
+$1+x^2(x^4+3A)/(x^4-A)^2>0$. This proves the contribution of three in \eqref{eq:count}.
+
+\key{Off-axis images}
+Write $z=x+iy$ with $y\ne0$, so $4x^2=2t+v$ and $4y^2=2t-v$. Multiplying the fraction in \eqref{eq:lens} by the conjugate of its denominator and dividing the imaginary equation by $y$ gives
+\[
+ |z^4-A|^2=(t^2+A)^2-Av^2=t^3+A(3x^2-y^2)=D.
+\]
+Consequently the imaginary and real equations reduce to
+\begin{equation}
+ A(v^2+v)=P,\qquad sD=2Axv. \label{eq:pair}
+\end{equation}
+In particular $xv\ne0$. On the first equation we have the identities
+\begin{equation}
+ D=(t^2-A)^2+A(2t-v)(2t+v),\qquad ND=A^2(2t+v)v^2.
+ \label{eq:prod}
+\end{equation}
+Both follow by substituting $Av^2=P-Av$. Thus $D>0$ under the strict bounds and $W=h$ is equivalent to $N=s^2D$. Conversely any such $(t,v)$ at $0<h<1$ gives $v\ne0$ and exactly the two images
+\[
+ x=\frac{sD}{2Av},\qquad y=\pm\frac{\sqrt{2t-v}}{2}.
+\]
+Indeed \eqref{eq:prod} yields $4x^2=2t+v$, and both equations in \eqref{eq:pair} hold. This also excludes extraneous roots from squaring.
+
+\key{Boundary values}
+On $|v|\leq2t$ no solution of the quadratic has $t=0$ or $t\geq T$. In the latter case $P\geq t^4/2>6At^2\geq A(v^2+v)$. By \eqref{eq:prod}, $D=0$ requires $t^2=A$ and $|v|=2t$. Only $v=-2t$ satisfies the quadratic there, giving $N=At>0$. Hence $W$ is continuous on the closed feasible set and takes values in $[0,1]$, including the limiting value $1$ at the pole.
+
+\key{Monotone arcs}
+The first three factors of \eqref{eq:cut} detect the row merger and the boundaries $v=\mp2t$. Thus the midpoint test works on an entire open gap. A passing row extends continuously to its endpoints. Differentiating along it gives
+\[
+ A(2v+1)v'=P',\qquad (2v+1)(N+D)^2 W'=U+Vv .
+\]
+For the second identity use $(t-1)D-N=K$ and
+$(2t-1+v)D-(L+(t-1)v)(3t^2+A)=M+Cv$, then eliminate $v^2$.
+The product of $U+Vv$ over the two rows is $R/A$. Thus $W'$ never vanishes inside a passing gap. Rolle's theorem gives injectivity even with the endpoints included. The open gap contributes one pair precisely on its listed interval. The singleton test counts all remaining pairs once, proving \eqref{eq:count}.
+\newpage
+\sect{4\quad Existence and selection of the first change}
+\key{Size of the partition}
+The two highest terms of $2CP$ are $-4t^7+10t^6$, and those of $P'K$ are $4t^7-7t^6$. Thus $U$ has leading term $3t^6$, $V$ has degree at most three, and $R$ has leading term $9At^{12}$. In particular $Q_A$ has degree 24 with leading coefficient $36A$. There are at most 24 inner cuts. Since $0,T$ are infeasible even with weak bounds, the list has at most 48 distinct interior levels to test.
+
+We next show that two different counts occur on open intervals. This step is needed because sorting a finite set of possible changes alone does not guarantee a crossing.
+
+\key{An interval with at least two pairs}
+If $0<A\leq 1/4$, put
+\[
+ t_0=\tfrac12(1+\sqrt{1-4A}).
+\]
+Here $L=0$, $v_+=0$ and $W_+=0$. The upper row remains strictly feasible near $t_0$. On each side sufficiently close to $t_0$, $L\ne0$, so $v_+\ne0$ and $W_+>0$. Continuity gives a solution on each side for every sufficiently small positive level. The argument includes the double root at $A=1/4$.
+
+If $A>1/4$, set $d=\sqrt A$ and $r=(1+\sqrt{1+4A})/2$. Then $L>0$, $v_+>0$ and $v_-<0$. At $t=d$ the upper row has $v_+=2d-1$, strictly feasible. Some open subinterval near $d$ avoids the finite cuts and maps to an open interval of levels in $(0,1)$. On the lower row we have
+\[
+ P-A(4t^2-2t)=(t^2-A)(t^2-t-A)<0\quad(d<t<r).
+\]
+As $-2t<-1/2$, this gives $-2t<v_-<0$ in the interior, with $v_-=-2t$ at both endpoints. At $d$ the limiting level is one. At $r$ it is zero by \eqref{eq:prod}, since $D>0$. The lower row therefore realizes every interior level and supplies a second pair on the upper row's open interval.
+
+\key{At most one pair far away}
+Set
+\[
+ X=(1-h)AL-ht(t^2+A),\qquad Y=(1-h)A(t-1)-hA.
+\]
+The level condition gives $X+Yv=0$, so each solution satisfies
+\[
+ \F(h,t)=AX(X-Y)-PY^2=0,\qquad
+ \F(1,t)=A(t^2+A)^2(t^2-A).
+\]
+On $[0,T]$ the latter polynomial has just the simple root $d=\sqrt A$, with derivative $8d^7$. If two pairs persisted along a sequence $h\to1$, their radii would converge to $d$ by compactness. Since $Y\to-A$ uniformly, the radii would be distinct. The divided difference of $\F$ in $t$ would vanish along the sequence yet converge to $8d^7>0$. This is impossible.
+
+\key{Selection}
+The list count is constant on each gap between consecutive levels. The two open intervals just found force unequal adjacent counts somewhere. The midpoint and point tests now give exactly \eqref{eq:first}, since the inverse level map is strictly increasing.
+\newpage
+
+\sect{5\quad Interpretation and verification}
+
+\key{Dependence on the radius}
+Equations \eqref{eq:cut}--\eqref{eq:first} specify the pieces by comparisons of ordered real algebraic functions of $a$. There is a fixed bound on the number of comparisons because the degree is fixed. Each root can be specified by its rank among the distinct real roots. These rank conditions, the row tests and the ordering tests are semialgebraic by real quantifier elimination \cite{bpr}. They therefore give a finite subdivision of the radius line into points and intervals if connected pieces are desired. No numerical root ordering is required.
+
+\key{A boundary check}
+For the centered source, the three real images and the imaginary-axis pair contribute five. Each distinct positive root of $L=0$ contributes four diagonal images. Indeed, with $s=0$ the second equation of \eqref{eq:pair} requires $x=0$ or $v=0$. The first case gives $v=-2t$ and $t^2-t-A=0$ after excluding the pole. The second gives $L=0$. Thus the centered counts are $13,9,5$ as $A$ is below, equal to, or above $1/4$. This explains the need to accommodate merged roots even at the starting position.
+
+\key{Lean verification}
+The accompanying \texttt{Square.lean} uses real Cartesian coordinates and the four original fractions. The following names are in the namespace \texttt{Axial}.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.60\linewidth}@{}}
+\toprule
+Result & Mathematical content\\
+\midrule
+\texttt{physical\_iff}, \texttt{three} & Denominator clearing and the three real images\\
+\texttt{regular}, \texttt{arc}, \texttt{tally} & Nonvanishing derivative, injectivity and the list count\\
+\texttt{count} & Finiteness and equation \eqref{eq:count} for all $a,s>0$\\
+\texttt{many}, \texttt{far} & The two open-interval estimates of Section 4\\
+\texttt{criterion}, \texttt{first} & Equivalence of the tests and least positive distance for both conventions\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal grid retains every real root and both rows' values at all cuts, using total real operations. Infeasible points cannot contribute and extra levels only subdivide constant gaps. The formal finiteness proof uses $R(0)=A^7$. The explicit degree bound, the semialgebraic interpretation and the centered check above are separate paper calculations.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{mpw} S. Mao, A. O. Petters and H. J. Witt. Properties of point mass lenses on a regular polygon and the problem of maximum number of images. \tagref{astro-ph/9708111} (1997).
+\bibitem{asada} H. Asada. Five point mass gravitational lenses in a rhombus as a soluble model giving the maximum number of images. \emph{Prog. Theor. Phys.} 121 (2009), 1381. \tagref{0904.1656}.
+\bibitem{lsl} R. Luce, O. S\`ete and J. Liesen. Sharp parameter bounds for certain maximal point lenses. \emph{Gen. Relativ. Gravit.} 46 (2014), 1736. \tagref{1312.4778}.
+\bibitem{sll} O. S\`ete, R. Luce and J. Liesen. Creating images by adding masses to gravitational point lenses. \emph{Gen. Relativ. Gravit.} 47 (2015), 42. \tagref{1405.2785}.
+\bibitem{lz} J. Liesen and J. Zur. How constant shifts affect the zeros of certain rational harmonic functions. \emph{Comput. Methods Funct. Theory} 18 (2018), 583--607. \tagref{1702.07593}.
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy. \emph{Algorithms in Real Algebraic Geometry}. 2nd ed., Springer, 2006.
+\end{thebibliography}
+\endgroup
+\end{document}
