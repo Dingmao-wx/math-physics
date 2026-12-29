@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={A uniform transfer gap for double cones over subdivided regular graphs}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{183C50}
+\definecolor{accent}{HTML}{12625E}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\small Normalized Laplacian walks}
+\fancyhead[R]{\color{ink}\small Double cones over subdivisions}
+\fancyfoot[C]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\lead}[1]{\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textcolor{accent}{arXiv\kern.22em#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} A uniform transfer gap for double cones\\[4pt]
+over subdivided regular graphs\par}
+\vspace{8pt}
+\lead{Abstract.}
+Replace every edge of a finite $d$-regular graph by a path of length three
+and join two independent vertices to the entire subdivision. For every
+$d\ge3$, the probability of transfer between these two vertices under the
+normalized Laplacian is at most $1-1/72200$ at every real time. The bound
+is independent of the order and structure of the original graph. Three
+symmetric modes satisfy a fixed integer relation with the antisymmetric
+mode. Explicit bounds on the mode norms turn that relation into a uniform
+probability deficit. At time $\pi$ the modulus of the amplitude exceeds
+$2/7$.
+
+\heading{1\quad Model and result}
+Let $H$ be a nonempty finite simple $d$-regular graph. Each edge $uv$ is
+replaced by a path $u,p_{uv},p_{vu},v$ with its own two new vertices.
+Add two nonadjacent vertices $a,b$, each joined to every old and new
+vertex. Write $A$ and $D$ for the adjacency and degree matrices of the
+resulting graph. Following the normalized Laplacian model [2], put
+\[
+ L=I-D^{-1/2}AD^{-1/2},\qquad U(t)=\exp(-\ii tL),\qquad
+ F=\sup_{t\ge0}|U(t)_{ba}|.
+\]
+Pretty good state transfer means $F=1$ [3]. Perfect transfer further
+requires attainment. Replacing $L$ by $I-L$ conjugates the evolution
+up to a scalar phase, so both matrices give the same probabilities.
+
+\lead{Theorem 1.}
+For every $d\ge3$ and every real $t$,
+\[
+ 1-|U(t)_{ba}|^2\ \ge\ \frac{1}{72200}.
+\]
+In particular, neither perfect nor pretty good transfer occurs. Both
+deficits have order $\Theta(1)$ uniformly in $d$ and $H$. More precisely,
+\[
+ \frac{1}{144400}\le 1-F\le 1,\qquad
+ \frac{1}{72200}\le 1-F^2\le 1 .
+\]
+The result requires no connectedness assumption on $H$. We make no
+claim that the numerical constants are optimal.
+
+\lead{Context.}
+The double-cone classification for the combinatorial Laplacian [1,
+Corollary 5] concerns a different generator. Here the base has two
+degrees, $d$ and $2$, so the two types of edges incident with an apex
+have different normalized weights. The twin-vertex criterion [4,
+Theorem 13] explains the qualitative obstruction once the supported
+eigenvalues are known. A bound uniform in $d$ also requires control of
+the mass that the apex assigns to these modes.
+
+\newpage
+\heading{2\quad Four modes with uniform bounds}
+
+Write $n=|V(H)|$ and $N=n(d+1)$. View each new vertex as a port at
+one end of an original edge. There are $d$ ports at each old vertex,
+and the original edges pair up these $nd$ ports. The following counts
+are the only structural data we use.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrrr}
+\hline
+ & Size & Degree & Apex neighbours & Old & New\\
+\hline
+Apices & $2$ & $N$ & $0$ & $n$ & $nd$\\
+Old vertices & $n$ & $d+2$ & $2$ & $0$ & $d$\\
+Ports & $nd$ & $4$ & $2$ & $1$ & $1$\\
+\hline
+\end{tabular}
+\end{center}
+Thus any perfect matching of the ports gives the same conclusion,
+even if two ports of the same old vertex are matched.
+
+If $Af=\mu Df$, then $v=D^{1/2}f$ satisfies $Lv=(1-\mu)v$.
+Taking $f$ equal to $1$ at both apices, $x$ on the old vertices and
+$y$ on the ports gives the equations
+\begin{align}
+ x+dy&=(d+1)\mu, \tag{1}\\
+ 2+dy&=(d+2)\mu x, \tag{2}\\
+ 2+x+y&=4\mu y. \tag{3}
+\end{align}
+The constant function gives eigenvalue $0$ for $L$. Taking values $1,-1$
+on $a,b$ and zero elsewhere gives an antisymmetric mode of eigenvalue $1$.
+
+\lead{The other two symmetric modes.}
+Set
+\[
+ c=\frac{4d-2}{(d+1)(d+2)},\qquad
+ r=\frac{3+\sqrt{9-16c}}8,\qquad s=\frac{3-\sqrt{9-16c}}8 .
+\]
+Since $(d+1)(d+2)-2(4d-2)=(d-2)(d-3)\ge0$, we have $0<c\le1/2$.
+Thus $0<s<r<3/4$ and $r+s=3/4$. For $u\in\{r,s\}$ take
+\[
+ \mu=-u,\qquad x=\frac{2(d+1)(2u-1)}{d-2},\qquad
+ y=\frac{-(d+1)u-x}{d}.
+\]
+Equation (1) holds by construction. Multiplying the left side of (2)
+minus its right side by $d-2$ gives $(d+1)(d+2)(4u^2-3u+c)=0$.
+For (3), note that $(d+2)x+4dy=-2(d+1)$. Adding the residual of (2)
+to $d$ times that of (3) gives
+$2(d+1)+(d-2)x-4(d+1)u=0$ by substitution. This proves (3).
+
+\lead{Apex mass.}
+We have $|x|\le 2(d+1)/(d-2)\le8$ and
+$|y|\le(d+1+8)/d\le4$. For each of our four modes,
+\[
+ \|v\|_2^2\le 2N+64n(d+2)+16\cdot4nd
+ \le 200N=200|v(a)|^2 . \tag{4}
+\]
+In particular, normalization to unit norm leaves squared apex
+coordinate at least $1/200$ even as $d$ increases.
+
+\newpage
+\heading{3\quad A quantitative phase obstruction}
+
+\lead{A row estimate.}
+Fix $t\in\mathbb R$ and write $w=U(t)_{ba}$. Suppose $Lv=\lambda v$,
+$v(a)\ne0$, and $v(b)=\sigma v(a)$ for $\sigma\in\{1,-1\}$.
+The exponential series gives $U(t)v=e^{-\ii t\lambda}v$.
+Taking the $b$-coordinate and separating the $a$-term yields
+\[
+  \big(\sigma e^{-\ii t\lambda}-w\big)v(a)
+    =\sum_{j\ne a}U(t)_{bj}v(j).
+\]
+As $L$ is real symmetric, $U(t)$ is unitary. The sum of the squared
+moduli of the entries in this row outside column $a$ is $1-|w|^2$.
+Cauchy--Schwarz therefore gives
+\[
+ \big|\sigma e^{-\ii t\lambda}-w\big|
+ \le \sqrt{1-|w|^2}\,\frac{\|v\|_2}{|v(a)|}. \tag{5}
+\]
+In particular we need no information about the other eigenvectors of
+the graph, including any that share one of the four eigenvalues.
+
+\lead{Proof of Theorem 1.}
+Put
+\[
+ E=\sqrt{200(1-|w|^2)},\qquad
+ p=e^{-\ii t(1+r)},\qquad q=e^{-\ii t(1+s)},\qquad z=-e^{-\ii t}.
+\]
+By (4) and (5), each of $1,p,q,z$ lies within distance $E$ of $w$.
+Consequently $|p-1|,|q-1|,|z-1|\le2E$.
+The relation $r+s=3/4$ gives
+\[
+ 4(1+r)+4(1+s)=11,\qquad (pq)^4=e^{-11\ii t}=-z^{11}. \tag{6}
+\]
+The minus sign comes from the antisymmetric mode and the odd
+exponent. For any complex number $\xi$ of modulus one,
+$|\xi^k-1|\le k|\xi-1|$ for positive integers $k$, by summing a
+geometric progression. As $|pq-1|\le |p-1|+|q-1|$, we obtain
+\begin{align*}
+ 2 &= |((pq)^4-1)+(z^{11}-1)|\\
+   &\le 4\big(|p-1|+|q-1|\big)+11|z-1|
+    \le 38 E .
+\end{align*}
+It follows that $1-|w|^2\ge 1/(200\cdot19^2)=1/72200$. Taking the
+supremum of the moduli gives $F\le\sqrt{1-1/72200}$, and
+$1-F\ge(1-F^2)/2$. The upper bounds follow from $F\ge0$.
+\hfill$\square$
+
+\lead{Relation to the parity criterion.}
+In the order $0,1+r,1+s,1$ the coefficient vector
+$(3,4,4,-11)$ sums to zero and annihilates the eigenvalues. Its
+coefficient at the antisymmetric frequency is odd, as in [3, Lemma 2.10].
+The coefficients are independent of $d$. Estimate (4) is what allows
+the fixed relation to give a fixed deficit.
+
+\newpage
+\heading{4\quad A lower bound at one fixed time}
+
+The same graph admits nonzero transfer on a uniform scale. At the
+specific time $\pi$,
+\[
+ |U(\pi)_{ba}|\ \ge\ \frac{2(d+1)}{7d+4}\ >\ \frac27 . \tag{7}
+\]
+To see this, put $f=(e_a+e_b)/\sqrt2$, $g=(e_a-e_b)/\sqrt2$, and
+let $h$ be the unit vector proportional to $D^{1/2}\mathbf 1$.
+Then $U(\pi)g=-g$ and $U(\pi)h=h$. The two eigenlines are orthogonal
+and their orthogonal complement is invariant. With the inner product
+linear in its second argument, write $f=\langle h,f\rangle h+k$.
+The squared length of the first term is
+\[
+ \alpha=|\langle h,f\rangle|^2
+ =\frac{2N}{2N+n(d+2)+4nd}=\frac{2(d+1)}{7d+4}.
+\]
+As $\|k\|^2=1-\alpha$, unitarity gives
+\[
+ \operatorname{Re} U(\pi)_{ba}
+ =\tfrac12\big(1+\alpha+\operatorname{Re}\langle k,U(\pi)k\rangle\big)
+ \ge\alpha .
+\]
+This proves (7), improving the upper bounds on $1-F$ and $1-F^2$
+to $5/7$ and $45/49$, respectively.
+
+\heading{5\quad Formal verification}
+
+The file \code{Subdivision.lean} proves Theorem 1 in Lean 4. Each
+neighbourhood has an enumeration by \code{Fin d}. The function
+\code{reversePort} sends an incidence $(u,v)$ to $(v,u)$ in these
+coordinates. The adjacency function attaches each port to its old
+vertex and its paired port, and joins both apices to every base vertex.
+The degree, normalized Laplacian and matrix exponential are computed
+from these definitions. The theorem \code{PortCone.regular\_cone}
+combines the probability bound, failure of pretty good transfer, and
+both bounds for the supremum deficits. The fixed-time refinement (7)
+is an additional paper proof.
+
+\heading{References}
+\small
+\newcommand{\entry}[2]{\par\hangindent=1.75em\noindent\makebox[1.75em][l]{[#1]}#2\par}
+\entry{1}{R. Alvir, S. Dever, B. Lovitz, J. Myer, C. Tamon, Y. Xu and H. Zhan.
+\emph{Perfect State Transfer in Laplacian Quantum Walk}. \arx{1409.5840} (2014).}
+\entry{2}{G. Coutinho and P. F. Baptista.
+\emph{Quantum Walks in the Normalized Laplacian}. \arx{2209.04668} (2022).}
+\entry{3}{O. Eisenberg, M. Kempton and G. Lippner.
+\emph{Pretty good quantum state transfer in asymmetric graphs via potential}.
+\arx{1804.01645} (2018).}
+\entry{4}{S. Kirkland, H. Monterde and S. Plosker.
+\emph{Quantum state transfer between twins in weighted graphs}.
+\arx{2201.02720v3} (2023).}
+\end{document}
