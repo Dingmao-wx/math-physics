@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Uniform stability of the Mie octahedron}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{22,61,88}
+\definecolor{sea}{RGB}{8,99,104}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The Mie octahedron}}
+\fancyhead[R]{\small\color{ink}Harmonic spectrum}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\newcommand{\sect}[2]{\par\medskip{\large\color{ink}\bfseries #1\quad #2}\par\smallskip}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1.}}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\small\bfseries SIX-PARTICLE CLUSTERS\par}
+\vspace{5pt}
+{\color{ink}\LARGE\bfseries Uniform stability of the Mie octahedron\\[3pt]
+and a crossing of its lowest frequencies\par}
+\vspace{7pt}
+{\small
+\textbf{Abstract.} Six unit masses interact through $r^{-P}-r^{-Q}$ in three dimensions.
+For every real $P>Q>0$ the regular octahedron has a unique equilibrium scale.
+We give its complete harmonic spectrum. Every internal frequency is greater
+than one quarter of the breathing frequency. The two lowest branches exchange
+order along a strictly decreasing curve in the exponent plane. We prove both
+claims by separating the motions of opposite pairs and estimating two scalar
+differences. A Lean formalization accompanies the proof.\par}
+\sect{1}{The spectrum}
+Let $E=\sum_{i<j} V(|z_i-z_j|)$, where $V(r)=r^{-P}-r^{-Q}$ and
+$z_1,\dots,z_6\in\R^3$ are distinct. Place the masses at $\pm s e_i/\sqrt2$
+for the three coordinate vectors $e_i$. We use the edge length $s$ and write
+\[
+ d=P-Q,\qquad c=\tfrac12\log 2,\qquad x(t)=e^{-ct},\qquad w(t)=4+x(t).
+\]
+Define the following parameters at equilibrium
+\[
+ s=\left(\frac{P w(P)}{Q w(Q)}\right)^{1/d},\quad
+ M=P w(P)s^{-P-2},\quad
+ a=\frac{P+2}{w(P)}-\frac{Q+2}{w(Q)},\quad b=\frac1{w(P)}-\frac1{w(Q)}.
+\]
+\lead{Theorem 1}The Cartesian Hessian at this scale has six rigid zero modes.
+Its remaining eigenvalues $\lambda=\omega^2$ are given below. Multiplicities
+add when eigenvalues agree.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Motion & $\lambda/M$ & Multiplicity\\
+\midrule
+Breathing & $d$ & 1\\
+Trace-free axial stretch & $d-3a$ & 2\\
+Symmetric shear & $2a$ & 3\\
+Pair centers, antisymmetric contrast & $a-6b$ & 3\\
+Pair centers, symmetric contrast & $3a-6b$ & 3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For all twelve internal modes,
+\[
+                  Md/16 < \lambda \le Md .
+\]
+Consequently the stability region fills the open wedge $P>Q>0$. Its relative
+boundary is empty. The only possible crossing involves the axial doublet and
+the antisymmetric pair-center triplet. Theorem 2 locates it.
+
+\lead{Context}Chechin, Gnezdilov and Zekhtser [1, Eq.~(38)] reported numerical
+squared frequencies for the $12$--$6$ case in a study of nonlinear modes.
+We study how the harmonic spectrum varies over the full exponent range.
+Our result concerns local stability and leaves global minimization open
+for general exponents.
+
+\newpage
+\sect{2}{Equilibrium and the two displacement blocks}
+There are twelve edges of length $s$ and three diameters of length $\sqrt2s$.
+Thus the restriction of $E$ to dilations is
+\[
+ E(s)=3\big[w(P)s^{-P}-w(Q)s^{-Q}\big].
+\]
+The derivative has the sign of $Qw(Q)s^d-Pw(P)$ and vanishes only at
+the stated $s$. In particular $M=Qw(Q)s^{-Q-2}$. For a bond define
+\[
+ t(r)=V'(r)/r,\qquad k(r)=V''(r)-t(r).
+\]
+In $t$ and $k$, a term $r^{-p}$ contributes $-p r^{-p-2}$ and
+$p(p+2)r^{-p-2}$, respectively. Substitution gives
+\[
+\begin{aligned}
+ t(s)&=-Mb,& t(\sqrt2s)&=2Mb,\\
+ k(s)&=Ma,& 2k(\sqrt2s)&=M(d-4a).
+\end{aligned}
+\]
+For instance $x(p)/w(p)=1-4/w(p)$ yields the two diameter formulas.
+At any vertex $z$ its four neighbors sum to zero and its opposite is $-z$.
+The gradient there equals $[4t(s)+2t(\sqrt2s)]z=0$.
+This verifies stationarity under arbitrary displacements.
+
+\lead{Second variation}For a bond $rn$ with $|n|=1$ and displacement
+difference $h$, differentiating $V(|rn+\tau h|)$ twice at $\tau=0$
+gives $t(r)|h|^2+k(r)(n\cdot h)^2$. Write the displacements at opposite
+vertices as $C_i+D_i$ and $C_i-D_i$. View the vectors as rows of two
+matrices, put $d_i=D_{ii}$ and denote the full displacement by $u$. Then
+\[
+ |u|^2=2\sum_i\big(|C_i|^2+|D_i|^2\big).
+\]
+Between axes $i<j$ choose signs $\sigma,\eta=\pm1$. Here
+$n=(\sigma e_i-\eta e_j)/\sqrt2$ and $h=C_i-C_j+\sigma D_i-\eta D_j$.
+Hence
+\[
+ \sqrt2\,n\cdot h=\sigma(C_{ii}-C_{ji})-\eta(C_{ij}-C_{jj})
+       +d_i+d_j-\sigma\eta(D_{ij}+D_{ji}).
+\]
+The four sign functions $1,\sigma,\eta,\sigma\eta$ are mutually orthogonal
+under summation. The sum of $|h|^2$ over signs is
+$4(|C_i-C_j|^2+|D_i|^2+|D_j|^2)$. On diameter $i$ the difference is $2D_i$.
+The total coefficient of $|D_i|^2$ from the $t$ terms is therefore
+$8t(s)+4t(\sqrt2s)=0$.
+Writing $H$ for the Hessian, we obtain $u^\top H u/M=B_C+B_D$ with
+\[
+\begin{aligned}
+ B_C&=\sum_{i<j}\left[-4b|C_i-C_j|^2+
+             2a\sum_{\ell\in\{i,j\}}(C_{i\ell}-C_{j\ell})^2\right],\\
+ B_D&=2a\sum_{i<j}\left[(d_i+d_j)^2+(D_{ij}+D_{ji})^2\right]
+                  +2(d-4a)\sum_i d_i^2 .
+\end{aligned}
+\]
+The separation of the two blocks holds without any constraint on $u$.
+
+\newpage
+\sect{3}{Diagonalization and a uniform gap}
+\lead{Pair centers}Fix column $\ell$ of $C$ and list entry $\ell$ first.
+Writing the three entries as $(X,Y,Z)$, this column contributes
+\[
+ (2a-4b)\big[(X-Y)^2+(X-Z)^2\big]-4b(Y-Z)^2
+\]
+to $B_C$. The constant vector is in the kernel. Exchanging $Y$ and $Z$
+preserves the form, so the mutually orthogonal vectors
+\[
+ (1,1,1),\qquad (2,-1,-1),\qquad(0,1,-1)
+\]
+diagonalize it. The last two vectors have opposite parity under the
+exchange. Dividing by $2(X^2+Y^2+Z^2)$ gives $0$, $3a-6b$ and $a-6b$.
+There are three columns. The constant vectors describe translations.
+
+\lead{Half-differences}The skew part of $D$ represents the three
+infinitesimal rotations. For each pair $i<j$ the symmetric off-diagonal
+choice $D_{ij}=D_{ji}=v$ contributes $8av^2$ to $B_D$ and $4v^2$ to
+the metric. On the diagonal, the identity
+\[
+ \sum_{i<j}(d_i+d_j)^2=\sum_i d_i^2+\Big(\sum_i d_i\Big)^2
+\]
+gives $2(d-3a)\sum_i d_i^2+2a(\sum_i d_i)^2$ for the form. Relative
+to $2\sum_i d_i^2$ this gives $d$ on the constant line and $d-3a$
+on the trace-free plane. These orthogonal spaces exhaust the eighteen
+coordinates.
+
+\lead{Estimates}Put $x=x(P)$, $y=x(Q)$, $U=4+x$, $W=4+y$.
+Then $0<x<y<1$, $0<c<1/2$ and $UW>16$. From $e^v\ge 1+v$ we get
+\[
+ y-x=y(1-e^{-cd})\le ycd,\qquad
+ (Q+2)cy < (1+cQ)e^{-cQ}\le 1.
+\]
+As $b=(y-x)/(UW)$ and $a=d/U+(Q+2)b$, it follows that
+\[
+ 0<b<d/32,\qquad (Q+2)b<d/16,\qquad d/5<a<5d/16 .
+\]
+In particular
+\[
+ d-3a>d/16,\qquad a-6b=d/U+(Q-4)b>d/5-d/8=3d/40 .
+\]
+Both quantities are below $2a$, and $2a<3a-6b<d$. This proves
+Theorem 1. The bound is relative to the breathing mode. We do not claim
+that the constant is optimal.
+
+\lead{Local consequence}The configuration is a strict local minimum
+modulo rigid motions. Indeed, center a nearby configuration and align
+it by a rotation minimizing its distance to the reference configuration.
+Such a rotation exists by compactness. Differentiating the distance
+squared with respect to the reference rotation makes the residual
+orthogonal to all rotational tangents. It is already orthogonal to
+translations. Taylor's theorem and the positive lower bound on this
+normal space give a strict energy increase for nonzero residuals.
+
+\newpage
+\sect{4}{Which mode has the lowest frequency?}
+Define
+\[
+ F(t)=\frac{2-t e^{-ct}}{4+e^{-ct}},\qquad
+ G(t)=4ct-4+2c-e^{-ct}.
+\]
+\lead{Theorem 2}Let $m$ be the unique positive zero of $G$. If $0<Q<m$
+there is exactly one $P_*(Q)>Q$ at which the lowest two branches agree.
+It satisfies $P_*(Q)>m$ and decreases strictly with $Q$. For
+$Q<P<P_*(Q)$ the antisymmetric pair-center triplet is lowest.
+For $P>P_*(Q)$ the axial doublet is lowest. When $Q\ge m$ the doublet
+is lowest for every $P>Q$.
+
+\lead{Proof}Direct subtraction gives
+\[
+ (a-6b)-(d-3a)=F(P)-F(Q),\qquad
+ F'(t)=\frac{e^{-ct}G(t)}{(4+e^{-ct})^2}.
+\]
+The strictly increasing function $G$ starts negative at zero and tends
+to infinity. Thus $F$ decreases strictly up to $m$ and increases strictly
+thereafter. For $t\ge0$ its value is strictly below $1/2$ and it tends
+to $1/2$ at infinity. For $0<Q<m$ the level $F(Q)$ is therefore
+attained exactly once on the increasing branch. This proves the stated
+order and existence. As $Q$ increases, the level decreases, so its
+inverse on that branch decreases too. For $Q\ge m$ direct monotonicity
+suffices. The crossing has multiplicity five and positive frequency.
+\hfill$\square$
+
+\lead{Example}At $(P,Q)=(12,6)$ one finds $s^6=257/132$,
+$a=13120/8481$ and $b=56/8481$. In the order of the table the exact
+squared frequencies are
+\[
+ \frac{M}{8481}(50886,\ 11526,\ 26240,\ 12784,\ 39024).
+\]
+These give an algebraic comparison with [1]. Related problems include
+the classical cluster optimization studied in [2] and the four-point
+planar shape transition in [3].
+
+\sect{5}{Formal verification}
+In \texttt{Octa.lean}, \texttt{energy} enumerates the fifteen bonds.
+With $u=\log s$ the displacement unit is $R=e^u/\sqrt2$.
+The lemmas \texttt{radial}, \texttt{separation} and \texttt{shells} identify the
+distance convention. The theorem \texttt{stationary} characterizes the scale.
+The inverse maps \texttt{make} and \texttt{read} and theorem \texttt{spectrum}
+give simultaneous diagonalization of the metric and directional second
+derivative. The code uses \texttt{mass} for $MR^2$ and \texttt{mult} for $M$.
+Theorems \texttt{bounds}, \texttt{stability}, \texttt{gap}, \texttt{valley} and
+\texttt{crossing} establish the inequalities and crossing analysis.
+The local minimum argument and numerical specialization are given here
+on paper only.
+
+\smallskip
+{\small\color{ink}\bfseries References}\par
+{\footnotesize
+[1] G.~M. Chechin, A.~V. Gnezdilov and M.~Yu. Zekhtser.
+Existence and stability of bushes of vibrational modes for octahedral
+mechanical systems with Lennard-Jones potential. \arx{cond-mat/0112213} (2001).\par
+[2] X. Li. Exact global optimality and uniqueness of six- and seven-particle
+Lennard-Jones clusters via spectral Gram relaxations. \arx{2611.37098} (2026).\par
+[3] S. Luo. How to arrange four points in the plane. \arx{2611.16990} (2026).\par}
+\end{document}
