@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{153C52}
+\definecolor{greenblue}{HTML}{006B69}
+\usepackage[colorlinks=true,linkcolor=greenblue,urlcolor=greenblue,citecolor=greenblue,
+ pdftitle={Pretty good state transfer on symmetric brooms with central leaves},pdfauthor={}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink} NORMALIZED LAPLACIAN WALKS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink} Symmetric brooms with central leaves}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\newcommand{\sect}[2]{\par\medskip\noindent{\large\sffamily\bfseries\color{ink}#1\quad #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\jj}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{greenblue}\sffamily\small\bfseries CONTINUOUS-TIME QUANTUM WALKS}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries\color{ink}Pretty good state transfer on symmetric\\[3pt]
+brooms with central leaves\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+Attach $m$ leaves to each endpoint of a five-vertex path and $k$ leaves to its
+middle vertex. For every pair of positive integers $m,k$, the normalized
+Laplacian walk transfers a state arbitrarily well between the two original
+endpoints. In fact the complex amplitude approaches $1$ along a subsequence
+of integer multiples of $\pi$. The only possible obstruction is a ratio of
+two odd integers between two frequencies. Quadratic reciprocity rules it
+out uniformly, without a test for each parameter pair.
+A Lean~4 proof starts from the operator on all vertices.
+
+\sect{1}{The transfer problem}
+Write $T_{m,k}$ for the tree in the abstract. Label the spine $A,B,C,D,E$
+in order. Its three branching sites have degrees $d,e,d$ with
+$d=m+1$ and $e=k+2$. The distance from $A$ to $E$ is four.
+\begin{center}
+\begin{tikzpicture}[x=1.13cm,y=1cm,thick]
+\draw[ink] (0,0)--(8,0);
+\foreach \x/\t in {0/m,4/k,8/m}{
+  \foreach \u in {-0.65,0,0.65}{
+    \draw[ink!65] (\x,0)--++(\u,0.84) node[circle,fill=white,draw=ink,inner sep=2pt]{};
+  }
+  \node[font=\small] at (\x,1.28) {$\t$ leaves};
+}
+\foreach \x/\t in {0/A,2/B,4/C,6/D,8/E}{
+ \fill[ink] (\x,0) circle (2.7pt) node[below=4pt] {$\t$};
+}
+\foreach \x in {0,8}{\draw[greenblue] (\x,0) circle (5pt);}
+\end{tikzpicture}\\[-1pt]
+{\small The fans denote sets of leaves. Rings mark the two transfer sites.}
+\end{center}
+Let $\mathcal A$ and $\Delta$ be the adjacency and degree matrices. We use
+\[
+ N=\Delta^{-1/2}\mathcal A\Delta^{-1/2},\qquad
+ U(t)=\exp(it(I-N)),\qquad F(t)=U(t)_{E,A}.
+\]
+Reversing the sign of $i$ conjugates $F$. Pretty good state transfer
+(PGST) means that for every $\varepsilon>0$ and every $T$ some $t>T$
+satisfies $|F(t)|>1-\varepsilon$. Since $U(t)$ is unitary this is
+equivalent to transfer probabilities arbitrarily close to one at arbitrarily late times.
+
+\begin{thm}\label{main}
+For all $m,k\ge1$, there are integers $n_j\to\infty$ with
+$F(n_j\pi)\to 1$. Thus the entire positive integer quadrant admits PGST.
+In particular both parameters can simultaneously exceed any prescribed bound.
+\end{thm}
+Coutinho and Baptista studied perfect transfer in this model~\cite{CB}.
+Polli's distance bound for trees~\cite{P} precludes perfect transfer here.
+For comparison, Fan and Godsil treated adjacency walks on double
+stars~\cite{FG}, and Sandall studied stars connected by a path~\cite{S}.
+Our calculation keeps a nonempty central leaf set and uses degree
+normalization throughout. The general spectral criterion for PGST
+\cite[Lemma 2.10]{EKL} motivates the parity question below.
+
+\newpage
+\sect{2}{Three modes at the transfer sites}
+Put $h=2d-1$, $S=2d+e$ and define positive frequencies $u,v$ by
+\begin{equation}\label{freq}
+ u^2=\frac h{h+1}=1-\frac1{2d},\qquad
+ v^2=1-\frac1{2d}-\frac1e .
+\end{equation}
+Indeed $v^2\ge 1-1/4-1/3>0$. Let $R=\Delta^{-1}\mathcal A$ be neighbor
+averaging and $W=\Delta^{1/2}$. Then $N=WRW^{-1}$. Write $H(a,b,c)$
+for a vector taking values $a,b,c$ at $A,C,E$ respectively and vanishing
+elsewhere. These three vertices form one part of the bipartition.
+Two averaging steps give
+\[
+ R^2 H(a,b,c)=H\left(
+ \frac{(a+b)/2+ma}{d},\
+ \frac{(a+b)/2+(b+c)/2+kb}{e},\
+ \frac{(b+c)/2+mc}{d}\right).
+\]
+Substitution gives three eigenvectors $H_r=H(a,b,c)$ of $R^2$.
+The last column records the coefficient used when the amplitude is read
+at the opposite end.
+\begin{center}
+\begin{tabular}{@{}ccrrrc@{}}
+\toprule
+$r$ & eigenvalue & $a$ & $b$ & $c$ & $c/(2S)$\\
+\midrule
+$1$ & $1$ & $2d$ & $2d$ & $2d$ & $d/S$\\
+$v$ & $v^2$ & $e$ & $-2d$ & $e$ & $e/(2S)$\\
+$u$ & $u^2$ & $S$ & $0$ & $-S$ & $-1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sum of these vectors is $2S\mathbf e_A$, so they account for
+the whole initial state. Set $f_r=WH_r$. We have $N^2 f_r=r^2 f_r$
+and $(N f_r)_E=0$. The two vectors $\pm r f_r+N f_r$ evolve by the
+factors $\exp(it(1\mp r))$. Subtracting the two evolutions and dividing
+by $2r$ gives $(U(t) f_r)_E=e^{it}\cos(rt)(f_r)_E$. Since the diagonal
+entries of $W$ agree at $A,E$, we obtain
+\begin{equation}\label{amp}
+ F(t)=e^{it}\left(\frac dS\cos t+\frac e{2S}\cos(vt)-\frac12\cos(ut)\right).
+\end{equation}
+In particular $|F(t)|=1$ would require $\cos t$ and $\cos(ut)$ to be
+opposite signs of absolute value one. This is impossible. The number
+$u$ is irrational, since $(h+1)u=\sqrt{h(h+1)}$ and $h(h+1)$ lies
+strictly between consecutive squares. Thus $t$ and $ut$ cannot both
+be integer multiples of $\pi$ except at $t=0$.
+
+\sect{3}{The parity condition}
+Let $\T=\mathbb R/\Z$ and $C(z)=\cos(2\pi z)$. Take
+\[
+ x=((1-v)/2,(1-u)/2),\qquad y=(0,1/2)\qquad\text{in }\T^2 .
+\]
+At $t=n\pi$, equation~\eqref{amp} becomes
+\[
+ F(n\pi)=\frac{2d+e C(n x_1)-S C(n x_2)}{2S}.
+\]
+This continuous function of $nx$ takes the value $1$ at $y$.
+By the approximation lemma in Section~5, it suffices to show
+\begin{equation}\label{par}
+ i(1-v)+j(1-u)\in 2\Z\quad\Longrightarrow\quad j\in 2\Z
+ \qquad (i,j\in\Z).
+\end{equation}
+
+\newpage
+Suppose \eqref{par} fails. Then $j$ is odd and $iv+ju=r$ for some integer
+$r\equiv i+j\pmod 2$. Squaring $iv=r-ju$ shows that $2rju$ is rational.
+Irrationality of $u$ gives $r=0$. Consequently $i$ is odd as well,
+and $v/u=|j|/|i|$ is a ratio of odd positive integers.
+
+\sect{4}{Excluding every odd ratio}
+\begin{lem}\label{odd}
+For positive integers $h,e$, there are no odd positive integers $p,q$ satisfying
+\begin{equation}\label{eq}
+ eh(q^2-p^2)=(h+1)q^2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Cancel the square of the common divisor of $p,q$, so $\gcd(p,q)=1$.
+Write $L=q^2-p^2>0$. The coprimalities $\gcd(L,q)=1$ and
+$\gcd(h,h+1)=1$ in \eqref{eq} give
+\[
+ L\mid h+1,\qquad h\mid q^2 .
+\]
+Set $s=q^2/h$. Odd squares are $1$ modulo $8$, hence $8\mid L$.
+The first divisibility gives $h\equiv7\pmod8$, and $hs=q^2$ then
+forces $s\equiv7\pmod8$. In particular $L$ is coprime to both $h$ and $s$.
+Two reductions of $p^2=hs-L$ give
+\begin{equation}\label{two}
+ p^2\equiv -s\pmod L,\qquad p^2\equiv -L\pmod h .
+\end{equation}
+
+We use Jacobi symbols with positive odd denominator, taking the value
+$1$ for denominator $1$. Write $L=2^w\ell$ with $\ell$ odd.
+The supplementary law for $2$ gives $\jj{2}{s}=1$ since $s\equiv7\pmod8$.
+Quadratic reciprocity, using $s\equiv3\pmod4$, now yields
+\[
+ \jj{L}{s}=\jj{\ell}{s}
+   =(-1)^{(\ell-1)/2}\jj{s}{\ell}
+   =\jj{-s}{\ell}=1 .
+\]
+The last equality follows from the first congruence in \eqref{two}
+and $\gcd(p,\ell)=1$. Multiplicativity in the denominator gives
+\[
+ \jj{L}{h}\jj{L}{s}=\jj{L}{q^2}=1 ,
+\]
+so $\jj{L}{h}=1$. But $\gcd(p,h)=1$ because $h\mid q^2$. Thus
+the second congruence in \eqref{two} implies
+\[
+ 1=\jj{-L}{h}=-\jj{L}{h},
+\]
+where the minus sign follows from $h\equiv3\pmod4$. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If \eqref{par} failed, the odd ratio $v/u=p/q$ found in Section~3
+would satisfy \eqref{eq} by \eqref{freq}, contrary to Lemma~\ref{odd}.
+Hence \eqref{par} holds. Applying Lemma~\ref{orbit} below gives
+$n_jx\to y$ for $n_j\to\infty$, which proves the asserted amplitude limit.
+For any integer bound $B\ge0$ one may take $m=k=B+1$.
+\end{proof}
+
+\newpage
+\sect{5}{Simultaneous approximation and verification}
+We give the direction of Kronecker approximation used here in the form
+proved in the accompanying code. For $a\in\Z^d$, let
+$M_a(z)=\exp(2\pi i\, a\cdot z)$.
+
+\begin{lem}\label{orbit}
+Let $x,y\in\T^d$. If $M_a(x)=1$ implies $M_a(y)=1$ for every
+$a\in\Z^d$, then $y$ is a limit of $n_jx$ for positive integers $n_j\to\infty$.
+\end{lem}
+\begin{proof}
+Let $K$ be the closure of the integer multiples of $x$, a compact subgroup.
+If $y\notin K$, then $K$ and $K+y$ are disjoint compact sets.
+Choose a continuous real function equal to $0$ on $K$ and $1$ on $K+y$.
+By Stone--Weierstrass, a trigonometric polynomial $P$ approximates this
+function uniformly within $1/3$.
+
+There is a trigonometric polynomial $G$ for which
+\[
+ P(z+y)-P(z)=G(z+x)-G(z).
+\]
+Indeed for $P=M_a$ with $M_a(x)=1$ we may take $G=0$ by hypothesis.
+Otherwise take $G=M_a(M_a(y)-1)/(M_a(x)-1)$, and extend by linearity.
+At a maximum of $\operatorname{Re}G$ on $K$ the right side has
+nonpositive real part, whereas the real part on the left exceeds $1/3$.
+This proves $y\in K$.
+
+Finally, compactness gives a convergent subsequence of $nx$ with successive
+index gaps tending to infinity, by thinning the subsequence if needed.
+Taking differences gives $b_jx\to0$ with $b_j\to\infty$.
+For every $a\in\Z$, $(b_j+a)x\to ax$. The cluster set of the positive
+orbit is closed, so it contains $K$.
+\end{proof}
+
+\noindent\textbf{Formal scope.}
+The file \texttt{Broom.lean} uses Lean 4.19.0 and mathlib.
+In namespace \texttt{Broom}, \texttt{avg} specifies every neighbor average,
+\texttt{lap} gives $I-N$, and \texttt{flow} is the operator exponential.
+Theorem \texttt{formula} evaluates the amplitude at $n\pi$.
+Theorems \texttt{noOddRatio}, \texttt{orbit} and \texttt{phases} prove the
+arithmetic and approximation steps. Theorem \texttt{transfer} proves
+the cluster point assertion, \texttt{all\_pairs} proves PGST, and
+\texttt{unbounded} gives the simultaneous bound. The observation about
+exact transfer at arbitrary real times is a separate paper argument.
+
+\begingroup\small
+\renewcommand{\refname}{\large\sffamily\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{CB} G. Coutinho and P. F. Baptista.
+Quantum walks in the normalized Laplacian. \arx{2209.04668}, 2022.
+\bibitem{EKL} O. Eisenberg, M. Kempton and G. Lippner.
+Pretty good quantum state transfer in asymmetric graphs via potential.
+\arx{1804.01645}, 2018.
+\bibitem{FG} X. Fan and C. Godsil.
+Pretty good state transfer on double stars. \arx{1206.0082}, 2012.
+\bibitem{P} L. Polli. Perfect state transfer on trees in the normalized
+Laplacian quantum walk. \arx{2611.28984}, 2026.
+\bibitem{S} K. G. Sandall. Pretty good state transfer and fractional
+revival in double extended star graphs. Master's thesis, Brigham Young
+University, 2024. \href{https://scholarsarchive.byu.edu/etd/10535/}{ETD 10535}.
+\end{thebibliography}
+\endgroup
+\end{document}
