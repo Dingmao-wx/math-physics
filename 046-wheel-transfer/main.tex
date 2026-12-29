@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184A59}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Hub transfer in two cones joined by an edge},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Hub transfer in two cones joined by an edge}
+\fancyhead[R]{\small\color{ink}Normalized Laplacian}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Lnorm}{\mathcal L}
+\newcommand{\ph}{\phi}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\centering
+{\Large\bfseries\color{ink} Hub transfer in two cones joined by an edge\par}
+\vspace{5pt}
+{\large A normalized Laplacian walk on regular attachments\par}}
+\vspace{8pt}
+\begin{abstract}
+Two wheels with the same rim size are connected by a single edge between
+their hubs. For every rim size at least four, the normalized Laplacian
+walk has pretty good state transfer between the hubs and never has
+perfect state transfer. We prove this for any two regular attachments
+of equal order and equal positive degree. A quadratic with a root
+strictly between one and two controls the transfer. Its integrality
+gives an irrational rotation on an explicit time grid. A Lean proof
+starts from the action at individual vertices.
+\end{abstract}
+
+\section{Setting and result}
+Let $F_0,F_1$ be simple $d$-regular graphs on $m$ vertices each.
+Adjoin a hub to each $F_j$, joining it to all vertices of $F_j$, and
+add a single edge between the hubs $u$ and $v$. Denote the resulting
+graph by $X$. There are no other edges between the two sides.
+Write $A$ for its adjacency matrix and $D$ for its degree matrix.
+We use
+\[
+ \Lnorm=I-D^{-1/2}AD^{-1/2},\qquad
+ T(t)=\langle e_v,\exp(-\ii t\Lnorm)e_u\rangle .
+\]
+Pretty good state transfer (PGST) means that for every $\epsilon>0$
+there is a time $t>0$ with $|T(t)|>1-\epsilon$. Perfect state transfer
+(PST) means that $|T(t)|=1$ for some $t>0$.
+\begin{theorem}\label{thm}
+Suppose $1\le d<m$. Put $q=m+1$ and $r=d+1$. Then
+\[
+ \sup_{n\in\mathbb Z_{>0}}|T(2\pi rq n)|=1,\qquad
+ |T(t)|<1\quad\text{for every }t>0 .
+\]
+In particular, when $F_0=F_1=C_m$ every $m\ge4$ admits PGST
+between the hubs, and none admits PST.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+For the combinatorial Laplacian, Ackelsberg et al.~\cite[Theorems 4.1
+and 5.3]{lap} proved the corresponding conclusions on a single edge with
+arbitrary equal-order attachments. Their adjacency walk is studied
+in~\cite{adj}. Normalization changes the relative weights of the
+bridge, spokes and internal edges when $q\ne r$. We compare the two
+Laplacian reductions explicitly below. Han and Zhang~\cite{han}
+consider the family $P_n\circ C_m$ with engineered couplings.
+Here all weights are fixed by the degrees, including in the case
+$P_2\circ C_m$.
+\newpage
+
+\section{Two blocks and their frequencies}
+Put $c=\sqrt{rq}$ and $H=rq\Lnorm$. The diagonal of $H$ is $rq$.
+The off-diagonal entries along the bridge, spokes and internal edges
+are $-r,-c,-q$, respectively. On each side let $h_j$ denote the
+hub coordinate and let $z_j$ denote a common value at each rim
+vertex. Applying $H$ gives the new coordinates
+\[
+ rq h_j-rh_{1-j}-mc z_j,\qquad
+ (rq-dq)z_j-ch_j=qz_j-ch_j .
+\]
+Thus this four-dimensional space is invariant and contains $e_u$.
+Only the row sums of the internal adjacency matrices occur.
+The two attachments can be nonisomorphic.
+
+On the pairs $(h_0+h_1,z_0+z_1)$ and $(h_0-h_1,z_0-z_1)$ the
+respective actions are $B(rm)$ and $B(rm+2r)$, where
+\[
+ B(s)=\begin{pmatrix}s&-mc\\-c&q\end{pmatrix}.
+\]
+The factor $m$ in the upper right comes from using a per-vertex
+coordinate for the rim. The sum block has roots $0$ and $a=rm+q$.
+The difference block has characteristic polynomial
+\begin{equation}\label{poly}
+ f(X)=X^2-bX+2rq,\qquad b=rm+2r+q .
+\end{equation}
+For the combinatorial Laplacian the difference block is
+$\left(\begin{smallmatrix}m+2&-m\\-1&1\end{smallmatrix}\right)$.
+Matching the difference of the two block traces requires multiplying
+the combinatorial operator by $r$. Its difference block then has
+determinant $2r^2$, whereas \eqref{poly} has constant term $2rq$.
+These coincide only for $r=q$, the case of complete attachments.
+
+\begin{lemma}\label{roots}
+The roots $x<y$ of $f$ satisfy $1<x<2\le q<y$.
+Both $x$ and $x-y$ are irrational.
+\end{lemma}
+\begin{proof}
+We have $f(1)=m(r-1)>0$ and $f(2)=4-2r-2q<0$.
+There is a root $x$ strictly between $1$ and $2$, and
+$y=b-x>q$. A rational root of a monic polynomial over the integers
+is integral, so $x$ is irrational. Now $x-y=2x-b$.
+\end{proof}
+
+\paragraph{The wheel frequencies.}
+When $d=2$ the nonzero sum frequency is $4m+1$ and
+\[
+ x,y=\frac{4m+7\mp\sqrt{16(m+1)^2+9}}{2}.
+\]
+The radicand lies strictly between $(4q)^2$ and $(4q+1)^2$.
+This also gives a direct check of irrationality in the wheel case.
+All frequencies in this section are for $H$. Physical frequencies
+are obtained by division by $rq$.
+\newpage
+
+\section{The transfer amplitude}
+For either block write $\alpha<q<\beta$ for its roots and set
+$p=(q-\alpha)/(\beta-\alpha)$. In particular $0<p<1$. The vectors
+$(q-\alpha,c)^{\mathsf T}$ and $(q-\beta,c)^{\mathsf T}$ are eigenvectors
+with the corresponding eigenvalues, since
+$(s-\alpha)(q-\alpha)=mc^2$ and likewise for $\beta$.
+Their difference divided by $\beta-\alpha$ is the first basis vector.
+Consequently the first column of $B(s)^k$ is
+\[
+ \begin{pmatrix}
+ p\alpha^k+(1-p)\beta^k\\[2pt]
+ c(\alpha^k-\beta^k)/(\beta-\alpha)
+ \end{pmatrix}\qquad(k\ge0).
+\]
+Write $\ph(z)=\exp(-2\pi\ii z)$ and define
+\[
+ M_{\alpha,\beta}(\tau)=p\ph(\tau\alpha)+(1-p)\ph(\tau\beta).
+\]
+Both initial pairs for $e_u$ are $(1,0)$. Subtracting the evolved
+difference pair from the evolved sum pair and dividing by two
+recovers the right side. Summing the exponential series thus gives
+\begin{equation}\label{amp}
+ T(2\pi rq\tau)=\tfrac12\big(M_{0,a}(\tau)-M_{x,y}(\tau)\big).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For a positive integer $n$, $M_{0,a}(n)=1$ and
+$\ph(ny)=\overline{\ph(nx)}$ because $x+y=b$ is integral.
+We can make both phases arbitrarily close to $-1$.
+Indeed, for $N\ge3$ place the fractional parts of $0,x,\ldots,Nx$
+in $N$ equal half-open subintervals of $[0,1)$. Two lie in the
+same interval. Subtracting yields $1\le k\le N$ and an integer
+$j$ with $0<\delta=|kx-j|<1/N$. Take
+$\ell=\lceil 1/(2\delta)\rceil$ and $n=k\ell$.
+Then $\ell\delta\in[1/2,1/2+1/N)$, so $nx$ lies within $1/N$
+of a half-integer. As $N$ increases the amplitudes in \eqref{amp}
+approach $1$. They have modulus at most $1$ by convexity.
+
+For any unit complex numbers $z,w$,
+\[
+ |pz+(1-p)w|^2=1-p(1-p)|z-w|^2 .
+\]
+If the modulus in \eqref{amp} were $1$, both means would have
+modulus $1$. Hence their two phases would agree within each block.
+This would make both $\tau a$ and $\tau(x-y)$ integers. For $\tau>0$
+the first is nonzero, so $x-y$ would be rational, contrary to
+Lemma~\ref{roots}.
+\end{proof}
+In particular, the approximating indices must escape every finite set.
+For wheels the times are $6\pi(m+1)n$. No tuning of the bridge is required.
+\newpage
+
+\section{Scope and formal verification}
+General spectral criteria for PGST and for normalized Laplacian
+periodicity appear in~\cite[Lemma 2.10]{ekl} and~\cite[Theorem 4]{cb},
+respectively. The proof here needs just one irrational frequency on
+the integer time grid. Positive internal degree enters at $f(1)>0$.
+If $d=0$, this strict inequality fails and the graph is a tree.
+For the separate normalized Laplacian PST problem on trees
+see~\cite{polli}.
+
+The accompanying file \texttt{Wheels.lean} uses Lean 4.19.0 and
+mathlib. Its vertex type is a side together with an optional rim
+index. The missing index denotes a hub. Each internal row is a list
+of $d$ neighbors, so the proof applies to every choice of neighbor
+order. For the cycle, the two entries are the successor and
+predecessor modulo $m$. For $m\ge4$ these are distinct and neither
+equals the vertex itself.
+
+\begin{itemize}
+\item \texttt{scaled} implements $H$ at every vertex.
+\texttt{amplitude} defines the transfer entry by the power series
+with coefficients $(-\ii t/(rq))^k/k!$.
+\texttt{step}, \texttt{block} and \texttt{moments} establish the recurrence,
+and \texttt{hub\_sum} and \texttt{formula} sum it to \eqref{amp}.
+\item \texttt{roots} uses the sign test in Lemma~\ref{roots}.
+The formal argument first rules out a rational gap. Its square is
+integral, so a rational gap would be integral. This forces $2x=3$,
+giving the impossible parity equation $9+8rq=6b$.
+\item \texttt{hit} uses the density of $\mathbb Z+x\mathbb Z$ to
+approximate a half turn. \texttt{approximate} and \texttt{strict\_bound}
+supply the two estimates used by \texttt{classification}.
+The specialization is \texttt{wheel\_transfer}.
+\end{itemize}
+The formal theorem uses the $\epsilon$ definition of PGST. Its proof
+chooses positive integer grid indices. The graph interpretation
+concerns undirected simple graphs even though the row calculation
+also works for arbitrary lists.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{lap} E. Ackelsberg, Z. Brehm, A. Chan, J. Mundinger and C. Tamon.
+Laplacian state transfer in coronas. \arx{1508.05458} (2015).
+\bibitem{adj} E. Ackelsberg, Z. Brehm, A. Chan, J. Mundinger and C. Tamon.
+Quantum state transfer in coronas. \emph{Electron. J. Combin.}
+24(2), P2.24 (2017). \href{https://doi.org/10.37236/6145}{doi:10.37236/6145}.
+\bibitem{han} Q. Han and R. Zhang.
+\href{https://www.researchgate.net/publication/404787531_Quantum_Walks_and_Perfect_State_Transfer_on_the_Corona_Graphs_PnCm}{Quantum walks and perfect state transfer on the corona graphs
+$P_n\circ C_m$}. Manuscript (2026).
+\bibitem{ekl} O. Eisenberg, M. Kempton and G. Lippner.
+Pretty good quantum state transfer in asymmetric graphs via potential.
+\arx{1804.01645} (2018).
+\bibitem{cb} G. Coutinho and P. F. Baptista.
+Quantum walks in the normalized Laplacian. \arx{2209.04668} (2022).
+\bibitem{polli} L. Polli.
+Perfect state transfer on trees in the normalized Laplacian quantum walk.
+\arx{2611.28984} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
