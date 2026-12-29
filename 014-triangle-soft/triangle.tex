@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Critical points of three equal softened inverse powers}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Critical points of three equal softened\\[3pt] inverse powers on an equilateral triangle\par}
+\end{center}
+\begin{abstract}
+For every positive exponent we determine all planar critical points of the sum
+of three equal softened inverse powers. A strictly concave function of signed
+axial distance gives both transition scales. Three saddles pass through
+the center at the first transition and meet three outer maxima at the second.
+The interval supporting four local maxima has increasing endpoints.
+Its relative width decreases strictly, while its absolute width has a unique
+minimum. There is exactly one scale of equal peak heights. A Lean~4 proof
+checks the critical point diagram and the exact interval of coexistence.
+\end{abstract}
+
+\section{The phase diagram}
+Let $P_1,P_2,P_3$ be the vertices of an equilateral triangle of circumradius
+$R>0$ and center $O$. Consider
+\[
+ U(X)=\sum_{i=1}^3 (b^2+|X-P_i|^2)^{-p/2},
+ \qquad X\in\R^2,\quad p,b>0 .
+\]
+Write $v_i=(P_i-O)/R$, $z=(X-O)/R$ and set
+\[
+ k=p/2,\qquad q=1+k,\qquad a=1/q,\qquad s=(b/R)^2 .
+\]
+Thus $U(X)=R^{-p}V_s(z)$ with $V_s(z)=\sum_i(s+|z-v_i|^2)^{-k}$.
+A mode means a strict local maximum. If one uses the positive potential
+as energy, the stable wells are its local minima, which we also classify.
+
+For $-1/2<t<1$ put $x=1-t$, $y=1+2t$, $u=y/x$ and define
+\begin{equation}\label{eq:profile}
+ S(q,t)=\frac{3t}{u^{1/q}-1}-(1-t)^2,\qquad
+ M(q)=\max_{-1/2\le t\le1} S(q,t).
+\end{equation}
+At $-1/2,0,1$ use the continuous values $-3/4,q-1,0$, respectively.
+
+\begin{theorem}\label{thm:main}
+For $q>1$ the maximum in \eqref{eq:profile} occurs at a unique $m=m(q)$
+with $0<m<1/2$, and $M(q)>k$. The critical points are the origin and
+the triples $t v_i$ for nonzero roots $S(q,t)=s$ in $(-1/2,1)$.
+The following list gives the type of each triple in increasing order of $t$.
+The signs refer to $t$.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Scale & Center & Inner triple & Outer triple & Points & Modes\\
+\midrule
+$0<s<k$ & minimum & $-$ saddle & $+$ maximum & 7 & 3\\
+$s=k$ & degenerate saddle & at center & $+$ maximum & 4 & 3\\
+$k<s<M$ & maximum & $+$ saddle & $+$ maximum & 7 & 4\\
+$s=M$ & maximum & \multicolumn{2}{l}{one triple of folds at $m$} & 4 & 1\\
+$s>M$ & maximum & absent & absent & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Consequently the four modes coexist precisely when
+\begin{equation}\label{eq:window}
+ \boxed{\quad R\sqrt{p/2}< b < R\sqrt{M(1+p/2)} .\quad}
+\end{equation}
+At least two modes exist exactly for $0<b<R\sqrt{M(1+p/2)}$.
+There is never more than one local minimum.
+
+\section{The axial equation}
+\paragraph{Exhaustion.}
+Set $D_i=s+1+|z|^2-2z\cdot v_i$, $w_i=D_i^{-q}$, $W=\sum_iw_i$.
+The gradient is $2k\sum_iw_i(v_i-z)$. A critical point is a convex
+combination of the vertices with positive coefficients $\lambda_i=w_i/W$.
+Since $v_i\cdot v_j=-1/2$ for $i\ne j$, one has
+$2z\cdot v_i=3\lambda_i-1$. Hence each coefficient solves
+\[
+ W^{-a}\lambda^{-a}+3\lambda=s+2+|z|^2 .
+\]
+Strict convexity of the left side permits at most two distinct values.
+Thus two coefficients agree and $z=t v_i$ for some $-1/2<t<1$.
+The center is always critical.
+
+\paragraph{Sign of the derivative.}
+By reflection the transverse derivative on the axis vanishes. Set
+$A=s+x^2$, $B=A+3t$ and $F_s(t)=V_s(t v_i)=A^{-k}+2B^{-k}$. Then
+\[
+ F_s'(t)=2k\bigl(xA^{-q}-yB^{-q}\bigr).
+\]
+Its sign is that of $B/A-u^a$. In fact
+\begin{equation}\label{eq:sign}
+ F_s'(t)=C(t,s)\,t\,\bigl(S(q,t)-s\bigr),\qquad C(t,s)>0,
+\end{equation}
+where $C$ is smooth for fixed $q$. Indeed, after extracting
+$2kx/(AB)^q$ we have $B^q-(Au^a)^q$. The divided difference of
+$w^q$ between $B$ and $Au^a$ is smooth and positive, including on
+the diagonal, by integration of the derivative. The remaining difference is
+$(u^a-1)(S-s)$, with $(u^a-1)/t$ positive and smooth across zero
+where its value is $3a$.
+
+\begin{lemma}\label{lem:concave}
+On the open interval, $S_{tt}\le -2$ and $S_t(q,0)=(q+1)/2$.
+\end{lemma}
+\begin{proof}
+For arbitrary positive $x,y$, writing $u=y/x$, the fundamental theorem
+of calculus gives
+\[
+ H(x,y)=\frac{x(u-1)}{u^a-1}
+ =\frac1a\left(\int_0^1\frac{dr}{x^a((1-r)x+ry)^{1-a}}\right)^{-1}.
+\]
+This includes the continuous value $x/a$ on the diagonal.
+The weighted geometric mean $X^aY^{1-a}$ is concave on the positive
+quadrant. Its second differential is
+$-a(1-a)X^aY^{1-a}(dX/X-dY/Y)^2$.
+The harmonic mean functional on positive continuous functions is
+increasing and concave, as seen from
+\[
+ \left(\int_0^1 f^{-1}\right)^{-1}
+ =\inf_{\int_0^1 g=1}\int_0^1 f g^2 .
+\]
+Cauchy--Schwarz gives the bound and $g$ proportional to $1/f$ attains it.
+The infimum of linear functionals is concave. Composition therefore gives
+concavity of $H$. Its integral representation is smooth locally in the
+positive quadrant. On our affine segment, $S=H-x^2$, proving the
+second derivative bound. Expanding $(1+3t/x)^a$ at $t=0$ gives
+$H=q+(q-3)t/2+O(t^2)$, as required.
+\end{proof}
+
+\paragraph{Root counts.}
+The endpoint values follow from \eqref{eq:profile}. Lemma~\ref{lem:concave}
+forces a unique maximum $m>0$ in the interior, strictly above $S(q,0)=k$.
+The profile increases strictly before $m$ and decreases strictly after $m$.
+For $0<s<M$ the roots $\ell<m<r$ depend continuously on $s$ and
+$\sgn\ell=\sgn(s-k)$. The root at zero when $s=k$ represents the
+already counted center. At $s=M$ both roots reach $m$, and above $M$
+there are none. The refinement $m<1/2$ is proved below.
+
+\section{Local types and critical transitions}
+At the center rotational invariance makes the Hessian a scalar matrix.
+Equation~\eqref{eq:sign} gives the sign of the scalar as $\sgn(k-s)$.
+When $s=k$, the Hessian vanishes and
+$F_s'''(0)=2C(0,s)S_t(q,0)>0$, so values on the two sides of zero
+lie on opposite sides of the central value.
+
+At a noncentral critical point, reflection makes the axial and transverse
+directions principal directions. The axial second derivative has the sign
+of $tS_t(q,t)$. In the transverse direction, the squared projections
+of the vertices are $0,3/4,3/4$. Differentiating twice gives
+\begin{equation}\label{eq:trans}
+ 2k(-W+3qB^{-q-1})=6kB^{-q}\left(\frac{q}{B}-\frac1x\right),
+\end{equation}
+since $W=(u+2)B^{-q}=3B^{-q}/x$. At a root,
+\[
+ B/x=\frac{u-1}{1-u^{-a}}.
+\]
+Strict convexity gives $u^{-a}>1-a(u-1)$ for $u\ne1$. For $u>1$
+the displayed ratio exceeds $q$, and for $u<1$ it is less than $q$
+because both numerator and denominator are negative. Thus the sign
+in \eqref{eq:trans} is $-\sgn t$. The outer root is a maximum, and
+the inner root, whenever nonzero, is a saddle.
+
+At $s=M$, $F_s'$ is negative on both sides sufficiently close to $m$.
+At the merging point
+\[
+ F_s'''(m)=C(m,M)mS_{tt}(q,m)<0,\qquad
+ \partial_s F_s'(m)=-C(m,M)m<0 .
+\]
+The transverse curvature is negative. This is an ordinary fold on
+each of the three rays. All critical points away from these folds and
+the degenerate center are nondegenerate.
+
+\begin{lemma}\label{lem:half}
+For $q>1$ we have $m(q)<1/2$.
+\end{lemma}
+\begin{proof}
+With $z=4^a$, multiplication of $S_t(q,1/2)$ by $(z-1)^2/z$
+gives $D(a)=z+1-2/z-9a/2$. We have $D(0)=D(1)=0$ and
+$D'(0)=3\log 4-9/2<0$, since the first four terms of the
+exponential series give $e^{3/2}>4$. The second derivative has the
+sign of $z-2/z$, changing once from negative to positive. Thus
+$D'$ starts negative, first decreases and then increases, crossing
+zero once by Rolle's theorem. Hence $D<0$ inside $(0,1)$.
+The claim follows from strict concavity.
+\end{proof}
+This completes the proof of Theorem~\ref{thm:main}.
+
+
+\section{How the window changes with the exponent}
+
+\begin{theorem}\label{thm:width}
+Both endpoints of \eqref{eq:window} increase strictly with $p$.
+The ratio of the upper endpoint to the lower decreases strictly to
+$\sqrt{\Lambda}>1$, where
+\begin{equation}\label{eq:lambda}
+ \Lambda=\frac{9u_*}{(u_*+2)^2},\qquad
+ 3\log u_*=u_*+1-2/u_*,\qquad 2<u_*<4 .
+\end{equation}
+The width in $b$ decreases from its limiting value $R/2$ to a unique
+minimum and then increases to infinity. The same pattern holds for
+the width in $s$, starting at $1/4$.
+\end{theorem}
+\begin{proof}
+We may extend the profile to $q=1$, where $S=t(1-t)$,
+$m=1/2$ and $M=1/4$. The implicit function theorem applied to $S_t=0$
+gives smooth $m,M$, with one-sided derivatives at $q=1$.
+For fixed $t>0$ let $c=\log u$, $v=c/q$ and $h(q)=(e^v-1)^{-1}$,
+so that $S=3th-x^2$. We have
+\[
+ h'(q)=\frac1c\left(\frac{v}{2\sinh(v/2)}\right)^2>0,\qquad h''(q)>0 .
+\]
+Indeed $\sinh w/w$ has positive derivative for $w>0$ because
+$w\cosh w-\sinh w$ starts at zero and has positive derivative.
+At the maximizer,
+\[
+ M'=S_q>0,\qquad M''=S_{qq}-\frac{S_{qt}^2}{S_{tt}}>0 .
+\]
+In particular $M'(1)=2\log(4)/3<1$.
+
+Define $L(t)=3t/\log u$ on $(0,1/2]$ and set $L(0)=1$.
+Uniformly on this closed interval $S/q\to L$ as $q\to\infty$, since
+$S/q=L\,v/(e^v-1)-x^2/q$ and $0\le v\le(\log 4)/q$.
+By Lemma~\ref{lem:half}, $M/q\to\Lambda=\max L$.
+Here $\Lambda>1$ since $L'(0)=1/2$.
+Using $t=(u-1)/(u+2)$, the sign of $L'$ is that of
+$d(u)=\log u-(u+1-2/u)/3$. Its derivative is
+$-(u-1)(u-2)/(3u^2)$. Since $d(1)=0$ and $d(4)<0$,
+there is exactly one interior maximum, yielding \eqref{eq:lambda}.
+Thus $M-(q-1)$ is strictly convex, has negative initial derivative
+and tends to infinity. Its minimum occurs at $M'=1$.
+
+To compare the two endpoints, observe that $h-qh'>-1/2$ is equivalent
+to $\sinh v>v$. It follows that
+\[
+ M-qM'>-\tfrac32 m-(1-m)^2\ge -1 .
+\]
+If $M'\ge1$, adding $M'$ yields $M-(q-1)M'>0$. For $M'<1$
+this follows from $M>q-1$. Hence $M/(q-1)$ decreases strictly to
+$\Lambda$.
+
+Finally put $w=\sqrt{q-1}$ and $G(w)=\sqrt{M(1+w^2)}$. At $q=1+w^2$,
+\[
+ G''(w)=
+ \frac{M'(M-w^2M')+2w^2MM''}{M^{3/2}}>0 .
+\]
+The width divided by $R$ is $G(w)-w$. Its derivative starts at $-1$,
+and $G(w)/w\to\sqrt{\Lambda}>1$. Its unique minimum occurs where
+$w M'=\sqrt M$, proving all assertions.
+\end{proof}
+
+\begin{proposition}[Equal heights]\label{prop:height}
+For each $k>0$ there is a unique $s_g\in(k,M)$ at which all four modes
+are global maxima. Below $s_g$ only the three outer modes are global
+maxima. Above $s_g$ only the center is a global maximum.
+\end{proposition}
+\begin{proof}
+The potential is positive and tends to zero at infinity, so a maximum
+exists. The continuous outer branch on $[k,M]$, extended by $r(M)=m$,
+gives a continuous difference $F_s(r(s))-F_s(0)$, positive at $k$
+and negative at $M$ by Theorem~\ref{thm:main}. For fixed $0<t<1$,
+write $h=1/(1+s)$. The normalized difference
+\[
+ (1+s)^k(F_s(t)-F_s(0))=
+ (1-t(2-t)h)^{-k}+2(1+t(1+t)h)^{-k}-3
+\]
+is strictly convex in $0\le h<1$ and vanishes at zero. If it is
+nonnegative at a positive $h$, it is strictly positive at every larger
+$h$ by interpolation with zero. Thus a tie at one scale forces the
+center to lose at every smaller scale, even using the same competitor.
+Existence, uniqueness and the asserted ordering follow.
+\end{proof}
+
+\section{Relation to other kernels}
+For unsoftened Riesz potentials, regular polygons were studied by
+Bilogliadov~\cite{B}. Moran and Cordella~\cite{MC} give a sharp
+four-equilibrium bound for three positive Riesz charges. Our planar
+field can be viewed as the restriction of the unsoftened potential
+to a parallel plane at distance $b$. Vanishing of the two tangential
+derivatives on that plane leaves a nonzero normal derivative.
+
+For $p>2$, normalization gives a mixture of three bivariate Student
+densities with $p-2$ degrees of freedom and scale matrix
+$b^2 I/(p-2)$. For $p\le2$ the integral over the plane diverges.
+Alexandrovich, Holzmann and Ray~\cite{AHR} study ridgelines for
+elliptical mixtures and mode counts for two-component Student mixtures.
+
+The equilateral Gaussian example of Duistermaat and its range of variances
+were discussed by Carreira-Perpi\~n\'an and Williams~\cite{CW}.
+See also \cite{EFR,AEH} for Gaussian mode counts.
+The connection is visible by setting $s=q\tau$ with $\tau>0$ fixed.
+Each summand of $s^k V_s$ then tends to $\exp(-|z-v_i|^2/\tau)$.
+The endpoints in $\tau$ converge to $1$ and $\Lambda$.
+The concave profile gives the transitions for every finite exponent,
+including the nonintegrable range.
+
+\section{Formal statement and coordinates}
+The accompanying \lean{SoftTriangle.lean} uses $k=p/2$,
+$\lean{aOf}(k)=1/(k+1)$ and $\lean{upper}(k)=M(1+k)$.
+Its proof of strict concavity uses the mean value theorem on explicit
+primitives of the integrands in Lemma~\ref{lem:concave}.
+It also gives a second way to exclude critical points off the axes.
+
+Write a Cartesian point as $(X,\sqrt3 Y)$. A fundamental sector
+$0\le Y\le X$ has coordinates
+\[
+ X=\rho\frac{3-\eta^2}{3+\eta^2},\qquad
+ Y=\frac{2\rho\eta}{3+\eta^2},\qquad \rho\ge0,\quad 0\le\eta\le1 .
+\]
+For $\rho>0$ the inverse $\rho=\sqrt{X^2+3Y^2}$,
+$\eta=3Y/(\rho+X)$ is smooth even near either bounding ray.
+The Jacobian in $(X,Y)$ is $2\rho/(3+\eta^2)$.
+Reflections extend a local extremum at a bounding ray to the plane.
+At zero, all radial derivatives are tested, and the function is smooth
+in Cartesian coordinates. The lemmas \lean{pullback} and \lean{cover}
+identify the potential and verify coverage under triangle symmetries.
+
+In the open sector the three softened squared distances satisfy
+$D_1<D_2<D_3$. With $f(D)=D^{-q}$ the angular derivative equals
+$-2k/(3+\eta^2)$ times
+\[
+ (D_3-D_2)f(D_1)+(D_1-D_3)f(D_2)+(D_2-D_1)f(D_3)>0
+\]
+by strict convexity of $f$. The potential decreases strictly from $F_s(\rho)$ to $F_s(-\rho)$.
+
+The Lean theorem \lean{diagram} gives the stationary locus, the two root
+branches below the fold, their radial types, angular ordering and the
+center and fold tests. In particular the inner branch has opposite
+radial and angular types. Theorems \lean{unique\_mode\_orbit} and
+\lean{exact\_interval} prove uniqueness of the noncentral mode orbit
+when present and the precise coexistence criterion.
+Each nonzero bounding-ray representative has three images under the
+triangle group. The file uses the two chart derivatives as its critical
+point predicate and states the result in orbit form.
+The strict increase of the upper squared threshold is
+\lean{upper\_increases}. The Hessian and higher derivative formulas,
+the bound $m<1/2$, the width and limit laws, and the equal-height
+result are analytic refinements proved here.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{1pt}
+\enlargethispage{10pt}
+\bibitem{AHR} G. Alexandrovich, H. Holzmann and S. Ray.
+\href{https://eprints.gla.ac.uk/94040/}{On the number of modes of finite mixtures of elliptical distributions}.
+In \emph{Algorithms from and for Nature and Life}, Springer, 2013.
+\bibitem{AEH} C. Am\'endola, A. Engstr\"om and C. Haase.
+\href{https://doi.org/10.1093/imaiai/iaz013}{Maximum number of modes of Gaussian mixtures}.
+\emph{Information and Inference} \textbf{9} (2020), 587--600.
+\bibitem{B} M. Bilogliadov.
+\href{https://arxiv.org/abs/1404.7198}{Equilibria of the field generated by point charges}.
+arXiv:1404.7198, 2014.
+\bibitem{CW} M. A. Carreira-Perpi\~n\'an and C. K. I. Williams.
+\href{https://www.cs.toronto.edu/~miguel/papers/ps/EDI-INF-RR-0185.pdf}{An isotropic Gaussian mixture can have more modes than components}.
+University of Edinburgh, EDI-INF-RR-0185, 2003.
+\bibitem{EFR} H. Edelsbrunner, B. T. Fasy and G. Rote.
+\href{https://doi.org/10.1007/s00454-013-9517-x}{Add isotropic Gaussian kernels at own risk:
+more and more resilient modes in higher dimensions}.
+\emph{Discrete Comput. Geom.} \textbf{49} (2013), 797--822.
+\bibitem{MC} S. Moran and F. Cordella.
+\href{https://arxiv.org/abs/2612.22234}{A sharp four-equilibrium bound for three positive Riesz charges
+and uniqueness of the minimum on a simplex}. arXiv:2612.22234, 2026.
+\end{thebibliography}
+\end{document}
