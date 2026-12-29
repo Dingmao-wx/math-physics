@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173C50}
+\definecolor{sea}{HTML}{006660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdfauthor={},pdftitle={Collinear equilibria of four Mie particles}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Four Mie particles}
+\fancyhead[R]{\small\color{ink}Collinear equilibria}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\head}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par
+\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink}Collinear equilibria of four Mie particles\par}
+\medskip
+\noindent{\large\color{sea}Uniqueness and the transverse index for arbitrary positive exponents\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+Four identical particles on a line interact through all six pairs. We prove that
+the ordered equilibrium gaps are unique and that the central gap is strictly
+shorter than either outer gap. The proof compares two configurations by
+applying convexity to ratios of distances. In the plane, the transverse
+second variation is a negative sum of squares of slope differences. Its
+kernel consists exactly of rigid motions in the transverse space. The
+classification and the transverse normal form are verified in Lean 4.
+
+\head{1.\quad The free four-particle problem}
+\noindent For distinct points $P_1,\ldots,P_4$ in the plane let
+\[
+ \mathcal E=\sum_{i<j} V(|P_i-P_j|),\qquad
+ V(r)=\frac{r^{-(q+k)}}{q+k}-\frac{r^{-q}}{q},\qquad q,k>0.
+\]
+The pair minimum is at $r=1$. Any potential $A r^{-P}-B r^{-Q}$ with
+$P>Q>0$ and $A,B>0$ has this form up to a positive energy factor and the
+length unit $(PA/(QB))^{1/(P-Q)}$, with $q=Q$ and $k=P-Q$.
+Equilibrium means stationarity under all planar variations.
+
+\begin{theorem}\label{th}
+Up to rigid motions and permutation, there is exactly one collinear
+equilibrium. Its consecutive gaps are $(x,y,x)$ with $0<y<x<1$ and
+$x+y>1$. On the four transverse displacements the Hessian has two negative
+and two zero eigenvalues. The zero modes are translation and rotation.
+\end{theorem}
+
+\noindent For $r^{-2p}-2r^{-p}$, take $q=k=p>0$ and multiply the energy
+by $2p$. The centered positions are $-b,-a,a,b$ with $a=y/2$ and
+$b=x+y/2$. Thus exactly one ratio $b/a$ occurs. Section 2 gives a scalar
+equation for it and shows that $3<b/a<9$.
+
+\head{Relation to earlier work}
+\noindent Jansen, K\"onig, Schmidt and Theil \cite{chain} prove uniqueness of
+the finite-chain minimizer under shape, decay and stability hypotheses
+(Assumption 1, Theorem 2.1 and Lemma 3.3). Their assumptions include a tail
+bound with exponent greater than two. Here the length of the chain is fixed
+at four, the exponent $q$ can be arbitrarily small, and the comparison covers
+every stationary point in the ordered chamber. Luo \cite{luo} classifies
+planar global minimizers and treats strictly convex critical configurations.
+The collinear critical point has a different stress geometry. Constraints on
+the individual particles, as in \cite{hyst}, also change the allowed modes.
+
+\newpage
+\head{2.\quad Forces across the gaps}
+\noindent Write $x,y,t>0$ for the consecutive gaps in increasing order of
+particle position. Put $z=x+y$, $v=y+t$, $w=x+y+t$ and
+\[
+ h(r)=1-r^{-k},\qquad f(r)=V'(r)=r^{-q-1}h(r).
+\]
+For an edge of length $r$ the distance under a straight variation is
+$\sqrt{(r+s\alpha)^2+s^2\beta^2}$, where $\alpha,\beta$ are the differences
+of axial and transverse velocities. Its energy derivative at zero is
+$f(r)\alpha$. The three consecutive axial differences can be prescribed
+independently by taking partial sums. Their coefficients are the forces
+across the three cuts, so the equations of equilibrium are
+\begin{equation}\label{cuts}
+\begin{aligned}
+ A&=f(x)+f(z)+f(w)=0,\\
+ B&=f(y)+f(z)+f(v)+f(w)=0,\\
+ C&=f(t)+f(v)+f(w)=0.
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{long}
+At any equilibrium $z,v,w>1$ and $x,y,t<1$.
+\end{lemma}
+\begin{proof}
+The inequalities $1-e^{-u}\le u$ and $\log r\le r-1$ give
+$h(r)\le k(r-1)$. Hence $f(r)<k$ for all $r>0$ and
+\[
+ f(r)\le -k(1-r)/r \qquad (0<r\le1).
+\]
+On $(0,1]$ the factor $h$ is strictly increasing and nonpositive, while
+$r^{-q-1}$ is positive and decreasing. Their product is strictly increasing.
+
+Suppose $z\le1$. Since $f(z)\le0$ and $f(w)<k$, the first equation forces
+$x>1/2$. Thus $y<x$ and $f(y)<f(x)$. Subtracting $A$ from $B$ gives
+$f(v)=f(x)-f(y)>0$. Now $v>1\ge z$ implies $t>x$. Yet $C-A=0$ yields
+$f(t)=f(x)+f(z)-f(v)<f(x)<0$. This puts $t$ below one and contradicts
+strict increase. Reversal gives $v>1$, and $w>z>1$. All three adjacent
+forces must therefore be negative by \eqref{cuts}.
+\end{proof}
+
+\head{Constructing a solution}
+\noindent Set $t=x$, $y=sx$ for $1/4\le s\le1$. Solving $A=C=0$ gives
+\[
+ D_\ell(s)=1+(1+s)^{-\ell-1}+(2+s)^{-\ell-1},\qquad
+ x(s)=\left(\frac{D_{q+k}(s)}{D_q(s)}\right)^{1/k}.
+\]
+Indeed $x^{q+1} A=D_q-x^{-k}D_{q+k}$. The scale $x(s)$ is continuous
+and lies in $(0,1)$. The remaining equation is
+\begin{equation}\label{scalar}
+ B(s)=f(sx)+2f((1+s)x)+f((2+s)x)=0,\qquad x=x(s).
+\end{equation}
+At $s=1/4$ we have $f(sx)\le-3k$ and the other three terms are each
+less than $k$. At $s=1$ we have $B=f(2x)>0$. In fact $2x\le1$ would
+give $f(x)\le-k$, $f(2x)\le0$ and $f(3x)<k$, contrary to $A=0$.
+Continuity gives an interior root. The ratio is $1+2/s$.
+
+\newpage
+\head{3.\quad Comparing stationary configurations}
+\noindent Consider positive gap triples $(x,y,t)$ and $(X,Y,T)$. Denote
+corresponding distances by $r,R$. For the moment assume only the first
+triple is stationary. Introduce
+\[
+ D(r,R)=R(r/R)^{q+1}-r,\qquad
+ f(r)D(r,R)=h(r)(R^{-q}-r^{-q}).
+\]
+For two consecutive intervals, convexity of $u^{q+1}$ with weights
+$R_i/(R_1+R_2)$ gives
+\[
+ D(r_1+r_2,R_1+R_2)\le D(r_1,R_1)+D(r_2,R_2).
+\]
+The same inequality holds for three intervals by iteration. For each
+nonadjacent pair, multiply the inequality by $f(r)$, positive by
+Lemma~\ref{long}. For adjacent pairs use equality. On regrouping by gap,
+the coefficients are exactly the three cut forces. Thus
+\begin{equation}\label{compare}
+ \sum_{i<j} h(r)(R^{-q}-r^{-q})
+ \le A D(x,X)+B D(y,Y)+C D(t,T)=0.
+\end{equation}
+If the second triple is also stationary, exchange the triples and add.
+This yields
+\[
+ \sum_{i<j}\big(h(r)-h(R)\big)\big(R^{-q}-r^{-q}\big)\le0.
+\]
+Each summand is nonnegative and vanishes only for $r=R$, since $h$ is
+strictly increasing and the inverse power strictly decreasing. In particular,
+all three gaps agree. The solution constructed in Section 2 is consequently
+the only one. This also proves uniqueness of the root of \eqref{scalar}
+and forces reflection symmetry without assuming it.
+
+\smallskip
+\noindent\textit{A consequence on the line.}
+The equilibrium is the strict global minimum in the ordered gap chamber.
+Indeed $V(r)=G(r^{-q})$ with
+$G(u)=u^{1+k/q}/(q+k)-u/q$ strictly convex and
+$G'(r^{-q})=-h(r)/q$. Sum the tangent inequalities for $G$ and use
+\eqref{compare}. At least one inequality is strict for different triples.
+
+\head{4.\quad Transverse second variation}
+\noindent Let the transverse heights be $\eta_1,\ldots,\eta_4$. An edge
+with height difference $\beta$ contributes
+\[
+ \left.\frac{d^2}{ds^2}V\big(\sqrt{r^2+s^2\beta^2}\big)\right|_{s=0}
+ =\frac{f(r)}{r}\,\beta^2 .
+\]
+Write $\eta_2-\eta_1=xU$, $\eta_3-\eta_2=yM$, $\eta_4-\eta_3=tW$.
+For a segment with lengths $l_i$ and slopes $S_i$, direct expansion gives
+\[
+ \frac{(\sum_i l_i S_i)^2}{\sum_i l_i}
+ =\sum_i l_i S_i^2-
+ \frac{\sum_{i<j}l_i l_j(S_i-S_j)^2}{\sum_i l_i}.
+\]
+After multiplication by the corresponding force and summation over all
+pairs, the first terms give $AxU^2+ByM^2+CtW^2=0$.
+
+\newpage
+\head{The two bending directions}
+\noindent Put $d=U-M$ and $g=M-W$. The remaining terms in the identity
+give the full transverse quadratic form
+\[
+ Q_\perp=-\big(\alpha d^2+\beta g^2+\gamma(d+g)^2\big),
+\]
+where
+\[
+ \alpha=xy\left(\frac{f(z)}z+\frac{f(w)}w\right),\quad
+ \beta=yt\left(\frac{f(v)}v+\frac{f(w)}w\right),\quad
+ \gamma=xt\,\frac{f(w)}w .
+\]
+All three coefficients are positive by Lemma~\ref{long}. The four quantities
+$(\eta_1,M,d,g)$ are linear coordinates. Starting with $\eta_1$, add
+$x(M+d)$, $yM$ and $t(M-g)$ successively to recover the four heights.
+Set $d=u-\gamma j/(\alpha+\gamma)$ and $g=j$. This invertible shear gives
+\[
+ Q_\perp=-(\alpha+\gamma)u^2-
+ \left(\beta+\frac{\alpha\gamma}{\alpha+\gamma}\right)j^2 .
+\]
+The coordinates $\eta_1,M$ do not appear. The kernel consists precisely
+of affine height fields, generated by vertical translation and infinitesimal
+rotation. The two strictly negative entries prove Theorem~\ref{th}.
+Reflection across the line of particles negates all transverse displacements
+while fixing axial displacements, so the mixed Hessian block vanishes.
+
+\smallskip
+\noindent The index here allows all planar transverse perturbations of the
+symmetric equilibrium. Imposing the additional constraint
+$\eta_1=\eta_4$, $\eta_2=\eta_3$ would leave $M=0$, $W=-U$, hence only
+one negative direction after translation is removed.
+
+\head{5.\quad Formal verification}
+\noindent The Lean module \texttt{MieLine} works with real exponents.
+Its predicate \texttt{Stat} tests the six-pair energy along every choice of
+three axial and three transverse differences. The theorem \texttt{stat\_iff}
+derives \eqref{cuts}. The proofs \texttt{existsBal} and \texttt{unique}
+implement Sections 2 and 3. Theorem \texttt{generalMie} covers the normalized
+two-exponent potential. For the original pair potential \texttt{mieFour}
+and \texttt{uniqueRatio} give the centered configuration and ratio count.
+Theorem \texttt{mieInertia} produces a linear equivalence of four real
+coordinates and the second derivative with two strictly negative diagonal
+coefficients. The global minimum observation and the extra constraint
+above are analytic consequences outside these formal statements.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{3pt}
+\bibitem{chain} S. Jansen, W. K\"onig, B. Schmidt and F. Theil.
+Surface energy and boundary layers for a chain of atoms at low temperature.
+\emph{Arch. Ration. Mech. Anal.} \textbf{239} (2021), 915--960.
+\href{https://doi.org/10.1007/s00205-020-01587-3}{doi:10.1007/s00205-020-01587-3}.
+\bibitem{luo} S. Luo. How to arrange four points in the plane.
+\href{https://arxiv.org/abs/2611.16990}{arXiv:2611.16990} (2026).
+\bibitem{hyst} D. Rachinskii, A. Zagvozdkin and O. Gendelman.
+Hysteresis resulting from Lennard-Jones interactions.
+\href{https://arxiv.org/abs/2309.09356}{arXiv:2309.09356} (2023).
+\end{thebibliography}
+\endgroup
+\end{document}
