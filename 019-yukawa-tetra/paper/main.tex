@@ -1,0 +1,232 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={},pdftitle={Critical points of four equal Yukawa sources on a regular tetrahedron}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{19,55,69}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}Four equal Yukawa sources}
+\rhead{\small\color{ink}Critical points and Morse indices}
+\cfoot{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Critical points of four equal Yukawa sources\\[4pt]
+on a regular tetrahedron\par}
+\end{center}
+\begin{abstract}
+Four equal positive sources at the vertices of a regular tetrahedron have
+eleven critical points for every positive screening parameter. We prove
+that the logarithm of the ratio of the two opposing forces is strictly
+concave along each ray to an edge midpoint or a face center, up to that
+point. This yields uniqueness and a strictly negative axial curvature.
+A secant inequality gives the transverse signs. We also provide a Lean~4
+proof in affine coordinates.
+\end{abstract}
+
+\sect{1. The classification}
+Let $p_1,\ldots,p_4$ be the vertices of a regular tetrahedron in $\R^3$,
+with center $o$. For $\kappa>0$, consider
+\[
+  \Phi(x)=\sum_{i=1}^4\frac{\exp(-\kappa |x-p_i|)}{|x-p_i|},
+  \qquad x\in\R^3\setminus\{p_1,\ldots,p_4\}.
+\]
+The Morse index counts negative Hessian eigenvalues with multiplicity.
+
+\begin{theorem}
+Every critical point of $\Phi$ is nondegenerate. The following table
+lists the three symmetry orbits. Each open segment in either of the last
+two rows contains exactly one critical point.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Location & Orbit size & Morse index\\
+\midrule
+Center $o$ & 1 & 0\\
+From $o$ to an edge midpoint & 6 & 2\\
+From $o$ to a triangular face center & 4 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{Related results}
+Gabrielov, Novikov and Shapiro \cite{gns} identified eleven effective
+Voronoi cells for the regular tetrahedron and studied the correspondence
+between cells and equilibria at large inverse powers. For Riesz potentials,
+Moran and Cordella \cite{mc} obtained a uniqueness bound for minima on a
+simplex. Duan \cite{duan} and Oliveira \cite{oliveira} proved bounds on
+critical points of line restrictions for inverse powers.
+
+Here the screening changes the logarithmic slope of the force with
+distance. The argument below controls this varying slope for every
+$\kappa>0$ and excludes all off-axis critical points. At $\kappa=0$ the
+Hessian at the center vanishes, so the nondegeneracy assertion requires
+the strict parameter restriction.
+
+\newpage
+\sect{2. A reduction to two distances}
+Translate $o$ to zero and take the edge length to be $\sqrt8$. Indeed,
+scaling distances by $c>0$ changes $\kappa$ to $c\kappa$ and multiplies
+the potential by $1/c$. We then have
+$\sum_i p_i=0$ and $\ip{p_i}{p_j}=4\delta_{ij}-1$.
+Write $D_i=|x-p_i|^2$. For $D>0$ put
+\[
+ w(D)=\frac{e^{-\kappa\sqrt D}(1+\kappa\sqrt D)}{D^{3/2}},
+ \qquad L(D)=\frac3D+\frac{\kappa^2}{1+\kappa\sqrt D},
+ \qquad Q=wL.
+\]
+Differentiation gives $w'=-Q/2$. Both $w$ and $L$ are positive and
+strictly decreasing, so $w$ is strictly convex. With $M=\sum_i w(D_i)$,
+\[
+  \nabla\Phi=\sum_i w(D_i)(p_i-x).
+\]
+Let $b_i$ denote the unique affine coordinates of $x$, with $\sum_i b_i=1$.
+The gradient vanishes precisely when $w(D_i)=M b_i$ for every $i$.
+In particular, all $b_i$ are then positive. Since $\ip{x}{p_i}=4b_i-1$,
+\[
+   D_i=|x|^2+5-8b_i,\qquad
+   w(D_i)=\tfrac M8 (|x|^2+5-D_i)
+   \quad\text{at a critical point}.
+\]
+A line meets the strictly convex graph of $w$ at most twice. Equal
+distances give the center, which is critical. Otherwise write $A<B$
+for the two squared distances, and let $S$ be the indices at distance
+$\sqrt A$. Set
+\[
+ k=|S|,\qquad m=(4-k)/k,\qquad a=k^{-1}\sum_{i\in S}p_i.
+\]
+The smaller coordinate is $(1-t)/4$ for a unique $0<t<1$, and the larger
+one must be $(1+mt)/4$. Thus $x=ta$. Conversely these are the affine
+coordinates of $ta$, so the set $S$ and parameter $t$ can be recovered
+from any such point.
+
+\sect{3. The balance equation}
+We have $|a|^2=m$ and $\ip{a}{p_i}$ equals $m$ on $S$ and $-1$ off $S$.
+Along this segment let $u=m(1-t)$ and $v=1+mt$. Then
+\[
+ A=3-2mt+mt^2,\quad B=3+2t+mt^2,\quad A'=-2u,\quad B'=2v.
+\]
+The full gradient is $k[(1-t)w(A)-v w(B)]a$. Hence criticality is
+equivalent to $F(t)=0$, where
+\[
+ F(t)=\log\frac{(1-t)w(A)}{v w(B)},\qquad
+ F'(t)=uL(A)+vL(B)-\frac1{1-t}-\frac m v .
+\]
+In particular $F(0)=0$ and $F'(0)=(1+m)\kappa^2/(1+\kappa\sqrt3)>0$.
+
+\newpage
+\sect{4. Strict concavity and the unique crossing}
+First suppose $k=1$. Then $m=3$, $A=3(1-t)^2$ and
+$3v-B=t(7-3t)>0$. Using $L(D)>3/D$ yields
+\[
+ F'(t)>\frac2{1-t}+1-\frac3v>0
+ \qquad(0<t<1).
+\]
+There is no interior root on a vertex ray.
+
+For $k=2,3$ we have $0<m\le1$ and $A=3-m+m(1-t)^2\ge2$.
+The key comparison on $0<t<1$ is
+\[
+ (v-u)A\ \ge\ 4mt\ >\ 2m(1-t)(1+m)t=u(B-A).
+\]
+Indeed $v-u=1-m+2mt$ and $(1-t)(1+m)<2$. It follows that $u/A<v/B$.
+The quantity
+\[
+ J(D)=-2D^2 L'(D)
+     =6+\kappa^3\sqrt D\left(\frac{\sqrt D}{1+\kappa\sqrt D}\right)^2
+\]
+is positive and increasing, since $r/(1+\kappa r)$ increases for $r>0$.
+A second differentiation now gives
+\[
+ \begin{aligned}
+ F''(t)={}&m\big(L(B)-L(A)\big)\\
+ &+\left(\frac uA\right)^2 J(A)-\left(\frac vB\right)^2 J(B)\\
+ &-\frac1{(1-t)^2}+\frac{m^2}{v^2}<0.
+ \end{aligned}
+\]
+The first line uses $A<B$, the second uses the key comparison, and the
+third uses $m(1-t)<v$. Each line is strictly negative.
+
+As $t\uparrow1$, both squared distances have finite positive limits,
+while $F(t)\to-\infty$. The positive initial derivative gives an
+interior root by continuity. At any such root, Rolle's theorem between
+zero and the root, followed by strict decrease of $F'$, gives $F'<0$.
+There can therefore be no later root.
+
+\sect{5. Counting the orbits}
+The larger coordinates identify $S$ as $\{i:b_i>1/4\}$. The center has
+empty label. The other labels are precisely the six pairs and the four
+triples, each attained once. Every permutation of the vertices acts by
+an isometry because it preserves the Gram matrix. Labels of equal size
+are equivalent, and their sizes are invariant. The same orbits result
+from rotations alone. An odd permutation between two labels can be
+composed with a transposition preserving the target label to make it
+even. The determinant on the sum-zero subspace is the permutation sign,
+since the complementary constant direction is fixed.
+
+\newpage
+\sect{6. The Hessian}
+Differentiating the gradient gives
+\[
+ H=-MI+\sum_i Q(D_i)(p_i-x)(p_i-x)^{\mathsf T}.
+\]
+At the center $\sum_i p_i p_i^{\mathsf T}=4I$, as can be checked on
+each spanning vector $p_j$. Thus $H=4w(3)(L(3)-1)I$ is positive definite.
+
+At a noncentral critical point the differences $p_i-p_j$ within each
+of the two groups span mutually orthogonal spaces of dimensions $k-1$
+and $3-k$. They are perpendicular to $a$. The Gram matrix gives
+\[
+ H(p_i-p_j)=(4Q(D_i)-M)(p_i-p_j)
+ \quad\text{when }D_i=D_j.
+\]
+The secant identity from Section 2 and strict increase of $w'$ give
+\[
+ -Q(A)/2 < \frac{w(B)-w(A)}{B-A}=-M/8 < -Q(B)/2 .
+\]
+Consequently the near group contributes positive directions and the
+far group negative ones. Along the axis,
+$\nabla\Phi(ta)=kvw(B)(e^{F(t)}-1)a$. At the root this yields
+$Ha=kvw(B)F'(t)a$ with strictly negative eigenvalue. The index is
+therefore $4-k$, completing the proof. \hfill$\square$
+
+\sect{7. Formal verification}
+The accompanying Lean theorem \texttt{Yukawa.yukawa\_tetrahedron}
+works in the affine hyperplane $\sum b_i=1$ with metric $2\|b-c\|_2$.
+The map $b\mapsto\sum b_i p_i$ is an isometry by the Gram matrix.
+The squared distances are $4(1+\sum b_j^2-2b_i)$. The formal proof
+differentiates the potential along lines, proves the balance equation
+and counts the orbits under all permutations. It uses an explicit
+diagonal form on a basis of the tangent space to certify each index.
+The scaling argument and the observation about rotations are given
+here in ordinary mathematics.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{gns} A. Gabrielov, D. Novikov and B. Shapiro.
+Mystery of point charges. \emph{Proc. London Math. Soc.} (3) 95 (2007),
+443--472. \href{https://doi.org/10.1112/plms/pdm012}{doi:10.1112/plms/pdm012}.
+\bibitem{mc} S. Moran and F. Cordella.
+A sharp four-equilibrium bound for three positive Riesz charges and
+uniqueness of the minimum on a simplex.
+\href{https://arxiv.org/abs/2612.22234}{arXiv:2612.22234} (2026).
+\bibitem{duan} X. Duan. Critical points of line restrictions of signed
+point-charge potentials.
+\href{https://arxiv.org/abs/2608.28376v2}{arXiv:2608.28376v2} (2026).
+\bibitem{oliveira} G. Oliveira. Critical points of point charge potentials along lines.
+\href{https://arxiv.org/abs/2609.00336}{arXiv:2609.00336} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
