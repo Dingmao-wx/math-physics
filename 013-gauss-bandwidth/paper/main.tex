@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,65,92}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={A sharp four-mode bound for a rectangular Gaussian mixture},pdfauthor={}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pagehead}[1]{\newpage\section{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.09}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries A sharp four-mode bound for a\\[3pt]
+rectangular Gaussian mixture\par}
+\end{center}
+\begin{abstract}
+Four spherical Gaussians have means at the corners of a rectangle. The
+horizontal half-width equals the standard deviation in the upper row.
+The lower row has arbitrary positive variance. We prove a sharp upper bound
+of four modes and exhibit four at half-height $2$ and lower variance $1/2$.
+The upper row alone has a flat horizontal maximum, yet in the mixture
+it contributes two distinct peaks at large vertical separation.
+We reduce the count to a single curve on each side of the symmetry axis.
+A curvature inequality on these curves is proved by rational interval
+bounds. A Lean formalization verifies the equal-weight theorem, including
+the finite part of the proof.
+\end{abstract}
+
+\section{The model and the result}
+For $s>0$ put $\varphi_s(x,Y)=(2\pi s)^{-1}\exp(-(x^2+Y^2)/(2s))$.
+For $a,t>0$ consider the probability density
+\[
+ f_{a,t}(x,Y)=\frac14\sum_{\sigma=\pm1}
+ \bigl[\varphi_1(x-\sigma,Y-a)+\varphi_t(x-\sigma,Y+a)\bigr].
+\]
+A mode is any local maximum, including a degenerate one. Isolation refers
+to the set of local maxima.
+
+\begin{theorem}\label{thm}
+Every mode of $f_{a,t}$ is isolated. There are at most four modes.
+The density $f_{2,1/2}$ has exactly four, one in each open quadrant.
+\end{theorem}
+
+The maximum for fixed $t$ is four if $t<1$ and two if $t\ge1$.
+The choice of unit variance for the upper row is essential to the
+argument. Its horizontal log density satisfies
+\[
+ \log\cosh x-x^2/2=-x^4/12+O(x^6)\quad (x\to0).
+\]
+Even a small positive contribution to its second derivative from
+the lower row can change the type of the axial critical point.
+
+The fixed-variance statements persist for arbitrary positive total
+weights of the two rows, with equal weights within each row. Section~6
+also gives a criterion for choosing between the possible counts.
+
+General bounds for Gaussian mixtures are studied in \cite{AEH,Pang},
+and finiteness in \cite{AR}. The sharp four-mode theorem of
+\cite{OK} concerns three components with a common covariance.
+In the present model the two covariance matrices are proportional, but
+each row is itself a mixture. Ray and Lindsay's ridgeline method
+\cite{RL} motivates our reduction. Their two-normal criterion applies
+to the vertical profile on the axis. Off the axis, horizontal motion
+adds a curvature term that must be controlled together with the vertical
+term. This is the role of Lemma~\ref{shape}.
+
+\pagehead{One curve for each candidate family}
+Write $D=2a$, $b=1/t$. Up to a positive factor, and allowing positive
+row multipliers $c_1,c_2$, the density is $f=A+B$ with
+\[
+ A=c_1\cosh x\,e^{-[1+x^2+(Y-a)^2]/2},\qquad
+ B=c_2 b\cosh(bx)\,e^{-b[1+x^2+(Y+a)^2]/2}.
+\]
+The sign of $f_Y$ puts every critical point in $-a<Y<a$. Set
+\[
+ q=(a-Y)/D,\quad z=\log\frac q{1-q},\quad
+ p=x-\tanh x,\quad r=\tanh(bx)-x .
+\]
+Then $f_x=-pA+brB$ and $f_Y=D[qA-b(1-q)B]$.
+
+For $b\le1$, both summands decrease strictly in $x>0$. We take the
+curve $x=0$ with parameter $z\in\mathbb R$. For $b>1$, we have
+$f_{xx}(0,Y)=b(b-1)B(0,Y)>0$, so the axis contains no mode.
+By reflection it suffices to study $x>0$. At a critical point there,
+\begin{equation}\label{balance}
+ r>0,\qquad \frac p r=\frac q{1-q}=\frac{bB}A .
+\end{equation}
+For each $q\in(0,1)$ the first equality of ratios is equivalent to
+\[
+ 1=(1-q)\frac{\tanh x}x+q\frac{\tanh(bx)}x.
+\]
+The right side decreases strictly from $1+q(b-1)$ to a value below
+one at $x=1$. Indeed $T(s)=\tanh s-s\sech^2 s$ vanishes at zero
+and $T'(s)=2s\tanh s\sech^2s>0$ for $s>0$. Thus the curve is
+well defined. It is smooth, with
+\begin{equation}\label{speed}
+ W=\frac{\dd z}{\dd x}=\frac{p'}p-\frac{r'}r
+   =\frac1x\left(\frac{T(x)}p+\frac{T(bx)}r\right)>0 .
+\end{equation}
+Equivalently $x$ ranges over the interval where $x>0$ and $r>0$.
+
+On either curve put $F=z-\log(bB/A)$. The critical points on the
+curve are exactly its zeros. Differentiating along the curve gives
+\begin{align}
+ f_z&=A(e^{-F}-1)\bigl(p x_z+D^2 q^2(1-q)\bigr),\label{profile}\\
+ F_z&=1-S,\quad S=D^2P+J,\quad P=q(1-q)[b(1-q)+q],\label{slope}\\
+ J&=(p+br)/W\quad\text{off the axis},\qquad J=0\quad\text{on it}.\notag
+\end{align}
+For example $\partial_x\log(bB/A)=p+br$ and $q_z=q(1-q)$.
+The bracket in \eqref{profile} is positive. As $z\to\pm\infty$,
+$F\to\pm\infty$ since $x,Y$ are bounded. If $b\le1$, $P$ is
+strictly log-concave in $q$ as a product of positive affine factors
+including $q,1-q$. Thus $S$ has exactly one maximum in this case.
+
+\pagehead{The horizontal curvature term}
+Assume $b>1$. Both $P$ and $J$ tend to zero at both ends. Indeed
+$x\to0$ at the left endpoint, where $T(x)/p\to2$. At the right
+endpoint $r\to0$ and $x$ tends to the positive root of $\tanh(bx)=x$.
+These limits follow from the increasing parametrization \eqref{speed}.
+
+Put $y=bx$, $X=T(x)/p$, $d=r/T(y)$, and introduce
+\[
+ n=\frac{1}{1+dX},\quad m=1-n,\quad w=dn=\frac{1}{xW},
+ \quad \ell=\frac p{p+br}.
+\]
+For $s>0$ define $G(s)=sT'(s)/T(s)$ and $H(s)=-sG'(s)$. Write
+\[
+ \delta=w(G(x)-G(y)),\qquad k=w(3-mG(x)-nG(y)).
+\]
+Logarithmic differentiation of $p,r$ gives $p_z/p=w+m$ and
+$r_z/r=w-n$. From $n/m=pT(y)/(rT(x))$ and $w=nr/T(y)$,
+\[
+ n_z=mn(1-\delta),\quad w_z/w=1-2n+k-2w,\quad
+ \ell_z=\ell(1-\ell).
+\]
+Consequently $\alpha=(\log P)_z$ and $j=(\log J)_z$ satisfy
+\begin{align}
+ \alpha&=1+\ell-3q,&j&=1+\ell-3n+k,\label{rates}\\
+ \alpha_z&=\ell(1-\ell)-3q(1-q).\notag
+\end{align}
+Since $x_z/x=y_z/y=w$, we further obtain
+\begin{align}
+ j_z={}&\ell(1-\ell)-mn(1-\delta)(3-\delta)\notag\\
+ &+k(1-2n+k-2w)+w^2(mH(x)+nH(y)).\label{curvature}
+\end{align}
+
+\begin{lemma}\label{shape}
+For all $b,x>0$ with $r>0$ and all $V,U>0$,
+\[
+ V\alpha+Uj=0\quad\Longrightarrow\quad
+ V(\alpha^2+\alpha_z)+U(j^2+j_z)<0 .
+\]
+\end{lemma}
+The next two sections prove the lemma. The appearance of two freely
+chosen weights is useful here. It removes the row separation from
+the inequality to be verified. Taking $V=D^2P$ and $U=J$
+shows $S_{zz}<0$ at every critical point of $S$. Since $S>0$ and
+its two limits vanish, it has a maximum. Two distinct strict local
+maxima would force an interior local minimum between them. Thus $S$
+has a unique critical point and increases then decreases.
+
+By \eqref{slope}, $F_z$ has at most two zeros. Rolle's theorem bounds
+the number of zeros of $F$ by three. By \eqref{profile} only negative
+to positive crossings can give maxima, so at most two occur per curve.
+This gives the upper bound and isolation, including tangencies.
+
+\pagehead{Bounds for the scalar functions}
+To prove Lemma~\ref{shape}, use $y,d$ as independent coordinates
+subject to $x=v(1-cd)>0$, where $v=\tanh y$ and $c=T(y)/v$.
+The following monotonicities permit endpoint evaluation. In the table,
+$R=\sinh s$, $C=\cosh s$, and $\xi=\tanh s$.
+\[
+\begin{array}{c|cccccccc}
+ &\xi&T(s)/\xi&\xi^3/T(s)&\xi/s&G(s)&s/(RC)&T(s)/(s-\xi)&(s-\xi)/s^3\\ \hline
+ \text{direction}&\nearrow&\nearrow&\searrow&\searrow&\searrow&\searrow&\searrow&\searrow\\
+ s\to0^+&0&0&3/2&1&3&1&2&1/3
+\end{array}
+\]
+Indeed $T(s)/\xi=1-s/(RC)$ and $RC/s$ increases. For two functions
+vanishing at zero with positive denominator derivative, a monotone
+derivative ratio gives the same monotonicity for the ratio, by Cauchy's
+mean value theorem on adjacent intervals. Apply this to $T(s)/\xi^3$,
+whose derivative ratio is $2s/(3\xi)$, and to the last two columns,
+whose derivative ratios are $2s/(RC)$ and $(\xi/s)^2/3$.
+Furthermore $G(s)=2(\xi/s)/Q(s)$ with $Q(s)=(RC-s)/s^3$ increasing
+by the same argument, its derivative ratio being $2(R/s)^2/3$.
+The limits follow from the series at zero.
+
+As $x<1$, we get $X>2/(\sinh 1\cosh 1)>1$ by the derivative ratio
+bound and $e^2<8$. If $d\ge2$, then $q<n<1/3$, using $T(y)>T(x)$.
+Since $G\le3$, we have $k\ge0$, so $\alpha,j>0$ and the hypothesis
+of the lemma is impossible. This leaves $0<d\le2$.
+
+For the unbounded strip $y\ge8$, use the values at $8$ and at infinity
+for the first six columns. Their limits at infinity are $1,1,1,0,0,0$.
+Direct differentiation yields
+\[
+ H(s)=G(s)\left(G(s)-2-\frac{s}{RC}+2s\tanh s\right).
+\]
+For $s\ge8$, $\tanh s\ge1/2$ gives $H(s)\ge G(s)$, so $sG(s)$
+is decreasing. Hence $0\le H(s)\le18G(8)$ there.
+
+For all strips write $f_0=1-cd=x/v$ and
+\[
+ U_0=\frac{x-\tanh x}{x^3}\frac{v^3}{T(y)} f_0^3,\qquad
+ q=\frac{U_0}{U_0+d},\qquad
+ \ell=\frac{U_0 f_0(v/y)}{U_0 f_0(v/y)+d}.
+\]
+These formulas follow from $U_0=p/T(y)$ and $f_0(v/y)=1/b$.
+They avoid cancellation when both $y$ and $x$ are small. In particular,
+$U_0$ is computed from two table entries with nonzero finite limits
+and the cube of the relative horizontal position. The remaining
+quantities $n,w$ use only $d$ and the seventh table entry at $x$.
+
+\pagehead{A finite certificate for Lemma~\ref{shape}}
+Let $e=\alpha-j$. Each box is accepted if it has no feasible point
+($f_0$ has nonpositive upper bound), or if one of the following tests succeeds
+throughout the box.
+\begin{enumerate}
+\item $\alpha,j$ are both positive or both negative.
+\item $4\alpha_z+e^2<0$ and $4j_z+e^2<0$.
+\item $e>0$ and $(-j)\alpha_z+\alpha j_z+\alpha(-j)e<0$ on the
+part with $\alpha\ge0$ and $j\le0$.
+\end{enumerate}
+For the second test take $\lambda=U/(V+U)$. At balance the weighted
+average of $\alpha^2,j^2$ is $\lambda(1-\lambda)e^2\le e^2/4$.
+In the third test balance forces $\lambda=\alpha/e$. Multiplying
+the weighted average of $\alpha^2+\alpha_z,j^2+j_z$ by $e$ gives
+exactly the expression in that test.
+
+\paragraph{Endpoint bounds.}
+For $s>0$ set $L=R/s$, $M=(C-L)/s^2$ and use $Q$ from Section~4.
+At $s\le1/512$ we enclose $L,C$ in $I=[1,1+10^{-5}]$, $M$ in
+$I/3$ and $Q$ in $2I^2/3$. Indeed $L\le C\le1/(1-s^2)$ follows
+from $R\le sC$ and $C-1\le sR$. The derivative ratios for $M,Q$
+are $L/3,2L^2/3$. Divide a finite endpoint by $2^{12}$, then
+apply the following identities twelve times.
+\begin{align*}
+ L(2s)&=LC,& C(2s)&=1+2s^2 L^2,\\
+ M(2s)&=(CM+L^2)/4,& Q(2s)&=(Q+2L^3C)/4 .
+\end{align*}
+The table entries in order are
+\[
+ sL/C,\quad 1-1/(LC),\quad L^3/(CQ),\quad L/C,\quad
+ 2L/(CQ),\quad 1/(LC),\quad Q/(CM),\quad M/C.
+\]
+At a zero lower endpoint a small interval starting at zero suffices
+by monotonicity and continuity from the right. In the formal check
+the lower enclosure is evaluated on $[0,10^{-18}]$ in this case.
+It contains the values at $\min(s,10^{-18})$ for every $s>0$.
+
+\paragraph{Subdivision.}
+Start with $d\in[0,2]$ and the eight unit intervals in $y$ from $0$
+to $8$, plus the tail. Enclose all operations with multiples of
+$10^{-18}$, rounding outwards. If no test succeeds, split $d$ when
+$4\Delta d\ge\Delta y$ or on the tail, and split $y$ otherwise.
+Both children contain the split point. With a depth budget of 16,
+the checker returns true on all nine initial strips. The theorem
+\code{Rect.Cert.verifyOK} proves that acceptance implies the lemma
+on the entire box. Section~7 identifies the verification files. This completes the proof of Lemma~\ref{shape}.
+
+\pagehead{Attainment and the count at fixed parameters}
+For $b>1$ fixed, maximize $f$ on each rectangle
+\[
+ [0,1]\times[a-1,a+1],\qquad [0,1]\times[-a-1,-a+1].
+\]
+When $a$ is sufficiently large, the vertical derivative points inward
+at each horizontal edge. The contribution from the nearer row has
+absolute value bounded below by a positive constant independent of
+$a$ and that from the other row tends uniformly to zero. At $x=0$ the
+vanishing horizontal derivative and positive second derivative exclude
+a maximum, while at $x=1$ the horizontal derivative is negative.
+Thus both maxima are interior. Reflection gives four modes. For
+$b\le1$, the same vertical argument at $x=0$ gives two modes because
+horizontal sections decrease strictly on the positive half-axis.
+
+For the explicit equal-weight example take $c_1=c_2=1$, $a=b=2$.
+At $Y=1$ and $0\le x\le1$ we have $A\ge e^{-3/2}$ and
+$3bB\le12e^{-9}$, using $\cosh s\le e^s$ for $s\ge0$. At $Y=-1$
+we have $bB\ge4e^{-3}$ and $3A\le3e^{-9/2}$. Therefore
+$f_Y(x,1)>0>f_Y(x,-1)$. The signs on $Y=\pm3$ are immediate.
+The two interior maxima and their reflections lie in distinct open
+quadrants, proving Theorem~\ref{thm}.
+
+The criterion below also covers separations too small for the two
+rectangles to be disjoint. All row-weight dependence enters through
+an additive constant in $F$, so the same two evaluations suffice as
+the weights vary.
+
+\begin{corollary}
+For any positive row weights, each candidate curve carries exactly
+one mode unless $\max S>1$ and, at the two solutions $z_1<z_2$ of
+$S=1$, one has $F(z_1)>0>F(z_2)$. In this exceptional case each
+curve carries exactly two modes.
+\end{corollary}
+\begin{proof}
+It suffices to check that each negative to positive crossing of $F$
+produces a strict mode. This is immediate on the axis. Off the axis
+use the coordinates
+\[
+ (z,s)\longmapsto (x(z),Y(z))+s(Dq,p).
+\]
+At $s=0$ the Jacobian determinant is $p x_z+D^2q^2(1-q)>0$.
+Both row log densities have zero derivative in the $s$ direction
+there. At the crossing the second derivative of the density is
+\[
+ A(Dq)^2[-p'+(p/r)r']-p^2(A+bB)<0
+\]
+by \eqref{speed}. Thus nearby sections are strictly concave in $s$
+and attain their local maximum at zero. Equation \eqref{profile}
+now yields a strict two-dimensional maximum. Finally, \eqref{slope}
+and the endpoint limits of $F$ give the stated crossing criterion.
+Equality in either threshold condition adds no crossing.
+\end{proof}
+
+\pagehead{Formal verification and scope}
+The Lean development uses the downward coordinate $u=a-Y$ and
+recovers the normalized density by reflection and positive scaling.
+It proves the upper bound for all local maxima, proves isolation
+separately, and constructs the four maxima with signs that force
+distinctness. The statements use the ordinary neighborhood definition
+of a local maximum.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.27\linewidth}p{.65\linewidth}@{}}
+\hline
+Module & Mathematical role\\ \hline
+\code{CoreRect} & Differential identities and the Rolle argument.\\
+\code{Rectangular} & Axis, reflection, explicit rectangles, normalization.\\
+\code{Bounds} & Cauchy mean value bounds, fixed-point arithmetic,
+and doubling formulas.\\
+\code{Intervals} & Monotone endpoint enclosures and signed tests.\\
+\code{Check}, \code{Link} & Arithmetic predicates, analytic transfer,
+tail and subdivision proofs.\\
+\code{Band*} & Nine computations by kernel reduction.\\
+\code{FourModes} & Assembly and unconditional theorems.\\ \hline
+\end{tabular}
+\end{center}
+
+For the off-axis count, the formal argument uses $x$ as parameter.
+Three curve maxima would force two additional stationary points
+between them by compactness, including the case of a constant
+one-sided neighborhood. Hence $F$ would have five zeros.
+Rolle's theorem twice would give at least two distinct zeros of
+$S_z$, whereas Lemma~\ref{shape} makes every such zero a strict
+downward crossing. This avoids formal inversion of the curve.
+
+The kernel checks the equal-weight Theorem~\ref{thm}. The extension
+to positive row weights, the fixed-$t$ attainment argument for large
+$a$ and the corollary are analytic consequences given here.
+No assertion is made for an arbitrary ratio of horizontal half-width
+to upper standard deviation.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{AEH} C. Am\'endola, A. Engstr\"om and C. Haase.
+Maximum number of modes of Gaussian mixtures.
+\emph{Information and Inference}, doi:10.1093/imaiai/iaz013.
+\arx{1702.05066}.
+\bibitem{AR} C. Am\'endola and J. I. Rodriguez.
+A ridgeline correspondence criterion: the number of modes of a Gaussian
+mixture is finite. \arx{2608.28558} (2026).
+\bibitem{OK} R. Okahara and K. Kobayashi.
+Three homoscedastic Gaussian components have at most four modes.
+\arx{2610.15369} (2026).
+\bibitem{Pang} Z. Pang.
+Sharp dimension growth of the maximal number of modes of Gaussian mixtures.
+\arx{2612.22240} (2026).
+\bibitem{RL} S. Ray and B. G. Lindsay.
+The topography of multivariate normal mixtures.
+\emph{Annals of Statistics} 33 (2005), 2042--2065.
+\arx{math/0602238}.
+\end{thebibliography}
+\endgroup
+\end{document}
