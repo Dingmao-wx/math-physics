@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=29mm,top=27mm,bottom=27mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{174C59}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Growth rates for a symmetric line of four point vortices},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Growth rates for a symmetric line\\[4pt] of four point vortices\par}
+\end{center}
+\medskip
+\noindent\textbf{Abstract.}
+Consider a rotating line of four point vortices of strengths $(1,q,q,1)$ in
+spatial order. With angular speed fixed at one, both positive growth rates
+decrease strictly as $q$ increases. Their difference also decreases strictly,
+even though both rates converge to the same positive limit. We compute
+the three sharp ranges and the first-order splitting at infinity. The key
+identity relates the two nontrivial eigenvalues of a weighted difference
+operator by an affine function.
+
+\head{1\quad The two gaps}
+Write $-a,-b,b,a$ for the positions in a frame rotating about the origin,
+where $0<b<a$. We study arbitrary planar perturbations of this symmetric
+configuration. Let $s$ and $\ell$ denote the smaller and larger positive
+exponents of the rotating-frame linearization. The distance of the
+nontrivial spectrum from the imaginary axis is $s$. The separation within
+the unstable spectrum is $g=\ell-s$.
+
+\medskip
+\noindent\textbf{Theorem.}
+For every $q>0$ there is a unique such pair $(a,b)$. The nontrivial
+spectrum consists of four simple real eigenvalues $\pm s,\pm\ell$.
+Each quantity in the table is strictly decreasing on $(0,\infty)$ and
+takes every value strictly between the indicated limits.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & $q\downarrow0$ (supremum) & $q\to\infty$ (infimum)\\
+\midrule
+Slower rate $s$ & $\sqrt{15}$ & $\sqrt5/2$\\
+Faster rate $\ell$ & $4\sqrt5$ & $\sqrt5/2$\\
+Separation $g$ & $4\sqrt5-\sqrt{15}$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The limiting double roots of the reduced system at infinity are semisimple,
+and
+\[
+             \lim_{q\to\infty} q\,g(q)=\frac{18}{5\sqrt5}.
+\]
+Thus the unstable modes approach each other while remaining uniformly
+separated from the imaginary axis.
+
+\medskip
+\noindent\textbf{Relation to prior work.}
+Hampton, Roberts and Santoprete classify the configurations with two
+equal pairs \cite[Sec.~5.1]{HRS}. Roberts gives the general stability
+framework \cite{R} and the collinear index count \cite[Thm.~3.4]{M}.
+Menezes and Roberts describe the normalized collinear spectrum and
+analyze a family with three equal strengths \cite[Sec.~3.2]{MR}.
+We use the same normalization. Our question concerns sharp variation
+of the rates on the nested two-pair branch, for which the count of
+unstable directions alone gives no quantitative bounds.
+
+\newpage
+\head{2\quad Shape and linearization}
+\noindent\textbf{Proof of the theorem.}
+Absorb the common time factor into the strengths. With $J(u,v)=(-v,u)$
+the rotating equations are
+\[
+ \dot z_i=J\left(\sum_{j\ne i}\Gamma_j
+       \frac{z_i-z_j}{|z_i-z_j|^2}-z_i\right).
+\]
+Reflection reduces balance to the rows at $a,b$. Put $r=b/a$,
+$x=r^2$ and $A=2a^2$. Multiplying those rows by $2a$ gives
+\[
+ A=1+\frac{2q}{1-r}+\frac{2q}{1+r},\qquad
+ Ar=\frac q r+\frac2{r-1}+\frac2{r+1}.
+\]
+Consequently $A=1+4q/(1-x)=q/x-4/(1-x)$. Equivalently,
+\[
+ q=Q(x):=\frac{x(5-x)}{1-5x},\qquad
+ A=\frac{D(x)}{(1-5x)(1-x)},\qquad D(x)=1+14x+x^2.       \tag{1}
+\]
+Indeed $q(1-5x)=x(5-x)>0$ forces $0<x<1/5$. On this interval
+$Q'(x)=(5-2x+5x^2)/(1-5x)^2>0$, with endpoint values $0$ and
+$+\infty$. Conversely (1) gives both rows and determines the positive
+radii uniquely. Write $X(q)=Q^{-1}(q)$.
+
+At $(d,0)$ the derivative of $z/|z|^2$ is
+$\operatorname{diag}(-1,1)/d^2$. For signed positions $\xi_i$, define
+\[
+ (Lu)_i=\sum_{j\ne i}\Gamma_j\frac{u_i-u_j}{(\xi_i-\xi_j)^2}.
+\]
+Horizontal and vertical displacements $u,v$ satisfy
+$\dot u=(I-L)v$ and $\dot v=-(I+L)u$. Reversal of the point labels
+commutes with $L$. Set
+\[
+ c=(a-b)^{-2}+(a+b)^{-2}=\frac{4(1+x)}{A(1-x)^2},\qquad
+ h=(a-b)^{-2}-(a+b)^{-2}=\frac{8r}{A(1-x)^2}.
+\]
+For displacements even or odd under this reversal, the components
+at $a,b$ determine the other two by equal or opposite signs.
+Substitution in the rows gives the respective matrices
+\[
+ L_+=\begin{pmatrix}qc&-qc\\-c&c\end{pmatrix},\qquad
+ L_-=\begin{pmatrix}qc+1/A&-qh\\-h&c+q/(xA)\end{pmatrix}.
+\]
+The constant vector gives eigenvalue $0$ in the even block. The position
+vector gives eigenvalue $1$ in the odd block by balance. Subtracting these
+values from the traces and using (1) gives
+\begin{align*}
+ E&=(1+q)c=\frac{4(1+x)^2}{D(x)},\\
+ O&=E+\frac{1+q/x}{A}-1
+   =E+\frac{6(1-x)^2}{D(x)}-1=\boxed{3E-3}.
+\end{align*}
+
+\newpage
+\head{3\quad Ordering, sharp ranges and coalescence}
+A scalar mode of $L$ with eigenvalue $m$ contributes the block
+\[
+ B(m)=\begin{pmatrix}0&1-m\\-(1+m)&0\end{pmatrix},\qquad
+ \det(\lambda I-B(m))=\lambda^2+1-m^2.
+\]
+The trivial values $0,1$ therefore contribute $\pm i,0,0$.
+For the other two modes, put $f(u)=\sqrt{u^2-1}$. The identities
+\[
+ 4-E=\frac{48x}{D(x)},\qquad
+ E-\frac32=\frac{(1-5x)(5-x)}{2D(x)},\qquad
+ E'=-\frac{48(1-x^2)}{D(x)^2}
+\]
+show that $E$ decreases from $4$ to $3/2$. Also $O-E=2E-3>0$.
+All four eigenvalues of $L$ are thus distinct, justifying the full
+mode decomposition. We obtain $s=f(E)$ and $\ell=f(O)$ at $x=X(q)$.
+For instance $q=1$ gives $x^2-10x+1=0$, hence $E=2$, $O=3$
+and rates $\sqrt3,\sqrt8$.
+
+For $v>u\ge3/2$, we have $u/2<f(u)<u$, and similarly for $v$. Thus
+\[
+  1<\frac{f(v)-f(u)}{v-u}=\frac{v+u}{f(v)+f(u)}<2.
+\]
+An increase $\delta>0$ in $E$ increases $O$ by $3\delta$, so the
+increase in $f(O)$ exceeds $3\delta$ and that in $f(E)$ is less than
+$2\delta$. This proves strict decrease of the difference as $q$ grows,
+as well as of the two rates. Continuity and the endpoint pairs
+$(E,O)=(4,9),(3/2,3/2)$ give the exact open ranges on page 1.
+None of the bounds is attained.
+
+Rationalizing the difference before passing to the limit gives
+\[
+ qg=q(O-E)\frac{O+E}{\ell+s}
+    =\frac{x(5-x)^2}{D(x)}\frac{O+E}{\ell+s}
+    \ \longrightarrow\ \frac65\frac3{\sqrt5}.
+\]
+At this endpoint both blocks reduce to $B(3/2)$, whose square is
+$(5/4)I$. The annihilating polynomial has simple roots, so neither
+double eigenvalue carries a nontrivial Jordan block. \hfill$\square$
+
+\medskip
+\noindent\textbf{Geometry of the two limits.}
+At small $q$, (1) gives $x\sim q/5$, $a^2\to1/2$ and $b^2\sim q/10$.
+The inner points collide in the limit. Evaluating the original kernel
+at that collision would be undefined. At large $q$,
+$a^2/q\to5/2$ and $b^2/q\to1/2$. Dividing lengths by $\sqrt q$
+and strengths by $q$ preserves the linear coefficients and gives
+distinct limiting positions with passive outer points. This explains
+why only the latter endpoint yields a regular limiting linear system.
+
+\newpage
+\head{4\quad The formal statement}
+The Lean file \code{Vortex.lean} takes the two balance rows and the
+weighted difference operator as the starting equations of the linear
+problem. Here is the precise connection between its quotient and the
+mode calculation.
+
+Order the four entries as $(a,b,-a,-b)$ and write a displacement as
+$(e+o,e-o)$ with $e,o\in\R^2$. The change of coordinates is invertible
+by taking half-sums and half-differences. Define
+\[
+ P(e+o,e-o)=(e_1-e_2,\ o_2-r o_1).
+\]
+This map is onto. Its kernel is spanned by the constant vector and the
+position vector. Applying $P$ to both horizontal and vertical
+displacements therefore removes exactly four trivial directions.
+In these coordinates $PL=\operatorname{diag}(E,O)P$. Indeed, the
+even difference multiplies by $(1+q)c$, and the odd row $(-r,1)$
+annihilates the eigenvector $(1,r)$ of $L_-$. Its induced scalar is
+the remaining eigenvalue $O$.
+
+The predicate \code{RawGrowth} asks for $t>0$ and vectors $u,v$
+with $(Pu,Pv)\ne(0,0)$ satisfying
+\[
+ tPu=Pv-PLv,\qquad tPv=-Pu-PLu.
+\]
+On either nonzero projected mode, elimination gives $t^2=m^2-1$.
+Conversely $(t,-(1+m))$ is an eigenvector of $B(m)$ for the positive
+root and lifts through $P$. Thus the predicate detects both rates.
+The full decomposition in Section 3 shows that no other unstable
+eigenvalues occur.
+
+\smallskip
+\noindent
+In namespace \code{LineVortex}, \code{force\_iff} and
+\code{unique\_balance} verify (1), and \code{parity} and \code{diagonal}
+verify the two coordinate reductions. Theorem \code{classification}
+gives existence, strict ordering and the equivalence for
+\code{RawGrowth}. Theorems \code{extrema}, \code{ends} and
+\code{coalescence} prove the ranges, monotonicity and limits.
+The identity in \code{endpoint\_square} supplies the polynomial
+certificate for semisimplicity. The derivation from the nonlinear
+kernel and the geometric interpretation of the limits are given here
+analytically.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
+\bibitem{HRS} M. Hampton, G. E. Roberts and M. Santoprete.
+Relative equilibria in the four-vortex problem with two pairs of equal
+vorticities. \emph{J. Nonlinear Sci.} 24 (2014), 39--92. \arx{1208.4204}.
+\bibitem{R} G. E. Roberts. Stability of relative equilibria in the planar
+$N$-vortex problem. \emph{SIAM J. Appl. Dyn. Syst.} 12 (2013),
+1114--1134. \arx{1301.6194}.
+\bibitem{M} G. E. Roberts. Morse theory and relative equilibria in the
+planar $n$-vortex problem. \emph{Arch. Ration. Mech. Anal.} 228 (2018),
+209--236. \arx{1709.01242}.
+\bibitem{MR} B. Menezes and G. E. Roberts. Existence and stability of
+four-vortex collinear relative equilibria with three equal vorticities.
+\emph{SIAM J. Appl. Dyn. Syst.} 17 (2018), 1023--1051. \arx{1704.08647}.
+\end{thebibliography}
+\endgroup
+\end{document}
