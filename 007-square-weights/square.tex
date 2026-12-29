@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Coulomb equilibria on a square with alternating positive charges)}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{00665D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\textsc{Coulomb equilibria on a square}}
+\fancyhead[R]{\color{sea}\small\textsf{Alternating charges}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[2]{\par\medskip{\large\bfseries\color{ink}\textcolor{sea}{#1}\quad #2}\par\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}
+Coulomb equilibria on a square\\with alternating positive charges\par}
+\medskip
+\lead{Abstract}
+We classify the zeros of the three-dimensional Coulomb field of four
+charges of strengths $1,q,1,q$ in cyclic order around a square.
+The number of distinct equilibria is three, five or seven.
+A pair of normalized distance products removes the radial variable
+from the off-axis equations. The resulting curve is independent of
+$q$, and the weight ratio varies strictly monotonically along it.
+This gives the two exact thresholds at which four off-axis equilibria
+merge in pairs on a diagonal.
+
+\sect{1}{The classification}
+Place the unit charges at $\pm e_1$ and the charges of strength $q>0$
+at $\pm e_2$ in $\R^3$. Outside these four points let
+\[
+ V_q(p)=\sum_{\sigma=\pm1}
+ \left(\frac{1}{\|p-\sigma e_1\|}
+       +\frac{q}{\|p-\sigma e_2\|}\right),\qquad E_q=-\nabla V_q .
+\]
+The coordinate axes in the plane are the diagonals of the square. Set
+\[
+ B(s)=\frac{2(1+s)^{3/2}}{(1-s)^2}\quad(0\le s<1),\qquad
+ b=2\sqrt7-5,\qquad Q=B(b)>2 .
+\]
+\lead{Theorem}
+Every zero of $E_q$ lies in $z=0$. The origin is always a zero.
+For $q>2$ there are two further axial zeros at
+$(\pm\sqrt{B^{-1}(q)},0)$. For $q<1/2$ there are two at
+$(0,\pm\sqrt{B^{-1}(1/q)})$. These exhaust the axial zeros.
+
+There is one zero in each open quadrant exactly when $1/Q<q<Q$.
+There are no off-axis zeros for any other $q$. The positive-quadrant
+solution extends continuously to $[1/Q,Q]$, taking the values
+$(0,\sqrt b)$ and $(\sqrt b,0)$ at the respective ends.
+The other three branches are its reflections.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Weight ratio & Axial, including $0$ & Off-axis & Total\\
+\midrule
+$0<q\le 1/Q$ or $q\ge Q$ & 3 & 0 & 3\\
+$1/Q<q<1/2$ or $2<q<Q$ & 3 & 4 & 7\\
+$1/2\le q\le 2$ & 1 & 4 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $q=2$ and $1/2$ the new axial pair has limiting radius zero.
+At $q=Q$ and $1/Q$ each merger occurs at a nonzero axial point.
+The table counts each limiting point once.
+
+\newpage
+\sect{2}{Reduction of the field equations}
+Write $p=(x,y,z)$, $m=1+\|p\|^2$ and $r_\pm(w)=\sqrt{m\mp2w}$
+for $w=x,y$. These are the distances to the two charges on the
+corresponding axis. Put
+\[
+ W(w)=r_+(w)^{-3}+r_-(w)^{-3},\qquad
+ P(w)=r_+(w)^{-3}-r_-(w)^{-3}.
+\]
+Direct differentiation gives, with $M=W(x)+qW(y)>0$,
+\[
+ E_q=(xM-P(x),\,yM-qP(y),\,zM). \tag{1}
+\]
+Thus $z=0$ at every equilibrium. Since $|P(w)|<W(w)$, equation (1)
+also gives $|x|,|y|<1$. The origin is a zero by symmetry.
+
+\lead{Axial points}
+On $y=z=0$ with $0<|x|<1$, use $r_\pm(x)=1\mp x$.
+Writing $s=x^2$ gives
+\[
+ \frac{(E_q)_x}{x}=\frac{2q}{(1+s)^{3/2}}-\frac{4}{(1-s)^2}.
+\]
+Hence $q=B(s)$. The numerator of $B$ increases strictly while its
+positive denominator decreases strictly. Thus $B$ increases continuously
+from $2$ to infinity. Interchanging $x,y$ and dividing (1) by $q$
+reduces the other axis to the same calculation with $1/q$.
+
+\lead{Distance products}
+Define $t(w)=r_+(w)r_-(w)/m$. Then $0<t(w)\le1$ and
+\[
+ t(w)^2=1-4w^2/m^2 .
+\]
+Let $h=t(x)$, $k=t(y)$ and set
+\[
+ f(t)=\frac12-\frac{t^2}{2(2+t)},\quad
+ A(t)=\frac{2+t}{\sqrt{1+t}\,t^3},\quad
+ T(w)=\frac{4}{\sqrt{2m}\,m^2}A(t(w)).
+\]
+The pair identities are
+\[
+ P(w)=wT(w),\qquad W(w)=mf(t(w))T(w). \tag{2}
+\]
+Indeed, with $u=r_+(w)$ and $v=r_-(w)$, we have
+$(u+v)^2=2(m+uv)$ and $(v-u)(v+u)=4w$.
+Factoring $v^3-u^3$ gives
+$T(w)=4(2m+uv)/((u+v)(uv)^3)$.
+Factoring $v^3+u^3$ then gives
+$W(w)/T(w)=(m+uv)(2m-uv)/(2(2m+uv))$, as claimed.
+
+For $xy\ne0$, (1) vanishes precisely when $T(x)=M=qT(y)$.
+By (2) and the common scale factor in $T$, this is equivalent to
+\[
+ A(h)=qA(k),\qquad m(f(h)+f(k))=1 . \tag{3}
+\]
+Conversely, (3) suffices for equilibrium even when one coordinate vanishes.
+
+\newpage
+\sect{3}{A curve independent of the weights}
+The function $f$ decreases from $1/2$ to $1/3$ on $[0,1]$.
+Set $L(h,k)=2(f(h)+f(k))-1$, so $L\ge1/3$ on this square.
+The second equation of (3) gives $L=2/m-1$. Since $x^2+y^2=m-1$,
+\[
+ h^2+k^2=2-\frac{4(m-1)}{m^2}=1+L^2 .
+\]
+We are led to a single curve
+\[
+ G(h,k)=h^2+k^2-1-L(h,k)^2=0. \tag{4}
+\]
+
+\lead{Reconstruction}
+Given $0<h,k\le1$ satisfying (4), take
+\[
+ m=\frac{2}{1+L},\qquad |x|=\frac{m}{2}\sqrt{1-h^2},\qquad
+ |y|=\frac{m}{2}\sqrt{1-k^2}. \tag{5}
+\]
+Then $x^2+y^2=m^2(1-L^2)/4=m-1$. Both $2|x|$ and $2|y|$
+are strictly smaller than $m$, so no distance vanishes.
+The recovered positive products equal $h$ and $k$, respectively.
+Thus (5) gives genuine equilibria for $q=A(h)/A(k)$.
+For an off-axis equilibrium, (5) recovers the original absolute
+coordinates. No sign choice is lost.
+
+\lead{A single decreasing graph}
+The function $G$ is strictly increasing in each variable on $[0,1]^2$.
+Indeed, each squared coordinate is strictly increasing and the positive
+function $L$ is nonincreasing in each variable. On $k=1$, (4) becomes
+\[
+ h=\frac23-\frac{h^2}{2+h},\qquad 3h^2+2h-2=0 .
+\]
+The unique admissible root is $a=(\sqrt7-1)/3$. By symmetry and
+monotonicity every solution belongs to $[a,1]^2$.
+For each $h\in[a,1]$ we have $G(h,a)\le0\le G(h,1)$, so there is a
+unique $k=K(h)$ on the curve. Strict increase of $G$ in both variables
+makes $K$ strictly decreasing. Its graph is compact, and projection to
+$[a,1]$ is a continuous bijection from this graph to a Hausdorff space.
+The inverse is continuous, hence so is $K$.
+
+\lead{The ratio}
+Since $(2+t)/t^3=2/t^3+1/t^2$, the positive function $A$ decreases
+strictly. Consequently $R(h)=A(h)/A(K(h))$ is continuous and strictly
+decreasing. The endpoints $(a,1)$ and $(1,a)$ give reciprocal ratios.
+At $(a,1)$, $L=a$ and (5) gives
+$x^2=(1-a)/(1+a)=2\sqrt7-5=b$ and $y=0$.
+The axial calculation gives $R(a)=B(b)=Q$, hence $R(1)=1/Q$.
+
+The inverse of $R$ is continuous on $[1/Q,Q]$. Its interior gives
+$h,k<1$, producing exactly four distinct sign choices in (5).
+The endpoint values give the two asserted mergers. This proves the theorem.
+\hfill$\square$
+
+\newpage
+\sect{4}{Scope and formal verification}
+\lead{Related configurations}
+General counting bounds and examples for Coulomb equilibria are
+discussed in [1]. Uteshev and Yashina [2, Example 5] give seven
+stationary points for a rhombus with diagonal ratio two and strength
+ratio three. An anisotropic stretch to a square changes the Euclidean
+distance factors in (1). Lee and Tsai [3] study a four-site configuration
+with a region of nine equilibria. Our count applies to a fixed square
+with equal strengths at opposite vertices.
+
+The distance products in (2) are also useful for the equal-charge
+rhombus [4]. In the present family the common radius of all four sites
+makes both factors in $T$ share the same scale. This separates the
+geometry (4) from the weight ratio in (3). The separation permits
+a single monotone inversion for every $q>0$.
+
+\lead{Lean statement}
+The accompanying file \code{Weights.lean} uses real coordinates.
+The predicate \code{Square.Zero} requires all four distances to be positive
+and states all three components of (1) directly. This is the starting
+point of the formalization. The elementary differentiation of the
+potential leading to (1) is supplied in the mathematical argument.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Declarations in \code{Square}\\
+\midrule
+Planarity and pair identities & \code{Zero.plane}, \code{Reg.pull}, \code{Reg.weight}\\
+Axial equation and unique root & \code{axis}, \code{Broot}, \code{axisAbs}\\
+Graph and ratio inversion & \code{uniqueG}, \code{Kdec}, \code{Rdec}, \code{hasH}\\
+Reconstruction and necessity & \code{restore}, \code{eliminate}, \code{off}\\
+Continuous branch and endpoints & \code{XYcont}, \code{ends}, \code{merge}\\
+Full zero set and cardinality & \code{classification}, \code{count}, \code{diagram}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean defines $Q$ by $A(a)/A(1)$ and proves the displayed formula
+$Q=B(b)$ in \code{merge}. Its function \code{B q s} is the residual
+$q(1-s)^2-2(\sqrt{1+s})^3$ of the axial equation.
+The cardinality statement uses \code{Set.encard}, so finiteness is
+part of the conclusion. The proof uses Lean 4.19.0 and mathlib.
+
+\sect{}{References}
+\small
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item[{[1]}] H. Edelsbrunner, C. Fillmore and G. Oliveira.
+Counting equilibria of the electrostatic potential.
+arXiv:2501.05315v2 (2025).
+\item[{[2]}] A. Yu. Uteshev and M. V. Yashina.
+On Maxwell's conjecture for Coulomb potential generated by point charges.
+\emph{Lecture Notes in Computer Science} \textbf{9570} (2016), 68--80.
+\item[{[3]}] T.-L. Lee and Y.-L. Tsai.
+Nine equilibrium points of four point charges on the plane.
+\emph{Applied Mathematics Letters} \textbf{132} (2022), 108207.
+\item[{[4]}] \emph{Equilibria of four equal charges on a rhombus}.
+Anonymous manuscript and Lean formalization (2026), revision
+\code{2ee55003546e}.
+\end{enumerate}
+\end{document}
