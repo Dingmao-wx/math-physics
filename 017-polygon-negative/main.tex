@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.04in,a4paper]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Two thresholds for a regular polygon with a negative central source}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.4em}
+\title{\bfseries Two thresholds for a regular polygon\\with a negative central source}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{abstract}
+For the sum of inverse squared distances to the vertices of a regular
+$n$-gon minus $q$ times the inverse squared distance to its centre,
+we count all finite planar equilibria away from the sources.
+The count rises from $n$ to $3n$ when $q$ passes $n$.
+At a second transition $M$ the count is $2n$, and beyond $M$ it is $n$.
+The last positive circular barrier disappears at a strictly intermediate
+weight $T$. We characterize both thresholds by one-dimensional maxima
+and determine sharp radial bounds. In logarithmic radius the derivative of
+the equilibrium weight has the sign of an even function. Its two zeros
+control both the interior and the exterior problem.
+\end{abstract}
+
+\section{The two transitions and the barrier}
+
+Fix an integer $n\ge3$, put $\zeta_j=\exp(2\pi i j/n)$, and consider
+\[
+ V_q(z)=\sum_{j=0}^{n-1}|z-\zeta_j|^{-2}-q|z|^{-2},\qquad q>0,
+ \qquad z\in\mathbb C\setminus\{0,\zeta_0,\ldots,\zeta_{n-1}\}.
+\]
+We count distinct critical points. Multiplying all weights by the same
+positive constant has no effect on this count. Write $t=\log|z|$ and
+$x=n\arg z$ modulo $2\pi$. Use $A$ for the vertex directions $x=0$
+and $B$ for the edge bisectors $x=\pi$. Each family contains $n$ rays.
+Write $V_q(t,x)$ in these coordinates and use a prime for
+differentiation in $t$. The notation $V_0$ omits the central term.
+Define
+\begin{equation}\label{weights}
+ Q(t,x)=-\tfrac12 e^{2t}V_0'(t,x),\qquad
+ E(t)=e^{2t}V_0(t,\pi),\qquad
+ M=\max_{t\in\R}Q_B(t),\quad T=\max_{t\in\R}E(t).
+\end{equation}
+Here and below a subscript $A$ or $B$ on a function means restriction
+to that direction. In ordinary radius, $Q=-r^3\partial_r V_0/2$.
+
+\begin{theorem}\label{main}
+The maxima defining $M$ and $T$ are attained uniquely at $a$ and $b$,
+respectively, with
+\[
+ 0<b<a,\qquad T=Q_B(b),\qquad \max\{n,n^2/8\}<T<M .
+\]
+The following table counts points per ray in the middle columns.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Weight & Each $A$ ray & Each $B$ ray & Total in the plane\\
+\midrule
+$0<q\le n$ & 0 & 1 & $n$\\
+$n<q<M$ & 1 & 2 & $3n$\\
+$q=M$ & 1 & 1 & $2n$\\
+$q>M$ & 1 & 0 & $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $A$ root, when present, has $t=w>0$. For $0<q<M$ there is
+one $B$ root $u\in(-b,a)$, with $\operatorname{sgn}u=
+\operatorname{sgn}(q-n^2/8)$. For $n<q<M$ there is a further $B$
+root $v>a$. At $q=M$ the two roots meet at $a$.
+
+Every equilibrium satisfies $t>-b$. In fact $V_q'>0$ in every direction
+for $t\le-b$. If $q>n$, then $w$ is the largest equilibrium log radius
+and $V_q'>0$ in every direction for $t>w$.
+A circle centred at the origin on which the potential is strictly positive
+exists exactly when $q<T$.
+\end{theorem}
+
+A source on a circle is excluded when evaluating the potential there.
+The same existence criterion holds if the whole circle must avoid all
+sources, since the maximizing circle has $b>0$.
+
+\paragraph{Related work.}
+For the polygon alone, Bilogliadov \cite[Theorem 5.2]{Bilo} treats the
+inverse-square potential and finds $n+1$ critical points including the
+centre. The angular extrema for inverse powers also follow from
+Nikolov and Rafailov \cite[Theorem 1.2]{NR}.
+The hyperbolic ratio used below appears in the study of the positive
+polygon for Riesz powers \cite[Section 4]{Poly}. We give a separate
+argument for integer $n$. In the signed problem we need the level
+$1/2$ of that ratio and must follow the radial branches on both sides
+of the unit circle. The new central singularity removes the central
+equilibrium and the sign of the total weight controls branches at
+infinity. The quadratic term in the rotating Newtonian problem
+\cite{AC} gives a different radial equation.
+
+\section{Reduction to two weights}
+
+Put $c_j=\cos((x+2\pi j)/n)$, $D(t,x)=\cosh(nt)-\cos x$ and
+\[
+ G(t,x)=\sum_{j=0}^{n-1}\frac{1}{\cosh t-c_j}.
+\]
+Reindexing the vertices gives
+\begin{equation}\label{kernel}
+ V_q=\tfrac12 e^{-t}G-qe^{-2t},\qquad
+ G(t,x)=\frac{n S(t)}{D(t,x)},\qquad
+ S(t)=\frac{\sinh(nt)}{\sinh t},\quad S(0)=n .
+\end{equation}
+Indeed, the product of the denominators of $G$ is $2^{1-n}D$,
+by factoring $z^n-1$ and taking squared moduli. Its logarithmic
+derivative gives the second identity for $t\ne0$. Continuity gives
+the formula at regular points with $t=0$.
+
+Since $S>0$, the phase derivative vanishes exactly at $\sin x=0$.
+On each regular circle the $A$ directions are maxima and the $B$
+directions are minima. The angular second derivatives there are
+strictly negative and strictly positive, respectively. At $t=0$ the
+$A$ directions are poles. The mixed derivative vanishes along either
+family wherever regular. The log-polar map has nonsingular differential
+off the origin. Thus it remains to solve $q=Q$ on these rays, since
+\begin{equation}\label{der}
+ Q=\tfrac14 e^t(G-G'),\qquad
+ V_q'=2e^{-2t}(q-Q),\qquad Q'=\tfrac14 e^t(G-G'').
+\end{equation}
+The sign of $Q'$ is even in $t$. For each fixed direction, direct
+termwise limits yield
+\[
+ \lim_{t\to-\infty} Q(t,x)=0,\qquad
+ \lim_{t\to+\infty} Q(t,x)=n,\qquad
+ \lim_{t\to+\infty}\tfrac12 e^tG(t,x)=n.
+\]
+For example, with $y=e^{-t}$ the summands of $Q$ are
+$(1-yc_j)/(1+y^2-2yc_j)^2$.
+
+For $t>0$ write $s=\sinh t$, $c=\cosh t$. We have
+$G=nh/s$ with $h=\coth(nt/2)$ on $A$ and $h=\tanh(nt/2)$ on $B$.
+In either case
+\begin{equation}\label{transport}
+ \frac{s^3}{n}(G''-G)=s^2 h''-2sc h'+2h.
+\end{equation}
+On $A$ we have $h>0$, $h'<0$, $h''>0$. Consequently $Q_A$
+decreases strictly on each side of the pole. The term from the
+vertex at the pole gives $G_A=2/t^2+O(1)$ with analytic remainder,
+so $Q_A\sim t^{-3}$ as $t\to0$. This proves the $A$ column of the table.
+
+
+\section{One positive turning radius}
+
+For $h=\tanh(nt/2)$ we have $h'/h=n/\sinh(nt)$ and
+$h''/h=-n^2/(1+\cosh(nt))$. Substitution in \eqref{transport} gives
+\begin{equation}\label{bend}
+ G_B''-G_B=\frac{n^3h}{s(1+\cosh(nt))}(2R_n(t)-1),
+ \qquad R_n(t)=\frac{\sinh(nt)-nsc}{n^2s^2 h}.
+\end{equation}
+
+\begin{lemma}\label{ratio}
+For $n\ge3$, $R_n$ has strictly positive derivative on $(0,\infty)$
+and takes the value $1/2$ exactly once.
+\end{lemma}
+\begin{proof}
+Write $n^2R_n=H_n L_n$, where
+\[
+ H_n(t)=\frac{\sinh(nt)-nsc}{s^3},\qquad L_n(t)=s\coth(nt/2).
+\]
+The logarithmic derivative of $L_n$ is
+$\coth t-n/\sinh(nt)>0$, since $t\cosh t>\sinh t$ and $\sinh(nt)>nt$.
+Moreover $L_n>s$.
+
+For $d\ge1$ put $P_d(t)=\sinh(dt)/\sinh t$. This function is nondecreasing because
+its logarithmic derivative has the sign of
+$dt\coth(dt)-t\coth t$. The function $z\coth z$ increases on the
+positive half-line because $\sinh z\cosh z>z$.
+The addition laws give
+\[
+ H_2=0,\qquad H_3=4-\frac{3}{c+1},\qquad
+ H_{m+2}-H_m=4P_{m/2+1}P_{m/2}\quad(m\ge2).
+\]
+Indeed, the difference of the two numerators is
+$2s(\cosh((m+1)t)-c)$. Induction gives $H_n>0$ and $H_n'\ge0$ for
+$n\ge3$. Thus $R_n'>0$, and $R_n$ is unbounded at infinity.
+At zero, $G_B$ is smooth and
+$G_B''(0)=-\sum_j(1-c_j)^{-2}<0$. Hence the left side of
+\eqref{bend} is negative near zero. Continuity proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of the count and the two maxima in Theorem~\ref{main}]
+Let $a>0$ solve $2R_n(a)=1$. Equations \eqref{der} and \eqref{bend}
+and evenness of $G_B''-G_B$ give the complete sign diagram
+\[
+\begin{array}{c|ccccc}
+ t&-\infty&-a&0&a&+\infty\\ \hline
+ Q_B(t)&0\ \searrow&Q_B(-a)\ \nearrow& n^2/8\ \nearrow&M\ \searrow& n .
+\end{array}
+\]
+The end values are limits. In particular $Q_B(-a)<0$ and $M>n$.
+The value at zero follows from $G_B(0)=n^2/2$ and evenness.
+There is just one finite zero $-b$ of $Q_B$, and $-a<-b<0$.
+Each positive horizontal level below $M$ cuts the increasing branch
+once. It cuts the decreasing branch to the right of $a$ once precisely
+when it also exceeds $n$. At $M$ only the turning point remains.
+Together with the vertex calculation this proves the count, including
+the case $n=8$ when the unit-circle level coincides with $n$.
+
+The same zero determines the other maximum. Indeed, evenness gives
+\begin{equation}\label{dual}
+ E'(t)=2e^{2t}Q_B(-t)=2(E(t)-Q_B(t)).
+\end{equation}
+Thus $E$ increases strictly up to $b$ and decreases strictly thereafter.
+Its end limits are $0$ and $n$, respectively. Consequently
+$T=E(b)=Q_B(b)>n$. Strict increase of $Q_B$ between $0$ and $a$
+gives $n^2/8<T<M$.
+\end{proof}
+
+\paragraph{Local type.}
+At a root the radial second derivative in log radius equals
+$-2e^{-2t}Q'$. Together with the angular signs this makes $w$ and $u$
+saddles and $v$ a strict minimum. At $a$ the derivative of
+$G_B''-G_B$ is positive by Lemma~\ref{ratio}. Thus $Q_B''(a)<0$ and
+$V_M'''(a,\pi)>0$. The degenerate point is a simple fold in the
+radial equation. For $q\ge M$ the bisector potential is strictly
+increasing, with an isolated stationary radius at equality.
+
+\section{Radial barriers and escape levels}
+
+\begin{proof}[Proof of the radial and circular assertions in Theorem~\ref{main}]
+For any two regular phases $X,Y$ at the same radius,
+$G_X D_X=G_Y D_Y$ by \eqref{kernel}. Differentiate this equality
+and apply \eqref{der} to obtain
+\begin{equation}\label{wall}
+ Q_X D_X-Q_Y D_Y=\tfrac14 e^t n\sinh(nt)(G_X-G_Y).
+\end{equation}
+If $t\le-b$, take $Y=B$. Then $G_X\ge G_B$ and $Q_B\le0$, so
+$Q_X\le0$. This proves strict radial increase throughout that region.
+The bound is sharp uniformly in $q$, since every $t\in(-b,0)$ gives
+a root at weight $Q_B(t)>0$.
+
+For $t>0$ we have $Q_B>0$. Taking first $Y=B$ and then $X=A$ in
+\eqref{wall}, and using $D_A\le D_x\le D_B$, yields
+\[
+ 0<Q_B(t)\le Q(t,x)\le Q_A(t).
+\]
+For $q>n$ it follows that $V_q'>0$ throughout $t>w$.
+In any exterior annulus where $Q_B>q$ the derivative is negative
+in every direction. For $q\le n$ this includes all sufficiently large
+radii. These comparisons concern the full angular range.
+
+Finally the minimum on each circle is
+\begin{equation}\label{circle}
+ \min_x V_q(t,x)=e^{-2t}(E(t)-q).
+\end{equation}
+A positive circle therefore exists exactly for $q<T$. At equality
+the only nonnegative circle has $t=b$, and the zeros there are the
+$n$ bisector points. For $q\le n$ the log radii of positive circles
+form $(\alpha,\infty)$, and for $n<q<T$ they form $(\alpha,\beta)$,
+where the finite endpoints solve $E=q$.
+\end{proof}
+
+\begin{proposition}\label{escape}
+Let $\Gamma$ consist of continuous paths in the punctured, source-free
+plane whose radii tend to zero and infinity at their respective ends.
+Then
+\[
+ \inf_{\gamma\in\Gamma}\sup_{z\in\gamma} V_q(z)
+ =\begin{cases}
+ V_q(u,\pi)>0 & (0<q<T),\\
+ 0 & (q\ge T).
+ \end{cases}
+\]
+For $n<q<M$, a path from the minimum $(v,\pi)$ to the centre has
+optimal supremum $V_q(u,\pi)$, while a path from that minimum to
+infinity has optimal supremum zero.
+\end{proposition}
+\begin{proof}
+Each path crosses every intervening radius. A fixed bisector
+attains the minimum in \eqref{circle} at each radius simultaneously,
+so the optimal supremum is the supremum on that ray over the
+corresponding interval. On the ray the endpoint limits are $-\infty$
+and $0$. The only possible finite local maximum is $u$. It has positive
+value exactly for $q<T$ by \eqref{circle} and the sign diagram.
+For the last two claims, the bisector potential decreases from $u$
+to $v$ and then increases to zero. This gives the asserted suprema.
+Subtracting $V_q(v,\pi)$ gives the two escape heights. They coincide
+at $T$, since $u=b$ there.
+\end{proof}
+
+
+\section{A spatial corollary}
+
+Keep the same sources and use squared Euclidean distance in $\R^3$.
+Every planar equilibrium persists by reflection symmetry. Exactly two
+additional equilibria occur for $0<q<n$, and none for $q\ge n$.
+
+Indeed, write $\rho$ for the distance to the vertical axis and $z$
+for height. Let $d_j=1+\rho^2+z^2-2\rho c_j$.
+At any equilibrium with $z\ne0$ the vertical equation implies
+\[
+ \frac{q}{(\rho^2+z^2)^2}=\sum_j d_j^{-2}.
+\]
+If $\rho>0$, substitution in the horizontal radial equation requires
+$\sum_j c_j d_j^{-2}=0$. But $\sum_j c_j=0$ and
+$\sum_j c_j^2=n/2$ by the roots of unity identity for the first
+two frequencies. Subtracting $(1+\rho^2+z^2)^{-2}$ from every weight
+$d_j^{-2}$ makes each summand nonnegative and at least one positive.
+On the vertical axis symmetry cancels the horizontal force and the
+vertical equation gives exactly
+\[
+ z=\pm\sqrt{\frac{\sqrt q}{\sqrt n-\sqrt q}}\qquad(0<q<n).
+\]
+The change in the escape problem is equally explicit. By convexity
+of the reciprocal on positive numbers, the minimum on a sphere of
+radius $r$ equals $n/(1+r^2)-q/r^2$ and is attained on the axis.
+Maximizing this expression as in Proposition~\ref{escape} gives the
+spatial escape level $(\sqrt n-\sqrt q)^2$ for $q<n$ and zero otherwise.
+
+\section{Scope of the formal verification}
+
+The accompanying Lean file \code{PolygonField.lean} works in the
+namespace \code{RingField}. The sector index is in
+$\{0,\ldots,n-1\}$ and the phase ranges over $(-\pi,\pi]$. The point
+with index $k$ and coordinates $(x,t)$ is
+$e^t\exp(i(x+2\pi k)/n)$. These sectors partition the punctured plane.
+The finite sum extends in $x$ past both edges, so the phase derivative
+at an edge is the ordinary two-sided derivative.
+
+The declarations \code{distanceFormula} and \code{regularPhase} check
+the distance expression and excluded singularities.
+The proof of \code{kernel} uses finite geometric sums in place of the
+logarithmic product derivative. The lemmas \code{angular} and
+\code{vDer} identify stationary points of the actual potential.
+The declarations \code{crossing}, \code{arc}, \code{Arc.roots} and
+\code{vertex} give the branch structure. The theorem \code{polygon}
+proves the finite cardinality, both unique variational maxima, their
+strict ordering and the positive circle criterion. The radial comparisons
+are \code{innerWall}, \code{outerWall} and \code{outerLimit}.
+The geometric interpretation of sector coordinates, second and third
+derivative types, path minimax statements and spatial corollary are
+analytic arguments in this paper.
+
+\begin{thebibliography}{9}
+\bibitem{AC}
+N.~Arustamyan, C.~Cox, E.~Lundberg, S.~Perry and Z.~Rosen,
+On the number of equilibria balancing Newtonian point masses with a
+central force, \href{https://arxiv.org/abs/2106.11416}{arXiv:2106.11416} (2021).
+\bibitem{Bilo}
+M.~Bilogliadov, Equilibria of the field generated by point charges,
+\href{https://arxiv.org/abs/1404.7198}{arXiv:1404.7198} (2014).
+\bibitem{NR}
+N.~Nikolov and R.~Rafailov, On the sum of powered distances to certain
+sets of points on the circle, \emph{Pacific J. Math.} \textbf{253}
+(2011), 157--168. \href{https://doi.org/10.2140/pjm.2011.253.157}{doi:10.2140/pjm.2011.253.157}.
+\bibitem{Poly}\raggedright
+Anonymous, \emph{Critical points of the Riesz potential of a regular
+polygon}, manuscript and Lean project \code{polygon-riesz-equilibria},
+revision \code{f076f618f7148f40d696fb35103c67d0d7645d7b},
+Section~4 and \code{Polygon/Ratio.lean}.
+\end{thebibliography}
+\end{document}
