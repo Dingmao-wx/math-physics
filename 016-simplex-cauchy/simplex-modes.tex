@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Modes and critical points of equal Cauchy kernels on a regular simplex},pdfauthor={},pdfcreator={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{RGB}{23,65,85}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Cauchy kernels on a regular simplex}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Modes and critical points of equal\\[4pt]
+Cauchy kernels on a regular simplex\par}
+\end{center}
+\begin{abstract}
+A sum of $d+1$ identical inverse quadratic kernels at the vertices of a
+regular $d$-simplex can have exactly $d+2$ local maxima in every
+dimension $d\ge2$. We determine the full interval of bandwidths for this
+phenomenon. Each noncentral critical point is specified by a subset of
+vertices and a root of a rational equation. One quartic controls both
+the changes in root count and the axial sign of the Hessian. We give
+the inertia at every critical point and resolve the degenerate cases.
+For $d\ge5$ all noncentral critical points lie on vertex axes.
+\end{abstract}
+
+\section{The peak count}
+Let $p_1,\ldots,p_n$ be the vertices of a regular simplex in $\R^d$
+with $n=d+1\ge3$ and edge length $L$. We study
+\[
+ f_b(y)=\sum_{i=1}^n\frac{1}{\|y-p_i\|^2+b^2},\qquad
+ h=\frac{2b^2}{L^2},\qquad b>0 .
+\]
+A mode is a local maximum, with strictness to be proved. The name
+Cauchy refers to the radial profile. Its integral in dimension $d\ge2$
+diverges, so the problem concerns a potential.
+
+\begin{theorem}\label{th:modes}
+Let $w_d$ be the unique root in $(0,1)$ of
+$1+2w=d^2 w^3(w+2)$. Put
+\[
+ c=\frac{4-d}{d+1},\qquad
+ M_d=\frac{2w_d+2w_d^2+2d w_d^3-d(d-1)w_d^4}{(1+d w_d^2)^2}.
+\]
+Then $M_d>\max(0,c)$. Every mode is strict and their number is
+\[
+ \boxed{\quad \ind_{\{h>c\}}+(d+1)\ind_{\{h<M_d\}} .\quad}
+\]
+The first term counts the center. The second counts one point on
+each open segment from the center to a vertex. In particular the
+maximum is $d+2$, attained precisely when
+\[ \max(0,c)<\frac{2b^2}{L^2}<M_d. \]
+\end{theorem}
+
+For a triangle the lower threshold in $h$ is $2/3$, and for a
+tetrahedron it is $1/4$. From dimension four onward the center is a
+mode at every positive bandwidth. If $R$ denotes the circumradius,
+then $h=d b^2/((d+1)R^2)$.
+
+\newpage
+\section{All critical points}
+A similarity sends the vertices to the coordinate vectors $e_i$
+in the affine hyperplane $\sum x_i=1$ of $\R^n$. Distances are
+multiplied by $\sqrt{2}/L$, and $f_b$ becomes $2F/L^2$ with
+\[
+ F(x)=\sum_i D_i^{-1},\qquad D_i=h+1+\sum_j x_j^2-2x_i.
+\]
+All derivatives and inertia counts below refer to this hyperplane.
+We list positive, negative and zero dimensions in that order. The
+negative dimension is the Morse index at a nondegenerate point.
+
+Choose a nonempty proper subset $S$ of the vertices and write
+$k=|S|$, $l=n-k$. For $0\le u\le1$ put $z=k+lu^2$ and define
+\begin{align*}
+ x_i(S,u)&=\begin{cases}1/z&i\in S,\\ u^2/z&i\notin S,\end{cases}\\
+ B(u)&=\frac{2(1+u+u^2)}{z}-1-\frac{k+lu^4}{z^2},\\
+ P(u)&=k^2(1+2u)-l^2u^3(u+2).
+\end{align*}
+When $k<l$, let $w$ be the unique zero of $P$ in $(0,1)$.
+When $k\ge l$, set $w=1$. Write $M=B(w)$.
+
+\begin{theorem}\label{th:all}
+The center is always critical. It is a nondegenerate minimum for
+$h<c$, a nondegenerate maximum for $h>c$, and a saddle with zero
+Hessian for $h=c$. All other critical points are exactly $x(S,u)$
+with $0<u<1$ and $B(u)=h$. For each $S$, each row below gives one
+solution precisely under the condition shown, and none otherwise.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Condition & Inertia\\
+\midrule
+$0<u<w$ & $1/k-1<h<M$ & $(k-1,l,0)$\\
+$u=w$ & $k<l,\ h=M$ & $(k-1,l-1,1)$\\
+$w<u<1$ & $c<h<M$ & $(k,l-1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each solution contributes $\binom nk$ distinct points as $S$ varies,
+without duplication. A point in the middle row is never an extremum.
+\end{theorem}
+
+\paragraph{Context.}
+Carreira-Perpi\~n\'an and Williams~\cite{cw} studied the extra mode
+for Gaussian kernels. Edelsbrunner, Fasy and Rote~\cite{efr} analyzed
+the complementary-face axes and critical points for the Gaussian
+simplex. See also~\cite{aeh} for general Gaussian mixtures.
+Here the ratio of gradient weights depends on the common squared
+radius, which leads to the rational function $B$.
+
+\newpage
+\section{Reduction to one variable}
+Write $W=\sum_i D_i^{-2}$. The ambient gradient has entries
+$2(D_i^{-2}-Wx_i)$, whose sum vanishes on the hyperplane.
+It is therefore tangent, and stationarity is equivalent to
+\begin{equation}\label{eq:stat}
+ x_i=D_i^{-2}/W\quad\text{for all }i.
+\end{equation}
+In particular every critical point has positive coordinates. The
+function $s\mapsto 2s+(Ws)^{-1/2}$ is strictly convex on $(0,\infty)$,
+and has the common value $h+1+\sum_jx_j^2$ at the coordinates of a
+critical point. There are at most two distinct coordinates. If there
+is only one, the point is the center and satisfies~\eqref{eq:stat}.
+
+Otherwise let $S$ index the larger coordinate and
+let $u^2$ be the ratio of the smaller coordinate to the larger.
+The mass constraint gives $x(S,u)$ and both parameters are unique.
+Let $A$ and $E$ denote $D_i$ on $S$ and its complement, respectively.
+At every point of this curve,
+\[
+ A=\frac{2u(1+u)}{z}+h-B(u),\qquad
+ E=\frac{2(1+u)}{z}+h-B(u).
+\]
+Thus \eqref{eq:stat} is equivalent to $A=uE$, since the two weights
+then have the required ratio and their normalization is fixed.
+Now $A-uE=(1-u)(h-B(u))$, which proves the root criterion.
+
+Direct differentiation gives
+\[
+ B(0)=1/k-1,\qquad B(1)=c,\qquad B'(u)=2P(u)/z^3.
+\]
+The ratio $u^3(u+2)/(1+2u)$ increases strictly from zero to one
+on $[0,1]$. Indeed the derivative of $u^3/(1+2u)$ is
+$u^2(3+4u)/(1+2u)^2$. It follows that $B$ increases strictly up to
+$w$ and decreases strictly from $w$ to $1$ if $w<1$. This proves
+all the counts in Theorem~\ref{th:all}. For $k=1$, the two endpoint
+values are $0,c$, and the interior maximum is exactly $M_d$.
+
+\paragraph{Relation to inverse powers.}
+Bilogliadov~\cite{bil} treats singular potentials on regular polygons.
+Moran and Cordella~\cite{mc} study positive charges in their affine
+span. Lifting all sources by $b$ in a new direction realizes the
+present problem on a parallel slice. On an axis the lifted sources have
+two projection and height classes. The line results of
+Duan~\cite{duan} and Oliveira~\cite{oliveira} then give at most three
+critical points including the center. The calculation above locates
+the thresholds and also excludes points off the axes.
+
+
+\newpage
+\section{Inertia and the two degeneracies}
+For $\sum v_i=0$, the second derivative along $x+tv$ at $t=0$
+is $2H(v)$, where
+\[
+ H(v)=4\sum_i\frac{(v_i-x\cdot v)^2}{D_i^3}-W\|v\|^2.
+\]
+At the center this reduces to $n(c-h)\|v\|^2/(h+1-1/n)^3$.
+
+At a noncentral critical point put $r=\sum_{i\in S}v_i$. Subtract
+the group means $r/k$ and $-r/l$ to obtain zero-sum vectors $a$
+and $b'$ on the respective groups. Together with $r$ these are
+independent coordinates of dimensions $k-1,l-1,1$. We claim that
+\begin{align}
+ H(v)/W&=\alpha\|a\|^2+\beta\|b'\|^2-\gamma P(u)r^2,\label{eq:form}\\
+ \alpha&=\frac{2}{u(1+u)}-1>0,\qquad
+ \beta=\frac{2u^2}{1+u}-1<0,\qquad
+ \gamma=\frac{n(1-u)}{kl(1+u)z^2}>0.\notag
+\end{align}
+Indeed $x\cdot v=(1-u^2)r/z$. By~\eqref{eq:stat} the factors
+$4/(WD_i^3)=4x_i/D_i$ are $1+\alpha$ and $1+\beta$.
+The cross terms disappear because the deviations sum to zero.
+The remaining coefficient of $r^2$ is
+\[
+ (1+\alpha)\frac{n^2u^4}{kz^2}
+ +(1+\beta)\frac{n^2}{lz^2}-\frac{n}{kl}
+ =-\gamma P(u),
+\]
+as follows by expanding $z=k+lu^2$. This proves the inertia table.
+
+For the degenerate points keep $h$ fixed and move along $x(S,u)$.
+Since $A'=4nlu^3/z^3$ and $E'=-4nku/z^3$,
+\[
+ \frac{d}{du}F(x(S,u))
+ =\frac{4nklu(1-u)(A+uE)}{z^3 A^2 E^2}\bigl(h-B(u)\bigr).
+\]
+At an interior maximum of $B$ with $h=M$, this derivative is
+positive on both sides near the root, excluding both extrema.
+At $h=c$, the derivative just to the left of $1$ is negative for
+$k=1$ and positive for $k=n-1$. This gives both higher and lower
+values arbitrarily near the center, completing Theorem~\ref{th:all}.
+
+By~\eqref{eq:form}, $k\ge2$ gives a positive direction. For $k=1$
+the only maxima have $0<u<w$, and there the Hessian is negative
+definite. Combining the first row of the table with the center
+criterion proves Theorem~\ref{th:modes}.
+
+\newpage
+\section{Dimension dependence}
+\begin{corollary}
+For $d\ge5$ all noncentral critical points lie on vertex axes.
+There are $2d+3$ critical points for $0<h<M_d$, $d+2$ at $h=M_d$,
+and one for $h>M_d$. As $d\to\infty$,
+$M_d\sim 3\cdot 2^{-4/3}d^{-2/3}$.
+\end{corollary}
+\begin{proof}
+Here $c<0$, ruling out $k\ge l$. If $3\le k<l$, then
+$z\ge3(1+u^2)\ge2(1+u+u^2)$, so $B<0$. If $k=2$, then $l\ge4$ and
+\[
+ z^2 B=-2+4u+(4-2l)u^2+2lu^3-l(l-1)u^4
+\]
+decreases with $l$. At $l=4$ this is
+$-2(1-u)^2-2u^2((1-2u)^2+2u^2)<0$. Only $k=1$ remains,
+giving the counts. Finally, $d^2w_d^3=(1+2w_d)/(2+w_d)$ first gives
+$w_d\to0$, then $d^2w_d^3\to1/2$ and $dw_d^2\to0$.
+The displayed formula in Theorem~\ref{th:modes} gives
+$M_d/w_d\to3/2$, as required.
+\end{proof}
+
+\section{Formal verification}
+The accompanying Lean 4 file \code{SimplexModes.lean} uses the
+coordinate hyperplane and the actual sum of reciprocal denominators.
+Theorems \code{first} and \code{second} differentiate along lines.
+The results \code{classification}, \code{cut\_exists}, \code{Cut.outer}
+and \code{Cut.inner} give the parameterization and branch tests.
+The inertia calculation is expressed through \code{center\_form},
+\code{normal\_form}, \code{signs} and \code{free\_form}.
+The local maximum criterion \code{strong\_max} uses a uniform
+remainder on the compact tangent unit sphere.
+The theorems \code{maximum\_law}, \code{bandwidth} and
+\code{count\_peaks} identify and count the modes, including the
+thresholds. The theorem \code{minimum\_law} characterizes all local minima.
+The dimension corollary is a separate paper deduction.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{aeh} C. Am\'endola, A. Engstr\"om and C. Haase.
+Maximum number of modes of Gaussian mixtures. \href{https://arxiv.org/abs/1702.05066}{arXiv:1702.05066}.
+\bibitem{bil} M. Bilogliadov. Equilibria of the field generated by point charges.
+\href{https://arxiv.org/abs/1404.7198}{arXiv:1404.7198}.
+\bibitem{cw} M. Carreira-Perpi\~n\'an and C. Williams.
+An isotropic Gaussian mixture can have more modes than components.
+\href{https://www.inf.ed.ac.uk/publications/online/0185.pdf}{EDI-INF-RR-0185}, 2003.
+\bibitem{duan} X. Duan. Critical points of line restrictions of signed point-charge potentials.
+\href{https://arxiv.org/abs/2608.28376}{arXiv:2608.28376}.
+\bibitem{efr} H. Edelsbrunner, B. T. Fasy and G. Rote.
+\href{https://pub.ista.ac.at/~edels/Papers/2013-02-AddatOwnRisk.pdf}{Add isotropic Gaussian kernels at own risk:
+more and more resilient modes in higher dimensions}. Discrete Comput. Geom., 2013.
+\bibitem{mc} S. Moran and F. Cordella.
+A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex.
+\href{https://arxiv.org/abs/2612.22234}{arXiv:2612.22234}.
+\bibitem{oliveira} G. Oliveira. Critical points of point charge potentials along lines.
+\href{https://arxiv.org/abs/2609.00336}{arXiv:2609.00336}.
+\end{thebibliography}
+\endgroup
+\end{document}
