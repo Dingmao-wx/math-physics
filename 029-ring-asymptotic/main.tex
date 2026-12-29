@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{183653}
+\definecolor{deep}{HTML}{09675E}
+\usepackage[colorlinks=true,urlcolor=deep,linkcolor=ink,
+ pdftitle={A two-term mass threshold for a Newtonian polygon},
+ pdfauthor={},pdfcreator={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}NEWTONIAN POLYGONS}
+\fancyhead[R]{\small\sffamily\color{ink}The bisector threshold}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{ink}\sffamily\bfseries\large #1}\par\nobreak\smallskip\noindent}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\mt}{m_*}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{deep}\sffamily\bfseries RESEARCH NOTE}\par
+\vspace{6pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+ A two-term mass threshold for\\a Newtonian polygon\par}
+\vspace{9pt}
+\noindent
+A unit central mass and a fixed quadratic potential balance at radius one.
+Place equal masses at the vertices of a regular polygon on that circle.
+We determine the mass per vertex at which two interior equilibria first
+meet on a bisector. After multiplication by $n^3$, the first correction
+is positive and has order $(\log n/n)^{2/3}$. Its logarithm comes from
+a sum of reciprocal chord lengths. We give a uniform error bound,
+locate the contact and prove that it is quadratic.
+\head{1\quad The threshold}
+Take $n\ge3$ and vertices at the angles $\theta_j=(2j+1)\pi/n$ for
+$0\le j<n$. In polar coordinates let
+\[
+ F(r,\phi)=\frac{r^2}{2}+\frac1r+
+ m\sum_{j=0}^{n-1}\frac1{\sqrt{1+r^2-2r\cos(\theta_j-\phi)}}.
+\]
+On the ray $\phi=0$ the angular derivative vanishes by reflection.
+Write $f_m(r)=\partial_r F(r,0)$ and let $\mt(n)$ be the least $m>0$
+for which $f_m$ has a zero in $(0,1)$. We prove attainment for all
+sufficiently large $n$. All logarithms are natural. Set
+\[
+ \ell=\log n,\qquad s=(\ell/n)^{1/3},\qquad C=\pi^{-1},\qquad
+ A_p=2\sum_{j\ge0}\frac1{((2j+1)\pi)^p}\quad(p=3,5).
+\]
+Equivalently, $A_p=2(1-2^{-p})\zeta(p)/\pi^p$. Define
+\[
+ U=\left(\frac{C}{6A_5}\right)^{1/3},\qquad
+ D=\frac92 A_5 U^2,\qquad V=\frac{3D}{A_3^2}.
+\]
+\lead{Theorem}There are constants $Z>0$ and $n_0$ such that, for $n\ge n_0$,
+\[
+ \boxed{\displaystyle
+ \left|n^3\mt(n)-\frac{3}{A_3}-V s^2\right|\le Z\frac{s^2}{\ell}.}
+ \tag{1}
+\]
+At $\mt(n)$ the only interior zero $r_*$ satisfies $f'_{\mt}(r_*)=0$
+and $f''_{\mt}(r_*)<0$. The proof also gives
+\[
+ 1-r_*=\frac{s}{n}\bigl(U+O(\ell^{-1/2})\bigr).
+ \tag{2}
+\]
+In particular the leading coefficient in the mass is
+$12\pi^3/(7\zeta(3))$. The two terms in (1) concern the mass of
+each vertex. The total peripheral mass is $n\mt(n)$.
+
+\newpage
+\head{2\quad From the radial equation to chord sums}
+Put $t=1-r$ and $d_j=2\sin(\theta_j/2)$. The squared distance to
+vertex $j$ is $P_j=t^2+(1-t)d_j^2$. Since $\cos\theta_j=1-d_j^2/2$,
+\[
+ R=\sum_j(t-d_j^2/2)P_j^{-3/2},\qquad
+ H=\frac{r^2 R}{1-r^3},\qquad f_m(r)=(r^{-2}-r)(mH-1).
+ \tag{3}
+\]
+Here and below a sum over vertices runs from $0$ to $n-1$.
+The function $H$ extends to zero at $r=0$ and is nonpositive for
+$r\ge \cos(\pi/n)$ inside the circle. Thus a positive value of $H$
+suffices for a positive interior maximum. Its reciprocal is exactly
+the threshold. We will obtain such a value by choosing $t=sU/n$.
+
+\lead{Chord moments}Let $a_j=(nd_j)^{-1}$ and $S_p=\sum_j a_j^p$. Then
+\[
+ S_1=C\ell+O(1),\qquad S_3=A_3+O(n^{-1}),\qquad S_5=A_5+O(n^{-1}).
+ \tag{4}
+\]
+To see this, fold the angles at $\pi$. For $k=\min(j,n-1-j)$ let
+$x=(2k+1)\pi/(2n)$ and $b_k=((2k+1)\pi)^{-1}$. Then
+$d_j=2\sin x$, $0<x\le\pi/2$. The bounds $\sin x\ge2x/\pi$ and
+$0\le x-\sin x\le x^3/6$ give
+\[
+ 0\le a_j-b_k=\frac{x-\sin x}{2nx\sin x}
+ \le \frac{\pi x}{24n},\qquad a_j\le\frac1{2(2k+1)}.
+\]
+The error in replacing $a_j^p$ by $b_k^p$ is bounded by
+$p a_j^{p-1}(a_j-b_k)$. This is $O(1/n)$ for $p=1$ and
+$O(1/n^2)$ for $p=3,5$, uniformly in $j$.
+Replacing $b_k^p$ in turn by $b_j^p+b_{n-1-j}^p$ costs at most
+$(\pi n)^{-p}$ per vertex. This comparison also handles the unpaired
+vertex when $n$ is odd. Summation gives (4) since the tail of
+$\sum b_j^p$ is $O(n^{1-p})$ for $p>1$ and the odd harmonic sum is
+$\sum_{j<n}(2j+1)^{-1}=\tfrac12\log n+O(1)$ by integral comparison.
+
+\lead{A scaled loss}Write $b=nt$, $q=3r^2/(1+r+r^2)$ and define
+\[
+ y_j=ba_j=t/d_j,\qquad h_j=d_j^2/(2t),\qquad
+ w_j=(1-t+y_j^2)^{3/2}.
+\]
+Then $2h_j y_j^2=t$. Factoring $d_j^3$ out of $P_j^{3/2}$ in (3) gives
+\[
+ L(t):=S_3-\frac{3H}{n^3}=\sum_j a_j^3 L_j,\qquad
+ L_j=1-\frac{q(1-h_j)}{w_j}.
+ \tag{5}
+\]
+Maximizing $H$ now amounts to minimizing $L$. The next estimates
+control that minimum without assuming in advance how fast $t$ vanishes.
+
+\newpage
+\head{3\quad Uniform bounds and the optimal scale}
+For $0<t\le1$ we have $0\le q\le1-t$ and $q\ge1-2t$ by direct
+multiplication. Suppress the index $j$ in $y,h,w$. Convexity gives
+$w\ge1+3(y^2-t)/2$. If $h\ge1$ then $L_j\ge1$. Otherwise $2y^2>t$,
+so the tangent bound for $w$ exceeds $1-3t/4>0$ and
+\[
+ L_j\ge \frac{3y^2/2-t/2}{1+3y^2/2-3t/2}
+       \ge\frac{y^2}{2+3y^2}.
+\]
+Since $y^2\le b^2$, summing yields the global estimate
+\[
+ (2+3b^2)L\ge b^2 S_5. \tag{6}
+\]
+For $b\le1$ one has
+$1-2t\le w\le 1+3y^2/2+y^4\le1+3b^2$, using
+$\sqrt{1+y^2}\le1+y^2/2$. Bound both sides of
+$w L_j=w-q+qh$ using $L_j\ge0$ and $h\ge0$. Since
+$\sum a_j^3h_j=S_1/(2nb)$, this gives
+\begin{align}
+ (1+3b^2)L &\ge \tfrac32 b^2 S_5-2t S_3+(1-2t)\frac{S_1}{2nb},
+ \tag{7}\\
+ (1-2t)L &\le (\tfrac32+b^2)b^2 S_5+2t S_3+\frac{S_1}{2nb}.
+ \tag{8}
+\end{align}
+Here the fifth moment penalizes motion into the interior, while the
+first moment penalizes approach to the unit circle.
+
+\lead{Localization}For $b=su$ with $u$ in any fixed compact subinterval
+of $(0,\infty)$, the error terms $t$ and $b^4$ are $o(s^2/\ell)$.
+Use $1/(nb)=s^2/(\ell u)$ and (4) in (7)--(8) to obtain, uniformly,
+\[
+ L(su/n)=s^2 g(u)+O(s^2/\ell),\qquad
+ g(u)=\tfrac32 A_5 u^2+\frac{C}{2u}. \tag{9}
+\]
+In particular $g(U)=D$, so (5) gives a positive $H$ at the trial point
+for large $n$. At any minimizer $L=O(s^2)$ by this comparison and (6).
+Rearranging (6) as $b^2(S_5-3L)\le 2L$ gives $b=O(s)$ since
+$S_5\to A_5>0$. Now $t=O(s/n)$, so (7) implies $S_1/(nb)=O(s^2)$.
+As $S_1\sim C\ell$, it follows that $b\ge c s$ for some fixed $c>0$.
+Thus (9) applies to every minimizer.
+
+\lead{Optimization}The identity $C=6A_5U^3$ gives
+\[
+ g(u)-D=\tfrac32 A_5(u-U)^2\,\frac{u+2U}{u}.
+\]
+Comparison with $u=U$ proves (2) and $\min L=Ds^2+O(s^2/\ell)$.
+Finally $n^3\mt=3/(S_3-\min L)$. Both $1/n$ and $s^4$ are
+$o(s^2/\ell)$, so expanding this reciprocal proves (1).
+
+\newpage
+\head{4\quad Quadratic contact}
+The localization argument puts all maximizers in a single interval
+$c s\le nt\le K s$, with $0<c<K$ independent of $n$. We check
+curvature on this entire interval. For one chord set $z=t-d^2/2$
+and $P=t^2+(1-t)d^2$. Since $P'=2z$,
+\[
+ \frac{d^2}{dt^2}(zP^{-3/2})=-9zP^{-5/2}+15z^3P^{-7/2}. \tag{10}
+\]
+Throughout the interval $P/d^2=1+O(t+b^2)$ uniformly. If $z\ge0$,
+then $z^2/P\le2b^2$ for large $n$ and (10) is at most $-6zP^{-5/2}$.
+For $z<0$ the cubic term is negative. In both cases an upper bound is
+$(-6t+\tfrac92 d^2)P^{-5/2}$. Consequently, for absolute positive
+constants $c_1,c_2$,
+\[
+ \frac{d^2R}{dt^2}\le -c_1 t n^5 S_5+c_2 n^3 S_3<0
+\]
+for large $n$, because $tn^2\ge cns\to\infty$ and (4) holds.
+The remaining term $r-r^{-2}$ has second derivative $-6r^{-4}$.
+Thus $f_{\mt}$ is strictly concave throughout the interval containing
+all its zeros. By (3) it is nonpositive, so there is exactly one zero.
+At this interior maximum its first derivative vanishes and its second
+derivative is strictly negative. The change $r=1-t$ preserves the
+second derivative.
+
+Moreover $R(r_*)>0$ by (3). Increasing $m$ slightly makes $f_m(r_*)$
+positive while the two endpoints of a small fixed neighborhood stay
+negative. Strict concavity gives two simple roots there. On decreasing
+$m$ below $\mt$ there are no interior roots, by (3). This identifies
+the double zero as the first interior contact.
+
+\head{5\quad Scope and related work}
+Arustamyan et al.\ [1, Theorem 3.2] use the same ring construction
+with $n+1$ sources, including the center, to obtain at least $5n$
+equilibria for suitably large peripheral mass. The fixed-$n$ counting
+theorem in [2] identifies the threshold by the maximum in (3).
+Our analysis is independent of that counting theorem. The quantitative
+issue here is the competition between the chord moments in (7)--(8)
+as the number of vertices grows.
+
+The normalization matters. Dividing $F$ by $m$ gives equal coefficients
+$1/m$ on $r^2/2$ and $1/r$. In the restricted ring model of
+Garc\'ia-Azpeitia and Ize [3, Propositions 17 and 19], normalizing the
+peripheral mass to one gives coefficients $\mu+\sigma_n$ and $\mu$,
+with $\sigma_n>0$. The additional force $\sigma_n r$ contributes
+$\sigma_n r^3/(1-r^3)$ to the inverse-mass profile. It is singular at
+the very boundary studied here. Results for the rotating ring,
+including the finite-$n$ study [4], therefore require a separate
+comparison.
+
+\newpage
+\head{6\quad Formal statement and reproducibility}
+The accompanying Lean file \code{RingMass.lean} uses real variables
+and the namespace \code{RingLimit}. The input equation \code{radial}
+is $f_m(1-t)$ from (3), with the actual sine chords. The conversion
+from the planar potential to this one-variable equation follows by
+reflection and differentiation as above. The code starts with the
+one-variable equation.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{}p{.43\linewidth}@{\extracolsep{\fill}}p{.52\linewidth}@{}}
+\toprule
+Mathematical step & Lean declarations\\
+\midrule
+Moments in (4) & \code{moment}, \code{first}\\
+Loss bounds (6)--(8) & \code{basic}, \code{local\_est}\\
+Trial and universal bounds & \code{test}, \code{lower}, \code{optimum}\\
+Attainment and radial equation & \code{peak}, \code{normalize}, \code{factor}\\
+Inverse mass and (1) & \code{squeeze}, \code{invert}, \code{asymptotic}\\
+Curvature and double contact & \code{curve\_term}, \code{zone}, \code{concave}, \code{main}\\
+Uniqueness & \code{unique\_contact}\\
+\bottomrule
+\end{tabular*}
+\medskip
+
+The proof of (1) in Lean uses (7) directly for the lower bound.
+It absorbs the errors in $S_5$ and $S_1/\ell$ in a common factor
+$1-M/\ell$ before applying the displayed identity for $g-D$.
+The definitions \code{V}, \code{Z} and \code{err} specify the constants
+and rate in (1). The eventual quantifier leaves $n_0$ unspecified.
+For curvature, \code{zone} places every contact in the interval cut
+out by $t\le1/4$, $100(nt)^2\le1$ and
+$1280 S_3\le n^2tS_5$. On that interval \code{concave} proves strict
+negativity of the second derivative. Rolle's theorem applied to the
+first derivative gives uniqueness.
+
+The radius refinement (2), the zeta notation and the local description
+of the split roots are analytic consequences presented in the text.
+The formal conclusions concern the mass estimate, existence at first
+contact, absence below it, uniqueness and the exact order of contact.
+The package includes a pinned build and an axiom audit.
+
+\head{References}
+\small
+\noindent[1] N. Arustamyan, C. Cox, E. Lundberg, S. Perry and Z. Rosen.
+On the number of equilibria balancing Newtonian point masses with
+a central force. \emph{J. Math. Phys.} \textbf{62} (2021), 112901.
+\href{https://arxiv.org/abs/2106.11416}{arXiv:2106.11416}.\par
+\noindent[2] \emph{A unique mass threshold for equilibria of a Newtonian ring}.
+Anonymous manuscript and Lean library (2026).
+\href{https://api.github.com/repositories/1516072457/commits/920b1f9bebcc2b85f1d43f326d7093a8a056991b}{Repository 1516072457, revision 920b1f9},
+\code{RingCount.threshold\_formula}.\par
+\noindent[3] C. Garc\'ia-Azpeitia and J. Ize.
+Global bifurcation of planar and spatial periodic solutions in the
+restricted $n$-body problem (2013).
+\href{https://arxiv.org/abs/1303.6327}{arXiv:1303.6327}.\par
+\noindent[4] Z. Boureghda, M. C. Mart\'inez-Belda and J. F. Navarro.
+Analysis of the geometry of the zero-velocity curves in the $N$-body
+ring problem depending on the mass ratio parameter.
+\emph{Eur. Phys. J. Plus} \textbf{139} (2024), 69.
+\href{https://doi.org/10.1140/epjp/s13360-024-04855-3}{doi:10.1140/epjp/s13360-024-04855-3}.
+\end{document}
