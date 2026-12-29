@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Radial multiplicity for two inverse powers on a square},pdfauthor={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{22,66,87}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Inverse powers on a square}
+\fancyhead[R]{\small\color{ink}Radial multiplicity}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Radial multiplicity for two inverse powers\\[4pt] on a square\par}
+\end{center}
+\begin{abstract}
+Four equal sources at the vertices of a square have exactly five stationary
+points for every single positive inverse power. Mixing two such powers can
+produce at least thirteen. We give a finite union of closed intervals describing
+all positive coefficients with extra stationary points. For each fixed lower
+exponent there is also a sharp threshold in the upper exponent. At equality
+every positive mixture still has exactly five stationary points.
+\end{abstract}
+
+\section{The coefficient criterion}
+Let $P=\{(\pm1,\pm1)\}$, with signs chosen independently. On $\R^2\setminus P$ set
+\[
+ V(X,Y)=\sum_{z\in P}\left(|(X,Y)-z|^{-p}
+        +a |(X,Y)-z|^{-q}\right),\qquad 0<p<q,\quad a\ge0.
+\]
+A stationary point means a zero of the gradient. For a square of half-side $b$
+and physical coefficient $a_0$, the normalized coefficient is $a=a_0 b^{p-q}$.
+The same count holds in higher dimensions since the normal component of the
+gradient is a strictly negative scalar times the normal displacement.
+
+Write $A=1+(1-x)^2$, $B=1+(1+x)^2$ and, for $m>0$, set
+\[
+ F_m(x)=m\left[(1-x)A^{-1-m/2}-(1+x)B^{-1-m/2}\right].
+\]
+Let $\alpha$ and $\beta$ be the unique positive zeros of $F_p$ and $F_q$,
+respectively. We prove below that $0<\alpha<\beta<1$. Define
+\[
+ H=-F_p/F_q\quad\text{on } I=(\alpha,\beta).
+\]
+List all zeros of $H'$ in $I$ as $z_1<\dots<z_k$, and put $h_i=H(z_i)$.
+
+\begin{thm}\label{main}
+The list is finite. There are more than five stationary points exactly when
+\[
+ \boxed{\displaystyle a\in\bigcup_{i<j,\ h_i>h_j}[h_j,h_i].}
+\]
+Otherwise there are exactly five. If the union is nonempty, the first such
+coefficient is $\min\{h_j:\exists i<j,\ h_i>h_j\}$. In the interior of
+any one displayed interval there are at least thirteen stationary points.
+\end{thm}
+
+Bilogliadov \cite[Example 3.3]{bil} obtains the five-point count for the
+Coulomb square. His Theorems 5.2 and 5.3 treat single powers on regular
+polygons at and near inverse square. The affine independence assumption in the
+simplex result of Moran and Cordella \cite{mc} excludes a planar square.
+Our criterion concerns varying the relative weight of two powers with the
+sources fixed.
+
+\newpage
+\section{Localization and the two pure radii}
+Use $u=X+Y$, $v=X-Y$, $C=2+(u^2+v^2)/2$. The squared distances are
+$C\pm2u,C\pm2v$. Write $s=1+p/2$, $t=1+q/2$, and define
+\[
+ w(z)=p z^{-s}+a q z^{-t},\qquad g(h)=w(C-2h)-w(C+2h).
+\]
+Let $S$ be the sum of $w$ at the four squared distances.
+
+\begin{lem}
+Each noncentral stationary point lies on a coordinate axis. Each distinct
+positive zero of $F_p+aF_q$ gives exactly four such points, all at radius
+less than one.
+\end{lem}
+\begin{proof}
+In the new coordinates the two partial derivatives are
+$g(u)-uS/2$ and $g(v)-vS/2$. Hold $C,S$ fixed at the point under
+consideration. The function $g$ is odd. For $0<h<C/2$,
+\[
+ g''(h)=4\bigl[w''(C-2h)-w''(C+2h)\bigr]>0,
+\]
+since $w''$ is strictly decreasing. Thus $g(h)/h$ is strictly increasing
+there by strict convexity and $g(0)=0$. When $uv\ne0$, stationarity
+implies $|u|=|v|$, or $XY=0$.
+
+If exactly one of $u,v$ vanishes, symmetry reduces the point to $(x,x)$
+with $x>0$. For $0<x<1$ the $X$ derivative contributed by exponent $m$,
+divided by $m2^{-1-m/2}$, equals
+\[
+ (1-x)^{-m-1}-(1+x)^{-m-1}-2x(1+x^2)^{-1-m/2}.
+\]
+The difference of the first two terms exceeds $2x/(1-x^2)$, so the
+derivative is positive. At $x=1$ there is a source, and for $x>1$ all
+terms in the derivative are negative. On the positive $X$ axis the $Y$
+derivative vanishes by symmetry and the $X$ derivative is $2(F_p+aF_q)$,
+strictly negative for $x\ge1$. Quarter turns give the assertion.
+\end{proof}
+
+\begin{lem}
+Each $F_m$ changes sign exactly once on $(0,\infty)$, from positive to
+negative. Its zero is simple and increases strictly with $m$.
+\end{lem}
+\begin{proof}
+On $(0,1)$ define $L=\log((1+x)/(1-x))$, $T=\log(B/A)$, $c=L/T$.
+The sign in question is the sign of $1+m/2-c$. Direct differentiation gives
+\[
+ T'=\frac{4(2-x^2)}{4+x^4}>0,\qquad
+ \frac{L'}{T'}=\frac{4+x^4}{2(1-x^2)(2-x^2)}.
+\]
+The latter ratio increases strictly from $1$. Its weighted mean on $[0,x]$
+with weight $T'$ is $c(x)$, so $c<L'/T'$ and $c'>0$. Its initial limit
+is $1$ and $c\to\infty$ as $x\to1$ since $T\to\log5$. Simplicity follows
+by factoring $F_m=m(1-x)A^{-1-m/2}(1-\exp(L-(1+m/2)T))$.
+\end{proof}
+
+\newpage
+\section{Folds and the first extra orbit}
+\begin{proof}[Proof of Theorem \ref{main}]
+The centre is stationary. For $a=0$ the preceding lemmas give exactly
+one further orbit. For $a>0$ the signs of the two terms force every positive
+zero to lie in $I$, where the equation is $H(x)=a$. The function $H$ is
+positive, starts at $0$ and tends to $+\infty$. In particular every positive
+level is attained.
+
+The numerator of $H'$ is the real analytic function
+$F_p F_q'-F_p' F_q$. It is positive at both endpoints by simplicity and
+the signs just established. Its zeros on the compact interval
+$[\alpha,\beta]$ are therefore finite. On each open segment between
+successive listed points, including the two exterior segments in $I$,
+$H$ is strictly monotone.
+
+If $h_j\le a\le h_i$ for a listed inversion, the intermediate value theorem
+gives distinct solutions in $(\alpha,z_i]$ and $[z_j,\beta)$. When both
+inequalities are strict there is another in $(z_i,z_j)$.
+
+Conversely suppose $H(r)=H(r')=a$ for $r<r'$. By analyticity the function
+cannot be constant between them. Using a point between the two with value
+different from $a$ and one of the endpoints gives $x<y$ with
+\[
+ H(x)\ge a\ge H(y),\qquad H(x)>H(y).
+\]
+Maximize $H$ over $[\alpha,y]$, extending by zero at $\alpha$. A maximizer
+$z_i$ is interior. Choose $b_1\in(y,\beta)$ with $H(b_1)>H(z_i)$ and
+minimize on $[z_i,b_1]$. A minimizer $z_j$ is again interior. These are
+listed critical points with the required inversion. Finiteness gives the
+claimed least coefficient, including the endpoint itself.
+\end{proof}
+
+\paragraph{Exact count.}
+Put $h_0=0$, $h_{k+1}=+\infty$. For $a>0$, the number of positive
+radii is
+\[
+ N=\#\{1\le i\le k:h_i=a\}
+   +\#\{0\le i\le k:\min(h_i,h_{i+1})<a<\max(h_i,h_{i+1})\}.
+\]
+The strict comparisons count open segments only. Thus $1+4N$ counts
+distinct stationary points even if a level passes through several critical
+values at once.
+
+\paragraph{A bounded parameter.}
+For the formal proof it is convenient to use
+\[
+ G(x)=\frac{-F_p(x)}{F_q(x)-F_p(x)},\qquad \tau=\frac{a}{1+a}.
+\]
+The denominator is positive throughout $[\alpha,\beta]$. The function
+$G$ is analytic there, with endpoint values $0,1$. On $I$ it equals
+$H/(1+H)$, so its critical points and every strict ordering of critical
+values are unchanged. If $\tau_0$ is the least lower endpoint, the physical
+coefficient at onset is $b^{q-p}\tau_0/(1-\tau_0)$.
+
+
+\newpage
+\section{A sharp threshold in the upper exponent}
+
+\begin{thm}\label{exponent}
+For each $p>0$ there is a finite $q_*(p)>p$ such that some positive
+coefficient gives more than five stationary points if and only if
+$q>q_*(p)$.
+\end{thm}
+\begin{proof}
+A coefficient with extra points exists exactly when $H'<0$ somewhere
+in $I$. Indeed an inversion of critical values gives a negative derivative
+by the mean value theorem. A local decrease gives a level attained at
+least three times by the endpoint limits.
+
+Fix $\alpha<x<1$. We vary $t$ subject to $t>c(x)$, which is precisely
+the remaining condition for $x\in I$. In the next display all quantities except $U$
+and $t$ depend only on $p,x$. Set
+\[
+ \begin{aligned}
+ d&=2(1-x)/A,& e&=2(1+x)/B,&
+ k&=d/T,& h&=(d+e)/T,\\
+ D&=L'-cT',& V_0&=L-sT,& U&=tT-L.
+ \end{aligned}
+\]
+Here $D=Tc'>0$, $V_0>0$ and $U>0$. Since $e-d=4x^3/(AB)>0$,
+we have $h/2>k$. Consequently
+\[
+ C_0=\frac{D+hV_0}{1-\exp(-V_0)}-kV_0>h,
+\]
+using $v/(1-\exp(-v))>1+v/2$ for $v>0$, equivalent to
+$\tanh(v/2)<v/2$.
+
+Now $H=(p/q) A^{t-s}(\exp V_0-1)/(1-\exp(-U))$. Differentiate
+in $x$ at fixed exponents, using $V_0'=D+hV_0$, $U'=hU-D$ and
+$T(t-s)=U+V_0$. This yields
+\[
+ \frac{(\log H)'}{U}=
+ -k+\frac{C_0-h}{U}
+   +h\left(\frac1U-\frac{1}{\exp U-1}\right)
+   +\frac{D}{U(\exp U-1)}.
+\]
+For fixed $x$ the right side decreases strictly from $+\infty$ to $-k$
+as $U$ increases. The parenthesis is positive and decreasing since
+$2\sinh(U/2)>U$. Denote the unique zero by $U_0(x)$. We obtain
+\[
+ \boxed{\displaystyle q_*(p)=
+  2\left(\min_{\alpha<x<1}\left[c(x)+\frac{U_0(x)}{T(x)}\right]-1\right).}
+\]
+To justify the minimum, strict crossing and continuity give continuity of
+$U_0$ by bracketing the zero between two nearby fixed arguments. As
+$x\downarrow\alpha$, $D$ has a positive limit and $V_0\to0$, hence
+$C_0\to\infty$. At the zero $kU_0>C_0-h$, so $U_0\to\infty$.
+At the other end $c\to\infty$. The minimum is therefore attained in the
+interior, where $c>s$. Since $H'<0$ exactly for $t>c+U_0/T$, equality at the
+threshold still gives uniqueness for every positive coefficient.
+\end{proof}
+
+\newpage
+\section{Three distinct positive radii}
+
+Fix any $p>0$ and choose $\alpha<x<y<1$. For each $q>p$ take
+\[
+ a=\frac{(1-F_p(y))A(y)^t}{(1-y)q},\qquad f=F_p+aF_q.
+\]
+At $z=x,y$ the second summand is
+\[
+ aF_q(z)=\frac{1-F_p(y)}{1-y}
+ \left[(1-z)\left(\frac{A(y)}{A(z)}\right)^t
+ -(1+z)\left(\frac{A(y)}{B(z)}\right)^t\right].
+\]
+Since $A(y)<A(x)$ and $A(z)<B(z)$, we have $f(x)\to F_p(x)<0$
+and $f(y)\to1$ as $q\to\infty$. Also $f(\alpha)>0$ and $f(1)<0$.
+For all sufficiently large $q$, the three intervening open intervals each
+contain a zero. This gives at least thirteen stationary points.
+
+\paragraph{An explicit choice.}
+Take $p=2$, $q=4094$, $a=8(1601/1600)^{2048}/4094$,
+$x=19/20$ and $y=39/40$. At $1/2$ both terms are positive since
+$(13/5)^2>3$. Here $A(y)=1601/1600$. At $x$,
+\[
+ F_2(x)<1/10-(39/10)/(481/100)^2<-3/50,\quad
+ aF_q(x)<(8/20)(1601/1604)^{2048}<1/20.
+\]
+The first three binomial terms of $(1+3/1601)^{2048}$ already sum
+to more than $8$. At $y$, $B(y)>24/5$ and $A(y)/B(y)<1/4$ give
+$f(y)>-4/(24/5)^2+8/40-16/4^5>0$. Finally $f(1)<0$.
+
+\paragraph{Signed coefficients.}
+If negative coefficients are allowed, extra points occur arbitrarily
+close to zero on that side. For small negative $a$ the derivative along
+$(x,x)$ retains its positive sign at $1/2$ and negative sign at $2$.
+Near $1$ the nearest source's higher power dominates, giving a negative
+sign on the left and a positive sign on the right. Each vertex ray thus
+has two or more stationary points by reflection symmetry. An axial orbit
+also persists by the sign change of $F_p$ across $\alpha$.
+
+\paragraph{Formal scope.}
+The lemma \texttt{stationary\_iff} locates the stationary
+points. The theorems \texttt{classification} and \texttt{onset} prove the finite test and
+least coefficient in Theorem~\ref{main}, and \texttt{many} proves the
+large-exponent construction. The exact count formula, Theorem~\ref{exponent},
+the explicit example, the scaling and dimension remarks, and the signed
+case are proved here on paper.
+
+\begin{thebibliography}{9}\small
+\bibitem{bil} M. Bilogliadov, \emph{Equilibria of the field generated by point
+charges}, \href{https://arxiv.org/abs/1404.7198}{arXiv:1404.7198} (2014).
+\bibitem{mc} S. Moran and F. Cordella, \emph{A sharp four-equilibrium bound
+for three positive Riesz charges and uniqueness of the minimum on a simplex},
+\href{https://arxiv.org/abs/2612.22234}{arXiv:2612.22234} (2026).
+\end{thebibliography}
+\end{document}
