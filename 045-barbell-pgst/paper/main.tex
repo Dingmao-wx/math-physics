@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{153C55}
+\definecolor{sea}{HTML}{076B6A}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Pretty good state transfer across a normalized barbell},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\heading}[1]{\par\medskip{\color{ink}\Large\bfseries #1}\par\smallskip}
+\newcommand{\topline}[1]{{\color{sea}\small\sffamily\bfseries
+  NORMALIZED LAPLACIAN\hfill #1}\par\vspace{5pt}{\color{sea}\hrule}\vspace{9pt}}
+\newcommand{\lab}[1]{{\color{ink}\bfseries #1.}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv~#1}}
+\raggedbottom
+\begin{document}
+\topline{QUANTUM WALKS}
+{\color{ink}\LARGE\bfseries Pretty good state transfer across\\[3pt] a normalized barbell\par}
+\medskip
+\textbf{Abstract.}
+Join two copies of $K_m$ by a single edge. For every $m\ge3$, the normalized
+Laplacian admits pretty good state transfer between the endpoints of this edge.
+At multiples of $4\pi m(m-1)$ the complex transfer amplitudes are dense on an
+explicit ellipse through $0$ and $1$. The proof isolates one quadratic irrational
+by placing its square between consecutive odd squares.
+A Lean formalization derives the transfer from the full matrix exponential.
+
+\heading{1\quad The transfer problem}
+Write $u,v$ for the two ends of the bridge. With adjacency matrix $C$ and
+degree matrix $Q$, put
+\[
+ L=I-Q^{-1/2}C Q^{-1/2},\qquad
+ U(t)=\exp(-\ii t L),\qquad f(t)=U(t)_{vu}.
+\]
+Pretty good state transfer (PGST) means that for every $\varepsilon>0$ some
+$t>0$ satisfies $|f(t)|>1-\varepsilon$. We give times on a fixed grid where
+even the complex amplitude approaches $1$. Use the integers
+\[
+ n=m-1,\quad D=nm,\quad A=D+1,\quad B=A+2n,\quad
+ \Delta=B^2-8D.
+\]
+
+\lab{Theorem 1}
+For each integer $m\ge3$, let $r=\sqrt{\Delta}$ and $t_k=4\pi Dk$.
+Then $r$ is positive and irrational. For every nonnegative integer $k$,
+\[
+ f(t_k)=F(kr),\qquad
+ F(x)=\frac{1-\cos(2\pi x)}2
+       +\ii\,\frac{D-1}{2r}\sin(2\pi x),\quad x\in\T .
+\]
+For every integer $N\ge0$, the closure of $\{f(t_k):k\ge N\}$ is the entire
+ellipse $F(\T)$. In particular, arbitrarily large $k$ satisfy
+$|f(t_k)-1|<\varepsilon$ for any prescribed $\varepsilon>0$.
+Thus there are no exceptional orders in this range and no positive uniform
+deficit from unit transfer for any fixed order.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \sgn in {-1,1}{
+  \begin{scope}[xscale=\sgn]
+  \coordinate (a) at (0.85,0);
+  \coordinate (b) at (2.6,0.82);
+  \coordinate (c) at (2.6,-0.82);
+  \coordinate (d) at (2.05,0);
+  \draw[ink!65] (a)--(b)--(c)--cycle (a)--(d)--(b) (c)--(d);
+  \foreach \pt in {b,c,d}{\fill[ink] (\pt) circle (2.5pt);}
+  \end{scope}
+}
+\draw[sea,very thick] (-0.85,0)--(0.85,0);
+\fill[sea] (-0.85,0) circle (3.3pt) node[above=3pt] {$u$};
+\fill[sea] (0.85,0) circle (3.3pt) node[above=3pt] {$v$};
+\end{tikzpicture}\\[-1pt]
+{\small The case $m=4$. The two bridge endpoints have degree four.}
+\end{center}
+\heading{How normalization changes the argument}
+Ackelsberg et al.~\cite[Theorem 5.3]{corona} prove adjacency PGST on
+$K_2\circ K_n$, the same graph. The two vertex degrees here differ.
+For the normalized adjacency quotient on the four cells
+(interior, bridge, bridge, interior), scaling both outer edges to one gives
+central weight $p=1/\sqrt m$ and outer loops $q=(m-2)\sqrt m/(m-1)$.
+Since $\sqrt{(q-p)^2+4}=A/(n\sqrt m)$, the independence hypothesis of
+\cite[Lemma 5.2]{corona} fails. The resulting rational dependence lets us
+synchronize the even modes exactly.
+
+\newpage
+\topline{THE FOUR MODES}
+\heading{2\quad From the full matrix to a single phase}
+
+Dhamapurkar and Subrahmanyam~\cite[Appendices A and D]{local}
+analyze the normalized adjacency spectrum and localization on this barbell.
+We use a direct calculation to keep track of the relative phases at the
+bridge. It requires only four vectors, irrespective of the clique size.
+
+\lab{The discriminant}
+Since $D$ is even, $B$ and $\Delta$ are odd. Also $B-4>0$ and
+\begin{align*}
+ \Delta-(B-4)^2 &= 16n-8>0,\\
+ (B-2)^2-\Delta &= 4n(n-1)>0 .
+\end{align*}
+The two bounds are squares of consecutive positive odd integers.
+Thus $\Delta$ is positive and cannot be a square. This proves the
+assertion about $r$.
+
+\lab{Modes with fixed parity}
+Call the $n$ vertices other than the bridge endpoint in each clique its
+interior. Each endpoint has degree $m$, each interior vertex degree $n$.
+The matrix $H=DL$ has diagonal $D$. Its entries on the bridge, on
+endpoint--interior edges and on interior--interior edges are respectively
+$-n,-\sqrt D,-m$. All remaining off-diagonal entries vanish.
+
+For $s\in\{1,-1\}$ define $w_s(\lambda)$ on the left clique by giving
+$u$ the value $m-\lambda$ and every interior vertex the value $\sqrt D$.
+On the right clique multiply these values by $s$. In an interior row of
+the left clique the product with $H$ is
+\[
+ [D-m(n-1)]\sqrt D-\sqrt D(m-\lambda)=\lambda\sqrt D.
+\]
+At $u$ the eigenvector equation reduces to
+\[
+ (D-ns-\lambda)(m-\lambda)=nD. \tag{1}
+\]
+The right rows follow by symmetry. For $s=1$, (1) becomes
+$\lambda(\lambda-A)=0$. For $s=-1$ it becomes
+$\lambda^2-B\lambda+2D=0$, with roots $a=(B-r)/2$ and $b=(B+r)/2$.
+Subtracting vectors of the same parity cancels all interiors, giving
+\[
+ w_+(0)-w_+(A)=A(e_u+e_v),\qquad
+ w_-(a)-w_-(b)=r(e_u-e_v).
+\]
+Here $+$ and $-$ denote the two choices of $s$. In particular,
+\[
+ e_u=\frac{w_+(0)-w_+(A)}{2A}+
+      \frac{w_-(a)-w_-(b)}{2r}.
+\]
+
+\lab{Sampling the walk}
+On a mode with eigenvalue $\lambda$ of $H$, the series for $U(t_k)$
+acts by $\exp(-4\pi\ii k\lambda)$. The two even factors equal $1$,
+while the odd factors are $z=\exp(2\pi\ii kr)$ and $z^{-1}$.
+Applying $U(t_k)$ to the displayed expansion of $e_u$ and taking the $v$ coordinate gives
+\[
+ f(t_k)=\frac12\left(1-
+       \frac{(m-a)z-(m-b)z^{-1}}{r}\right). \tag{2}
+\]
+The minus sign comes from the right clique in the odd modes.
+Now $b-a=r$ and $2m-a-b=1-D$, so (2) gives the formula in Theorem~1.
+
+\newpage
+\topline{DENSITY AND VERIFICATION}
+\heading{3\quad The set of limiting amplitudes}
+
+The elementary irrational rotation theorem states that the nonnegative
+multiples of $r$ are dense in $\T$. For completeness, divide the unit
+interval into $M$ equal half-open cells and place the $M+1$ fractional
+parts of $0,r,\ldots,Mr$ in them. Two share a cell, so some positive
+multiple $jr$ equals $\delta$ or $-\delta$ modulo one, with
+$0<\delta<1/M$. Irrationality excludes zero. Taking multiples of this step
+from $0$ through $\lfloor1/\delta\rfloor$ leaves no circular gap larger
+than $\delta$. Letting $M$ grow proves density.
+
+Translation by $Nr$ preserves density, so the same holds for every tail.
+By continuity of $F$, each point of $F(\T)$ is a limit of grid amplitudes.
+Conversely $F(\T)$ is compact and contains all those amplitudes by (2).
+Its horizontal and vertical semiaxes are $1/2$ and $(D-1)/(2r)$,
+respectively, and its center is $1/2$. In particular $F(0)=0$ and
+$F(1/2)=1$. Applying density at $1/2$ with $N\ge1$ gives a positive time
+with $|f(t_k)-1|<\varepsilon$. The reverse triangle inequality proves
+PGST, completing the proof of Theorem~1. \hfill$\square$
+
+The grid describes a subset of the continuous walk. No claim about the
+first transfer time or its growth is needed. The argument uses only one
+rotation, whereas the general real-symmetric PGST criterion in
+\cite[Lemma 2.10]{general} treats simultaneous phase constraints.
+For background on the normalized Hamiltonian see \cite{normalized}.
+
+\heading{4\quad Formal verification}
+The file \texttt{Bridge.lean} labels a vertex by its side and an optional
+index in $\{0,\ldots,n-1\}$. The absent index denotes the bridge endpoint.
+The definitions \texttt{H} and \texttt{laplacian} implement the entries above
+and division by $D$. The lemma \texttt{mode\_eigen} checks the row equations,
+and \texttt{exp\_action} applies the matrix exponential series to a mode.
+
+The theorem \texttt{grid} proves (2), with \texttt{curve} written in exponential
+form. Theorem \texttt{grid\_dense} approximates each parameter value in
+every tail via the circle density theorem in mathlib. Theorems
+\texttt{bridge\_PGST} and \texttt{classification} give phase-one approximation
+and PGST respectively. The trigonometric rewriting, geometric description
+and compactness observation above explain the formal statements.
+
+\begingroup\renewcommand{\refname}{\color{ink}References}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{corona} E. Ackelsberg, Z. Brehm, A. Chan, J. Mundinger and C. Tamon.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v24i2p24}{Quantum state transfer in coronas}.
+\emph{Electron. J. Combin.} \textbf{24}(2) (2017), P2.24.
+\bibitem{normalized} G. Coutinho and P. Ferreira Baptista.
+Quantum walks in the normalized Laplacian. \arx{2209.04668} (2022).
+\bibitem{local} S. Dhamapurkar and K. V. Subrahmanyam.
+Localization without disorder: Quantum walks on structured graphs.
+\arx{2603.05643} (2026).
+\bibitem{general} O. Eisenberg, M. Kempton and G. Lippner.
+Pretty good quantum state transfer in asymmetric graphs via potential.
+\arx{1804.01645} (2018).
+\end{thebibliography}
+\endgroup
+\end{document}
+
