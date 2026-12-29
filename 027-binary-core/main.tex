@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Seven images for two equal Plummer lenses}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{HTML}{153957}
+\definecolor{teal}{HTML}{096459}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two equal Plummer lenses}
+\fancyhead[R]{\small\color{ink}Image multiplicity}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{teal}#1}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries GRAVITATIONAL LENSING}\par
+\vspace{3mm}
+\noindent{\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Seven images for two equal Plummer lenses\\[2pt]
+with a source on the perpendicular bisector\par}
+\vspace{4mm}
+\noindent\textbf{Abstract.}
+Two identical Plummer lenses with positive core radius produce at most seven
+distinct images of a source on the perpendicular bisector away from the
+midpoint. We give four strict inequalities for equality and an exact
+count on their boundaries. The off-axis images come in reflected pairs.
+A quadratic determines their candidate heights, but a second test is needed to
+decide which heights give real pairs. For fixed lenses the set of
+positive source heights giving seven images can have two components,
+and never has more than two.
+
+\heading{1 \quad The counting problem}
+Let $a,b,s>0$. The lens centres are $(\pm a,0)$, each with unit
+deflection coefficient. For a source at $(0,s)$, count distinct real
+solutions $(x,y)$ of
+\begin{equation}
+ x=\frac{x-a}{d_-}+\frac{x+a}{d_+},\qquad
+ s=y-\frac{y}{d_-}-\frac{y}{d_+},\qquad
+ d_\pm=b^2+(x\pm a)^2+y^2. \tag{1}
+\end{equation}
+We call a point axial if $x=0$. Both denominators are strictly positive.
+
+Each deflection comes from a translated Plummer potential
+$\frac12\log(b^2+|z|^2)$, with $z$ measured from its centre.
+This agrees with Werner and Evans \cite[Sec.~2, eqs.~(6)--(7)]{WE}
+for $x_0=b$ and $\kappa_0 b^2=1$. Their central point mass is absent
+here. Shin and Evans \cite[Sec.~2, eq.~(1)]{SE} also report seven
+images for a binary lens. Their cored isothermal potentials involve
+square roots, giving a different radial deflection law. We restrict
+the source and use the rational dependence in (1) to characterize
+the entire region of equality.
+
+\heading{2 \quad A test in the three parameters}
+Write $A=a^2$, $B=b^2$, $C=A+B$ and $H=A+s^2$. Define
+\begin{align*}
+ \Delta &=s^2(C-2)^2-4(C-2)^3-4s^4C-27s^2C^2+18s^2C(C-2),\\
+ D&=1-4HB,\qquad X(u)=A(1+u)^2-u,\qquad
+ u_\pm=\frac{1\pm\sqrt D}{2H}\quad(D\ge0).
+\end{align*}
+\begin{theorem}
+The number of images is
+\begin{equation}
+ N=2+\operatorname{sgn}\Delta+
+ 2\,\#\{u\in\mathbb R: Hu^2-u+B=0,\ X(u)>0\}. \tag{2}
+\end{equation}
+The maximum is seven. Its region is exactly the open set
+\begin{equation}
+ \boxed{\quad\Delta>0,\qquad D>0,\qquad X(u_-)>0,\qquad X(u_+)>0.\quad} \tag{3}
+\end{equation}
+\end{theorem}
+\noindent In (2) a repeated root is counted once and $\operatorname{sgn}0=0$.
+The formula requires no genericity assumption on the input.
+
+\newpage
+\heading{3 \quad Proof of Theorem 1}
+\noindent\textbf{Axial images.}
+On $x=0$ the first equation holds identically. The second becomes
+\[
+ F(y)=(y-s)(y^2+C)-2y=0.
+\]
+Since $F(s)=-2s<0$ and $F(s+2)=2(s^2+3s+2+C)>0$, there is a root
+$r\in(s,s+2)$. Set $q=r^2-sr+C-2$. The root equation gives
+$rq=sC$, so $q>0$. Factoring at $r$ gives
+\[
+ F(y)=(y-r)Q(y),\qquad Q(y)=y^2+(r-s)y+q.
+\]
+In particular $Q(r)>0$. Substitution of $C-2=q-r^2+sr$ and $sC=rq$
+in the expression for $\Delta$ yields
+\[
+ \Delta=\big((s-r)^2-4q\big)Q(r)^2.
+\]
+Thus the sign of $\Delta$ determines whether $Q$ has two, one or no
+distinct real roots. None equals $r$. This proves the axial contribution
+$2+\operatorname{sgn}\Delta$, including the double-root case.
+
+\medskip\noindent\textbf{Off-axis images.}
+Put $t=x^2+y^2+B-A$ and $P=d_-d_+$. Expanding the product gives
+\[
+ P=(t+2A)^2-4Ax^2=t^2+4A(y^2+B).
+\]
+Clearing the positive denominators in (1) gives the equivalent system
+\begin{equation}
+ x(P-2t)=0,\qquad sP=y(P-2t-4A). \tag{4}
+\end{equation}
+If $x\ne0$, then $P=2t$. With $u=t/(2A)$, the second equation
+forces $y=-su$. Substituting in $P=2t$ and dividing by $4A$ gives
+the quadratic below. Using it in the definition of $t$ gives
+the second identity,
+\[
+ Hu^2-u+B=0,\qquad
+ x^2=A+2Au-B-s^2u^2=A(1+u)^2-u.
+\]
+Consequently only roots with $X(u)>0$ contribute. Conversely, for each
+such root take
+\[
+ (x,y)=\big(\pm\sqrt{X(u)},-su\big).
+\]
+The quadratic gives $t=2Au$ and $P=4Au$, so (4) holds for both
+choices. Distinct roots give distinct heights since $s>0$. A root with
+$X(u)=0$ puts the point on the axis, where it has already been counted.
+If $D=0$ the coincident roots yield at most one pair. This proves (2).
+
+\medskip\noindent\textbf{Sharpness.}
+At most three axial points and two pairs occur. Equality requires
+three axial points and both distinct quadratic roots to pass the
+strict test, precisely (3). These inequalities define an open set
+by continuity on $D>0$. Take
+\[
+ a=1,\qquad b=\sqrt{12/65},\qquad s=1/8.
+\]
+Then $D=1/4$ and $X(u)=(u+1/2)^2+3/4>0$. Also
+$F(-1/2)=1-(5/8)(1/4+77/65)>0$ and $F(0)<0$.
+The signs at infinity give three distinct real roots, proving
+attainment. \hfill$\square$
+
+\newpage
+\heading{4 \quad Two disjoint ranges of source heights}
+\begin{corollary}
+For fixed $a,b>0$, the set of $s>0$ giving seven images is a union
+of at most two open intervals. Two intervals can occur.
+\end{corollary}
+\begin{proof}
+As a polynomial in $w=s^2$, the axial discriminant is
+\[
+ \Delta=4(2-C)^3+(4-40C-8C^2)w-4Cw^2.
+\]
+For $C\ge2$ this is negative on $w>0$. For $C<2$ its constant term
+is positive and its leading coefficient negative, so it has exactly
+one positive zero. Intersecting $\Delta>0$ with $D>0$ therefore
+leaves an initial interval of positive heights or the empty set.
+
+On the remaining interval $0<D<1$, rationalization gives
+\[
+ u_-=\frac{2B}{1+\sqrt D}<2B<
+ u_+=\frac{2B}{1-\sqrt D}.
+\]
+As $s$ increases, $u_-$ increases and $u_+$ decreases strictly.
+For $A>1/4$ the discriminant $1-4A$ of $X$ is negative, so both
+roots always pass. Otherwise let $[\alpha,\beta]$ be the closed
+interval where $X\le0$, possibly a singleton. The roots can straddle
+this interval only on an initial interval of heights. Both can lie
+to its left only when $2B<\alpha$, and both can lie to its right only
+when $2B>\beta$. Each of these last two possibilities gives a terminal
+interval if it occurs, and they exclude each other.
+
+For an example take $A=9/100$ and $B=1/20$. Then $C=7/50$,
+$D>0$ means $H<5$, and $\Delta>0$ throughout this range.
+Indeed $0<w<5$ gives $\Delta>25-2\cdot5-(14/25)5^2=1$.
+Here $[\alpha,\beta]=[1/9,9]$ and $2B=1/10$, so $u_-$ always
+passes. The decreasing root $u_+$ crosses $9$ and $1/9$ at
+$H=(u-B)/u^2$ in each case. Both crossings are on the upper branch
+since $u>2B$. Thus the two ranges are exactly
+\[
+ \frac9{100}<H<\frac{179}{1620}
+ \qquad\text{or}\qquad
+ \frac{99}{20}<H<5,\qquad H=\frac9{100}+s^2 .
+ \qedhere
+\]
+\end{proof}
+\heading{5 \quad Formal verification and scope}
+In the accompanying Lean 4 file \texttt{BinaryCore.lean},
+\texttt{ImageAt} encodes (1) with real division.
+The theorem \texttt{exact\_count} constructs a finite set with membership
+equivalent to (1) and cardinality (2). The theorem \texttt{sharp} proves
+the bound and (3), and \texttt{attained} verifies the example by exact
+arithmetic. Section 4 is a separate analytic consequence proved here.
+The results assume equal coefficients, a common positive core radius
+and a source on the perpendicular bisector.
+
+\begin{thebibliography}{9}\small
+\bibitem{WE} M.~C. Werner and N.~W. Evans.
+A simple model for lensing by black holes in galactic nuclei.
+\emph{MNRAS} \textbf{368} (2006), 1362.
+\href{https://arxiv.org/abs/astro-ph/0602368}{arXiv:astro-ph/0602368}.
+\bibitem{SE} E.~M. Shin and N.~W. Evans.
+Strong lensing by binary galaxies modelled as isothermal spheres.
+\emph{MNRAS} \textbf{390} (2008), 505.
+\href{https://arxiv.org/abs/0804.3743}{arXiv:0804.3743}.
+\end{thebibliography}
+\end{document}
