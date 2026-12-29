@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{19344A}
+\definecolor{teal}{HTML}{006E68}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Critical circles of two parallel rings with signed weights)}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Critical circles of two parallel rings}
+\fancyhead[R]{\small\color{teal}Inverse-square potential}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\sect}[2]{\par\medskip\noindent{\large\bfseries\color{ink}#1\quad #2}\par\nobreak\smallskip}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries POTENTIAL THEORY}\par\medskip
+\noindent{\color{ink}\LARGE\bfseries Critical circles of two parallel rings\\[3pt]with signed weights}\par\medskip
+\noindent\textbf{Abstract.}
+Two congruent coaxial rings produce at most one off-axis critical
+circle for the inverse-square potential. A rational parametrization gives
+the exact mass threshold for either sign. For opposite signs the circle
+lies beyond the weaker ring. We also prove that each fixed nonzero
+ratio of unequal magnitudes has a unique critical separation.
+A Lean proof starts from the angular integrals and verifies the
+count and its sharpness.
+
+\sect{1}{The count and the threshold}
+Write $p=(\rho\cos\phi,\rho\sin\phi,z)$ and
+$y_s(\theta)=(\cos\theta,\sin\theta,s)$. For $h>0$ and $q\in\R$ take
+\[
+ U(p)=\frac1{2\pi}\int_0^{2\pi}
+ \left(\frac{q}{\|p-y_h(\theta)\|^2}
+       +\frac{1}{\|p-y_{-h}(\theta)\|^2}\right)d\theta.
+\]
+We exclude both source circles. A critical circle is a rotation orbit with
+$\rho>0$ and $dU=0$. Set
+\[
+ c=1+h^2,\qquad d_\pm=\frac{1\pm\sqrt{1+4c}}{2c},\qquad
+ \ell=\sqrt{\max(0,h^2-d_+)},\qquad u=\sqrt{h^2-d_-}.
+\]
+For $t\ge0$ put $d=h^2-t^2$, $e=1+d$, $P=1+d-cd^2$ and define
+\[
+ L_h(t)=\frac{(h-t)^4[1+(h+t)^2]^3}{(h+t)^4[1+(h-t)^2]^3},
+ \qquad X(t)=P/e^2,\qquad Z(t)=t/e
+\]
+where the last two expressions are used only for $e>0$.
+
+\noindent\textbf{Theorem 1.}
+Suppose $0<|q|\ne1$ and let $m=\min(|q|,|q|^{-1})$.
+There is exactly one critical circle when the corresponding test below
+holds, and none otherwise.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Weights & Strict test & Root of $L_h(t)=m^2$ & Position\\
+\midrule
+$q>0$ & $m^2<L_h(\ell)$ & $\ell<t<h$ & $0<|z|<h$\\
+$q<0$ & $m^2<L_h(u)$ & $h<t<u$ & $|z|>h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The indicated root is unique. It gives $\rho^2=X(t)$ and
+$|z|=Z(t)$ on the side of the smaller absolute weight.
+For $q=0$ or $q=-1$ there is no circle.
+For $q=1$ the only possibility is $z=0$, $\rho^2=1-h^2>0$.
+
+When $h\le1$, $\ell=0$ and $L_h(\ell)=1$. Thus $h=q=1/2$
+attains the bound. Section 4 treats the dependence on $h$.
+
+\newpage
+\sect{2}{The weight-independent curve}
+Write $x=\rho^2$ and
+\[
+ A=1+x+(z-h)^2,\qquad B=1+x+(z+h)^2,\qquad
+ r^2=A^2-4x,\qquad s^2=B^2-4x,
+\]
+taking positive roots. Indeed, $A-2\rho=(\rho-1)^2+(z-h)^2>0$,
+and similarly for $B$. Rotate to $\phi=0$ and use
+$v=\tan(\theta/2)$ on $(-\pi,\pi)$. The upper average is
+\[
+ \frac1\pi\int_{\R}\frac{dv}{A-2\rho+(A+2\rho)v^2}=\frac1r.
+\]
+This is the homogeneous-ring formula of Igata, Ishihara and Yoshino
+[1, Eqs.\ (23)--(24)] on a three-dimensional slice, up to normalization.
+We have $U=q/r+1/s$. Differentiating in $x,z$ is sufficient for
+$\rho>0$ and gives
+\begin{equation}
+ \frac{q(A-2)}{r^3}+\frac{B-2}{s^3}=0,\qquad
+ \frac{q(z-h)A}{r^3}+\frac{(z+h)B}{s^3}=0. \tag{1}
+\end{equation}
+If $q=0$, these equations force the lower source. At $z=0$ they
+give exactly the equal-weight case on page 1. Reflection in the
+midplane followed by division by $q\ne0$ replaces $q$ by $1/q$.
+It suffices to solve (1) for $z>0$.
+
+The determinant of the two coefficient columns in (1) vanishes.
+Expansion gives
+\[
+ (A-2)(z+h)B-(B-2)(z-h)A
+ =2h\big[(x+h^2+z^2)^2-1-4cz^2\big].
+\]
+Consequently $k=(1+x+h^2+z^2)/2$ satisfies $k^2-k=cz^2$.
+Set $t=cz/k$. Then $t>0$, $ke=c$ and $ze=t$, so
+$z=Z(t)$ and $x=2k-c-z^2=X(t)$.
+The condition $P>0$ is equivalent to $d_-<d<d_+$, hence to
+$\ell<t<u$ for $t>0$. Here $-1<d_-<0<d_+$, so $e>0$
+throughout the closed interval. Evaluating $P$ at $t=0$ gives
+$(1-h^2)c^2$, proving the assertion about $\ell$.
+
+Conversely, substitute $X,Z$ on this interval. Direct multiplication yields
+\[
+\begin{array}{ll}
+ e(A-2)=2t(t-h), & e(B-2)=2t(t+h),\\
+ e(z-h)=(t-h)(c+ht), & e(z+h)=(t+h)(c-ht),\\
+ eA=2(c-ht), & eB=2(c+ht).
+\end{array}
+\]
+The second row of (1) is therefore the first times
+$(c^2-h^2t^2)/(te)$. Using $r^2=(A-2)^2+4(z-h)^2$
+and its analogue gives
+\[
+ e^2r^2=4c(h-t)^2[1+(h+t)^2],\qquad
+ e^2s^2=4c(h+t)^2[1+(h-t)^2].
+\]
+Only $t=h$ hits a source. Elsewhere (1) reduces to
+$q(h-t)s^3=(h+t)r^3$. Squaring and retaining its sign gives exactly
+\begin{equation}
+ q(h-t)>0,\qquad q^2=L_h(t). \tag{2}
+\end{equation}
+
+\newpage
+\sect{3}{Two monotone branches}
+On $[\ell,u]$ the identity
+\[
+ P=(1-d)e^2-t^2d^2
+\]
+implies $-1<d\le1$, with $d<1$ whenever $t>0$. For $t>0$ put
+$a=|h-t|$, $b=h+t$. Then $a<b$ and $ab=|d|<1$, whence
+\[
+ b(1+a^2)-a(1+b^2)=(b-a)(1-ab)>0.
+\]
+Cubing the resulting comparison gives $L_h(t)\le a/b<1$.
+Thus every upper solution requires $|q|<1$. This excludes
+$q=-1$ and completes the exclusion of noncentral solutions for $q=1$.
+
+Write $U_-=1+(h-t)^2$, $U_+=1+(h+t)^2$. Differentiating at fixed
+$h$ gives
+\[
+ L_h'(t)=-\frac{4h(h-t)^3U_+^2}{(h+t)^5U_-^4}
+ \big[2U_-U_+-3d(1+d)\big].
+\]
+Since $U_-U_+=(1+d)^2+4t^2$, the bracket is
+$(2-d)(1+d)+8t^2>0$.
+Thus $L_h$ decreases strictly on $[\ell,h]$ and increases strictly on
+$[h,u]$, with $L_h(h)=0$. The intermediate value theorem and (2)
+give the tests for the upper half-space. The sign of $z-h$ follows
+from the formula for $e(z-h)$. Reflection gives the lower half-space
+and proves Theorem 1. \hfill$\square$
+
+\sect{4}{Varying the separation}
+\noindent\textbf{Corollary 2.}
+For each $0<|q|\ne1$ there is a unique $h_*>0$ such that the circle
+exists exactly for $0<h<h_*$. For positive weights $h_*>1$.
+The full critical separation is $2h_*$.
+
+\noindent\emph{Proof.}
+Use $v=\ell$ for $h>1$ in the positive case and $v=u$ for $h>0$
+in the negative case. At $t=v$ the identity $P=0$ gives
+\[
+ h^2=(1+d-d^2)/d^2,\qquad v^2=(1-d)(1+d)^2/d^2.
+\]
+Thus $0<d<1$ on the first branch and $(1-\sqrt5)/2<d<0$
+on the second. Define
+\[
+ H=h^2+v^2=2/d^2+2/d-2-d,\quad S=2hv,\quad R=1+2H+d^2 .
+\]
+Since $S^2=H^2-d^2$, the endpoint value takes the form
+\[
+ T=L_h(v)=\left(\frac{H-S}{H+S}\right)^2
+          \left(\frac{1+H+S}{1+H-S}\right)^3 .
+\]
+Primes now denote derivatives in $d$. Substituting $S'=(HH'-d)/S$,
+we get
+\[
+ (\log T)'=-\frac{4(dH'-H)}{Sd}
+       +\frac{6((H+d^2)H'-d(1+H))}{SR}.
+\]
+
+\newpage
+\noindent Multiplication by $SRd^3$ and substitution of $H'$ yield
+\[
+ SRd^3(\log T)'=
+ R(12+10d-8d^2-3d^3-3d^4)
+ +3(1-d^2)(4+2d+d^3-d^4).
+\]
+For $0<d<1$ the first bracket is at least $12+10d-14d^2\ge8$.
+For $-2/3<d<0$ it exceeds $12-20/3-32/9>0$.
+The second bracket is positive since $|d|<1$. Hence $(\log T)'$
+has the sign of $d$. Differentiating $P=0$ along the endpoint gives
+$\mathrm{d}d/\mathrm{d}h=2hd^2/(1-2cd)$, with sign opposite to $d$.
+Thus $T$ decreases strictly with $h$.
+
+As $h\downarrow1$ on the positive branch, $v\to0$.
+As $h\downarrow0$ on the negative branch, $v$ has a positive limit.
+In both cases $T\to1$. At infinity the bound
+$T\le |d|/(h+v)^2$ gives $T\to0$. Hence $T=m^2$ uniquely
+determines $h_*$, as claimed. \hfill$\square$
+
+\medskip\noindent\textbf{Collision law.}
+At fixed $h$ and an endpoint $v>0$ as in the proof, the root approaches
+$v$ as $m^2\uparrow T$. Here $X(v)=0$, $|P'(v)|=2v\sqrt{1+4c}$
+and $L_h'(v)\ne0$, with primes again taken in $t$.
+$P'(v)$ and $L_h'(v)$ have opposite signs.
+Taking the ratio of the increments of $X$ and $L_h$ gives
+\[
+ \lim_{m^2\uparrow T}\frac{\rho^2}{T-m^2}
+ =\frac{2v\sqrt{1+4c}}{e(v)^2 |L_h'(v)|}.
+\]
+The endpoint with $h=1$ and positive weights has $v=0$,
+$P=3t^2-2t^4$ and $L_1'(0)=-2$. There
+$\rho/(1-m^2)\to\sqrt3/4$. For $h<1$ the positive branch instead
+reaches a midplane circle at equal weights. As $m\downarrow0$,
+both branches approach the weaker source since $t\to h$.
+
+\sect{5}{Provenance and formal scope}
+An earlier unpublished equal-weight analysis and its supplementary
+note already give the positive unequal-weight test in physical height.
+The change $t=2cz/(1+\sqrt{1+4cz^2})$ recovers that branch.
+Here the same rational curve also treats the exterior signed branch.
+Point-source counts [2] and line restrictions [3] concern different
+critical sets.
+
+The file \id{SignedRings.lean} adapts the single-ring lemmas of the
+earlier \id{Coaxial.lean}. In namespace \id{Twin},
+\id{integral\_test} proves (1), \id{upper\_iff} proves the parametrization,
+and \id{count} and \id{attained} verify the count for $q\ne1$ and
+sharpness. The equal-weight comparison and Section 4 are analytic
+supplements outside that formal claim.
+
+\medskip\noindent{\color{ink}\bfseries References}\par
+{\small\raggedright\noindent
+[1] T. Igata, H. Ishihara and H. Yoshino. Integrability of particle system
+around a ring source as the Newtonian limit of a black ring.
+\emph{Phys. Rev. D} \textbf{91} (2015), 084042.\par
+\noindent[2] H. Edelsbrunner, C. Fillmore and G. Oliveira.
+Counting equilibria of the electrostatic potential. arXiv:2501.05315v2 (2025).\par
+\noindent[3] X. Duan. Critical points of line restrictions of signed
+point-charge potentials. arXiv:2608.28376v2 (2026).\par}
+\end{document}
