@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{url}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Equilibria of four inverse-square sources on a regular tetrahedron)}
+\pagestyle{myheadings}
+\markright{\small Equilibria of four inverse-square sources}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Equilibria of four inverse-square sources\\[4pt]
+on a regular tetrahedron\par}
+\medskip
+{\large Varying the strength of one vertex}
+\end{center}
+\begin{abstract}
+Three unit sources and a fourth source of strength $q>0$ generate an
+inverse-square potential. We determine the entire critical set as $q$
+varies. A single curve describes all off-axis points up to the cyclic
+symmetry of the base. Its derivative has the sign of a sextic with two
+simple zeros in the admissible range. A third exceptional value on that
+curve comes from the symmetry axis. At this value three points cross
+the same axial point, so the number of distinct equilibria drops from
+eleven to eight and returns to eleven.
+\end{abstract}
+
+\section{The four thresholds}
+Let $v_1,\ldots,v_4$ be the vertices of a regular tetrahedron in $\R^3$.
+Away from the vertices consider
+\[
+ V_q(X)=\sum_{i=1}^3\frac{1}{\|X-v_i\|^2}+
+               \frac{q}{\|X-v_4\|^2}.
+\]
+The axis joins $v_4$ to the centroid of the opposite face. Define
+\[
+\begin{aligned}
+ F(s)&=\frac{36s}{(s^2+2s+3)^2},&
+ g(r)&=r^3+r^2+2r-1,\\
+ S(r)&=\frac{r-1+\sqrt{(1-r)^2+4g(r)}}{2},&
+ G(r)&=S(r)\left(\frac{r^2+r+1-S(r)}{r(r+1)}\right)^2 .
+\end{aligned}
+\]
+Use $s>0$ and $r>\rho$, where $\rho$ is the positive zero of $g$.
+Let $a=(\sqrt{10}-1)/3$. Let $b\in(1/2,1)$ and $c\in(1,2)$ be the
+respective unique zeros in these intervals of
+\[
+ P(r)=r^6+3r^5-2r^3-9r^2+r+2.
+\]
+\begin{theorem}
+The levels $L=G(c)$, $C=G(1)$, $A=F(a)$ and $H=G(b)$ satisfy
+$0<L<C<1<A<H$. The numbers of distinct critical points are as follows.
+\end{theorem}
+\begin{center}\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$q$ & $(0,L)$ & $L$ & $(L,C)$ & $C$ & $(C,A)$ & $A$ & $(A,H)$ & $H$ & $(H,\infty)$\\
+\midrule
+Axial &2&2&2&2&2&1&0&0&0\\
+Off-axis &3&6&9&6&9&9&9&6&3\\
+\textbf{Total} &5&8&11&8&11&10&9&6&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The potential exponent is two, or $\alpha=1$ in the convention
+$\|X-v\|^{-2\alpha}$. The count of eleven effective cells for a regular
+tetrahedron in [1] concerns Voronoi geometry and a large-exponent
+correspondence. The polyhedral examples in [2] include the Coulomb
+case. Bounds for line restrictions [3] and uniqueness of a minimum on
+a simplex [4] give complementary information. Here the exponent stays
+fixed, and the main issue is to locate every off-axis orbit as a
+function of the fourth weight.
+
+\newpage
+\section{Exact parametrization}
+Work in the affine hyperplane $\sum_{i=1}^4 x_i=1$ in $\R^4$ with the
+induced Euclidean metric, and use vertices $e_i$. This loses no
+generality. The three edge vectors from one vertex have Gram matrix
+with diagonal $\ell^2$ and off-diagonal $\ell^2/2$ for side length
+$\ell$. Sending them to $e_i-e_4$ scales all lengths by $\sqrt{2}/\ell$,
+and hence scales the potential by a positive constant.
+
+Write $w=(1,1,1,q)$, $B=1+\sum_i x_i^2$ and $D_i=B-2x_i$.
+The squared distances $D_i$ are positive away from the sources. The
+gradient $-2\sum_i w_i(x-e_i)/D_i^2$ is tangent to the hyperplane.
+Its vanishing is equivalent to
+\[
+ x_i=\frac{w_i/D_i^2}{\sum_j w_j/D_j^2}\qquad(1\le i\le4).
+\]
+Thus all coordinates are positive. Conversely, for positive coordinates
+of sum one, equality of all four values $x_i D_i^2/w_i$ suffices.
+
+\paragraph{Exclusion of three distinct base coordinates.}
+Let $x,y,z$ be the first three coordinates. If they are all distinct,
+subtract the equations for $x$ and $y$ and divide by $x-y$ to obtain
+\[
+ B^2-4B(x+y)+4(x^2+xy+y^2)=0 .
+\]
+Replacing $y$ by $z$ gives a second such equation. Their difference
+forces $B=x+y+z<1$, contradicting $B\ge1$.
+
+\paragraph{The axial and off-axis equations.}
+Use the normalized coordinates
+\[
+ X(r,s)=M^{-1}(r^2,1,1,s),\qquad M=r^2+2+s,\qquad r,s>0 .
+\]
+All possible points occur in this form up to cyclic permutation of the
+first three coordinates. Direct expansion gives
+\[
+ \frac{M^2}{2}(D_1,D_2,D_4)
+ =\big(s^2+2s+3,\ r^4+r^2+1+s^2+(r^2+1)s,\ r^4+2r^2+3\big).
+\]
+Here $D_3=D_2$. Positivity makes $D_2=rD_1$ and
+$q=s(D_4/D_2)^2$ necessary and sufficient. The first relation becomes
+\[
+ (1-r) f(r,s)=0,\qquad f(r,s)=s^2+(1-r)s-g(r).
+\]
+For $r=1$ the second relation is $q=F(s)$. For $r\ne1$ we must
+have $f=0$. The cubic $g$ is strictly increasing for $r>0$ with
+$1/3<\rho<2/5$. For $0<r\le\rho$ both $s^2$ and $(1-r)s$ are
+positive, so no positive solution exists. For $r>\rho$ the quadratic
+has roots of opposite signs and its positive root is $s=S(r)$.
+
+Put $u=r(r+1)$ and $v=u+1-s$. On $f=0$ the second and third
+entries of the displayed distance triple simplify to $uM$ and $vM$,
+so $v>0$ and the remaining equation is $q=G(r)$. When $r\ne1$,
+the singleton base coordinate determines the cyclic label. Its ratio
+to the repeated coordinate is $r^2$, and the fourth coordinate divided
+by the repeated one is $s$. This recovers both parameters uniquely.
+
+\newpage
+\section{Turning points and the crossing}
+Since
+\[
+ F'(s)=\frac{36(3-2s-3s^2)}{(s^2+2s+3)^3},
+\]
+the axial curve increases up to $a$ and decreases thereafter. It tends
+to zero at both ends. It gives two points below $A$, one at $A$ and
+none above. In particular $A>F(1)=1$.
+
+For $r>\rho$, set $s=S(r)$ and keep $u,v$ as above. Define
+\[
+ d=2s+1-r=\sqrt{(1-r)^2+4g(r)}>0,\qquad
+ n=s+3r^2+2r+2 .
+\]
+Implicit differentiation gives $S'=n/d$. Differentiating $s(v/u)^2$
+then yields
+\[
+ G'(r)=\frac{v}{u^3d}
+ \left[nu(u+1-3s)+2s(s-1)(2r+1)d\right].
+\]
+The cancellation responsible for the simple sign test can be checked
+as a polynomial identity in independent variables $r,s$. With
+$d=2s+1-r$, one has
+\[
+\begin{aligned}
+ &nu(u+1-3s)+2s(s-1)(2r+1)d-3P(r)\\
+ &\hspace{12mm}=\big[4(2r+1)s-3u+2(2r+1)(r-3)\big]f(r,s).
+\end{aligned}
+\]
+Consequently $G'=3vP/(u^3d)$. For $\rho\le r\le1$ we have
+\[
+ P'=6r^5+15r^4-6r^2-18r+1
+ \le15r^2-18r+1\le1-3r<0.
+\]
+For $r\ge1$ the derivative of $P(r)/r^2$ is
+$4r^3+9r^2-2-r^{-2}-4r^{-3}\ge6$.
+The signs $P(1/2)>0$, $P(1)<0$, $P(2)>0$ prove the asserted
+existence, uniqueness and simplicity of $b,c$. Hence $G$ increases
+to $H$, decreases to $L$ and then increases without bound. Indeed
+$S(r)/r^{3/2}\to1$ and $v/u\to1$ as $r\to\infty$, while
+$S(\rho)=G(\rho)=0$ by continuous extension.
+
+\paragraph{Ordering the levels.}
+The deleted parameter $r=1$ lies strictly between $b$ and $c$.
+There $S(1)=\sqrt3$ and
+\[
+ L<C=G(1)=F(\sqrt3)=3\sqrt3-\tfrac92<1 .
+\]
+To separate the two maxima, observe that
+\[
+ (s^2+2s+3)^2-30s=s^4+4s^3+10(s-9/10)^2+9/10>0.
+\]
+It follows that $A<6/5$. Substituting $s=2/5$ and $21/50$ in
+$f(1/2,s)$ gives opposite signs, so $2/5<S(1/2)<21/50$.
+At $r=1/2$ we have $u=3/4$ and $v/u>133/75$. Therefore
+\[
+ H>G(1/2)>\frac25\left(\frac{133}{75}\right)^2>\frac65 .
+\]
+
+\newpage
+\section{Counting the orbits}
+The four disjoint parameter intervals below exhaust the admissible
+off-axis ratios. Each row gives one orbit of three points for every
+weight in its image and none otherwise.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ratio $r$ & Variation of $G$ & Image in $q$\\
+\midrule
+$(\rho,b]$ & increasing & $(0,H]$\\
+$(b,1)$ & decreasing & $(C,H)$\\
+$(1,c]$ & decreasing & $[L,C)$\\
+$(c,\infty)$ & increasing & $(L,\infty)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding the axial counts gives the theorem. At each of $L$ and $H$
+three pairs of off-axis points coalesce. At $A$ one axial pair
+coalesces. These are ordinary folds of the parameter curves since
+the relevant derivatives have simple zeros. The curves have regular
+spatial parametrizations by recovery of the coordinate ratios.
+
+At $C$ the three cyclic copies of $X(r,S(r))$ all meet
+$X(1,\sqrt3)$. Since $G'(1)\ne0$ and $F'(\sqrt3)\ne0$, all four
+branches locally continue as functions of $q$. The difference of the
+first two coordinates on the displayed copy is $(r^2-1)/M$, with
+nonzero derivative at $r=1$. Thus the three off-axis points cross the
+axis, where the axial count already includes their common point.
+The recovery formulas exclude all other coincidences, and no open
+end at zero or infinity contributes at a finite positive weight.
+
+\section{Formal verification}
+The accompanying Lean file \texttt{Tetra.lean} uses the hyperplane
+model. The predicate \texttt{Critical} requires positive squared
+distances and zero derivative along every tangent line. These are
+precisely the critical points because the potential is smooth on this
+domain. The lemma \texttt{reduction} proves the equivalence with the
+coordinate equations. The lemmas \texttt{repeated}, \texttt{shape\_iff}
+and \texttt{recover} give the geometric reduction. The identities
+\texttt{identity} and \texttt{dG} control the turning points.
+
+The theorem \texttt{Tetra.classification} includes ordered levels,
+monotonicity, the exact critical set and the nine counts. Its parameter
+$z$ denotes $\rho$. The proof uses \texttt{Marks.exhaust} and
+\texttt{Marks.number}. The similarity argument and the local geometric
+description of the folds and crossing are given here in prose.
+
+\small
+\section*{References}
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item A. Gabrielov, D. Novikov and B. Shapiro. Mystery of point charges.
+\emph{Proc. London Math. Soc.} (3) 95 (2007), 443--472. DOI 10.1112/plms/pdm012.
+\item H. Edelsbrunner, C. Fillmore and G. Oliveira. Counting equilibria of the
+electrostatic potential. arXiv:2501.05315v2 (2025).
+\item X. Duan. Critical points of line restrictions of signed point-charge
+potentials. arXiv:2608.28376v2 (2026).
+\item S. Moran and F. Cordella. A sharp four-equilibrium bound for three
+positive Riesz charges and uniqueness of the minimum on a simplex.
+arXiv:2612.22234v1 (2026).
+\end{enumerate}
+\end{document}
