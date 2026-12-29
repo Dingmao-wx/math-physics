@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{173447}
+\definecolor{sea}{HTML}{00645D}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={The stability boundary of the regular pentagon for Mie pair potentials},
+  pdfauthor={},pdfcreator={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Regular pentagons and Mie potentials}
+\fancyhead[R]{\small\color{ink}Hessian inertia}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\small\bfseries DISCRETE ENERGY MINIMIZATION}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries\color{ink}The stability boundary of the regular pentagon\\[4pt]
+for Mie pair potentials\par}
+\medskip
+\noindent\rule{\linewidth}{.6pt}
+\begin{abstract}
+Five particles in the plane interact through the difference of two inverse powers.
+We compute the inertia of the full Hessian at the regular pentagon of optimal size.
+A single scalar test detects the loss of stability in a double mode of angular
+frequency two. The transition set is a strictly decreasing curve, and every
+attractive exponent at least one gives a saddle. A Lean proof verifies the
+pointwise test and identifies the critical plane.
+\end{abstract}
+
+\heading{1 \quad The inertia test}
+For distinct points $u_0,\ldots,u_4\in\C\simeq\R^2$ let
+\[
+ E(u)=\sum_{0\le i<j\le4} V(|u_i-u_j|),\qquad
+ V(r)=r^{-P}-r^{-Q},\qquad P>Q>0 .
+\]
+We optimize the scale within the family of regular pentagons. For stability
+we allow all ten real coordinates to vary independently. Write
+\[
+ t=\frac{1+\sqrt5}{2},\quad D=P-Q,\quad f(v)=\frac{1}{1+t^v},\quad
+ s=\left(\frac{P(1+t^{-P})}{Q(1+t^{-Q})}\right)^{1/D}.
+\]
+Define the following divided differences and discriminant
+\begin{equation}\label{test}
+ y=\frac{f(Q)-f(P)}{D},\qquad z=f(P)-(Q+2)y,\qquad
+ F=z(1-z)-\frac{2y}{\sqrt5}.
+\end{equation}
+
+\begin{theorem}\label{main}
+The unique optimal side length is $s$. The regular pentagon of side $s$
+is stationary for $E$. The inertia of its Hessian, counting multiplicities,
+is given by the following table.
+\begin{center}\normalfont
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Test & Positive & Negative & Zero & Shape directions\\
+\midrule
+$F>0$ & 7 & 0 & 3 & Positive modulo rigid motions\\
+$F=0$ & 5 & 0 & 5 & Two additional null directions\\
+$F<0$ & 5 & 2 & 3 & Saddle of index two\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $w=e^{2\pi i/5}$ and $u_j=Rw^j$, where $R=s/|w-1|$.
+At equality the additional kernel is the real plane
+\begin{equation}\label{plane}
+ \delta u_j=u_j\big(w^{2j}b+M w^{-2j}\overline b\big),\quad
+ b\in\C,\qquad M=t-\sqrt5\,z .
+\end{equation}
+Only this second harmonic in the rotating frame loses stability.
+\end{theorem}
+
+\noindent The test concerns local second variation. It leaves open the higher-order
+behavior at equality and the global minimizing shape among all configurations.
+
+\newpage
+\heading{2 \quad The two families of chords}
+\lead{Scale and stationarity}
+The identity $1+w+w^{-1}=t$ follows from $1+w+\cdots+w^4=0$ and
+$\re w>0$. The five sides have length $s$, and the five diagonals have
+length $ts$ since $|1+w|^2=t+1=t^2$.
+At variable side length $\sigma>0$ the energy is
+\[
+ 5\big[(1+t^{-P})\sigma^{-P}-(1+t^{-Q})\sigma^{-Q}\big].
+\]
+Its derivative has the sign of $\sigma^D-s^D$, proving uniqueness. At the optimum set
+\[
+ K=P(1+t^{-P})s^{-P}=Q(1+t^{-Q})s^{-Q}>0,\qquad
+ x=f(P)-Qy=z+2y .
+\]
+For a chord of length $r$ define
+$T=rV'(r)$, $H=r^2V''(r)+T$ and $B=H-2T$.
+In particular $H=P^2r^{-P}-Q^2r^{-Q}$.
+For $v=P,Q$ the two values of $vr^{-v}/K$ are $1-f(v)$ and $f(v)$.
+Substitution gives
+\begin{equation}\label{coeff}
+\begin{array}{c|rrr}
+ r&T/(KD)&H/(KD)&B/(KD)\\ \hline
+ s&-y&1-x&1-z\\
+ ts&y&x&z
+\end{array}
+\end{equation}
+If $d$ is the complex chord increment divided by the original chord,
+the new length along a straight line is $r|1+hd|$. Differentiating at $h=0$
+gives the first variation $T\re d$ and the second variation
+\begin{equation}\label{pair}
+ T|d|^2+B(\re d)^2
+  =\tfrac12\big[H|d|^2+B\re(d^2)\big].
+\end{equation}
+Indeed $|1+hd|^2=1+2h\re d+h^2|d|^2$, which also shows smoothness near zero.
+
+\lead{Fourier coordinates}
+Write $\delta u_j=R\sum_{m=0}^4 a_m w^{mj}$ with $a_m\in\C$.
+The inverse is $a_m=(5R)^{-1}\sum_j w^{-mj}\delta u_j$.
+There is no conjugacy constraint on the five coefficients because each
+displacement already takes values in the complex plane. For chords from
+$j$ to $j+\ell$ modulo five, $\ell\in\{1,2\}$, set $v=w^\ell$ and $g=1+v+v^{-1}$.
+The relative increment is
+\[
+ d_j=\sum_{m=1}^4 a_m c_m w^{(m-1)j},\qquad
+ c_m=\frac{v^m-1}{v-1},\qquad
+ (c_1,c_2,c_3,c_4)=(1,1+v,vg,-v^{-1}).
+\]
+Thus $\sum_j d_j=5a_1$ for each family. The opposite entries in the
+first column of \eqref{coeff} cancel, proving stationarity in every direction.
+
+The values of $g$ are $t$ and $1-t$, both satisfying $g^2=g+1$.
+Hence $|c_2|^2=|c_3|^2=g^2$ and $c_3c_4=-g$. Orthogonality gives
+\begin{align*}
+ \tfrac15\sum_j |d_j|^2&=|a_1|^2+g^2(|a_2|^2+|a_3|^2)+|a_4|^2,\\
+ \tfrac15\sum_j d_j^2&=a_1^2-2g a_3a_4 .
+\end{align*}
+In the second sum the only surviving frequency pairs are $(0,0),(2,3),(3,2)$.
+
+
+\newpage
+\heading{3 \quad The only block that can change sign}
+Let $\mathcal Q$ be the second variation divided by $5KD/2$. Combining
+the two moments with \eqref{coeff} and \eqref{pair} gives
+\begin{align}
+ \mathcal Q
+ &=2(\re a_1)^2+C\big(|a_2|^2+|a_3|^2\big)+|a_4|^2
+     -2M\re(a_3a_4), \label{block}\\
+ C&=(1-x)t^2+x(1-t)^2=t^2-\sqrt5\,x,\nonumber\\
+ M&=(1-z)t+z(1-t)=t-\sqrt5\,z.\nonumber
+\end{align}
+The first term follows from $|a_1|^2+\re(a_1^2)=2(\re a_1)^2$.
+Because $f$ is strictly decreasing, $y>0$ and $z<x<f(P)<1/2$.
+Consequently $C>3/2$ and $M>1/2$. Using $2t-1=\sqrt5$ gives
+\[
+ C-M^2=\sqrt5(2tz-x)-5z^2=5z(1-z)-2\sqrt5\,y=5F .
+\]
+Completing the square in \eqref{block} now yields
+\begin{equation}\label{diagonal}
+ \boxed{\displaystyle
+ \mathcal Q=2(\re a_1)^2+C|a_2|^2+
+       |a_4-M\overline{a_3}|^2+5F|a_3|^2 .}
+\end{equation}
+
+\lead{Inertia and nullspace}
+The substitution $a_4\mapsto a_4-M\overline{a_3}$ is real linear
+and invertible with $a_3$ held fixed. The two components of $a_0$ generate
+translations and $\im a_1$ generates rotation. The remaining terms give
+five positive squares and two with the sign of $F$.
+At $F=0$ the extra kernel consists of $a_3=b$ and $a_4=M\overline b$
+with the other coefficients zero. Dividing the displacement by $u_j$
+gives \eqref{plane}, since $w^{3j}=w^{-2j}$. This proves Theorem~\ref{main}.
+
+\lead{Spectrum and unstable eigenvectors}
+One can also read the actual eigenvalues from \eqref{block}. On the complex
+pair $(a_3,\overline{a_4})$ the real and imaginary parts each see the same matrix
+\[
+ \begin{pmatrix} C&-M\\-M&1\end{pmatrix},\qquad
+ \lambda_\pm=\frac{C+1\pm\sqrt{(C-1)^2+4M^2}}{2}.
+\]
+The physical squared norm is $5R^2\sum_m |a_m|^2$ by orthogonality.
+Thus the full spectrum consists of the following multiset multiplied by $KD/(2R^2)$,
+\[
+ 0,\ 0,\ 0,\ 2,\ C,\ C,\ \lambda_+,\ \lambda_+,\ \lambda_-,\ \lambda_- .
+\]
+Since $\lambda_+>0$ and $\lambda_+\lambda_-=5F$, the smaller eigenvalue
+alone changes sign. On the unstable side its eigenvectors satisfy
+\[
+ (1-\lambda_-)a_4=M\overline{a_3},\qquad a_0=a_1=a_2=0 .
+\]
+The plane \eqref{plane} itself gives strictly negative curvature for $F<0$,
+although the negative eigenspace then has the modified ratio above.
+
+\newpage
+\heading{4 \quad Geometry of the transition set}
+\begin{theorem}\label{curve}
+There is a unique $q_*\in(0,1)$ and a strictly decreasing continuous
+threshold $P_c$ on $[0,q_*]$, with $P_c(q_*)=q_*$. For $0<Q<q_*$,
+$P_c(Q)>Q$ and the sign of $F$ is the sign of $P_c(Q)-P$.
+For $Q\ge q_*$ and $P>Q$ one has $F<0$.
+\end{theorem}
+\begin{proof}
+Put $L=\log t$. We will use $3/7<L<1/2$.
+Indeed $\log t>2(t-1)/(t+1)>3/7$, by differentiation of the first
+difference for $t>1$ and $t>17/11$. Also $t<13/8<e^{1/2}$ by the exponential series.
+Extend the test to $P\ge Q\ge0$ using
+\[
+ y=\int_0^1 -f'\big((1-v)Q+vP\big)\,dv .
+\]
+Since $-f'=Lf(1-f)$ decreases on the nonnegative axis, $y$ is positive,
+nonincreasing in either coordinate, and $y\ge Lf(P)(1-f(P))$.
+Write $U=1-z$ and $A=z/y$. The function $r-2Lr(1-r)$ increases on
+$[0,1/2]$. Evaluating it at $f(P)$ and at $1/2$ gives
+\[
+ z\le f(P)-2Lf(P)(1-f(P))\le(1-L)/2,\qquad U\ge(1+L)/2 .
+\]
+As $z=f(P)-(Q+2)y=f(Q)-(P+2)y$, both $U_P$ and $U_Q$ are at most
+$L/4$. Direct division gives
+\[
+ A=\frac{D(1+e^{-LQ})}{e^{LD}-1}-(Q+2)
+   =\frac{D(1+e^{-LP})}{1-e^{-LD}}-(P+2)
+\]
+with removable singularities at $D=0$. The first formula gives
+$A\le 2/L-2$ and $A_P\le-(L/2)(A+Q+2)$, since
+$D/(e^{LD}-1)=e^{-LD/2}D/(2\sinh(LD/2))$ and $\sinh r/r$
+increases for $r>0$ by its power series.
+The second gives $A_Q\le-1/2$, since
+$D/(1-e^{-LD})=D/2+(D/2)\coth(LD/2)$ and
+$(r\coth r)'=(\sinh(2r)-2r)/(2\sinh^2 r)>0$.
+
+Where $A>0$, we therefore have
+\[
+ (AU)_P\le -\tfrac L2(A+Q+2)U+\tfrac L4 A<0,\qquad
+ (AU)_Q\le-\tfrac{1+L}4+\tfrac L4(2/L-2)=\tfrac{1-3L}4<0 .
+\]
+Now $F/y=AU-2/\sqrt5$. Once $A\le0$, further coordinate increases
+keep $F<0$. At the origin $4F=1-L^2-2L/\sqrt5>0$.
+At $(1,1)$, $A=t/L-3<19/24<2/\sqrt5$, so $F<0$ (if $A>0$ then $U<1$).
+The diagonal thus has a unique zero $q_*$. For each fixed $Q$,
+$A\to-(Q+2)$ as $P\to\infty$. The same sign argument gives exactly
+one root above the diagonal for $0\le Q<q_*$ and none for $Q\ge q_*$.
+The derivative bounds imply strict decrease of the root by implicit
+differentiation. Continuity at both endpoints follows by continuity
+of the test and uniqueness of the root there, since the roots are bounded
+by $P_c(0)$.
+\end{proof}
+
+
+\newpage
+\heading{5 \quad Consequences and verification}
+\lead{Examples and normalization}
+Theorem~\ref{curve} puts every pair of positive integer exponents
+$P>Q$ in the index-two region, including the classical Lennard--Jones
+choice $(12,6)$. Conversely, for every fixed $\alpha>1$ the pentagon
+is positive modulo rigid motions at $(P,Q)=(\alpha Q,Q)$ for sufficiently
+small $Q>0$. This follows from the strictly positive limiting test at
+the origin. Along such a ray the transition occurs exactly once.
+
+Positive coefficients introduce no further stability parameters.
+For $a,b>0$, the change $r=(a/b)^{1/D}\rho$ transforms
+$a r^{-P}-b r^{-Q}$ into a positive multiple of $\rho^{-P}-\rho^{-Q}$.
+Both the scale change and the positive multiplier preserve inertia.
+
+\lead{Relation to previous work}
+Berezovik, Hu and Krawcewicz \cite{BHK} computed Hessian blocks
+for dihedral molecular configurations and studied periodic bifurcations.
+Their model in equation (22) of the preprint includes a separate
+nearest-neighbor term and a Lennard--Jones and Coulomb interaction.
+Here every pair has the same two-power potential. We use the two
+pentagonal chord lengths to reduce all possible sign changes to
+\eqref{test} and determine its entire zero set. The four-point
+minimization problem of Luo \cite{Luo} and the constrained four-particle
+hysteresis model of Rachinskii, Zagvozdkin and Gendelman \cite{RZG}
+address different configuration spaces.
+
+\lead{Scope of the Lean proof}
+The accompanying \texttt{MieProof.lean} uses $\mathbb Z/5\mathbb Z$
+and the standard additive character. It represents $u_j$ by
+$s w^j/(w-1)$, a common rotation of our coordinates.
+Its two cyclic sums count each unordered pair once, because the four
+nonzero differences are $\pm1,\pm2$.
+The proof takes two derivatives along actual lines in configuration space.
+For this smooth collision-free configuration these give the Hessian quadratic form.
+
+The theorem \texttt{Mie.classification} proves scale optimality,
+stationarity, a positive multiplier, the real linear equivalence in
+\eqref{diagonal}, and the signs and counts of its ten real coefficients.
+The code uses $\texttt{disc}=5F$. The theorems \texttt{Mie.mode\_formula}
+and \texttt{Mie.soft\_mode} give \eqref{plane} and prove its radical
+and negative-curvature properties. The explicit eigenvalues, the
+geometry in Theorem~\ref{curve}, and the consequences above are analytic
+supplements outside the formal proof.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{BHK}
+I. Berezovik, Q. Hu and W. Krawcewicz,
+\emph{Dihedral molecular configurations interacting by Lennard-Jones and Coulomb forces},
+\href{https://arxiv.org/abs/1702.04234}{arXiv:1702.04234} (2017).
+\href{https://doi.org/10.3934/dcdss.2019124}{doi:10.3934/dcdss.2019124}.
+\bibitem{Luo}
+S. Luo, \emph{How to arrange four points in the plane},
+\href{https://arxiv.org/abs/2611.16990}{arXiv:2611.16990} (2026).
+\bibitem{RZG}
+D. Rachinskii, A. Zagvozdkin and O. Gendelman,
+\emph{Hysteresis resulting from Lennard-Jones interactions},
+\href{https://arxiv.org/abs/2309.09356}{arXiv:2309.09356} (2023).
+\end{thebibliography}
+\endgroup
+\end{document}
+
