@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{18324B}
+\definecolor{teal}{HTML}{007269}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={},pdftitle={Three simple radius ratios for two twisted regular hexagons}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Twisted hexagonal crowns}
+\fancyhead[R]{\small\color{ink}Newtonian central configurations}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\Sum}{\mathop{\sum}\nolimits_*}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Three simple radius ratios for two\\[4pt] twisted regular hexagons\par}
+\end{center}
+\begin{abstract}
+Two concentric regular hexagons have a relative angle of $\pi/6$ and constant
+mass on each ring. We prove that each positive mass ratio gives exactly
+three simple positive radius ratios for a planar Newtonian central
+configuration. At equal masses two ratios describe the same shape.
+A determinant that controls the mass function stays strictly positive
+even at its poles. Eleven closed intervals suffice to certify the sign
+by integer arithmetic. A Lean proof accompanies the argument.
+\end{abstract}
+
+\sect{1\quad The counting problem}
+Take the first hexagon to have circumradius and mass per vertex equal
+to one. Write $a>0$ and $m>0$ for the corresponding quantities on the
+second hexagon. Call a radius ratio \emph{admissible} if some positive
+$m$ gives a central configuration. We count shapes up to similarity and
+permutation of particles of equal mass. The rings may have equal radii.
+
+Barrab\'es and Cors~\cite[Sec.~3.3]{BC} pose four questions together
+in Conjecture~1 for two twisted regular $n$-gons with $n\ge5$.
+They give numerical evidence for monotonicity up to $n=100$.
+We settle the four assertions for $n=6$. We use their journal
+normalization~\cite[eqs.~(10)--(13)]{BC} throughout.
+
+\begin{theorem}\label{thm}
+There are numbers $0<p<3/4<z<1$ such that the admissible ratios form
+\[
+ (0,p)\ \cup\ (z,z^{-1})\ \cup\ (p^{-1},\infty).
+\]
+The function $F$ defined in Section~2 has precisely two positive zeros,
+$z$ and $p^{-1}$. Both are simple. The mass function $H$ has simple
+poles at $p,z^{-1}$ and has positive derivative everywhere else on the
+positive axis. It maps each admissible interval bijectively onto
+$(0,\infty)$. For every $m>0$ the three solutions are simple even in
+the equation before division. They give three distinct shapes if
+$m\ne1$ and two if $m=1$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,ink]
+\draw[->,thin] (-.18,0)--(13.2,0) node[right] {$a$};
+\foreach \l/\r in {0/2.4,4.1/8.1,9.8/12.9}{
+  \draw[teal,line width=2pt] (\l,0)--(\r,0);
+  \draw[teal,->,thick] (\l+.25,.37)--(\r-.25,.88);
+}
+\foreach \x/\lab in {0/0,2.4/p,4.1/z,8.1/{z^{-1}},9.8/{p^{-1}}}{
+ \draw[fill=white] (\x,0) circle (2.3pt) node[below=4pt] {$\lab$};
+}
+\draw (6.1,-.07)--(6.1,.07) node[below=7pt] {$1$};
+\end{tikzpicture}
+
+\small Admissible intervals in order. Each arrow denotes a rise from $0$ to
+$+\infty$.\\ The spacing is schematic. Monotonicity holds separately on each interval.
+\end{center}
+
+\noindent
+The proof uses $G/A$ on the part of the unit interval where $A$ is
+positive, and $A/G$ where $G$ is negative. Both tests use the same
+determinant. This avoids estimating a quotient on a box containing a pole.
+
+\newpage
+\sect{2\quad Radial equations and a determinant}
+The center of mass is the common center. In units with gravitational
+constant one, a unit source at radius $s$ and relative angle $t$ contributes
+the following inward and tangential accelerations at radius $r$,
+\[
+ \frac{(r-s\cos t,\ s\sin t)}{(r^2+s^2-2rs\cos t)^{3/2}} .
+\]
+All tangential terms cancel in pairs or vanish at the antipode.
+On the same ring a pair at angles $\pm t$ contributes
+$1/(r^2\sqrt{2-2\cos t})$ radially. Taking $t=\pi/3,2\pi/3$
+and including the antipode gives $S/r^2$ per unit vertex mass, where
+\[
+ S=1+1/\sqrt3+1/4=5/4+\sqrt3/3 .
+\]
+Across the rings the angles are $\pm\pi/6,\pm5\pi/6,\pm\pi/2$.
+Set $P=\sqrt3/2$ and use the convention
+$\Sum k=2k(P)+2k(-P)+2k(0)$ for a function of the cosine $c$.
+With $a$ implicit define
+\[
+ u=a-c,\quad v=1-ac,\quad Q=u^2+(1-c^2),\quad w=Q^{-3/2},
+ \qquad f=uw,\quad g=vw .
+\]
+Here $Q\ge1/4$. By rotation the equations at one vertex of each
+ring suffice. A common multiplier $\lambda$ must satisfy
+\[
+ \lambda=S+m\Sum g,\qquad a\lambda=mS/a^2+\Sum f .
+\]
+Conversely these equations give centrality. The multiplier is positive
+by inspection at a vertex of largest radius. Elimination gives
+\begin{equation}\label{eq}
+ F=Sa-\Sum f,\qquad A=a^2F,\qquad G=S-a^3\Sum g,\qquad A=mG .
+\end{equation}
+Since $Q(c,1/a)=Q(c,a)/a^2$, we have $G(a)=aF(1/a)$ and
+\[
+ (A(a),G(a))=a^3\big(G(1/a),A(1/a)\big).
+\]
+Thus swapping rings sends $(a,m)$ to $(1/a,1/m)$. Where $G\ne0$,
+$H=A/G=aF(a)/F(1/a)$.
+
+Define $\Delta=A'G-AG'$. Differentiating the last vector identity,
+the derivative of the common factor cancels in the determinant.
+The exchange of components cancels the sign from $(1/a)'$, giving
+\begin{equation}\label{inv}
+ \Delta(a)=a^4\Delta(1/a).
+\end{equation}
+To test its sign for $0<a\le1$ put $R=3/Q$. From $w'=-uRw$
+and $Q-au=v$ we obtain
+\[
+ T=F'=S+\Sum (u^2R-1)w,\qquad
+ D=\Sum(v^2R-ac)w,\qquad G'=-a^2D .
+\]
+Indeed $3g+ag'=(v^2R-ac)w$. Consequently
+\begin{equation}\label{W}
+ \Delta=aW,\qquad W=(2F+aT)G+a^3FD.
+\end{equation}
+All functions in~\eqref{eq} extend analytically through $a=0$.
+The identity $F(0)=0$ makes a direct strict lower bound for $W$ on
+an interval containing zero impossible. We first bound $T$ there.
+
+\newpage
+\sect{3\quad An integer certificate}
+\begin{lemma}\label{sign}
+We have $A>0$ on $(0,3/4]$, $G<0$ on $[3/4,1]$ and $W>0$ on $(0,1]$.
+\end{lemma}
+
+\begin{proof}
+Set $N=10^6$. A box $[l,h]$ with integer entries represents
+$[l/N,h/N]$. Enclose $P$ by $[866025,866026]$ and $S$ by
+$[1827350,1827351]$. These follow by squaring the bounds
+$1.732050<\sqrt3<1.732051$. Negate the first box for $-P$.
+Represent each integer $j$ by $[jN,jN]$.
+
+Add and subtract by interval endpoints. For multiplication let $L,U$
+be the smallest and largest of the four integer endpoint products.
+Return $[\lfloor L/N\rfloor,\lfloor U/N\rfloor+1]$.
+These rules enclose every result by bilinearity, including when a
+factor occurs twice. For the box $[l,h]$ of $Q$ check $l>0$ and use
+\[
+ R\ \in\ \left[\left\lfloor\frac{3N^2}{h}\right\rfloor,
+                 \left\lfloor\frac{3N^2}{l}\right\rfloor+1\right],
+ \qquad w\ \in\ [b(h),b(l)+1],\qquad
+ b(k)=\left\lfloor\sqrt{\left\lfloor N^5/k^3\right\rfloor}\right\rfloor .
+\]
+Both boxes use the same scale $N$. The functions decrease in $Q$,
+and $b(k)^2 k^3\le N^5<(b(k)+1)^2 k^3$ proves the weight bound.
+
+To reproduce the table start each row with $[iN/16,jN/16]$ for $a$.
+Form $u,v,Q=u\cdot u+(1-c\cdot c)$ in that order for each $c$.
+Compute the four summands $uw,vw,((u\cdot u)R-1)w,((v\cdot v)R-ac)w$,
+double each, then add over the three cosines. Use~\eqref{eq} and
+\eqref{W} as printed, multiplying from the left with $a^3=(a\cdot a)a$.
+All lower endpoints of $Q$ are positive. For $(i,j)=(0,4)$ the lower
+endpoints of $T,G,D$ in integer units are respectively
+$655946,1695504,10599954$. The remaining rows give the lower endpoints
+of $W$ and of the indicated auxiliary function.
+\begin{center}
+\small
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+$i$ & $j$ & $W$ & $F$ & $i$ & $j$ & $W$ & $-G$\\
+\midrule
+4&6&1800290&381176&12&13&4071961&675175\\
+6&8&1926619&850727&13&14&6687702&980928\\
+8&9&5087533&1731820&14&15&8066870&1008056\\
+9&10&4026206&1748951&15&16&7603829&761189\\
+10&11&1722818&1592614&&&&\\
+11&12&2641486&1223998&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $F(0)=0$ and $T>0$ on $[0,1/4]$, we have $F>0$ on
+$(0,1/4]$. There $G,D,T$ are positive, hence so is $W$ by~\eqref{W}.
+Together with the table and $A=a^2F$ this proves the lemma.
+\end{proof}
+
+\noindent
+Each row encloses a full closed interval. In the formal proof the
+square root routine merely proposes two integer endpoints. Exact
+inequalities after clearing denominators certify both endpoints, so
+the argument needs no convergence estimate for that routine.
+
+\newpage
+\sect{4\quad Zeros, poles and shapes}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Lemma~\ref{sign} and equations~\eqref{inv} and~\eqref{W} imply
+$\Delta>0$ on the entire positive axis. Thus $A,G$ never vanish
+together. A zero of either is simple, as is any positive zero of
+$F=A/a^2$. We have
+\[
+ (A/G)'=\Delta/G^2,\qquad (G/A)'=-\Delta/A^2
+\]
+where the respective quotients are defined.
+
+On $(0,3/4]$ the ratio $G/A$ decreases strictly from $+\infty$ to a
+negative value, since $G(0)=S$, $A(0)=0$ and $A>0$ there. Denote
+its unique zero by $p$. On $[3/4,1]$ the ratio $A/G$ increases
+strictly from a negative value to $1$, since $A(1)=G(1)<0$.
+Denote its unique zero by $z$. This exhausts the zeros of $A,G$
+up to radius one. Inversion gives exactly one further zero for each,
+at $p^{-1}$ for $A$ and $z^{-1}$ for $G$. In particular
+\[
+ 0<p<3/4<z<1<z^{-1}<p^{-1}.
+\]
+The signs now give the three claimed intervals. At their left ends
+$H$ tends to zero, and at their right ends it tends to $+\infty$.
+At zero this uses $A(0)=0$ and $G(0)>0$, and at infinity it follows
+by reciprocity. Each interval contains exactly one solution for
+every $m>0$. The middle solution lies below, at or above $1$
+according as $m<1$, $m=1$ or $m>1$. At any solution,
+\[
+ (A-mG)'=\Delta/G\ne0 .
+\]
+This establishes simplicity in the one-dimensional family. It makes
+no assertion about perturbations that break the two-ring symmetry.
+
+A similarity preserves the center of mass up to its own action and
+scales all distances from this center equally. For $m\ne1$ the two
+mass labels distinguish the radii, so the ratio is invariant. For
+$m=1$ the unordered pair of radii determines the ratio up to inversion.
+Rotation by $\pi/6$ and scaling by $1/a$ realize that inversion.
+The middle solution is $1$, and the two others are reciprocal.
+This gives exactly two shapes in this case.
+\end{proof}
+
+\noindent\textbf{Formal verification.}
+The Lean module \texttt{HexCrowns} starts from the local acceleration
+equations at the listed angles. The theorem \texttt{central\_iff}
+proves~\eqref{eq}. Theorems \texttt{W\_pos}, \texttt{determinant} and
+\texttt{inverseProblem} give the sign and admissibility results.
+The relation \texttt{Equivalent} encodes the similarity convention
+just justified. Theorems \texttt{representative} and \texttt{allMasses}
+prove uniqueness of representatives, both counts and simplicity.
+The coordinate choice and its interpretation as planar similarity
+are the geometric arguments given here.
+
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{BC} E. Barrab\'es and J. M. Cors,
+On central configurations of the $\kappa n$-body problem,
+\emph{J. Math. Anal. Appl.} \textbf{476} (2019), 720--736.
+\href{https://doi.org/10.1016/j.jmaa.2019.04.010}{doi:10.1016/j.jmaa.2019.04.010}.
+Earlier version, \href{https://arxiv.org/abs/1612.07135}{arXiv:1612.07135}.
+\end{thebibliography}
+\endgroup
+\end{document}
