@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={State transfer between two leaves at a common vertex of a cycle}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\definecolor{ink}{RGB}{22,65,86}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Normalized Laplacian walks}
+\fancyhead[R]{\color{ink}\small Twin leaves on a cycle}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} State transfer between two leaves\\[4pt]
+at a common vertex of a cycle\par}
+\end{center}
+\begin{abstract}
+Attach two leaves to one vertex of a simple cycle of length $n$. We show
+that the normalized Laplacian never gives perfect state transfer between
+the leaves. Pretty good state transfer requires $4\mid n$. The proof uses
+two spectral moments of a tridiagonal restriction. The first moment
+detects the closing edge of an odd cycle, while the second rules out
+perfect transfer on cycles of length divisible by four.
+\end{abstract}
+
+\sect{1. The walk and the result}
+Let $G_n$ consist of $C_n$ with two new vertices $a,b$ adjacent only to a
+fixed vertex $v$ of the cycle. Write $A,D$ for the adjacency and degree
+matrices of $G_n$. We use
+\[
+ S=D^{-1/2}AD^{-1/2},\qquad L=I-S,\qquad U(t)=\exp(-\ii t L).
+\]
+Perfect state transfer (PST) from $a$ to $b$ means $U(t)e_a=\gamma e_b$
+for some real $t$ and $|\gamma|=1$. Pretty good state transfer (PGST)
+means $\|U(t_r)e_a-\gamma_r e_b\|_2\to0$ for some times $t_r$ and unit
+phases $\gamma_r$. Indeed the minimum squared error over phases at time
+$t$ is $2-2|U(t)_{ba}|$, by unitarity. A constant sequence shows that PST
+implies PGST.
+
+\begin{theorem}\label{thm}
+For every $n\ge3$, there is no PST from $a$ to $b$ in $G_n$.
+If $4\nmid n$, there is no PGST either. In particular the latter
+obstruction holds for every odd prime cycle length.
+\end{theorem}
+
+Coutinho and Baptista give a general normalized Laplacian PST criterion
+\cite[Theorem 5]{CB}. The corresponding path problem was studied by
+Alvir et al.\ \cite{A}, and Polli gives trees with normalized Laplacian
+PST \cite{P}. The two leaves in our problem are twins in the weighted
+matrix $S$. General PGST criteria use integer relations on eigenvalues
+\cite[Lemma 2.10]{EKL}, with a specialization to twins in
+\cite[Theorem 13]{KMP}. Here the reflection of the cycle gives the
+relevant relations explicitly. We derive the necessary phase conditions
+directly.
+
+\sect{2. The reflection subspace}
+Put $B=2S$ and $W(t)=\exp(\ii tB/2)$. Since $W(t)=\e^{\ii t}U(t)$,
+we may use $W$ with phases $z=\e^{\ii t}\gamma$. Set $m=\lfloor n/2\rfloor$.
+The orbits of the leaf swap and the reflection fixing $v$ are the pair
+of leaves, the root $v$, and the sets of cycle vertices at each distance
+$1,\ldots,m$ from $v$. Number these layers $0,\ldots,m+1$ in that order.
+The common fixed subspace is invariant under $B$ since both permutations
+commute with $B$. Let $J$ be the matrix on this subspace in the basis
+of normalized layer indicators.
+
+\newpage
+If $s_i$ is the size of layer $i$, then $J_{ij}$ equals the sum of
+$B_{pq}$ over $p$ in layer $i$ and $q$ in layer $j$, divided by
+$\sqrt{s_i s_j}$. The weights of $B$ on leaf edges, cycle edges incident
+with $v$, and remaining edges are $1,1/\sqrt2,1$, respectively. Thus
+$J$ is symmetric tridiagonal of order $d=m+2$, with
+\[
+ J_{i,i+1} =
+ \begin{cases}
+ \sqrt2 & i=0 \text{ or } (n\text{ even and }i=m),\\
+ 1 & \text{otherwise},
+ \end{cases}
+ \quad 0\le i\le m.
+\]
+For odd $n$ the last pair is joined by an edge, giving $J_{m+1,m+1}=1$.
+Every other diagonal entry is zero, and for even $n$ all are zero.
+This includes $n=3$ with successive couplings $\sqrt2,1$ and $n=4$
+with $\sqrt2,1,\sqrt2$.
+
+\begin{lemma}\label{modes}
+Let $\lambda_1,\ldots,\lambda_d$ list the eigenvalues of $J$ with
+multiplicity. Along any PGST sequence,
+\[
+ \e^{\ii t_r\lambda_j/2}\longrightarrow -1\quad(1\le j\le d),
+ \qquad \e^{\ii t_r}\longrightarrow -1.
+\]
+For PST the corresponding equalities hold at the transfer time.
+\end{lemma}
+\begin{proof}
+The vector $e_a-e_b$ lies in the kernel of $B$. Pairing it with
+$W(t_r)e_a-z_r e_b$ yields $1+z_r\to0$.
+Every nonzero eigenvector of $J$ has nonzero first coordinate. Otherwise
+its first row equation kills the next coordinate, and successive row
+equations force the whole vector to vanish since all couplings are
+positive. Its lift $x$ to the fixed subspace therefore satisfies
+$x_a=x_b\ne0$. Taking a real lift and pairing as above gives
+$(\e^{\ii t_r\lambda_j/2}-z_r)x_a\to0$. Finally, the vector with entries
+$\sqrt{\deg p}$ is constant on layers and has $B$-eigenvalue $2$.
+This proves both limits. Constant sequences give the exact assertions.
+\end{proof}
+
+\sect{3. Two moment obstructions}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For PGST, multiply the phases in Lemma~\ref{modes} to get
+\[
+ \exp\bigl(\ii t_r\tr(J)/2\bigr)\longrightarrow (-1)^d.
+\]
+When $n$ is odd, $\tr(J)=1$. Squaring yields $\e^{\ii t_r}\to1$,
+contrary to the lemma. When $n=2m$ with $m$ odd, $\tr(J)=0$ and $d$
+is odd, so the constant $1$ would converge to $-1$. This proves the
+PGST assertion and excludes PST in both cases.
+
+Suppose now that $n=2m$ with $m$ even and PST occurs. The lemma gives
+$t=q\pi$ for an odd integer $q$ and $q\lambda_j=2b_j$ for odd integers
+$b_j$. The sum of squared entries of $J$ gives
+\[
+ \tr(J^2)=2\bigl(2+(m-1)+2\bigr)=2(m+3),\qquad
+ q^2\tr(J^2)=4\sum_{j=1}^d b_j^2.
+\]
+The left side of the second equality is $2$ modulo $4$, a contradiction.
+\end{proof}
+
+\newpage
+\sect{4. Scope and formal verification}
+The argument leaves PGST for $4\mid n$ undecided. In this case the
+trace vanishes and the dimension is even, so the product of the target
+phases is consistent with the trace. The second moment uses exact odd
+multiples of $\pi$ and does not supply the same obstruction for limits.
+
+\paragraph{Coordinates.}
+The accompanying Lean file \texttt{CycleLeaves.lean} indexes layers by
+$0,\ldots,k+2$ with $k=m-1$. A Boolean records the parity of $n$,
+and a second Boolean chooses a side of the cycle. Only one side label
+is retained at the root and, for even $n$, at the antipode. A vertex
+in layer $i\ge2$ represents the cycle position $\pm(i-1)$ modulo $n$
+with $v$ at zero. The definition \texttt{twiceAdj} uses the following
+block formula on arbitrary vertex functions $x$ for $p$ in layer $i$,
+\[
+ (Bx)_p=\sum_j J_{ij}\sqrt{s_j/s_i}\,M_{pj}(x).
+\]
+For a singleton row, $M_{pj}$ averages $x$ over layer $j$. For a paired
+row it reads the same side in the adjacent layer, using the unique
+value at a singleton. Within the odd terminal pair it reads the opposite
+side. Layer zero is always averaged as an input since only the root
+receives a nonzero contribution from it. These rules give the following
+single-edge coefficients in either direction.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Edge type & $J_{ij}$ & $B_{pq}=2/\sqrt{\deg p\deg q}$\\
+\midrule
+Leaf to root & $\sqrt2$ & $1$\\
+Root to first cycle pair & $1$ & $1/\sqrt2$\\
+Consecutive cycle pairs & $1$ & $1$\\
+Within the odd terminal pair & $1$ & $1$\\
+Last pair to even antipode & $\sqrt2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Evolution.}
+The formal predicates test $(W(t)x)_a-zx_b$ against every real vertex
+function $x$, with equality to zero or convergence to zero along a
+common sequence. This is equivalent to the vector formulation since
+$W(t)$ is symmetric and coordinate tests suffice in finite dimension.
+The definition \texttt{walk} uses the exponential series. Lean sums it
+on eigenmodes in \texttt{evalMode}, proves visibility and the phase
+conditions, and verifies both moment arguments. The three final results
+are \texttt{TwoLeaves.noPST}, \texttt{TwoLeaves.noPGST} and
+\texttt{TwoLeaves.oddPrime}. The coordinate and phase conventions above
+explain the definitions used in the file.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{A} R. Alvir, S. Dever, B. Lovitz, J. Myer, C. Tamon, Y. Xu and H. Zhan.
+Perfect state transfer in Laplacian quantum walk. \arxiv{1409.5840} (2014).
+\bibitem{CB} G. Coutinho and P. F. Baptista.
+Quantum walks in the normalized Laplacian. \arxiv{2209.04668} (2022).
+\bibitem{EKL} O. Eisenberg, M. Kempton and G. Lippner.
+Pretty good quantum state transfer in asymmetric graphs via potential.
+\arxiv{1804.01645} (2018).
+\bibitem{KMP} S. Kirkland, H. Monterde and S. Plosker.
+Quantum state transfer between twins in weighted graphs.
+\arxiv{2201.02720} (2022, revised 2023).
+\bibitem{P} L. Polli.
+Perfect state transfer on trees in the normalized Laplacian quantum walk.
+\arxiv{2611.28984} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
