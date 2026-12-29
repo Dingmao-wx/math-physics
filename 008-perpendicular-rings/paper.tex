@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174E5A}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},pdftitle={Critical points of the inverse-square potential of two perpendicular rings}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{PERPENDICULAR RINGS}}
+\fancyhead[R]{\small Inverse-square potential\quad\textcolor{ink}{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\linespread{1.045}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem*{thm}{Theorem}
+\raggedbottom
+\begin{document}
+{\noindent\LARGE\bfseries Critical points of the inverse-square potential\\[3pt]
+of two perpendicular rings\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+Two concentric circles of unequal radii in perpendicular planes carry uniform
+positive charges. We locate every critical point of their inverse-square
+potential. For equal total charges there are five. As the outer charge increases,
+one pair meets at the center and reappears on another axis. At the transition
+only three points remain. Two identities for the gradient exclude all points
+off the axes. A Lean proof starts from the angular integrals and verifies
+the classification and the counts.
+
+\heading{1 \quad Geometry and classification}
+Let $a>1$ and $q>0$. Parametrize the two circles by
+\[
+ c_1(t)=(\cos t,\sin t,0),\qquad c_2(t)=(0,a\cos t,a\sin t).
+\]
+Their total charges are $1$ and $q^2$. On the complement of the circles in
+$\mathbb R^3$ consider
+\[
+ V(p)=\frac1{2\pi}\int_0^{2\pi}
+ \left(\frac1{\|p-c_1(t)\|^2}+\frac{q^2}{\|p-c_2(t)\|^2}\right)dt .
+\]
+The angular average gives constant charge per unit length on each circle.
+The exponent $2$ refers to the potential itself. Scaling lengths by the inner
+radius and charges by the inner charge gives this normalization for any two
+distinct radii and positive total charges.
+
+\begin{thm}
+Write $b=a^2$. The origin is critical. Every other critical point belongs
+to exactly one of the following pairs, with both signs present whenever
+the condition holds.
+\end{thm}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pair & Squared distance $s$ from the origin & Condition\\
+\midrule
+$(0,\pm\sqrt s,0)$ & $(b+q)/(1+q)$ & all $q>0$\\
+$(0,0,\pm\sqrt s)$ & $(b-q)/(1+q)$ & $q<b$\\
+$(\pm\sqrt s,0,0)$ & $(q-b)/(1+q)$ & $q>b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Thus the number is five except at $q=b$, where it is three.
+The exceptional outer-to-inner charge ratio is $a^4$. For example, doubling
+the radius puts the transition at a charge ratio of sixteen.
+
+\paragraph{Related work.}
+The single-ring formula used below also occurs in the four-dimensional
+Newtonian potential of Igata, Ishihara and Yoshino [1, Eq.~(24)] after
+restriction to a three-dimensional slice and a change of prefactor.
+Lipton [2] studies critical points for a curve with the Coulomb kernel.
+The prism and antiprism configurations in [3, Sec.~3.3] have finitely many
+sources in parallel planes. Here the two continuous sources share a center,
+and their planes meet along the $y$-axis.
+
+\newpage
+\heading{2 \quad Proof of the theorem}
+\paragraph{A circular average.}
+Suppose $A>0$ and $R=\sqrt{A^2-B^2-C^2}>0$. Put
+\[
+ U=B\cos t+C\sin t,\qquad J=B\sin t-C\cos t .
+\]
+Then $U^2+J^2=B^2+C^2<A^2$, so $A-U>0$. Since $U'=-J$ and $J'=U$,
+the identity
+\[
+ (A+R-U)^2+J^2=2(A+R)(A-U)
+\]
+gives the everywhere valid primitive
+\[
+ \frac{d}{dt}\left[\frac{t+2\arctan\!\big(J/(A+R-U)\big)}{R}\right]
+ =\frac1{A-U}.
+\]
+The arctangent term is periodic, hence the mean of $(A-U)^{-1}$ is $1/R$.
+For $p=(x,y,z)$ let $s=x^2+y^2+z^2$. Expanding the two squared distances
+gives $(A,B,C)=(s+1,2x,2y)$ and $(s+b,2ay,2az)$, respectively. The two
+values of $R^2$ are
+\[
+ D=(s-1)^2+4z^2,\qquad E=(s-b)^2+4bx^2.
+\]
+Each vanishes exactly on its source circle. Throughout the open domain,
+$V=D^{-1/2}+q^2E^{-1/2}$.
+
+\paragraph{Excluding points off the axes.}
+Write $u=D^{-3/2}$ and $v=q^2 E^{-3/2}$. Differentiation gives
+\[
+ \nabla V=-2(xX,yY,zZ),\qquad
+ Y=(s-1)u+(s-b)v,\quad X=Y+2bv,\quad Z=Y+2u .
+\]
+Both weights are strictly positive. At a critical point with $y\ne0$ we have
+$Y=0$, so $X,Z>0$ and $x=z=0$. If $xz\ne0$, criticality would force
+$X=Z=0$, contradicting
+\[
+ \boxed{\quad X+Z=2s(u+v)>0\quad\text{for }s>0.\quad}
+\]
+This leaves only the three axes. The gradient vanishes at the origin.
+
+\paragraph{Solving the axial equations.}
+Let $f(t)=t/|t|^3$ for $t\ne0$. At a nonzero point on an axis the remaining
+coefficient is $f(t)+q^2 f(w)$, with
+\[
+ (t,w)=
+ \begin{cases}
+ (s-1,s+b)&\text{on the }x\text{-axis},\\
+ (s-1,s-b)&\text{on the }y\text{-axis},\\
+ (s+1,s-b)&\text{on the }z\text{-axis}.
+ \end{cases}
+\]
+Indeed $D=t^2$ and $E=w^2$ there. Cancellation requires opposite signs
+and $|w|=q|t|$, equivalently $w=-qt$. Conversely this linear relation
+suffices, since $w\ne t$ in every row and simultaneous zeros are impossible.
+Solving for $s$ and retaining $s>0$ gives precisely the table.
+In particular $1<(b+q)/(1+q)<b$, so the persistent pair lies strictly
+between the two circles on their common diameter line. \hfill$\square$
+
+\newpage
+\heading{3 \quad Counts and the change of axis}
+For unit total charges, $q=1<b$. The entire critical set is
+\[
+ \left\{(0,0,0),\
+ \left(0,\pm\sqrt{\frac{a^2+1}{2}},0\right),\
+ \left(0,0,\pm\sqrt{\frac{a^2-1}{2}}\right)\right\}.
+\]
+Every open octant and every open quadrant of a coordinate plane is empty
+of critical points. Each closed octant contains the origin and one point
+from each pair. Including their boundaries, the $xy$, $yz$ and $xz$ planes
+contain respectively $3$, $5$ and $3$ points. These counts overlap.
+Reflection symmetry makes the normal derivative vanish on each coordinate
+plane, so restricting the potential to the plane gives the same list there.
+
+\paragraph{Local behavior at the transition.}
+The following additional observation explains the collision at $q=b$.
+The Hessian at the origin is
+\[
+ 2\,\mathrm{diag}\left(1-q^2/b^2,\ 1+q^2/b^2,\ q^2/b^2-1\right).
+\]
+At the transition its nullspace is the $xz$-plane. On this plane write
+$w=x^2-z^2$. Then $D=1-2w+s^2$ and $E=b^2+2bw+s^2$.
+Expanding $(1+t)^{-1/2}=1-t/2+3t^2/8+O(t^3)$ at zero gives
+\[
+ V(x,0,z)-V(0)=\tfrac12(1+b^{-3})(3w^2-s^2)+O(s^3).
+\]
+The leading term is positive along the $x$-axis and negative along $x=z$.
+The origin therefore remains a saddle at the exceptional ratio.
+
+\heading{4 \quad Scope of the formal proof}
+The file \code{Perpendicular.lean} defines \code{integral} by the two angular
+averages. The predicate \code{critical} requires positive radicands and a
+zero Fr\'echet derivative. The lemma \code{regular\_iff} identifies the
+domain, and \code{evaluation} proves the integral formula.
+Equality in a neighborhood transfers the derivative to the closed form.
+The results \code{classification} and \code{number} give the table and the
+total for all $q>0$. For $q=1$, \code{unit\_points} and \code{unit\_counts}
+give the set and plane counts. The results \code{no\_mixed},
+\code{open\_empty} and \code{closed\_three} cover the remaining strata.
+The scaling and reflection remarks and the local Taylor expansion are
+analytical observations outside the formal proof.
+
+\heading{References}
+\raggedright
+\small
+\noindent [1] Takahisa Igata, Hideki Ishihara and Hirotaka Yoshino.
+Integrability of particle system around a ring source as the Newtonian
+limit of a black ring. \arxiv{1412.7033} (2014).\par
+\noindent [2] Max Lipton. A lower bound on critical points of the electric
+potential of a knot. \arxiv{1908.01942} (2019, revised 2021).\par
+\noindent [3] Herbert Edelsbrunner, Christopher Fillmore and Gon\c{c}alo Oliveira.
+Counting equilibria of the electrostatic potential. \arxiv{2501.05315} (2025).
+\end{document}
