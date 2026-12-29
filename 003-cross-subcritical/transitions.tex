@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{deep}{HTML}{104E59}
+\usepackage[colorlinks=true,allcolors=deep,pdftitle={Subcritical equilibria of the regular cross-polytope}]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\PDF@FinishDoc}{/Author(\@pdfauthor)}{}{}{}
+\makeatother
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{deep}Subcritical equilibria of the regular cross-polytope}
+\fancyhead[R]{\small\color{deep}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[1]{\section*{\color{deep}#1}}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{deep} Subcritical equilibria of the regular cross-polytope\par}
+\end{center}
+
+\begin{abstract}
+For the inverse-power potential of equal charges at the signed coordinate vectors
+in dimension $d\ge3$, we classify every equilibrium for $0<p\le d-2$.
+A support of size $k\ge2$ occurs in this range exactly when $3k<d+2$.
+Each such support has its own exponent $p_k$ at which two positive radii
+coalesce. We characterize $p_k$ by a unique solution of two scalar equations
+and prove that it increases strictly with $k$. The axes have a different
+transition. The classification has been verified in Lean~4.
+\end{abstract}
+
+\head{1\quad The support diagram}
+Let $e_i$ be the coordinate vectors in $\mathbb R^d$. Away from $\{\pm e_i\}_{i=1}^d$ set
+\[
+ V_p(x)=\sum_{i=1}^d\bigl(\|x-e_i\|^{-p}+\|x+e_i\|^{-p}\bigr).
+\]
+A signed support is a vector $\sigma\in\{0,1,-1\}^d$ with $k$ nonzero entries.
+For $k\ge2$, put $b=1+p/2$ and define
+\[
+ F_{d,k,b}(y)=(1-y)\left(1-\frac{2y}{k+y^2}\right)^{-b}
+ -(1+y)\left(1+\frac{2y}{k+y^2}\right)^{-b}-\frac{2(d-k)}{k}y. \tag{1}
+\]
+
+\begin{theorem}\label{main}
+Let $d\ge3$ and $0<p\le d-2$. The origin is critical. Every other
+critical point has the form $u\sigma$, where $k\ge1$ and $0<u<1/k$.
+Each open half-axis has one critical point for $p<d-2$ and none at equality.
+For $k\ge2$ there are no critical points if $3k\ge d+2$.
+
+For each $2\le k$ with $3k<d+2$, the system
+\[
+ F_{d,k,1+p/2}(y)=\partial_y F_{d,k,1+p/2}(y)=0,\quad
+ 0<p<d-2,\quad 0<y<1                                      \tag{2}
+\]
+has exactly one solution $(p_k,y_k)$. We have $3k-4<p_k<d-2$ and
+$p_j<p_k$ whenever $2\le j<k$. On each ray of size $k$ the amplitudes
+are $u=y/k$ for the zeros of (1) in $(0,1)$. Their counts are
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Exponent & $0<p<p_k$ & $p=p_k$ & $p_k<p<d-2$ & $p=d-2$\\
+\midrule
+Points per ray & $0$ & $1$ & $2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each amplitude contributes $2^k\binom dk$ distinct points.
+\end{theorem}
+
+Thus in the open subcritical range decreasing the exponent removes the
+largest surviving nonaxial support first. For $d=3,4$ only the origin and
+the axis points can occur. The first nonaxial transition occurs in
+dimension five, with $2<p_2<3$.
+
+\newpage
+\head{2\quad From the field to a scalar equation}
+The supercritical classification in \cite{cross} treats $p>d-2$ and
+rules out full support below or at that endpoint. We use its equal-amplitude
+reduction and derivative identities. Our question concerns the remaining
+supports. For the octahedron, Proposition~3 of \cite{efo} treats the
+central minimum for $p>1$. The affine independence assumption of
+\cite{mc} excludes the present configuration.
+
+Line restriction bounds \cite{duan,oliveira} constrain the number of possible
+roots. On an intermediate support $2\le k<d$, the source projections
+on the unit direction $\sigma/\sqrt k$ are $0,\pm1/\sqrt k$.
+Equal projections have equal heights, so there are three effective classes.
+The bound of five critical points on the line, together with symmetry,
+allows two positive roots. Deciding when both occur requires a sign test
+and a comparison across supports. We give a self-contained proof.
+
+\subsection*{Equal amplitudes}
+Write $a=1+\|x\|^2$ and let $W$ be the sum of the $-b$ powers of the
+$2d$ squared distances. At a nonsource point $2|x_i|<a$ and
+\[
+ p^{-1}\partial_i V_p(x)=D(x_i)-Wx_i,\qquad
+ D(t)=(a-2t)^{-b}-(a+2t)^{-b}.
+\]
+With $a$ held fixed, $D$ is odd, and for $0<t<a/2$ we have
+\[
+ D''(t)=4b(b+1)\bigl((a-2t)^{-b-2}-(a+2t)^{-b-2}\bigr)>0.
+\]
+Thus $D(t)/t$ increases strictly for positive $t$. At equilibrium every
+nonzero coordinate has the same absolute value $u$. The origin is an
+equilibrium by symmetry. At $u\sigma$ all inactive components vanish
+and the remaining components vanish together exactly when
+\[
+ G(u)=(1-ku)(a-2u)^{-b}-(1+ku)(a+2u)^{-b}
+         -2(d-k)u a^{-b}=0,\qquad a=1+ku^2.                  \tag{3}
+\]
+The expression is negative when $ku\ge1$ in its domain. Conversely,
+$0<ku<1$ excludes all sources, so every such root gives a critical point.
+Choosing its active coordinates and their signs gives the stated count.
+For $k\ge2$, substituting $y=ku$ gives $F_{d,k,b}(y)=a^b G(u)$.
+
+\subsection*{The exceptional axis}
+For $k=1$ and $0<u<1$, equation (3) simplifies to
+\[
+ \frac{G(u)}{u}
+ =\frac{(1-u)^{-(2b-1)}-(1+u)^{-(2b-1)}}{u}
+     -2(d-1)(1+u^2)^{-b}.
+\]
+The first term increases strictly by the same convexity argument,
+and the second summand increases as well. The endpoint limits are
+$4b-2d$ and $+\infty$. This proves the claim for the axes.
+
+\newpage
+\head{3\quad The sign that selects the surviving supports}
+Fix $2\le k\le d$ and write $F=F_{d,k,b}$. Define $H(y)=F(y)/y$ for
+$0<y\le1$ and extend continuously to zero. Direct differentiation gives
+\[
+ H(0)=F'(0)=\frac{4b-2d}{k},\qquad H(1)=F(1)<0.              \tag{4}
+\]
+The value at zero matters because a root there contributes no positive
+amplitude. The following derivative test includes the equality case.
+
+\begin{lemma}\label{shape}
+If $3k\ge2b+2$, then $H$ decreases strictly. Otherwise $H$ initially
+increases and has at most one stationary point in $(0,1)$. At any such
+point $H''<0$.
+\end{lemma}
+\begin{proof}
+We reproduce the scalar certificate of \cite{cross}. Set
+\[
+\begin{aligned}
+ A&=k+y^2,& M&=A-2y,& P&=A+2y,\\
+ C&=2by(k-y^2),& U&=AM-C(1-y),& V&=AP+C(1+y),\\
+ T&=(P/A)^{-b},& R&=(P/M)^{b+1}U/V. &&
+\end{aligned}
+\]
+Here $R(0)=1$. Differentiating and clearing denominators yields
+\[
+ H'=\frac{TV}{y^2 AP}(1-R),\qquad
+ R'=\frac{(P/M)^{b+1}8by^2(k-y^2)}{MPV^2}Q(y^2),            \tag{5}
+\]
+where
+\[
+\begin{aligned}
+ Q(t)={}&-2b^2(k-t)^2(1-t)\\
+        &+b\bigl[3k^3-6k^2+5k^2t+(6-7k)t^2-t^3\bigr]\\
+        &+6k^3-4k^2+(12k^2-16k)t+(6k-4)t^2 .
+\end{aligned}
+\]
+For the second identity the numerator after removing $(P/M)^{b+1}$
+is
+\[ MP(U'V-UV')+4(k-y^2)(b+1)UV=8by^2(k-y^2)Q(y^2). \]
+Both prefactors in (5) are positive on $(0,1)$. On $[0,1]$ the
+first term of $Q$ increases, the bracket has derivative at least
+$5k^2-14k+9\ge1$, and the last line increases. Hence $Q$ is strictly
+increasing. The decisive value is
+\[
+ Q(0)=k^2(b+2)(3k-2b-2).                                    \tag{6}
+\]
+If this is nonnegative, then $R'>0$ and $R>1$ throughout $(0,1)$.
+Otherwise $R$ initially decreases. Two interior returns to $1$ would
+give two distinct positive zeros of $Q(y^2)$ by Rolle's theorem.
+At a return, the same argument gives an earlier zero of $Q(y^2)$,
+so $R'>0$ there. Differentiating the first identity in (5) at that
+point gives $H''<0$.
+\end{proof}
+
+If $3k\ge d+2$, (4)--(6) give strict negativity for every $y>0$ in
+the interval. For $3k<d+2$ at $b=d/2$, $H$ starts at zero and increases
+before ending negative. It has exactly one interior root by the lemma.
+For $b<d/2$ both endpoints are negative. There are two interior roots
+if the maximum is positive, one if it is zero, and none otherwise.
+
+\newpage
+\head{4\quad Locating and ordering the collisions}
+Fix $3k<d+2$ and $k\ge2$. Put $b_0=(3k-2)/2$ and $B=d/2$.
+At every $0<y<1$, $F_{d,k,b}(y)$ increases strictly with $b$ since
+$0<M/A<1<P/A$. At $b_0$ it is negative throughout the interior.
+At $B$ it takes a positive value. By continuity it is already positive
+somewhere for a $b_1\in(b_0,B)$.
+
+Since $F'_{d,k,b_1}(0)<0$, choose $\delta>0$ such that
+$F_{d,k,b_1}<0$ on $(0,\delta]$. This exclusion holds for all $b\le b_1$.
+The nonempty compact set
+\[
+ \{(b,y)\in[b_0,b_1]\times[\delta,1]\mid F_{d,k,b}(y)\ge0\}
+\]
+therefore has a least first coordinate $b_*>b_0$. At $b_*$ an interior
+zero exists and no positive value is possible, since one could then lower
+$b$ slightly. This zero is the unique maximum of $H$ and satisfies
+$F'=0$ and $F''=yH''<0$. For larger $b$ the value there becomes positive.
+For smaller $b$ every interior value is negative. Lemma~\ref{shape} then
+gives the entire table and uniqueness in (2), with $p_k=2b_*-2$.
+
+The two roots converge to the collision point as $b$ decreases to $b_*$.
+Indeed, for $b\le b_1$ they lie in $[\delta,1]$, and every subsequential
+limit solves the limiting equation by continuity. Its only zero in this
+compact interval is the collision point.
+
+To compare two sizes, hold $u$ fixed and set $z=2u/(1+ku^2)$. We have
+\[
+ F_{d,k,b}(ku)=(1-ku)(1-z)^{-b}-(1+ku)(1+z)^{-b}-2(d-k)u .
+\]
+For $0<ku<1$ the right side increases strictly in $z$. At fixed $z$
+its slope in $k$ is $-u[(1-z)^{-b}+(1+z)^{-b}-2]<0$ by strict convexity.
+Replacing $k$ by $2\le j<k$ also increases $z$. At the collision for $k$
+the $j$-equation thus takes a positive value, proving $p_j<p_k$ and
+completing the proof of Theorem~\ref{main}.
+
+\subsection*{Formal verification}
+\begingroup\raggedright The file \texttt{Transitions.lean} uses squared Euclidean distances and
+the zero Fr\'echet derivative off the sources. In namespace \texttt{Cross},
+\texttt{classification} combines \texttt{allPoints}, \texttt{along},
+\texttt{layerSize} and \texttt{diagram}. The parameter of \texttt{amp} is
+$y=ku$. The lemmas \texttt{cutExists}, \texttt{collision\_iff} and
+\texttt{ordered} verify the threshold construction, (2) and the strict
+ordering. The auxiliary curvature calculation above follows from (5)
+and the formalized sign \texttt{strictTurn}.\par\endgroup
+
+\begingroup\small
+\begin{thebibliography}{5}\setlength{\itemsep}{1pt}
+\bibitem{cross} \emph{Riesz equilibria of the regular cross-polytope}.
+Paper and Lean sources, revision \texttt{47ba5bb} of
+\texttt{octahedral-riesz-critical-points} (2026).
+\bibitem{duan} X. Duan, \emph{Critical points of line restrictions of signed point-charge potentials}, \pre{2608.28376}.
+\bibitem{efo} H. Edelsbrunner, C. Fillmore and G. Oliveira, \emph{Counting equilibria of the electrostatic potential}, \pre{2501.05315}.
+\bibitem{mc} S. Moran and F. Cordella, \emph{A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex}, \pre{2612.22234}.
+\bibitem{oliveira} G. Oliveira, \emph{Critical points of point charge potentials along lines}, \pre{2609.00336}.
+\end{thebibliography}
+\endgroup
+\end{document}
