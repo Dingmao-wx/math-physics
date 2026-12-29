@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,63,88}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Stagnation points of a vortex polygon with a negative central vortex},
+ pdfauthor={},pdfcreator={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Stagnation points of a vortex polygon\\[3pt]
+with a negative central vortex\par}
+\end{center}
+\begin{abstract}
+We classify the zeros of the fluid velocity in the frame of a regular ring
+of $n$ unit point vortices with a central vortex of circulation $\gamma<0$.
+The ring rotates at its induced angular speed. As this speed falls to zero,
+the number of stagnation points drops from $3n$ to $n$. All finite points
+remain nondegenerate. An outer saddle orbit and an outer elliptic orbit
+escape together, with a radial separation of order $R^{1-n}$ at distance
+$R$. A monotone weighted derivative gives the count for every $n\ge2$.
+\end{abstract}
+
+\sect{1\quad The classification}
+Place the ring at the $n$th roots of unity, including the diametric pair for $n=2$. We count fluid points in the
+co-rotating plane, excluding every vortex core. Write
+\[
+ a=\frac{n-1}{2},\qquad b=\frac{n+1}{2},\qquad A=a+\gamma .
+\]
+The angular speed is $A/(2\pi)$ with the usual point-vortex convention.
+We multiply all velocities by $2\pi$ throughout. A vertex ray has angle
+$2k\pi/n$, and a bisector has angle $(2k+1)\pi/n$, for $0\le k<n$.
+
+\begin{theorem}\label{main}
+For $n\ge2$ and $\gamma<0$, each bisector carries one saddle at a common
+radius $i\in(0,1)$. If $A>0$, it also carries an elliptic centre at $c>1$,
+and each vertex ray carries a saddle at $v>c$. If $A\le0$ there are no
+outer points. At $A=0$ one has $i^n=(n-1)/(n+1)$. These lists are
+exhaustive and all the points are nondegenerate.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Central circulation & Rotation & Saddles & Centres & Total\\
+\midrule
+$-a<\gamma<0$ & positive & $2n$ & $n$ & $3n$\\
+$\gamma=-a$ & stationary & $n$ & $0$ & $n$\\
+$\gamma<-a$ & negative & $n$ & $0$ & $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction between the active configuration and the passive fluid is
+essential. Polygonal relative equilibria are studied in \cite{CLP}.
+Liu, Luo and Wang \cite{LLW} consider passive motion with no central
+vortex, where the origin is regular. Angilella and Ravichandran \cite{AR}
+derive the bisector equation in a study of particle trapping and discuss
+zero and positive central strengths. We keep the signed angular speed in
+the velocity itself. This permits a single formulation across reversal,
+including the stationary array and, farther into reverse rotation, zero
+total circulation.
+
+\newpage
+\sect{2\quad The field and the two families of rays}
+At the vertex $1$, the tangential velocity due to any other vertex $\zeta$
+is $(1-\Re\zeta)/|1-\zeta|^2=1/2$. Reflection cancels the radial
+components. The central vortex contributes $\gamma$ tangentially and is
+itself stationary by rotational symmetry. This proves the formula for $A$.
+
+Put $x=r^n$, $t=n\theta$ modulo $2\pi$, and
+$D=x^2+1-2x\cos t$. The product identity
+$\prod_{\zeta^n=1}(z-\zeta)=z^n-1$ gives the co-rotating stream function
+\[
+ \Psi(r,\theta)=\tfrac12 A r^2-\gamma\log r-\tfrac12\log D,
+ \qquad r>0,\quad D>0 .
+\]
+The radial and tangential velocities in an orthonormal frame are
+\begin{equation}\label{vel}
+ U=\frac{\Psi_\theta}{r}=-\frac{nx\sin t}{rD},
+ \qquad V=-\Psi_r=-\frac1r\left(B-\frac{nx(x-\cos t)}{D}\right),
+ \qquad B=Ar^2-\gamma .
+\end{equation}
+Each point has a unique sector label $k$ modulo $n$ and local phase
+$-\pi<t\le\pi$ such that $\theta=(2k\pi+t)/n$ modulo $2\pi$. Indeed
+these half-open sectors tile the circle without overlap. The formulas
+extend smoothly through either side of a sector boundary away from cores.
+
+The equation $U=0$ forces $t=0$ or $\pi$. Set $s=\cos t$, so $s=1$ on
+vertex rays and $s=-1$ on bisectors. Now $D=(x-s)^2$, and $V=0$ is
+equivalent to
+\begin{equation}\label{rad}
+ F_s(r)=B-\frac{nx}{x-s}=0,\qquad x\ne s.
+\end{equation}
+In particular $r=1$ is excluded on vertex rays and $F_-(1)=-1/2$.
+
+\paragraph{Linearization.}
+At a zero, derivatives of the moving basis multiply zero velocity.
+The orthonormal derivative columns therefore use $\partial_r$ and
+$(n/r)\partial_t$. Both diagonal entries vanish since $U$ is zero along
+the ray and $V_t$ contains $\sin t$. The two off-diagonal entries are
+$-s n^2x/[r^2(x-s)^2]$ and $-F'_s(r)/r$. Thus each eigenvalue satisfies
+\begin{equation}\label{type}
+ \mu^2=\frac{s n^2x}{r^3(x-s)^2}\, F'_s(r),\qquad
+ F'_s(r)=2Ar+\frac{s n^2x}{r(x-s)^2}.
+\end{equation}
+A positive square gives a hyperbolic saddle. In the negative case below,
+$s=-1$ and $F'_s>0$. The Hessian of $\Psi$ has diagonal entries
+$F'_s/r$ and $n^2x/[r^2(x+1)^2]$ and zero mixed entry. Its positive
+definiteness gives a strict minimum. The Morse lemma gives small closed
+regular level curves, and the nonvanishing velocity on each is tangent
+to it. Hence the elliptic point is a centre.
+
+\newpage
+\sect{3\quad Proof of Theorem \ref{main}}
+\paragraph{Vertex rays.}
+Write $B=a+A(r^2-1)$. Inside the ring $B$ is positive, since $B\ge
+-\gamma$ for $A\ge0$ and $B>a$ for $A<0$. The term $nx/(x-1)$ is
+negative there. Outside the ring this term exceeds $n$, whereas
+$B\le a$ when $A\le0$. The only case left is $A>0$ outside the ring.
+Here $F_+$ increases from $-\infty$ to $+\infty$ with strictly positive
+derivative by \eqref{type}. Its unique zero $v$ is a saddle.
+
+\paragraph{Bisectors at nonpositive speed.}
+The extension to zero gives $F_-(0)=-\gamma>0$, while $F_-(1)<0$.
+For $A\le0$ the derivative in \eqref{type} is strictly negative for every
+positive radius. Thus there is exactly one zero, an inner saddle. For
+$A=0$, equation \eqref{rad} becomes $a=nx/(x+1)$ and yields $x=a/b$.
+
+\paragraph{Bisectors at positive speed.}
+For $A>0$ introduce the positive multiple
+\[
+ H=(1+r^{-n})F_-=Ar^2-\gamma-n+A r^{2-n}-\gamma r^{-n}.
+\]
+It tends to $+\infty$ at both ends of the positive half-line, with
+$H(1)=-1$. The key property is that
+\begin{equation}\label{weight}
+ K=rH'=2Ar^2-\frac{(n-2)A}{r^{n-2}}+\frac{n\gamma}{r^n}
+\end{equation}
+is strictly increasing. The first and last terms are strictly increasing,
+and the middle term is nondecreasing, including when $n=2$.
+
+There is a zero on each side of $1$. Between any inner zero and $1$,
+the mean value theorem gives a point where $H'<0$. Monotonicity of $K$
+then gives $K<0$ at that zero. Between $1$ and any outer zero the
+same argument gives $H'>0$ somewhere, hence $K>0$ at the outer zero.
+Two zeros on the same side would force $K$ to vanish between two values
+of the same strict sign, contradicting \eqref{weight}. At a zero,
+$K=r(1+r^{-n})F_-'$. Equation \eqref{type} now gives an inner saddle
+and an outer centre. Finally $F_+(c)<F_-(c)=0$ implies $c<v$.
+The sector decomposition proves the asserted counts. \hfill$\square$
+
+\paragraph{Relation to the circular lens equation.}
+For $A>0$ put $q^2=A/(n+\gamma)$, $\rho=qr$ and
+$\varepsilon=\gamma/(n+\gamma)$. Clearing \eqref{rad} gives
+$(1-\rho^2)\rho^n s=(\varepsilon-\rho^2)q^n$, the axial equation
+in \cite[Eq.~(7)]{LSL}. Here $\varepsilon<0$ lies outside the positive
+central perturbation in their Theorem~2.2. This scaling collapses at
+$A=0$. The count above follows directly in the original radius.
+
+\newpage
+\sect{4\quad How the outer points disappear}
+Let $r_+=v$, $r_-=c$ for $A>0$, and set $R=(1+b/A)^{1/2}$.
+The two orbits straddle $R$. Their leading radii coincide as the rotation
+slows, even though the two types remain distinct.
+
+\begin{corollary}
+For fixed $n$ as $A\downarrow0$,
+\[
+ R^{n-1}(r_s-R)\longrightarrow\frac{ns}{2b},
+ \qquad R^{n-1}(v-c)\longrightarrow\frac{n}{b}.
+\]
+\end{corollary}
+\begin{proof}
+At any outer root put $d=A(r_s^2-1)-b=A(r_s^2-R^2)$.
+Equation \eqref{rad} gives the two relations
+\[
+ A(r_s^2-1)>\tfrac12,\qquad d(r_s^n-s)=ns .
+\]
+Indeed $nx/(x-s)>n/2$ for $x>1$ and either sign. This forces escape
+to infinity, and the sign of $d$ gives $c<R<v$. For $r_s^n\ge2$,
+\[
+ |d r_s^n-ns|=|d|\le 2n/r_s^n .
+\]
+Hence $d\to0$, $r_s^2/R^2=1+d/(A+b)\to1$ and $dR^n\to ns$.
+Dividing $dR^n$ by $(A+b)(1+r_s/R)$ gives exactly
+$R^{n-1}(r_s-R)$. Subtraction proves the separation formula.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean file starts with \eqref{vel} in sector coordinates.
+In the namespace \texttt{RingFlow}, \texttt{angular\_speed} checks the
+tangential sum, \texttt{reduction} proves the axial equivalence, and
+\texttt{linearization} computes the trace and negative determinant from
+partial derivatives. The theorems \texttt{positive} and
+\texttt{nonpositive} list the zeros and signs.
+\texttt{classification} verifies the disjoint counts.
+\texttt{escape} and \texttt{offset} prove the finite-radius estimates above.
+The derivation of the field, sector geometry, closed-curve argument and
+passage to the limits are given in this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
+\bibitem{AR} J.-R. Angilella and S. Ravichandran.
+Particle trapping in vortex crystals. \emph{J. Fluid Mech.} \textbf{1042}
+(2026), A38. \href{https://doi.org/10.1017/jfm.2026.11991}{doi:10.1017/jfm.2026.11991}.
+\bibitem{CLP} M. Celli, E. A. Lacomba and E. P\'erez-Chavela.
+On polygonal relative equilibria in the $N$-vortex problem.
+\href{https://arxiv.org/abs/0811.1785}{arXiv:0811.1785v2} (2011).
+\bibitem{LLW} Q. Liu, Q. Luo and C. Wang. Dynamics of the restricted
+$(N+1)$-vortex problem with a regular polygon distribution.
+\emph{J. Math. Fluid Mech.} \textbf{26} (2024), 39.
+\href{https://doi.org/10.1007/s00021-024-00866-3}{doi:10.1007/s00021-024-00866-3}.
+\bibitem{LSL} R. Luce, O. S\`ete and J. Liesen.
+Sharp parameter bounds for certain maximal point lenses.
+\href{https://arxiv.org/abs/1312.4778}{arXiv:1312.4778v4} (2014).
+\end{thebibliography}
+\endgroup
+\end{document}
