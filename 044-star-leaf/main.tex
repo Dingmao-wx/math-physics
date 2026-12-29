@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,58,82}
+\definecolor{teal}{RGB}{0,103,99}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={},pdftitle={Transfer deficits for twin leaves of normalized double stars}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Normalized quantum walks}
+\fancyhead[R]{\small\sffamily\color{ink}Twin leaves of double stars}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\heading}[1]{\section*{\color{ink}\sffamily #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\Delta_*}
+\newcommand{\ii}{\mathrm{i}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\sffamily\small QUANTUM WALKS \quad / \quad SPECTRAL GRAPH THEORY\par}
+\vspace{8pt}
+{\color{ink}\sffamily\bfseries\LARGE\noindent Transfer deficits for twin leaves of\\[3pt] normalized double stars\par}
+\vspace{8pt}
+{\color{teal}\hrule height 1pt}
+\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+How close can a continuous-time quantum walk come to exchanging two leaves
+with a common neighbour? For the normalized Laplacian on a double star
+with two leaves at one hub and $n$ at the other, the answer depends on a
+single frequency. When this frequency is rational, we bound the smallest
+amplitude deficit from both sides within a factor of $1+3/n$.
+The bounds give two distinct asymptotic constants, each attained along
+an infinite sequence of graphs. The proof uses the distance between
+two odd multiples of $\pi$ after rescaling by the reduced frequency.
+
+\heading{1\quad The quantitative question}
+Let $S(m,n)$ consist of two adjacent hubs with $m\ge2$ and $n\ge1$
+pendant leaves, respectively. Fix distinct leaves $i,j$ at the first hub.
+With adjacency matrix $A$ and degree matrix $D$, put
+\[
+ H=D^{-1/2}AD^{-1/2},\qquad U(t)=\exp\bigl(\ii t(I-H)\bigr),\qquad
+ \Delta(t)=1-|U(t)_{ji}|.
+\]
+Thus $\dd=\inf_{t>0}\Delta(t)$ measures the best possible transfer in
+amplitude. When $m>2$, we will see that $\dd\ge 1-2/m$. The remaining
+case has a sharp arithmetic distinction.
+
+\begin{thm}\label{main}
+Let $m=2$ and suppose $r=\sqrt{2n/(3(n+1))}=p/q$ with coprime
+positive integers $p,q$. Set $d=2q^2-3p^2$ and $s_p=\sin(\pi/(2p))$.
+Then $d\in\{2,6\}$, $dn=3p^2$, and
+\begin{equation}\label{bounds}
+\boxed{\displaystyle
+ \frac{2n s_p^2}{(n+3)^2}\ \le\ \dd\ \le\ \frac{2s_p^2}{n+3}.}
+\end{equation}
+The lower bound holds at every real time. The value on the right occurs
+at $t_0=(k+1/p)\pi$ whenever $k,\ell$ are positive odd integers satisfying
+$q\ell=pk+1$. Such integers always exist.
+\end{thm}
+
+The two bounds imply $n^2\dd\to 3\pi^2/(2d)$ as $n\to\infty$ with
+$d$ fixed. In contrast, irrational $r$ gives $\dd=0$ without perfect
+transfer. The time $t_0$ certifies the bound and need not minimize the deficit.
+
+\newpage
+\heading{2\quad The two leaf amplitudes}
+Fan and Godsil studied pretty good transfer on double stars for the
+ordinary adjacency walk \cite{FG}. We use the normalized Laplacian
+convention of \cite{CB,Polli}. For this walk, a distance bound of two
+for perfect transfer on trees \cite{Polli} leaves the present pair
+as a candidate. General results on bipartite graphs and twins
+\cite{Chan,Mon} already explain the obstruction to strict fractional
+revival. We include it to distinguish support on a pair from high
+transfer fidelity.
+
+Write $V(t)=e^{-\ii t}U(t)$, $a=V(t)_{ii}$ and $b=V(t)_{ji}$.
+Strict fractional revival means $U(t)e_i=\alpha e_i+\beta e_j$
+with $\alpha\beta\ne0$. Since $U(t)$ is unitary, support on the pair is
+equivalent to $|a|^2+|b|^2=1$.
+
+\begin{prop}\label{formula}
+For all real $t$, let $M=m+n+1$ and
+$\rho=\sqrt{mn/((m+1)(n+1))}$. Then
+\[
+ a=1-x,\qquad b=-x,\qquad
+ x=\frac{1-\cos t}{M}+\frac{n+1}{mM}(1-\cos(\rho t)).
+\]
+In particular, strict fractional revival never occurs between these
+leaves, so there is no first such time.
+\end{prop}
+
+\begin{proof}
+Set $P=D^{-1}A$. The similarity $H=D^{1/2}PD^{-1/2}$ preserves
+every leaf-to-leaf entry of each power since both degrees are one.
+Odd powers between leaves on the same side vanish by bipartiteness.
+Thus the entries of $V(t)$ in question are real and for any first-side
+leaf $j'$ are given by
+\[
+ V(t)_{j'i}=\sum_{h\ge0}\frac{(-1)^h t^{2h}}{(2h)!}(P^{2h})_{j'i}.
+\]
+On the part comprising the first leaves and the second hub, let
+$(u,v)$ denote a constant leaf value and a hub value. Neighbour
+averaging twice gives
+\[
+ (u,v)\mapsto\left(w,\frac{nv+w}{n+1}\right),
+ \qquad w=\frac{mu+v}{m+1}.
+\]
+This map fixes $(1,1)$ and multiplies $(n+1,-m)$ by $\rho^2$.
+The zero-sum part of $e_i$ on the first leaves is killed by $P$.
+The remaining vector is
+$(1/m,0)=(1,1)/M+(n+1,-m)/(mM)$.
+Summing the two cosine series and restoring the zero-sum part at
+$h=0$ yields the formula. Since $a-b=1$, the equation $a^2+b^2=1$
+forces $ab=0$.
+\end{proof}
+
+The formula gives $0\le x\le2/m$ and mass $2x(1-x)$ outside the pair.
+For $m=2$, the half-angle identity gives
+\begin{equation}\label{gap}
+ \Delta(t)=\frac{2\cos^2(t/2)+(n+1)\cos^2(rt/2)}{n+3}.
+\end{equation}
+\newpage
+\heading{3\quad A parity constraint and a uniform estimate}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Clearing denominators gives
+$2q^2n=3p^2(n+1)$, hence $dn=3p^2$ and $d>0$.
+Since $d$ divides both $6p^2$ and $6q^2$, coprimality gives $d\mid6$.
+If $p$ were odd, $2q^2-3p^2$ would be $5$ or $7$ modulo $8$,
+which excludes every positive divisor of $6$. Consequently $p$ is even,
+$q$ is odd, and $d$ is either $2$ or $6$.
+
+\smallskip
+\noindent\textbf{A positive time.}
+Choose a positive inverse $\ell$ of $q$ modulo $p$ and write
+$q\ell=pk+1$. Here $\ell$ is odd, and $k>0$ since $q>p$.
+If $k$ is even, replace $(\ell,k)$ by $(\ell+p,k+q)$.
+Then both integers are odd. For $t_0=(k+1/p)\pi$ one has
+$rt_0=\ell\pi$, so \eqref{gap} gives the claimed value.
+
+\smallskip
+\noindent\textbf{The phase constraint.}
+Fix $t\in\mathbb R$ and choose odd integers $K,L$ so that
+$K\pi$ and $L\pi$ are nearest odd multiples of $\pi$ to $t$ and $rt$,
+respectively. Define
+\[
+ A_0=\tfrac12|t-K\pi|,\quad B_0=\tfrac12|rt-L\pi|,\quad
+ c=q/p,\quad z=\pi/(2p).
+\]
+Both distances after halving lie in $[0,\pi/2]$. The integer $pK-qL$
+is odd. Since $qrt=pt$, the triangle inequality gives
+\[
+ \pi\le |pK-qL|\pi \le 2pA_0+2qB_0,
+ \qquad z\le A_0+cB_0 .
+\]
+We claim that $\sin z\le \sin A_0+c\sin B_0$. This follows from
+monotonicity for $A_0\ge z$. Otherwise $0<z-A_0\le cB_0$ and
+$c>1$. Concavity of sine on $[0,\pi/2]$ gives
+\[
+ \frac{\sin(z-A_0)}{c}
+ \le\sin\left(\frac{z-A_0}{c}\right)\le\sin B_0 .
+\]
+The addition formula yields $\sin z\le\sin A_0+\sin(z-A_0)$,
+proving the claim.
+
+\smallskip
+\noindent\textbf{The weights.}
+Set $a_0=\sin A_0$ and $b_0=\sin B_0$.
+Their squares are the two squared cosines in \eqref{gap}.
+By Cauchy--Schwarz,
+\begin{align*}
+ s_p^2 &\le (a_0+c b_0)^2\\
+ &\le \left(\frac12+\frac{c^2}{n+1}\right)
+      \left(2a_0^2+(n+1)b_0^2\right)
+ =\frac{(n+3)^2}{2n}\Delta(t),
+\end{align*}
+where $2nc^2=3(n+1)$. This proves the lower bound.
+\end{proof}
+
+\newpage
+\heading{4\quad Consequences and scope}
+\noindent\textbf{Two asymptotic constants.}
+For fixed $d$, we have $p^2=dn/3$. As $n$ grows through the
+corresponding resonances,
+\[
+ n^2\frac{2s_p^2}{n+3}
+ =\frac{3\pi^2}{2d}\,\frac{n}{n+3}
+   \left(\frac{\sin z}{z}\right)^2
+ \longrightarrow \frac{3\pi^2}{2d},
+ \qquad z=\frac{\pi}{2p}.
+\]
+The lower bound in \eqref{bounds} is $n/(n+3)$ times the upper one,
+so the same limit holds for $n^2\dd$. Each case occurs infinitely often.
+Starting with either row below, iterate
+$(p,q)\mapsto(5p+4q,6p+5q)$.
+\[
+\begin{array}{c|c|c|c}
+ d & (p,q)\text{ initially} & n\text{ initially} & \lim n^2\dd\\ \hline
+ 2&(4,5)&24&3\pi^2/4\\
+ 6&(2,3)&2&\pi^2/4
+\end{array}
+\]
+The transformation has determinant one and preserves $2q^2-3p^2$
+by expansion. Thus the entries remain coprime, $p$ remains even,
+and $n=3p^2/d$ is an increasing integer satisfying the frequency
+equation. Discarding the symmetric initial graph in the second row
+still leaves infinitely many unequal double stars.
+
+\smallskip
+\noindent\textbf{Irrational frequencies.}
+If $m=2$ and $r$ is irrational, the two cosines in \eqref{gap} cannot
+vanish together. At $t=(2h+1)\pi$, $h\ge0$, the first is zero and the
+second comes arbitrarily close to zero by density of the irrational
+rotation $h\mapsto hr+r/2$ modulo one. Thus only this case admits
+arbitrarily accurate exchange, and none of the graphs admits exact exchange.
+
+\smallskip
+\noindent\textbf{Formal verification.}
+The Lean file \texttt{StarLeaf.lean} defines the walk entry by the
+even series in Section~2, using the two parts and neighbour averaging.
+Theorems \texttt{formula} and \texttt{no\_strict} prove Proposition~\ref{formula}
+with pair support expressed by unit pair mass.
+Theorem \texttt{resonant} proves the finite bounds of Theorem~\ref{main}
+as a universal inequality and an attained value, using
+\texttt{arithmetic} and \texttt{align}. The matrix interpretation
+of the series and the consequences in this section are given on paper.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{CB} G. Coutinho and P. F. Baptista. Quantum walks in the normalized Laplacian.
+\arx{2209.04668} (2022).
+\bibitem{Chan} A. Chan, G. Coutinho, C. Tamon, L. Vinet and H. Zhan.
+Quantum fractional revival on graphs. \arx{1801.09654} (2018), Theorem 7.1 and its proof.
+\bibitem{FG} X. Fan and C. Godsil. Pretty good state transfer on double stars.
+\arx{1206.0082} (2012).
+\bibitem{Mon} H. Monterde. Fractional revival between twin vertices.
+\arx{2303.04952} (2023).
+\bibitem{Polli} L. Polli. Perfect state transfer on trees in the normalized Laplacian quantum walk.
+\arx{2611.28984} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
