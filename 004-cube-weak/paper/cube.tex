@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Critical points of weak Riesz potentials on the cube}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Weak Riesz potentials on the cube}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\crit}{\operatorname{Crit}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Critical points of weak Riesz potentials\\[4pt] on the cube}\\[8pt]
+{\large A unique transition from nine to thirty-three equilibria}
+\end{center}
+\begin{abstract}
+Eight equal sources at the vertices of a cube generate a sum of inverse
+powers of distance. For exponents strictly between zero and one, the
+center and eight points on the body diagonals are always critical.
+At a unique exponent twelve additional points appear simultaneously
+in the directions of the edge midpoints. Each then splits into two.
+No critical point lies strictly between the center and a face center.
+We prove the classification by a comparison of secant slopes and
+one-variable differentiation. A Lean verification accompanies the proof.
+\end{abstract}
+
+\section{The phase diagram}
+Let $\mathcal V=\{-1,1\}^3$. For $0<p<1$ consider
+\[
+ V_p(x)=\sum_{v\in\mathcal V}\|x-v\|^{-p},
+ \qquad x\in\R^3\setminus\mathcal V .
+\]
+Write $B(b)$ and $E(u)$ for the orbits of $(b,b,b)$ and $(u,u,0)$
+under signed permutations. Their parameters are coordinate magnitudes.
+
+\begin{theorem}\label{main}
+There is a unique $p_*\in(0,1)$ for which the following table holds.
+All displayed orbit parameters belong to $(0,1)$ and may depend on $p$.
+In the last row $u<v$.
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Exponent & $\crit(V_p)$ & Cardinality\\ \midrule
+$p<p_*$ & $\{0\}\cup B(b)$ & $9$\\
+$p=p_*$ & $\{0\}\cup B(b)\cup E(u)$ & $21$\\
+$p>p_*$ & $\{0\}\cup B(b)\cup E(u)\cup E(v)$ & $33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The body parameter is the unique root in Lemma~\ref{body}. The edge
+parameters are precisely the positive roots in $(0,1)$ of
+$g_2(1+p/2,t)=0$ in \eqref{ray}. At the transition the radial derivative
+of this equation also vanishes.
+\end{theorem}
+
+Edelsbrunner, Fillmore and Oliveira \cite[Appendix A]{efo} discuss
+the cube for the Coulomb exponent $p=1$. Duan's theorem on line
+restrictions \cite[Theorem 2.1]{duan} bounds the number of roots
+on the face and edge axes. We explain this implication in Section~3.
+The body diagonal runs through sources and needs a separate argument.
+The affine independence hypothesis of Moran and Cordella
+\cite[Theorem 1.1]{mc} fails for these eight sources.
+Our proof treats the open interval $0<p<1$ and is self-contained.
+
+\clearpage
+\section{Angular comparison and the body diagonals}
+Set $q=1+p/2$, $S=\sum_v\|x-v\|^{-2q}$ and
+$F=\nabla V_p/p=\sum_v(v-x)\|x-v\|^{-2q}$.
+Every zero of $F$ is a strictly positive weighted average of the vertices,
+hence is interior to the cube. Take all coordinates nonnegative by reflection.
+For $\alpha>0$ and $0<2u<a$ let
+\[
+ G_{\alpha,a}(u)=(a-2u)^{-\alpha}-(a+2u)^{-\alpha}.
+\]
+With $G=G_{\alpha,a}$ we have $G(0)=0$ and $G''(u)>0$.
+Thus $G'(0)<G(u)/u<G'(u)$ and $G(u)/u$ increases strictly.
+
+Suppose $x_1>x_2>0$. Put $s=x_1+x_2$, $d=x_1-x_2$ and
+$a_\sigma=3+\|x\|^2-2\sigma x_3$ for $\sigma=\pm1$.
+We have $a_\sigma>2s$ by positivity of the squared distances.
+Grouping the four vertices at each height gives
+\[
+ x_2F_1-x_1F_2
+ =\sum_{\sigma=\pm1}\big[sG_{q,a_\sigma}(d)-dG_{q,a_\sigma}(s)\big]<0 .
+\]
+By permutation all positive coordinates of a zero must coincide.
+Conversely, on each of the three resulting rays the active components
+of $F$ agree and the inactive ones vanish by symmetry.
+
+\begin{lemma}\label{body}
+For $1<q<3/2$, the function $f(t)=F_1(t,t,t)$ has precisely one zero
+in $(0,1)$. Its derivative there is positive.
+\end{lemma}
+\begin{proof}
+Put $a=3+3t^2$, $(l,b,c,h)=(a-6t,a-2t,a+2t,a+6t)$.
+Write $(A,B,C,D)=(l^{-q},b^{-q},c^{-q},h^{-q})$ and
+$X=B/b$, $Y=C/c$. Then
+\[
+ f=(1-t)A-(1+t)D+(1-3t)B-(1+3t)C.
+\]
+Set $L=A+D$, $T=X+Y$. Since $b,c>1$ and
+$G'_{q-1,a}(t)<G'_{q-1,a}(3t)$, we have $T<B+C<L$.
+The upper secant inequalities for $G_{q-1,a}$ at $3t$ and $G_{q,a}$ at $t$
+respectively give
+\[
+ e_1=6qtL-a(A-D)>0,\qquad e_2=2qtT-(B-C)>0.
+\]
+Here $a$ is held fixed for the secant comparison.
+Differentiating along the ray gives
+$f'=(2q-1)(L+3B+3C)-16qT$. Substitution of $B=bX$ and $C=cY$ yields
+\begin{align*}
+ (1+t^2)(tf'-f)
+ &=e_1/3+(1+t^2+4qt^2)e_2\\
+ &\quad+2qt^3\big[L-T+(6-4q+9t^2)T\big]>0.
+\end{align*}
+Hence $(f/t)'>0$. At zero the limit of $f/t$ equals
+$8\cdot 3^{-q}(2q/3-1)<0$. As $t\uparrow1$, the term
+$3^{-q}(1-t)^{1-2q}$ tends to infinity and the others stay bounded.
+This proves existence, uniqueness and the derivative claim.
+\end{proof}
+
+\clearpage
+\section{Face and edge rays}
+For $k=1,2$ take $k$ coordinates equal to $t$ and the remaining
+coordinates zero. Put $a=3+kt^2$, $m=a-2kt$, $n=a+2kt$.
+Each active component of $F$ equals $2^{3-k}g_k(q,t)$ with
+\begin{equation}\label{ray}
+ g_k(q,t)=(1-t)m^{-q}-(1+t)n^{-q}-2(k-1)t a^{-q}.
+\end{equation}
+Allow $1\le q\le 3/2$ in this equation. Write $g=g_k(q,\cdot)$ and
+$H=g/(ta^{-q})$ on $(0,1)$. Then
+\[
+ g(1)<0,\qquad g(0)=0,\qquad g'(0)=k3^{-q}(4q/3-2).
+\]
+
+\begin{lemma}\label{radial}
+The face equation has no root in $(0,1)$ for $1\le q<3/2$.
+For the edge equation $H$ has at most one stationary point in $(0,1)$.
+At any such point $H''<0$.
+\end{lemma}
+\begin{proof}
+Define
+\[
+ U=am-2kqt(1-t)(3-kt^2),\quad W=an+2kqt(1+t)(3-kt^2),
+ \quad R=\frac{U m^{-q-1}}{W n^{-q-1}} .
+\]
+Both distances squared and $W$ are positive on $[0,1]$, and $R(0)=1$.
+The quotient rule gives
+\begin{align*}
+ H'&=\frac{a^{-q}W n^{-q-1}}{a(ta^{-q})^2}(1-R),\\
+ R'&=\frac{m^{-q-1}n^{-q-1}\,8k^2qt^2(3-kt^2)}
+ {mn(W n^{-q-1})^2}P_k(t^2).
+\end{align*}
+Indeed, expanding $(U'W-UW')mn+(q+1)UW(n'm-m'n)$ gives
+$8k^2qt^2(3-kt^2)P_k(t^2)$, where
+\begin{align*}
+ P_1(z)&=-2q^2(1-z)(3-z)^2+q(27+45z-15z^2-z^3)\\
+       &\quad+126+60z+14z^2,\\
+ P_2(z)&=-4q^2(1-z)(3-2z)^2+q(-27+90z-36z^2-8z^3)\\
+       &\quad+90+24z+40z^2.
+\end{align*}
+On $[0,1]$ the first term of $P_1$ is at least $-81/2$ and the
+coefficient of $q$ is positive. Thus $R>1$ for $t>0$ on the face ray
+and $H$ decreases from a nonpositive limit.
+
+For $P_2$, differentiating the coefficients of $q^2,q,1$ gives lower
+bounds $4,-6,24$ respectively. Hence $P_2'>0$. Two interior solutions
+of $R=1$ would, together with $R(0)=1$, force two distinct zeros of
+$R'$ by Rolle's theorem. At any interior solution $R'$ is positive
+because it already vanished at a smaller positive argument.
+The formula for $H'$ now gives $H''<0$ there.
+\end{proof}
+
+\clearpage
+\section{Existence and uniqueness of the threshold}
+Take $k=2$ and retain $q$ as a parameter of $H$. For every fixed
+$t\in(0,1)$,
+\[
+ tH(q,t)=(1-t)(a/m)^q-(1+t)(a/n)^q-2t.
+\]
+As $m<a<n$, this expression has strictly positive $q$-derivative.
+At $q=1$, $P_2(0)=27>0$, so $H$ is strictly decreasing and negative.
+At $q=3/2$, $P_2(0)<0$. Hence $R$ initially decreases from one,
+and $H$ initially increases from a zero limit. In particular $H$
+takes positive values.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On $J=[1,3/2]$ consider the two parameter sets
+\begin{align*}
+ \mathcal A&=\{q\in J:\ g_2(q,t)<0\text{ for every }0<t\le1\},\\
+ \mathcal B&=\{q\in J:\ g_2(q,t)>0\text{ for some }0<t<1\}.
+\end{align*}
+They are disjoint and contain the left and right endpoints respectively.
+Continuity at a witness shows that $\mathcal B$ is relatively open.
+For $q_0\in\mathcal A$ the derivative $\partial_t g_2(q_0,0)$ is
+negative since $q_0<3/2$. Joint continuity makes this derivative
+negative throughout a rectangle about $(q_0,0)$, so $g_2(q,t)<0$
+uniformly for nearby $q$ and $0<t\le\delta$ for some $\delta>0$.
+On $[\delta,1]$ the strict inequality persists by compactness.
+This proves relative openness of $\mathcal A$.
+
+Connectedness gives $q_*\in(1,3/2)$ in neither set. Then $H(q_*,\cdot)$
+is nonpositive and has an interior zero. Each zero is a stationary
+point, so Lemma~\ref{radial} gives a unique zero. For $q<q_*$ the
+strict increase in $q$ makes $H$ everywhere negative. For
+$q_*<q<3/2$ there is a positive value, while $H$ is negative at both
+ends by the signs of $g'(0)$ and $g(1)$. There are at least two
+zeros. Three would force two stationary points, which is impossible.
+This also proves uniqueness of $q_*$.
+
+Set $p_*=2(q_*-1)$. The angular comparison and Lemmas~\ref{body}
+and~\ref{radial} exhaust the possible directions. The center is critical
+by symmetry. Each body orbit has eight sign choices. Each edge orbit
+has three choices of the vanishing coordinate and four sign choices.
+Different positive parameters give disjoint orbits, proving the counts.
+\end{proof}
+
+\paragraph{Relation to line bounds.}
+In the smooth case of \cite{duan} the bound is $2m_0-1$ with
+multiplicity for $m_0$ distinct projected distance profiles.
+On the face and edge axes $m_0=2,3$ respectively. The derivative is
+odd with a simple zero at the center for $0<p<1$. Its signs near
+$0^+$ and at $1$ agree, so the positive roots in $(0,1)$ have even
+total multiplicity. This also gives zero face roots and at most two
+edge roots. The preceding proof gives these bounds directly and
+identifies the transition.
+
+\clearpage
+\section{Local behavior and verification}
+\paragraph{The fold.}
+Write $u_*$ for the unique edge parameter at $q_*$. The proof gives
+$H=H_t=0$, $H_{tt}<0$ and $H_q>0$ there. Thus $(q_*,u_*)$ is the
+unique solution of $g_2=\partial_t g_2=0$ in $(1,3/2)\times(0,1)$.
+Indeed, when two roots exist, Rolle's theorem gives a stationary
+point of $H$ strictly between them, so neither is stationary.
+The implicit function theorem gives a smooth curve $q=Q(t)$ of zeros
+near $u_*$ with $Q'(u_*)=0$ and $Q''(u_*)=-H_{tt}/H_q>0$.
+This is an ordinary fold. On the two branches the derivative in $t$
+of the active force component is positive at the smaller root and
+negative at the larger one.
+
+\paragraph{Hessian signatures.}
+The Hessian is $p\,DF$. At the center $DF=(2q/3-1)S\,\mathrm{Id}$,
+so the center is a strict maximum. At a critical point with
+$x_1=x_2=t>0$, exchange symmetry gives the eigenvector $(1,-1,0)$.
+Indeed $F_1-F_2=2\sum_\sigma G_{q,a_\sigma}(x_1-x_2)-(x_1-x_2)S$.
+Differentiation gives eigenvalue $2\sum_\sigma G'_{q,a_\sigma}(0)-S<0$
+for $DF$, since $tS=\sum_\sigma G_{q,a_\sigma}(2t)$.
+At $x_1=t>0$, $x_2=0$, reflection makes the second axis an eigendirection.
+Here $F_2=\sum_\sigma[G_{q,a_\sigma}(x_1+x_2)-G_{q,a_\sigma}(x_1-x_2)]-x_2S$.
+Its eigenvalue is $2\sum_\sigma G'_{q,a_\sigma}(t)-S>0$ since
+$tS=2\sum_\sigma G_{q,a_\sigma}(t)$. Both signs follow from the
+secant inequalities. Together with the radial signs, these give Morse
+index two on the body orbit and indices one and two on the inner and
+outer edge orbits. At the fold there is one eigenvalue of each sign
+and one zero eigenvalue.
+
+\paragraph{Formal scope.}
+In \lean{WeakCube.lean}, \lean{Cube.classification} proves
+Theorem~\ref{main} from vanishing partial derivatives of the eight-term
+potential. The proof uses \lean{equal\_coords}, \lean{body\_exists},
+\lean{face\_negative}, \lean{only\_peak}, \lean{transition} and
+\lean{phase}. The upper endpoint witness in Lean is $t=1/2$.
+For openness it uses the equivalent condition that at each $t\in[0,1]$
+either $g<0$ or $g'<0$ for parameters in $\mathcal A$.
+Equivalence follows by maximizing $g$ if it takes positive values
+and testing any interior zero otherwise. The fold curvature and
+Hessian signatures above are additional analytic conclusions.
+
+\begin{thebibliography}{3}\small\raggedright
+\bibitem{duan} X. Duan, \emph{Critical Points of Line Restrictions of Signed
+Point-Charge Potentials}, \href{https://arxiv.org/abs/2608.28376}{arXiv:2608.28376v2} (2026).
+\bibitem{efo} H. Edelsbrunner, C. Fillmore and G. Oliveira,
+\emph{Counting Equilibria of the Electrostatic Potential},
+\href{https://arxiv.org/abs/2501.05315}{arXiv:2501.05315v2} (2025).
+\bibitem{mc} S. Moran and F. Cordella,
+\emph{A sharp four-equilibrium bound for three positive Riesz charges and
+uniqueness of the minimum on a simplex},
+\href{https://arxiv.org/abs/2612.22234}{arXiv:2612.22234} (2026).
+\end{thebibliography}
+\end{document}
