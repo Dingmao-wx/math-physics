@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Nineteen images for a regular hexagonal point lens under axial shear)}
+\definecolor{ink}{HTML}{16495A}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{A regular hexagonal point lens}}
+\fancyhead[R]{\small\color{ink}Axial shear}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Nineteen images for a regular hexagonal\\[4pt]
+point lens under axial shear\par}
+\end{center}
+\begin{abstract}
+Six equal point masses lie on a regular hexagon. The source is at its centre
+and the external shear is positive and real along a vertex diameter.
+For shear below one, we prove a sharp upper bound of nineteen distinct
+finite images. We give all equality cases and a counting rule valid at
+degeneracies. For each fixed shear the maximum over radii is either
+fifteen or nineteen. The key estimate compares stationary values on an
+angular branch with the threshold for images on the imaginary axis.
+\end{abstract}
+\sect{1. Model and result}
+Place masses $1/6$ at $\zeta_j=a\exp(\pi i j/3)$ for $0\le j<6$.
+We take $a>0$ and write $g$ for the real shear, $0<g<1$. Our sign
+convention is fixed by the conjugated lens equation
+\begin{equation}
+ \overline z=gz+\frac16\sum_{j=0}^5\frac1{z-\zeta_j}
+             =gz+\frac{z^5}{z^6-a^6},\qquad z^6\ne a^6 .
+\end{equation}
+The last identity follows by logarithmic differentiation of $z^6-a^6$.
+Rotating through a right angle interchanges a vertex diameter and a
+diameter through edge midpoints, so the shear sign matters here.
+
+The circular construction without external shear can already produce
+$3n+1$ images, hence nineteen for $n=6$ [1,2]. Adding a small central
+mass changes the number of poles [1,2]. For (1), the rational part has
+numerator and denominator degrees $(7,6)$, so the general $5d-6$
+bound with $d=7$ gives twenty-nine [3]. We ask whether turning on the
+specified shear can raise the maximum above nineteen.
+
+For a real variable $h$, use the following polynomials and parameters:
+\[
+\begin{aligned}
+ T&=h^2-1,& R&=T-gh,& B&=1+g^2-gh,\\
+ P&=a^6(TB)^3-gR^2,& L&=27a^6(1+g)^3,& q&=a^{-6}.
+\end{aligned}
+\]
+Let $m$ count distinct roots of $P$ in $(-2,-1)$, and $p$ those in
+$(1,2)$ with $R>0$. Put $j=2,1,0$ according as $L<4$, $L=4$, $L>4$.
+\begin{theorem}
+The number $N$ of distinct finite images in (1) satisfies
+\[
+ N=3+2j+4(m+p)\le 19 .
+\]
+Equality holds exactly when $m=1$ and either $L<4,\ p=2$ or
+$L>4,\ p=3$. In particular $(a,g)=(1/2,1/100)$ attains the bound.
+\end{theorem}
+Section 5 gives the equality intervals directly in $q$ for fixed $g$.
+
+\newpage
+\sect{2. Counting without multiplicities}
+The origin is an image. For $z\ne 0$ put
+\[
+ t=|z|^2,\qquad s=t/a^2,\qquad v=s^3,\qquad k=a^{-2}.
+\]
+On the real and imaginary axes respectively, (1) reduces to
+\[
+ k=(1-g)(s-s^{-2}),\qquad k=(1+g)(s+s^{-2}).
+\]
+The first right hand side increases from $-\infty$ to $+\infty$;
+its solution has $s>1$. The second decreases to its minimum at $s^3=2$
+and then increases to infinity. The cube of this minimum is
+\[
+ I=\frac{27}{4}(1+g)^3.
+\]
+Since $k^3=q$, this gives $j$ distinct positive solutions on the imaginary
+axis. Each positive solution on either axis represents two images.
+
+For an off-axis image let $w=z^2/t$ and $h=w+\overline w$.
+Then $|w|=1$, $\operatorname{Im}w\ne0$ and $-2<h<2$.
+Dividing (1) by $\overline z$ and clearing the denominator gives
+\[
+ (1-gw)(v-\overline w^{\,3})=ks^2.
+\]
+Use $\overline w^{\,2}=h\overline w-1$ and $w=h-\overline w$.
+The coefficient of $\overline w$ must vanish, and the constant term
+must be $ks^2$. The resulting equations are
+\begin{equation}
+ gv=R,\qquad ks^2=(1-gh)v+h-g=(v+h)B=TB/g .
+\end{equation}
+Here $B=(1-g)^2+g(2-h)>0$, so $T>0$. Cubing the second equation
+and using the first gives $P=0$. On $(-2,-1)$ one has $R>0$
+automatically. On $(1,2)$ the restriction is $h>\alpha$, where
+$\alpha=(g+\sqrt{g^2+4})/2$ lies between one and two.
+
+Conversely, every root counted by $m$ or $p$ gives $v=R/g>0$.
+There is exactly one positive $s$ with $s^3=v$ and (2) holds since
+cubing is injective on the reals. In particular $t=R/(TB)$.
+Writing $z=x+iy$ gives four independent choices of signs from
+\[
+ x^2=\frac{t(2+h)}4,\qquad y^2=\frac{t(2-h)}4 .
+\]
+Both squares are positive. Each choice satisfies the cleared equation,
+which cannot hold at a pole because its right hand side is positive.
+The recovered value $h=2(x^2-y^2)/t$ distinguishes the four-point
+sets belonging to different roots. This proves the counting formula,
+including at multiple roots. The excluded endpoints $h=\pm2$ already
+belong to the axis calculation.
+
+\newpage
+\sect{3. Two angular branches}
+On the two admissible intervals the sign of $P$ is the sign of $F-q$,
+where
+\[
+ F=\frac{T^3B^3}{gR^2},\qquad
+ F'=\frac{T^2B^2}{gR^3}J,\qquad
+ J=2B\{hT-g(2h^2+1)\}-3gTR .
+\]
+On $(-2,-1)$ both terms in $J$ are negative. Thus $F$ decreases
+strictly to zero and $m=1$ exactly for $q<F(-2)$.
+
+On $(\alpha,2)$ the left limit of $F$ is infinite. The function
+\[
+ \frac JT=2B(h-2g)-3gR-6g\frac BT
+\]
+is strictly concave. Indeed, the polynomial part has quadratic
+coefficient $-5g$, while
+\[
+ (B/T)''=\frac{2\{B(3h^2+1)+2ghT\}}{T^3}>0 .
+\]
+It follows that $J$ has at most two zeros there. By Rolle's theorem
+$p\le3$. Taken separately, the bounds on $j,m,p$ would allow
+twenty-three images. The next lemma rules out simultaneous saturation.
+
+\sect{4. Compatibility with the imaginary axis}
+On the positive branch, $v=R/g$ increases strictly. The identity
+\begin{equation}
+ J/g=2B\{h(v-2)-(h-1)^2\}-3gTv
+\end{equation}
+shows that $F'<0$ when $v\le2$.
+\begin{lemma}
+If $\alpha<h\le2$, $v\ge2$ and $J\le0$, then $F<I$.
+\end{lemma}
+\begin{proof}
+We first prove $v-2\le5gv$. This is immediate for $g\ge1/5$.
+Otherwise $B>3/5$, $T/h=h-1/h\le3/2$ and
+$h-1=g(v+h)/(h+1)\le gv$. By (3),
+\[
+ v-2\le\frac{(h-1)^2}{h}+\frac{3gTv}{2hB}
+      \le gv+\frac{15}{4}gv.
+\]
+We also have
+\[
+ h-1\ge\frac{g(v+1)}3,\qquad
+ h-g-1=\frac{g(v-1)}{h+1}\le\frac{g(v-1)}2 .
+\]
+Consequently the positive quantity $H=(v+h)B$ satisfies
+\begin{equation}
+ H=(1-gh)v+h-g\le(v+1)(1-g/2-g^2v/3).
+\end{equation}
+\newpage
+Set $v=2x^3$, so $x\ge1$. Since $F=H^3/v^2$, it suffices to show
+$H<3(1+g)x^2$. This follows immediately from (4) at $x=1$.
+For $x>1$ replace $g$ by $d=(v-2)/(5v)\le g$ in the difference
+between $3(1+g)x^2$ and the upper bound in (4). This can only
+decrease the difference. Multiplication of the resulting expression
+by $150v$ gives
+\[
+ 16x^9-564x^6+1080x^5-330x^3-180x^2-22 .
+\]
+With $y=x-1>0$ this equals
+\[
+\begin{aligned}
+ &16y^9+144y^8+36y^3(4y^2-1)^2+522y^2(y^2-1)^2\\
+ &\qquad {}+258y^6+498y^3+1224y^2+810y>0 .
+\end{aligned}
+\]
+This proves the strict inequality.
+\end{proof}
+
+Suppose $q\ge I$, or equivalently $L\le4$. At every root with
+$v\ge2$, the lemma forces $J>0$. In particular $v=2$ cannot be a
+root by (3). There is at most one root on the side $v>2$.
+Indeed, between two such roots strict concavity of $J/T$ would give
+$J>0$ throughout, contradicting Rolle's theorem. On the side $v<2$
+strict decrease already gives uniqueness. Hence $p\le2$ whenever
+$j\ge1$.
+
+For $j=2,1,0$ the formula in Theorem 1 now yields upper bounds
+$19,17,19$, respectively. Equality at nineteen requires exactly the
+stated root counts. To see that they occur, set $a=1/2$ and $g=1/100$.
+Then $L<4$ and direct rational substitution gives
+\[
+\begin{array}{c|cc|ccc}
+ h&-2&-1&10051/10000&51/50&2\\ \hline
+ \operatorname{sign} P(h)&+&-&+&-&+
+\end{array}
+\]
+with $R(10051/10000)>0$. The intermediate value theorem gives one
+negative-branch root and two positive-branch roots. All sign tests
+are strict, so attainment also holds in an open neighbourhood.
+This finishes the proof of Theorem 1.
+
+\sect{5. The maximum at a prescribed shear}
+For fixed $g$, set
+\[
+ M=F(-2)=\frac{27(1+g)^6}{g(3+2g)^2},\qquad
+ U=F(2)=\frac{27(1-g)^6}{g(3-2g)^2}.
+\]
+Then $M>I$ and $M>U$. After removing positive factors the two
+comparisons reduce to $4+3g>0$ and $14g-6g^3>0$, respectively.
+
+\newpage
+\begin{corollary}
+All radii giving nineteen images are described by the following open
+intervals in $q=a^{-6}$:
+\begin{enumerate}
+\item $I<q<U$.
+\item If $J$ has two distinct roots $b<c$ in $(\alpha,2)$, include
+$\max\{U,F(b)\}<q<F(c)$.
+\end{enumerate}
+If neither interval is present, the maximum is fifteen. In that case
+it is attained exactly for $j=2,\ m+p=2$ or $j=0,\ m+p=3$.
+\end{corollary}
+\begin{proof}
+For $q\ge I$, two positive-branch roots occur exactly when
+$v(2)>2$ and $q<U$. Indeed the level lies strictly above $F$ at
+$v=2$ by the lemma, and any crossing to the right is upward, including
+a possible crossing at the excluded endpoint. If $U>I$ then $g<3/4$
+by the formula for $U$, so $v(2)>2$. Also $q<U$ implies $q<M$.
+This proves the first interval for $q>I$.
+
+Three positive-branch roots force two critical points by Rolle's
+theorem. Conversely, given $b<c$ as stated, strict concavity of $J/T$
+forces the derivative signs $-,+,-$ on the successive open intervals.
+Thus exactly three intersections occur for the second interval.
+It is nonempty since $F(c)$ exceeds both $F(b)$ and $U$. Such a
+level must satisfy $q<I<M$ by Section 4, giving $j=0,\ m=1$.
+
+If neither interval occurs, seventeen images would require $q=I$
+and $p=2$, which forces $U>I$. All counts are odd. Choosing
+$\max\{I,U\}<q<M$ gives $j=2,\ m=1$ and $p\ge1$ by continuity.
+Thus the maximum is fifteen, with equality as claimed.
+\end{proof}
+For example, at $g=2/9$ we have $J(\alpha)<0$, $J(19/10)>0$
+and $J(2)<0$, so the second interval occurs. At $g=3/4$,
+$U<I$ and $hT-g(2h^2+1)\le h^2/2-11/4<0$ throughout the
+positive branch, giving maximum fifteen.
+
+\paragraph{Formal verification.}
+The accompanying Lean file starts from the rational equation in (1).
+\texttt{Hex.count} verifies the exact count and \texttt{Hex.sharp}
+verifies Theorem 1, including the witness. The formal proof compares
+secants of $B/T$ directly. The logarithmic derivative identity and
+the interval reformulation in Section 5 are hand proofs.
+
+\small
+\paragraph{References}
+[1] R. Luce, O. S\`ete and J. Liesen. Sharp parameter bounds for certain
+maximal point lenses. \emph{Gen. Relativ. Gravit.} \textbf{46} (2014), 1736.
+
+\noindent[2] O. S\`ete, R. Luce and J. Liesen. Creating images by adding masses to
+gravitational point lenses. \emph{Gen. Relativ. Gravit.} \textbf{47} (2015), 42.
+
+\noindent[3] J. Liesen and J. Zur. The maximum number of zeros of
+$r(z)-\overline z$ revisited. \emph{Comput. Methods Funct. Theory}
+\textbf{18} (2018), 463--472.
+\end{document}
