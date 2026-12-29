@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{0.175in}
+\setlength{\textheight}{9.25in}
+\setlength{\topmargin}{-0.65in}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Critical circles of two concentric rings\par}
+\vspace{4pt}
+{\large A quartic criterion and reentry under smoothing}
+\end{center}
+
+\begin{abstract}
+Two coplanar rings carry positive uniform masses and interact with a test
+point through the kernel $(\rho^2+b^2)^{-1}$. We give a necessary and
+sufficient condition for three distinct critical circles. The test uses
+a quartic independent of the mass ratio and a comparison at a moving
+endpoint. Every fixed pair of radii and masses attains three circles
+for sufficiently small $b$. For radii $1,2$ we exhibit an interval of
+mass ratios for which the count drops from three to one and returns
+to three as $b$ increases.
+\end{abstract}
+
+\section{Model and criterion}
+Normalize the radii to $1,R$ with $R>1$, and the masses to $1,q$
+with $q>0$. Write $s=b^2>0$. At distance $r$ from the common center
+the potential is $\Phi(r)=I_1(r)+qI_R(r)$, where
+\[
+ I_a(r)=\frac1{2\pi}\int_0^{2\pi}
+ \frac{\dd\theta}{r^2+a^2+s-2ar\cos\theta}.
+\]
+At $r>0$ the planar gradient is $\Phi'(r)$ times the radial unit vector.
+We count distinct radii $r>0$ with $\Phi'(r)=0$, excluding the center.
+Put
+\[
+ d=R^2-1,\qquad A=4s/d^2,\quad B=R^2A,\qquad
+ \ell=\max\{0,(s-1)/d\},\quad k=q^2/(1+q^2).
+\]
+For $t\in\R$ write $v=1-t$, $U=t^2+A$, $V=v^2+B$ and define
+\[
+ F(t)=\frac{t^2V^3}{t^2V^3+v^2U^3},\qquad
+ P(t)=UV-3tv(vU+tV).
+\]
+\begin{theorem}
+There are at most three critical circles. There are exactly three if
+and only if $P$ has two distinct roots $u<w$ in $(\ell,1)$ satisfying
+\[
+ \boxed{\quad\max\{F(\ell),F(w)\}<k<F(u).\quad}
+\]
+For fixed $R,b$, this specifies an open interval of admissible mass
+ratios, possibly empty.
+\end{theorem}
+The comparison at $\ell$ matters when $b>1$. Equality there can
+correspond to a zero at the excluded center. For $b\ge R$ the
+interval $(\ell,1)$ is empty.
+
+\newpage
+\section{Reduction and proof}
+Set $C=r^2+s+a^2$, $D=2ar$, $h=\sqrt{C^2-D^2}$. Since $C>|D|$,
+the function
+\[
+ \frac1h\left(\theta+2\arctan
+      \frac{D\sin\theta}{C+h-D\cos\theta}\right)
+\]
+is smooth on the integration interval. Its derivative is
+$1/(C-D\cos\theta)$, as follows by expanding
+$(C+h-D\cos\theta)^2+D^2\sin^2\theta=2(C+h)(C-D\cos\theta)$.
+The arctangent vanishes at both endpoints. Hence
+\[
+ I_a(r)=\big((r^2+s-a^2)^2+4a^2s\big)^{-1/2}.
+\]
+Under $t=(r^2+s-1)/d$ the potential becomes
+$d^{-1}(U^{-1/2}+qV^{-1/2})$. The map sends $r>0$ increasingly
+onto $((s-1)/d,\infty)$ with positive derivative. Differentiation
+therefore gives
+\[
+ \Phi'(r)=0\quad\Longleftrightarrow\quad
+ \frac{t}{U^{3/2}}=\frac{qv}{V^{3/2}}.
+\]
+The signs force $0<t<1$. On this interval squaring is reversible,
+so the critical radii correspond exactly to the solutions of $F(t)=k$
+in $(\ell,1)$.
+
+\begin{lemma}
+The polynomial $P$ has at most two distinct roots in $(0,1)$.
+\end{lemma}
+\begin{proof}
+Expansion gives
+\[
+ P=AB+Av^2(1-3t)+Bt^2(1-3v)-2t^2v^2.
+\]
+Thus $P(0),P(1)>0$ and $P'''$ is strictly decreasing with slope $-48$.
+If $0<x<y<z<1$ were roots, the mean value theorem applied between
+successive nodes $0,x,y,z,1$ would give four ordered points where
+$P'$ takes signs $-,0,0,+$. Applying it again gives three points
+with signs $+,0,+$ for $P''$, then two points with signs $-,+$ for
+$P'''$. This contradicts strict decrease.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+Direct differentiation gives
+\[
+ F'(t)=\frac{2tv U^2 V^2 P(t)}{(t^2V^3+v^2U^3)^2}.
+\]
+Four level points would give three interior roots of $P$ by Rolle's
+theorem. Given three level points $x<y<z$, the two roots must lie
+at $x<u<y<w<z$. On each of $[0,u]$ and $[w,1]$, $F$ is injective
+by Rolle's theorem, hence strictly monotone. Both branches increase
+since $F(0)=0<k<1=F(1)$ and each contains a level point. This gives
+all strict comparisons. Conversely the comparisons give a root in
+each open interval between successive nodes $\ell,u,w,1$ by continuity.
+\end{proof}
+
+\newpage
+\section{Sharpness and reentry}
+\begin{corollary}
+For each $R>1$ and $q>0$, all sufficiently small $b>0$ give three
+critical circles.
+\end{corollary}
+\begin{proof}
+For fixed $0<t<1$ we have
+\[
+ \lim_{s\downarrow0}F(t)=
+ \frac{(1-t)^4}{(1-t)^4+t^4}.
+\]
+The right side extends continuously to $[0,1]$ with endpoint values
+$1,0$. Choose $0<t_1<t_2<1$ at which the limit is respectively above
+and below $k$. For sufficiently small $s>0$ both comparisons persist
+and $\ell=0$. The values of $F-k$ at $0,t_1,t_2,1$ alternate in sign.
+\end{proof}
+
+\begin{theorem}
+Take $R=2$ and $16<q^2<401/25$. The counts at $b^2=1/4,1/2,27/50$,
+in this order, are $3,1,3$. Thus the set of smoothing parameters giving
+three circles can be disconnected.
+\end{theorem}
+\begin{proof}
+Here $\ell=0$ throughout and $16/17<k<401/426$. For the first and
+last values of $s$ the following strict comparisons follow by
+substitution and cross multiplication.
+\[
+\begin{array}{c|cc|cc}
+s & A & B & F(t_1)>401/426 & F(t_2)<16/17\\ \hline
+1/4 & 1/9 & 4/9 & t_1=1/5 & t_2=1/2\\
+27/50 & 6/25 & 24/25 & t_1=7/20 & t_2=9/20
+\end{array}
+\]
+The same alternating signs as above give three circles.
+
+At $s=1/2$ we have $A=2/9$, $B=8/9$. Direct evaluation gives
+\[
+ P(1/3)=0,\qquad P(1/2)<0<P(1),\qquad
+ F(1/2)<F(1/3)=16/17.
+\]
+The lemma places the two roots of $P$ at $u=1/3$ and a point
+$w\in(1/2,1)$. Each of the three closed subintervals cut out by
+$u,w$ has strictly monotone $F$. The first increases and the second
+decreases by the displayed comparisons and $F(0)=0$. Thus
+$F\le16/17<k$ up to $w$. Exactly one level point lies on the last
+branch since $F(1)=1$.
+\end{proof}
+
+\paragraph{Counting at equality.}
+For $\ell<1$, insert every distinct interior root of $P$ between
+$\ell$ and $1$. Count each adjacent pair whose values strictly
+straddle $k$, then add one for each interior node with value $k$.
+Rolle's theorem gives injectivity on every closed piece, which proves
+the rule even for a repeated root of $P$.
+
+\newpage
+\section{Relation to earlier work and verification}
+In the coordinate $r^2$ each ring is a line restriction of the
+inverse-distance potential of a point at projected center $a^2-s$
+and height $2a\sqrt{s}$. The general line bounds of Duan \cite{duan}
+and Oliveira \cite{oliveira} therefore imply the upper bound three.
+Duan's positive-height result also controls multiplicities. The
+elementary argument here supplies a mass-independent quartic test
+on the physical half-line. It also detects a return to three circles
+along a family in which both heights and the left endpoint vary.
+
+The comparison of a derivative ratio with a mass ratio is familiar
+from the study of bimodality. For instance, Do\v{s}l\'a \cite{dosla}
+gives a general branch criterion and studies Cauchy and Student
+mixtures. Our transformed profiles have exponent $-1/2$ on a positive
+quadratic and are not integrable on the full line. Nonmonotonicity
+under increased bandwidth also occurs for other kernels, as in the
+density estimation results of Hall, Minnotte and Zhang \cite{hall}.
+The explicit interval of masses in Theorem 4 concerns the specific
+coupling $B=R^2 A$ of the two rings.
+
+\paragraph{Formal verification.}
+The accompanying Lean file \texttt{Rings.lean} uses $s=b^2$ as the
+smoothing variable. The following declarations are in the namespace
+\texttt{Rings}.
+\begin{itemize}
+\item \texttt{angular} evaluates the interval integral.
+      \texttt{derivative} and \texttt{circle\_iff} express radial
+      stationarity as the level condition.
+\item \texttt{noThree} proves Lemma 2. \texttt{doubleRing} proves
+      Theorem 1, encoding the upper bound by excluding any four
+      strictly ordered radii and attainment by the existence of three.
+\item \texttt{small} proves Corollary 3 as an eventual statement for
+      positive $s$ near zero. \texttt{reentry}, combined with \texttt{doubleRing}, proves
+      the three counts in Theorem 4.
+\end{itemize}
+The geometric interpretation of a radial derivative, the general
+counting rule at equality and the connectedness inference are given
+in the text.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{duan} X. Duan, Critical points of line restrictions of signed
+point-charge potentials, arXiv:2608.28376v2 (2026).
+\bibitem{oliveira} G. Oliveira, Critical points of point charge
+potentials along lines, arXiv:2609.00336 (2026).
+\bibitem{dosla} \v{S}. Do\v{s}l\'a, Conditions for bimodality and
+multimodality of a mixture of two unimodal densities,
+\emph{Kybernetika} \textbf{45} (2009), 279--292.
+\bibitem{hall} P. Hall, M. C. Minnotte and C. Zhang, Bump hunting
+with non-Gaussian kernels, \emph{Ann. Statist.} \textbf{32} (2004),
+2124--2141.
+\end{thebibliography}
+\end{document}
