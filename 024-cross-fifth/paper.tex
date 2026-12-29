@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{123958}
+\definecolor{accent}{HTML}{00655F}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=accent,linkcolor=ink,pdfauthor={},pdftitle={Twenty-four images from a sheared square with a central point mass}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}POINT-MASS LENSING}
+\fancyhead[R]{\small\sffamily\color{ink}A sheared square with a central mass}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\head}[2]{\par\medskip{\Large\sffamily\bfseries\color{ink}#1\enspace #2\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+
+{\LARGE\sffamily\bfseries\color{ink}Twenty-four images from a sheared square\\[3pt]
+with a central point mass\par}
+\medskip
+\lead{Abstract.} Four equal masses on a square and a fifth at the centre can
+produce 24 distinct images of a centred source under real external shear.
+We give an exact example and a finite set of strict inequalities certifying
+maximal imaging. For arbitrary admissible parameters, two cubics account
+for eight axial images. A sextic and an angular inequality count the rest,
+including at degeneracies. We also determine how a radial root contributes
+to local multiplicity when its images meet an axis.
+
+\head{1}{The model and the sharp count}
+Put unit masses at the four points of $S=\{a,-a,ia,-ia\}$ and a mass
+$m$ at zero. Assume $a,m>0$ and $0<g<1$. In complex coordinates the
+conjugated equation for a source at the origin is
+\begin{equation}
+ \bar z=gz+\frac m z+\sum_{p\in S}\frac1{z-p},
+ \qquad z\in\C\setminus (S\cup\{0\}).
+\end{equation}
+We count distinct finite solutions. Rotating the plane by a quarter turn
+reverses the sign of the real shear and interchanges the axes.
+
+Set $A=a^4$ and introduce the following polynomials in the squared radius $t$:
+\[
+ H(t)=(t-m)(t^2+A)-4t^2,\qquad
+ F(t)=A(t-m)H(t)-g^2t^4(t^2+A).
+\]
+\lead{Theorem 1.} Let $N$ be the number of distinct real roots of $F$ satisfying
+\begin{equation}
+ t>m,\qquad gt(t^2+A)<2A(t-m).
+\end{equation}
+Equation (1) has exactly $8+4N$ images, with $N\le4$. Its maximum is
+\textbf{24}, attained throughout an open neighbourhood of
+\[
+ (a,m,g)=\left(\sqrt{7/3},\,1/5,\,1/4\right).
+\]
+
+\lead{Relation to known bounds.} An and Evans [1, Sect.~8] give the bound
+$5n-1$ for $n$ point masses under nonzero shear. For five masses this
+already gives 24. Sharpness for the wider class of rational harmonic
+equations of numerator and denominator degrees $(6,5)$ [4] leaves the
+pole locations and residues unconstrained. Here the poles form a prescribed
+cross, four residues are equal, all are positive, and the shear is subcritical.
+
+The polygonal construction of Rhie [5] and its parameter analysis [3]
+use zero shear, as does the five-mass rhombus of Asada [2]. Scaling lengths
+by the square root of the total mass normalizes the masses but leaves $g$
+unchanged. In the present model the rational part before adding the
+central mass has derivative $g$ at zero. Thus the higher-order vanishing
+used in small-mass constructions [6] is absent. We work directly at finite $m$.
+
+\newpage
+\head{2}{The axial and off-axis equations}
+Write $z=x+iy$, $t=x^2+y^2$ and $w=z^2=u+iv$. Thus
+$u=x^2-y^2$, $v=2xy$ and $u^2+v^2=t^2$. The logarithmic derivative
+of $z^4-A$ evaluates the sum in (1) as $4z^3/(z^4-A)$. Multiplying
+the residual by $z(z^4-A)$ gives
+\begin{equation}
+ (t-m-gw)(w^2-A)-4w^2=0. 
+\end{equation}
+At $z=0$ the left side is $mA$, and at each of the other four poles
+it is $-4A$. Hence (3) has exactly the solutions of (1).
+
+\lead{On the axes.} For the real axis take $w=t$, $b=1-g$, and for
+the imaginary axis take $w=-t$, $b=1+g$. We need the positive roots of
+\[
+ P_b(t)=(bt-m)(t^2-A)-4t^2.
+\]
+Since $b>0$, the signs at $-\infty,0,\sqrt A,+\infty$ are $-,+,-,+$.
+The cubic has a root in each intervening interval and all three are simple.
+Each of the two positive roots yields a pair of opposite images.
+The two axes therefore contribute eight images in total.
+
+\lead{Away from the axes.} Now $v\ne0$ and $|u|<t$. Using
+$w^2=2uw-t^2$, write the left side of (3) as $Bw+D$, where
+\[
+ B=2u(t-m-4)-g(4u^2-t^2-A),\qquad D=2gut^2-H(t).
+\]
+Since $B,D$ are real, we must have $B=D=0$. Direct expansion gives
+\begin{align*}
+ L&:=t^2B+2uD=gt^2(t^2+A)-2Au(t-m),\\
+ (t^2+A)D-2uL&=4t^2(t^2+A)-(t-m)\big((t^2+A)^2-4Au^2\big),\\
+ A(t-m)D+gt^2L&=-F(t).
+\end{align*}
+The factor of $t-m$ in the middle identity equals
+$(t^2-A)^2+4A(t^2-u^2)>0$, so $t>m$. The first identity gives
+\[
+ u=\frac{gt^2(t^2+A)}{2A(t-m)}>0.
+\]
+Consequently $u<t$ gives the second test in (2), and the last identity
+forces $F(t)=0$.
+
+Conversely, a root passing (2) gives $0<u<t$ by this formula and $L=0$.
+The last identity implies $D=0$, and then $B=0$. Precisely four images
+result from the independent signs in
+\[
+ x=\pm\sqrt{(t+u)/2},\qquad y=\pm\sqrt{(t-u)/2}.
+\]
+Distinct values of $t$ give disjoint sets. Equality in the angular test
+cannot yield an off-axis image. A repeated root is used only once.
+
+\lead{The bound.} The leading term of $F$ is $-g^2t^6$, while
+$F(0)=A^2m^2>0$ and $F(m)<0$. There is a negative root and another
+in $(0,m)$. This leaves at most four distinct admissible roots and proves
+the count and upper bound in Theorem~1.
+\newpage
+\head{3}{A certificate for four admissible roots}
+Fix $A=49/9$, $m=1/5$ and $g=1/4$. To force four roots with no
+ambiguity about multiplicity, consider the ordered test points
+\[
+ (s_0,s_1,s_2,s_3,s_4)=(6/25,\,1/2,\,7/3,\,4,\,28/5).
+\]
+The following two tests use only rational arithmetic.
+
+\lead{Test 1. Sign changes.} Substitution gives the values below.
+Each open interval $(s_i,s_{i+1})$ contains at least one real root
+of $F$ by continuity. All four intervals lie above $m$.
+
+\begin{center}
+\begin{tabular}{@{}crcrr@{}}
+\toprule
+$t$ & $F(t)$ & & $t$ & $F(t)$\\
+\midrule
+$6/25$ & $-66998696/19775390625$ && $4$ & $37897/2025$\\
+$1/2$ & $17429/15360$ && $28/5$ & $-15056671/140625$\\
+$7/3$ & $-160867/48600$ && & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Test 2. Angular feasibility.} For $m<l\le t\le r$ we have
+\[
+ g(t^2+A)\le g(r^2+A),\qquad
+ 2A(1-m/t)\ge 2A(1-m/l).
+\]
+Hence the following single positive difference suffices to verify the
+strict angular inequality on the entire interval:
+\[
+ \Delta(l,r)=2A(l-m)-gl(r^2+A)>0.
+\]
+The middle interval in the next table covers two of the sign changes.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$[l,r]$ & $[6/25,1/2]$ & $[1/2,4]$ & $[4,28/5]$\\
+\midrule
+$\Delta(l,r)$ & $169/1800$ & $211/360$ & $343/75$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus $N\ge4$ and the upper bound forces $N=4$. These signs, the three
+strict tests on $\Delta$ and $m<s_0$ persist under small changes in
+$(a,m,g)$ since $A=a^4$ and the test points are fixed. This proves
+the attainment and neighbourhood assertions of Theorem~1.\hfill$\square$
+
+\medskip
+{\large\sffamily\bfseries\color{ink}Verification in Lean 4\par}
+The accompanying file \texttt{CrossFifth.lean} starts with (1), including
+all five exclusions. The theorem \texttt{Cross.formula} constructs a finite
+set of precisely the admissible real roots and proves both finiteness and
+the exact cardinality of the image set. Polynomial root multisets are
+converted to finite sets before counting.
+
+The proof uses finite endpoints for the signs at infinity. For the cubics
+one can take $\pm(2\sqrt A+(m+8)/b)$. For the sextic use
+$-r$ with $r=1+m+12A/g^2$. Then $(r+m)^2+4(r+m)<12r^2$
+and $g^2r^2>12A$, giving $F(-r)<0$.
+
+The theorem \texttt{Cross.maximal} proves attainment under the strict
+tests above, and \texttt{Cross.sharp} combines the upper bound with
+the explicit witness. The continuity argument for openness and the
+local analytic refinement in Section~4 are separate paper proofs.
+\newpage
+\head{4}{Critical images and local multiplicity}
+\setlength{\parskip}{4pt}
+The following refinement uses real analytic germs. Define the local
+multiplicity as the real dimension of the local analytic ring modulo
+the two components of the residual. A critical image has singular
+real Jacobian. Clearing denominators in (3) preserves both notions
+because multiplication by a nonzero complex factor is locally invertible
+as a real matrix.
+
+\lead{Proposition 2.} At a root of order $k$ passing (2), each of its
+four images has multiplicity $k$. An axial image is simple except at
+a root $t>m$ of $F$ with $gt(t^2+A)=2A(t-m)$. Such a root gives two
+real-axis images, each of multiplicity $2k+1$ if the root has order $k$.
+
+\lead{Proof.} Write $R=Bu+D$. The two real components of (3) are
+$(R,vB)$. Off the axes, $(t,u)$ are local coordinates with Jacobian
+$-8xy$. As $v\ne0$, the local ideal equals $(B,D)$. The identities
+in Section~2 change these generators to $(L,F)$ with determinant
+$-A(t-m)t^2\ne0$. Since $L$ is linear in $u$ with nonzero slope,
+eliminating $u$ leaves the one-variable quotient by $F$. Its basis consists
+of the powers of $t-t_0$ of degrees $0$ to $k-1$ at a root $t_0$.
+In these coordinates the Jacobian is singular exactly when $k>1$.
+
+On either axis use $(t,v)$, whose Jacobian is $4u\ne0$, and set
+$u=\pm\sqrt{t^2-v^2}$ with the local sign. At $v=0$, $R=P_b(t)$
+has nonzero $t$ derivative. Criticality is therefore equivalent to
+$B=0$. Then $D=0$ and $t^2\ne A$, so the middle identity of Section~2
+again gives $t>m$. We obtain $u>0$, hence $u=t$, and the stated
+equality and root condition follow. Conversely those conditions with
+$u=t$ imply $L=F=0$, hence $B=D=0$.
+
+At such an image first replace $v^2$ by an independent variable $q$
+and set $u=\sqrt{t^2-q}$. This change from $(t,q)$ to $(t,u)$ is
+invertible near the image. The ideal $(R,B)=(L,F)$ thus has quotient
+dimension $k$. The analytic implicit function theorem solves $R=0$
+as $t=\tau(q)$. In coordinates $(R,q)$ the restriction of $B$ to
+$R=0$ must therefore vanish to order $k$ in $q$. Returning to
+$q=v^2$ and imposing $vB=0$ gives order $2k+1$ in $v$.\hfill$\square$
+
+In particular all 24 images at a maximum are regular. The six distinct
+roots already accounted for exhaust the sextic, leaving no boundary root.
+
+\medskip
+{\large\sffamily\bfseries\color{ink}References\par}
+\begingroup\small\setlength{\parskip}{3pt}
+\newcommand{\refitem}[1]{\par\hangindent=1.8em\noindent\makebox[1.8em][l]{[#1]}}
+\refitem{1} J.~H. An and N.~W. Evans. The Chang--Refsdal lens revisited.
+\emph{MNRAS} 369 (2006), 317--334. \arx{astro-ph/0601457}.
+\refitem{2} H. Asada. Five point mass gravitational lenses in a rhombus as a soluble model giving the maximum number of images. \emph{Prog. Theor. Phys.} 121 (2009). \arx{0904.1656}.
+\refitem{3} R. Luce, O. S\`ete and J. Liesen. Sharp parameter bounds for certain maximal point lenses. \emph{Gen. Relativ. Gravit.} 46 (2014), 1736. \arx{1312.4778}.
+\refitem{4} R. Luce, O. S\`ete and J. Liesen. A note on the maximum number of zeros of $r(z)-\bar z$. \emph{Comput. Methods Funct. Theory} 15 (2015), 439--448. \arx{1410.0134}.
+\refitem{5} S.~H. Rhie. $n$-point gravitational lenses with $5(n-1)$ images (2003). \arx{astro-ph/0305166}.
+\refitem{6} O. S\`ete, R. Luce and J. Liesen. Creating images by adding masses to gravitational point lenses. \emph{Gen. Relativ. Gravit.} 47 (2015), 42. \arx{1405.2785}.
+\endgroup
+\end{document}
+
