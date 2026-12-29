@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Spectral stability of two staggered vortex triangles)}
+\definecolor{ink}{RGB}{22,66,89}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small Staggered vortex triangles}
+\fancyhead[R]{\color{ink}\small Spectral stability}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\sect}[2]{\par\addvspace{12pt}\noindent{\color{ink}\large\bfseries #1\quad #2}\par\nobreak\vspace{4pt}}
+\newcommand{\lead}[1]{\par\addvspace{6pt}\noindent\textbf{#1.}\enspace}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Spectral stability of two staggered\\[4pt] vortex triangles\par}
+\end{center}
+\begin{abstract}
+Two concentric equilateral triangles of point vortices rotate together at a
+fixed offset of sixty degrees. The circulations are positive and constant on
+each triangle. We classify the reduced spectrum for all compatible radius
+and circulation ratios. The branch closer to equal radii is stable throughout.
+On the other branch a pair of coupled spatial modes gives a sharp threshold
+between $0.16385$ and $0.16386$. At the threshold the reduced spectrum
+lies on the imaginary axis but the linear flow is unbounded. A Lean proof
+checks the classification from the site equations.
+\end{abstract}
+
+\sect{1}{The two branches}
+We use the planar point-vortex convention
+\[
+ \dot z_j=\ii\sum_{k\ne j}\frac{\Gamma_k}{\bar z_j-\bar z_k}.
+\]
+Scale the outer radius and inner circulation to one, absorbing the positive
+time factor. Write $\rho=e^{2\pi\ii/3}$. The sites are $x\rho^j$ and
+$-\rho^j$ for $j=0,1,2$, with circulations $1$ and $q>0$ respectively.
+Here $0<x\le1$. Negating the three phases gives the required offset.
+We allow independent perturbations of all six vortices.
+
+Set $D=1+x^3$, $P=D-3x$, $N=D-3x^2$, and
+\[
+ G(x)=x^7+4x^6-15x^5+11x^4-4x^3+12x^2-8x+1 .
+\]
+Let $p,n$ be the roots of $P,N$ in $(0,1)$, respectively. Let $a$ be the
+unique root of $G$ in $(0,1/5)$. We use spectral stability to mean inclusion
+in $\ii\R$, allowing zero, after removing translations and the rotation
+and scale directions. This specifies our convention at degeneracy, where
+the nondegenerate definition in [4, Def.~2.6] does not apply.
+
+\lead{Theorem}
+The configuration rotates rigidly precisely when
+\[
+ x\in(0,p)\cup(n,1],\qquad q=\frac{N}{x^2P}.
+\]
+On this curve the reduced spectrum lies in $\ii\R$ precisely when
+\[
+ \boxed{\quad x\in(0,a]\cup(n,1]\quad}
+ \qquad 0.16385<a<0.16386 .
+\]
+The reduced linear flow is bounded on the same set with $a$ removed.
+Distinct radii require deleting $x=1$, the regular hexagon with $q=1$.
+
+\lead{Context}
+The double-ring rotation equations appear in [1, Eq.~(41a)] and the
+existence classification in [2]. Liu, Chen and Xie [3] describe a numerical
+stability study of nested triangles in the context of a restricted problem.
+We give an exact threshold for the six active vortices and identify the
+perturbations responsible for it.
+\newpage
+\sect{2}{Rotation and the complete linearization}
+For $s^3=1$ summed over the three distinct roots, logarithmic differentiation
+of $\prod_s(u+vs)=u^3+v^3$ gives $\sum_s(u+vs)^{-1}=3u^2/(u^3+v^3)$.
+Also $\sum_{s\ne1}(1-s)^{-1}=1$. The angular velocities agree exactly when
+\[
+ w=x^{-2}+3qx/D=q+3/D,\qquad\text{equivalently}\qquad qx^2P=N .
+\]
+Both $P$ and $N$ decrease strictly from $1$ to $-1$ on $[0,1]$.
+Substitution gives $1/5<p<2/5<3/5<n<1$. Thus $P,N$ must have the same
+strict sign, giving the rotation assertion. In particular $w>0$.
+
+\lead{Three spatial modes}
+In the frame rotating at $w$, differentiation of the reciprocal gives
+\[
+ \dot u=-\ii(wu+K\bar u),\qquad
+ (Kv)_j=\sum_{k\ne j}\Gamma_k\frac{v_j-v_k}{(\bar z_j-\bar z_k)^2}.
+\]
+Write $u(j)=\sum_{m=0}^2 u_m\rho^{jm}$ with $u_m\in\C^2$ in ring order.
+Orthogonality gives the inverse by averaging against $\rho^{-jm}$.
+A conjugated input of index $m$ contributes to index $2-m$ modulo three.
+Indeed, at a target with phase $\xi$, the denominator contributes a
+factor $\xi^2$ to the reciprocal square and the input contributes $\xi^{-m}$.
+Define
+\[
+ A=\frac{3x(x^3-2)}{D^2},\qquad B=\frac{3(1-2x^3)}{D^2},\qquad C=\frac{9x^2}{D^2}.
+\]
+The three matrices multiplying $\bar u_m$ in $K\bar u$ are
+\[
+ K_0=\binom{qA}{-B}(1,-1),\quad K_1=
+ \begin{pmatrix}x^{-2}+qA&-qC\\-C&q+B\end{pmatrix},\quad
+ K_2=\binom{q}{-1}(A,-B).
+\]
+For verification, $\sum_{s\ne1}(1-s^m)/(1-s)^2$ takes the values $0,1,0$.
+The sums $\sum_s s^m/(x+s)^2$ are $A,C,B$, and those with denominator
+$(1+xs)^2$ are $B,C,A$. The first two entries in each list follow by
+taking negative partial derivatives of the logarithmic derivative above.
+Inverting $s$ gives the third.
+
+\lead{The symmetry-preserving mode}
+The real eigenvectors of $K_1$ are $(x,-1)^T$ and $(q,x)^T$, with
+eigenvalues $w$ and $h=w-C(q/x+x)$ by substitution. The complex span
+of the first consists of scale and rotation variations. Its complement
+in the circulation-weighted inner product is the second line. There the
+equation is $\dot b=-\ii(wb+h\bar b)$, with real matrix
+\[
+ \begin{pmatrix}0&w-h\\-w-h&0\end{pmatrix}.
+\]
+Since $w-h>0$, this mode has imaginary spectrum exactly when $w+h\ge0$.
+
+\newpage
+\sect{3}{The instability and its threshold}
+In mode zero the translation line $(1,1)^T$ decouples. Keep its weighted
+orthogonal complement $(q,-1)^T$. In mode two take the basis
+$(qA,-B)^T,(B,A)^T$. Its determinant $T=qA^2+B^2$ is positive since
+$A<0$. The second line has frequency $w$. If $y$ is the retained mode-zero
+coordinate and $z$ the first mode-two coordinate, the remaining system is
+\[
+ \frac{d}{dt}\binom{y}{\bar z}
+ =-\ii\begin{pmatrix} w&T\\-(q+1)&-w\end{pmatrix}\binom{y}{\bar z},
+ \qquad f=w^2-(q+1)T .
+\]
+The matrix squares to $-fI$. Its realification contributes the characteristic
+polynomial $(\lambda^2+f)^2$. Thus the full eight-dimensional reduced
+characteristic polynomial is
+\[
+ (\lambda^2+w^2)(\lambda^2+w^2-h^2)(\lambda^2+f)^2 .
+\]
+For $f<0$ the positive real eigenvalue $\sqrt{-f}$ produces exponential
+growth. At $f=0$ the complex matrix is nonzero and nilpotent of index two,
+so its realification has two Jordan blocks of size two at zero.
+
+\lead{Sign calculation}
+Write $J=x^7G(1/x)$ and $H=2x^6-9x^5+13x^3-9x+2$. Substituting
+$q=N/(x^2P)$ and expanding gives
+\[
+ w+h=\frac{H}{x^2PD},\qquad
+ f=\frac{(1+x)^4GJ}{x^4P^2D^4}.
+\]
+For instance $w=W/(x^2PD)$ with $W=D^2-9x^3$. Clearing the last denominator
+in $f$ yields $W^2D^2-9x^2(N+x^2P)[N(x^3-2)^2+P(1-2x^3)^2]$,
+which expands to $(1+x)^4GJ$.
+
+For a polynomial $F$ of degree $d$, expand
+$(5+5t)^d F((l+rt)/(5+5t))$. The table gives the signs in ascending
+order, one per coefficient. They follow by the binomial theorem.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$[l,r]$ & $G$ & $J$ & $H$\\
+\midrule
+$[0,1]$ & $++++++--$ & $++++++++$ & $+++++++$\\
+$[1,2]$ & $--------$ & $++++++++$ & unused\\
+$[3,5]$ & $++++++++$ & $++++++++$ & $-------$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This tests $[l/5,r/5]$, including the leading coefficient at the right end.
+The first $G$ row has one sign change and opposite endpoint signs, hence
+one positive root in $t$. Direct substitution gives $G(0.16385)>0>G(0.16386)$.
+Consequently $f\ge0$ precisely on the two stated intervals of compatibility.
+There $H/P>0$, so $w^2-h^2>0$. When $f>0$ each block is semisimple with
+imaginary eigenvalues, even if frequencies coincide across blocks. The
+nilpotent blocks at $a$ give linear growth. This proves the theorem.
+\hfill$\square$
+\newpage
+\sect{4}{Correspondence with the Lean proof}
+The accompanying file \texttt{Crowns.lean} verifies the spectral assertion
+from the complexified site equations. Its theorem
+\texttt{interval\_classification} uses $x\le a$ or $N(x)<0$ on the
+rotation curve. Strict decrease of $N$ makes this the interval description
+of Section 1. The theorem \texttt{classification} instead tests $G(x)\ge0$.
+
+\lead{Coordinates}
+Let $\tau=\ii\lambda$, so that an imaginary eigenvalue corresponds to a real
+frequency. In the complexification, $U(\xi)$ denotes the displacement at phase
+$\xi$ and $V(1/\xi)$ the independent conjugate displacement there.
+Each ring field is represented by $u(t)=u_0+u_1t+u_2t^2$ at $t^3=1$.
+The lemmas \texttt{interpolate\_values} and \texttt{reconstruct} prove both
+directions of interpolation. The two constraints in \texttt{Slice} impose
+zero weighted sum in mode zero and weighted orthogonality to $(x,-1)^T$
+in mode one, on each of $U,V$.
+
+\lead{Site equations}
+Multiply the first eigenvector equation at phase $1/t$ by $t^2$.
+The left side becomes $(\tau-w)(u_2+u_1t+u_0t^2)$.
+For example, the inner ring has right side
+\[
+ \frac{1}{x^2}\sum_{s\ne 1}\frac{V_i(t)-V_i(ts)}{(1-s)^2}
+ +q\sum_s\frac{V_i(t)-V_o(ts)}{(x+s)^2},
+\]
+where $i,o$ denote inner and outer. The outer equation uses self coefficient
+$q$, cross coefficient $1$, and cross denominator $(1+xs)^2$. Interchange
+$U,V$ and replace $\tau$ by $-\tau$ for the other half. These equations
+define \texttt{Sites}. The proof of \texttt{site\_iff} evaluates the sums
+and equates all coefficients.
+
+\lead{Scope}
+The proof excludes every nonreal frequency in the stable region and
+constructs a nonzero eigenvector at $\tau=\ii\sqrt{-f}$ when $f<0$.
+It checks the threshold using rational inequalities, strict decrease on
+$(0,1/5]$ and continuity. The derivation of the variational equations
+from the physical law and the Jordan and boundedness statements are
+analytical arguments in this paper. We make no assertion about nonlinear
+stability at the degenerate endpoint.
+
+\par\addvspace{10pt}\noindent{\color{ink}\large\bfseries References}\par
+\begingroup\small
+\newcommand{\refitem}[2]{\par\noindent\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{[#1]}#2\par}
+\refitem{1}{H. Aref, P. K. Newton, M. A. Stremler, T. Tokieda and D. L. Vainchtein,
+Vortex crystals, \emph{Advances in Applied Mechanics} \textbf{39} (2003).}
+\refitem{2}{M. Celli, E. A. Lacomba and E. P\'erez-Chavela,
+On polygonal relative equilibria in the $N$-vortex problem,
+arXiv:0811.1785v2 (2011).}
+\refitem{3}{Q. Liu, Y. Chen and A. Xie,
+Dynamics of a restricted $(6+1)$-vortex problem, \emph{Physica Scripta}
+\textbf{99} (2024), 085216. DOI 10.1088/1402-4896/ad5e47.}
+\refitem{4}{G. E. Roberts, Stability of relative equilibria in the planar
+$N$-vortex problem, arXiv:1301.6194 (2013).}
+\endgroup
+\end{document}
