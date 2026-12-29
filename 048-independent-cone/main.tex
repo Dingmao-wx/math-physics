@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,65,88}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},pdftitle={Normalized transfer between independent apices over unequal cliques}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Normalized transfer over unequal cliques}
+\fancyhead[R]{\small\color{ink}Continuous-time quantum walks}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newtheorem{thm}{Theorem}
+\newcommand{\ord}{\nu_2}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Normalized transfer between independent\\[4pt]
+apices over unequal cliques}
+\end{center}
+\begin{abstract}
+Two nonadjacent vertices have as their common neighborhood the disjoint union of two cliques of different orders. We give a square and parity test for pretty good state transfer between the vertices. Every fixed ratio of clique orders has infinitely many failures. We compute the density of successful scales, which is determined by the parity of the reduced ratio and the power of two dividing the difference of its terms. A Lean proof verifies the integer test and the unbounded failures.
+\end{abstract}
+\sect{1. The transfer test}
+Let $G=\overline K_2\vee(K_r\sqcup K_s)$ with $r>s\ge1$, and write $u,v$ for the two vertices of $\overline K_2$. Write $A,D$ for the adjacency and degree matrices. With $R=D^{-1/2}AD^{-1/2}$ and $L=I-R$, the walk $e^{-itL}=e^{-it}e^{itR}$ has the same entry moduli as $U(t)=e^{itR}$. We say that pretty good state transfer (PGST) occurs if
+\[
+ \sup_{t\in\mathbb R}|U(t)_{vu}|=1 .
+\]
+Negative times add no moduli by conjugation. We include perfect state transfer (PST), when equality is attained at a finite time.
+
+The general integer-relation criterion for twins of a weighted graph applies to $R$ \cite[Theorem 13]{twins}. Its application here requires the supported eigenvalues for a nonregular base. The normalized Laplacian PST criterion of \cite[Theorem 5]{normalized} treats exact transfer. We derive the specific PGST test directly, retaining the arithmetic information needed to count successful scales.
+
+Put $n=r+s$, $x=r+1$, $y=s+1$ and set
+\[
+ B=nxy,\quad C=n(xy-2x-2y),\quad E=2(2rs-r-s),\quad \Delta=C^2+4BE.
+\]
+Use reduced fractions with positive denominators throughout. Call a rational number an \emph{odd unit} if both its numerator and its denominator are odd.
+
+\begin{thm}\label{test}
+If $\Delta$ is not a square, PGST occurs exactly when the numerator of $C/B$ is even, and PST is impossible. If $\Delta=k^2$, $k\ge 0$, PGST occurs exactly when both $(C+k)/(2B)$ and $(C-k)/(2B)$ are odd units. Every success in this latter case is perfect at some time.
+\end{thm}
+For example, $(r,s)=(2,1)$ gives $\Delta=288$ and $C/B=-2/3$, so the supremum is one but is never attained. If $r,s$ are even, then $C/B$ is an odd unit. Both branches of the test fail, since two odd units sum to a fraction with even numerator.
+
+\newpage
+\sect{2. Spectral support and simultaneous phases}
+\begin{proof}[Proof of Theorem \ref{test}]
+The antisymmetric vector $e_u-e_v$ has eigenvalue zero for $R$. In the orthonormal basis of normalized indicators of the apex pair and the two cliques, the restriction to vectors constant on these three cells is
+\[
+ M=\begin{pmatrix}0&c&d\\c&h&0\\d&0&j\end{pmatrix},\qquad
+ c=\sqrt{\frac{2r}{nx}},\quad d=\sqrt{\frac{2s}{ny}},\quad
+ h=1-\frac2x,\quad j=1-\frac2y.
+\]
+Indeed, each cross edge to the first clique has weight $1/\sqrt{nx}$, and its internal edges have weight $1/x$, with analogous weights for the second clique. These four dimensions contain both apex vectors and are invariant under $R$.
+
+No eigenvector of $M$ has zero first coordinate. If it did, at most one of the remaining coordinates could be nonzero since $h\ne j$, and then the first row forces both to vanish. Thus the three eigenvalues are simple and all contribute. The square roots of the degrees give an eigenvector of $R$ with eigenvalue one in the symmetric space. The other two eigenvalues $p,q$ satisfy
+\[
+ p+q=h+j-1=C/B,\qquad pq=-c^2j-d^2h=-E/B.
+\]
+Since $E=2[r(s-1)+s(r-1)]>0$, they are distinct, nonzero and equal to $(C\pm\sqrt{\Delta})/(2B)$.
+
+By unitarity the least squared distance from $U(t)e_u$ to a unit multiple of $e_v$ is $2-2|U(t)_{vu}|$. In any sequence making this distance tend to zero, projection onto the antisymmetric line forces the multipliers to tend to $-1$. On each symmetric eigenline the projections of $e_u$ and $e_v$ coincide and are nonzero. Consequently PGST is equivalent to simultaneous convergence
+\[
+ e^{it}\longrightarrow-1,\qquad e^{itp}\longrightarrow-1,\qquad
+ e^{itq}\longrightarrow-1 .
+\]
+The converse follows by adding the four projections.
+
+For a rational root $a/b$, raising its phase to the $b$th power gives $(-1)^b=(-1)^a$ in the limit. Coprimality makes both odd. Conversely if both roots are odd units, take $t$ equal to $\pi$ times the product of their denominators. All three phases equal $-1$.
+
+Write $p+q=A_0/F$ in lowest terms. The product of the last two phases tends to one, so its $F$th power implies $A_0$ even. This is necessary in both cases. If $\Delta$ is nonsquare and $A_0$ is even, $F$ is odd. At $t=\pi F(2\ell+1)$, $\ell\in\mathbb Z$, the first phase is $-1$ and the other two multiply to one. Since $Fp$ is irrational, the multiples $\ell Fp$ are dense modulo one. Thus the second phase can approach $-1$, and so does the third. If the first two phases were both $-1$, then $t/\pi$ and $tp/\pi$ would be odd integers, making $p$ rational.
+\end{proof}
+
+\newpage
+\sect{3. Fixed ratios}
+Let $a>b\ge1$ be coprime, and vary $(r,s)=(at,bt)$ over positive integers $t$. Here $t$ denotes scale. All even scales fail by Theorem \ref{test}. Write $\ord$ for the exponent of two in a nonzero rational number.
+\begin{thm}\label{density}
+The set of successful scales has natural density given by the following table. In the last two rows $w=\ord(a-b)$.
+\[
+\begin{array}{ll}
+\toprule
+\text{Reduced ratio}&\text{Density of PGST}\\
+\midrule
+a,b\text{ of opposite parity}&1/4\\
+a,b\text{ odd},\ w\le3&0\\
+a,b\text{ odd},\ w\ge4&1/8+2^{3-2w}\\
+\bottomrule
+\end{array}
+\]
+In the middle row every scale fails. In the first row the successful scales are exactly those with $ct\equiv1\pmod4$, where $c$ is the odd term.
+\end{thm}
+\begin{proof}
+First, only finitely many scales have square discriminant. Put $H=a+b$, $J=ab$. Then
+\[
+ B/t=H(Jt^2+Ht+1),\quad C/t=H(Jt^2-Ht-3),\quad E/t=4Jt-2H .
+\]
+With $P=H^2Jt^2+H(8J-H^2)t+9H^2-32J$, expansion gives
+\[
+ H^2\Delta/t^2-P^2
+ =16(H^2-4J)\big[H(H^2-8J)t-(5H^2-16J)\big].
+\]
+The right side is a nonzero polynomial since $H^2>4J$. Eventually its magnitude lies strictly between zero and $2P-1$. If $\Delta$ were square, $\Delta/t^2$ would be a rational square and an integer, hence an integer square. This contradicts the spacing of adjacent squares.
+
+The even-numerator condition on $S=C/B=1-2(x+y)/(xy)$ is equivalent to $2(x+y)/(xy)$ being an odd unit, or
+\begin{equation}\label{par}
+ \ord(x+y)=\ord(x)+\ord(y)-1 .
+\end{equation}
+For opposite parities and odd $t$, this requires the even one of $x,y$ to have valuation one, equivalently $ct\equiv1\pmod4$. In this class $n$ is odd and $\ord(E)=\ord(B)=1$. If $p,q$ are rational, their valuations sum to zero. Unequal valuations would give $S$ negative valuation, so both roots are odd units. Thus this class works even in the square case.
+
+Suppose now that $a,b,t$ are odd. Unequal valuations of $x,y$ would force the larger to equal one by \eqref{par}, an impossibility. For a common valuation $m$, we need $\ord(x+y)=2m-1\ge m+1$, so $m\ge2$. Also $\ord(x-y)=w$.
+\newpage
+If $m=2$, the two numbers $(x+y)/4$ and $(x-y)/4$ are even and exactly one is $2$ modulo $4$. Thus we need $w\ge4$. Conversely for $w\ge4$ the class $at\equiv3\pmod8$ gives exactly this case.
+
+If $m\ge3$, then $2m-1>m+1$. Subtracting $x+y$ from $2x$ gives $w=m+1\ge4$. Conversely for $w\ge4$ impose
+\[
+ \frac{a+b}{2}\,t\equiv 2^{2w-4}-1\pmod {2^{2w-3}} .
+\]
+The coefficient is odd, so this gives one odd residue class. It forces $\ord(x+y)=2w-3>w$, hence $\ord(x)=\ord(y)=w-1$ by adding and subtracting $x-y$. The two classes are disjoint because their common valuations differ. Their densities therefore add, and discarding finitely many square exceptions cannot change the limit.
+\end{proof}
+\sect{4. Square exceptions and verification}
+When $a,b$ are odd and \eqref{par} holds, $\ord(n)=1$ and $2rs-r-s=2xy-3(x+y)+4$ has valuation two. Hence $\ord(E/B)=2-2m<0$. Rational roots cannot both be odd units. Thus the exact exclusions from the two classes are precisely the square discriminants.
+
+For $w=4$ there are no such exclusions. Write $x=2^m u_0$, $y=2^m v_0$ with $u_0,v_0$ odd. Rational roots would make
+\[
+ Z=2^{2m-4}S^2+U,\qquad
+ U=\frac{(2xy-3(x+y)+4)/4}{(n/2)u_0v_0}
+\]
+an odd unit square, since $Z=2^{2m-4}(p-q)^2$. Such a square is $1$ modulo $8$. For $m=3$, $u_0+v_0\equiv4\pmod8$, so $u_0v_0\equiv3$ and $U\equiv5$ modulo $8$. For $m=2$, $u_0-v_0\equiv4\pmod8$, so $u_0v_0\equiv5$. Put $d_0=(u_0+v_0)/2$, an odd integer. Then $S=1-d_0/(u_0v_0)$ and $U\equiv(1+2d_0)/(3u_0v_0)\pmod8$. For $d_0\equiv1,3\pmod4$ the pairs $(S^2,U)$ modulo $8$ are $(0,5),(4,1)$ respectively. In all cases $Z\equiv5$, a contradiction. For instance the ratio $17:1$ has success density $5/32$.
+
+\textbf{Formal scope.} In \texttt{Cones.lean}, \texttt{Apex.criterion} proves the PGST equivalence of Theorem \ref{test} for $e^{itR}$ on the full vertex set. The proof uses explicit modes and quadratic interpolation. \texttt{Apex.even\_failure} and \texttt{Apex.fixed\_ratio} verify the even obstruction and unbounded failures. The phase shift to $L$, exact attainment statements, density and refinements are proved on paper.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{twins} S. Kirkland, H. Monterde and S. Plosker, Quantum state transfer between twins in weighted graphs, \preprint{2201.02720v3} (2023).
+\bibitem{normalized} G. Coutinho and P. F. Baptista, Quantum walks in the normalized Laplacian, \preprint{2209.04668} (2022).
+\end{thebibliography}
+\endgroup
+\end{document}
+
