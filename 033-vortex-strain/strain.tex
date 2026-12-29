@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143452}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=ink,pdfauthor={},
+pdftitle={Weak strain splits the stagnation threshold of a rotating vortex triangle}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}A rotating vortex triangle}
+\fancyhead[R]{\sffamily\small\color{sea}Weak strain and stagnation points}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\head}[1]{\section*{\sffamily\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{1.5pt}}\par\vspace{5pt}
+\noindent{\LARGE\sffamily\bfseries\color{ink}Weak strain splits the stagnation threshold\\[3pt]
+of a rotating vortex triangle\par}
+\vspace{9pt}
+\noindent\textbf{Abstract.}
+Three unit vortices on a circle and a positive central vortex produce three
+simultaneous folds of fluid stagnation points. An aligned quadratic strain
+separates them into one axial fold and a reflected pair. We compute their
+opposite threshold shifts, the drift of the fold radii and the angular
+deflection of the reflected pair. A local graph for the angular equation
+gives all nearby points, including the counts on the critical curves.
+The radial displacement law remains uniform arbitrarily close to either curve.
+
+\head{1 \quad Two thresholds and three neighbourhoods}
+Place the outer vortices at the cube roots of unity. Write $g>0$ for the central
+circulation. In coordinates rotating with the unstrained crystal, prescribe
+the additional stream function $\varepsilon(x^2-y^2)$ and put $t=4\pi\varepsilon$.
+The sources stay fixed in these coordinates. Define
+\[
+ d(r)=1+r^3,\quad L(r)=\frac{r^2}{1-r^2},\quad
+ H(r)=\frac{r^2-3r^3/d}{1-r^2},\quad Q(r)=2-9r+7r^3-4r^6.
+\]
+Let $c$ be the unique zero of $Q$ in $(0,1/4)$, $G=H(c)$ and $K=-H''(c)/2$.
+Both $G$ and $K$ are positive.
+
+\lead{Theorem.}
+At $(t,g)=(0,G)$ the three double roots have radius $c$ and angles
+$\pi$ (label $a$) and $\pm\pi/3$ (label $b$). Set $k_a=1$ and $k_b=-1/2$.
+There are analytic fold radii and critical circulations
+\begin{equation}
+ C_j(t)=c+\frac{k_j L'(c)}{2K}t+O(t^2),\qquad
+ T_j(t)=G+k_jL(c)t+O(t^2). 
+\end{equation}
+For $(t,g)$ sufficiently near $(0,G)$, in each of three fixed disjoint
+neighbourhoods there are two, one or zero stationary points according as
+$g<T_j(t)$, $g=T_j(t)$ or $g>T_j(t)$. At equality the two points merge at
+$C_j(t)$. The two $b$ neighbourhoods have exactly the same threshold.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& $g<T_-$ & $g=T_-$ & $T_-<g<T_+$ & $g=T_+$ & $g>T_+$\\
+\midrule
+$t>0$, \ $T_b<G<T_a$ &6&4&2&1&0\\
+$t<0$, \ $T_a<G<T_b$ &6&5&4&2&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Here $T_-$ and $T_+$ are the lesser and greater thresholds.
+The table counts distinct points in the union of the neighbourhoods.
+At $t=0$ the counts below, at and above $G$ are $6,3,0$.
+In particular the two threshold levels are separated by
+$\tfrac32 L(c)|t|+O(t^2)$. The location formulas and types appear in Section 4.
+
+\clearpage
+\head{2 \quad Rotation and the unstrained fold}
+Use velocity $(\psi_y,-\psi_x)$ and unit circumradius. At $(1,0)$ a ring
+vortex at $(u,v)$ contributes the tangential velocity
+\[
+ \frac{1}{2\pi}\frac{1-u}{(1-u)^2+v^2}=\frac1{4\pi}.
+\]
+The two radial contributions cancel, while the central vortex adds
+$g/(2\pi)$ tangentially. Thus the angular speed is $(1+g)/(2\pi)$
+and varies with $g$. Multiplying the physical stream function by $2\pi$ gives
+\begin{equation}
+ \Phi=\frac{1+g}{2}r^2-g\log r-\tfrac12\log D+\tfrac t2r^2\cos 2\theta,
+ \qquad D=1+r^6-2r^3\cos 3\theta .
+\end{equation}
+Indeed the product of the squared distances to the three vertices is
+$|z^3-1|^2$ for $z=r e^{i\theta}$. We exclude the four sources throughout.
+
+\lead{Connection with earlier work.}
+The unstrained field follows from the rotation and stream function in
+Angilella and Ravichandran [1, Eqs.~(2.2)--(2.3)]. Their Eq.~(2.15)
+and Figure 3 describe unstrained stagnation branches. We vary a harmonic
+quadratic term in the fluid stream function. The inertial particle equation
+in [1, Eq.~(2.5)] has a different perturbation. The problem also differs
+from the classification of relative equilibria of the sources [2,3].
+We make no assertion that freely moving sources would retain this shape
+in an imposed strain.
+
+There is a second interpretation. With $\lambda^2=(1+g)/(3+g)$ and
+$\xi=\lambda z$, the complex gradient equation is
+\[
+ \xi+\frac{t}{1+g}\bar\xi
+ -\frac{1}{3+g}\left(\frac{g}{\bar\xi}
+       +\sum_{\zeta^3=1}\frac{1}{\bar\xi-\lambda\bar\zeta}\right)=0 .
+\]
+The zero-shear lens studied in [4, Theorems 2.2 and 3.3] has the same
+polygonal geometry. Here the radius and the central mass fraction vary
+together, and the shear separates two thresholds along that family.
+
+\lead{Proof at zero strain.}
+The angular derivative is $-3r^3\sin(3\theta)/D$. On a vertex ray
+$r\Phi_r=(1+g)r^2-g-3r^3/(r^3-1)$ has positive derivative for $r\ne1$.
+On a bisector $r\Phi_r=(1-r^2)(H-g)$ for $r\ne1$, with value $-1/2$
+at $r=1$. The mixed derivative vanishes on all six rays and the angular
+second derivative is nonzero. Direct differentiation gives
+\[
+ H'(r)=\frac{r Q(r)}{(1-r^2)^2 d^2},\qquad Q'=-9+21r^2-24r^5 .
+\]
+On $(0,1/2)$ we have $Q'<0$ and $Q(0)>0>Q(1/4)$. Hence $G>H(0)=0$
+and $K=-cQ'(c)/(2(1-c^2)^2d(c)^2)>0$. On $[1/2,1)$ we have
+$1+r^3<3r$, so $H<0$. For $r>1$ both $Q(1)$ and $Q'(r)$ are negative.
+This exhausts the possible degeneracies for $g>0$.
+At $c$ the radial level equation has zero first derivative and strictly
+negative second derivative. Its two roots coalesce as $g$ increases to $G$.
+
+\clearpage
+\head{3 \quad Elimination of the angular variable}
+Write $u=2\cos\theta$, $s=(u-1)^2(u+2)=2(1+\cos 3\theta)$ and
+$k(u)=u^2/2-1$. Then $D=d^2-r^3s$ and $\cos 2\theta=k(u)$.
+Choose the local angular coordinate $w$ as follows.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Chart & Base angle & Coordinate $w$ & $u$\\
+\midrule
+$a$ & $\pi$ & $2\sin((\theta-\pi)/2)$ & $-2+w^2$\\
+$b$ & $\sigma\pi/3$, \ $\sigma=\pm1$ & $2\cos\theta-1$ & $1+w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each coordinate vanishes at the base angle and has nonzero derivative
+there. The two copies of chart $b$ are related by reflection. The same
+stream function in $(r,w)$ describes both copies.
+
+\lead{Angular equation.}
+Differentiating (2) in these coordinates gives
+\[
+ \Phi_w=\frac{r^2 u_w}{2D}\big[3r(u^2-1)+tuD\big].
+\]
+In chart $a$ the bracket equals $9c$ at the base point, so the only nearby
+angular solution is $w=0$. In chart $b$ the equation factors using
+$u^2-1=w(u+1)$. Thus in either chart it is equivalent locally to
+\begin{equation}
+ w=tB_j(r,w),\qquad B_a=0,\qquad B_b=-\frac{uD}{3r(u+1)} .
+\end{equation}
+The derivative of $w-tB_j$ in $w$ is one at $t=0$. The analytic implicit
+function theorem gives a unique $w=W_j(t,r)$ in a fixed angular interval
+for all $(t,r)$ near $(0,c)$. In particular
+\[
+ W_a=0,\qquad W_b(t,r)=-\frac{d(r)^2}{6r}t+O(t^2).
+\]
+All remainders here are analytic after extracting the indicated power of $t$.
+
+\lead{Radial equation.}
+With $w=W_j(t,r)$, differentiation at fixed angle and simplification yield
+$r\Phi_r=(1-r^2)(F_j(t,r)-g)$, where
+\begin{equation}
+ F_j=H(r)+tL(r)k(u)+\frac{3r^3(1-r^3)s}{2(1-r^2)D d}
+     =H(r)+t k_jL(r)+O(t^2).
+\end{equation}
+Indeed the logarithmic ring contribution to $r\Phi_r$ is
+$-3r^3(d-s/2)/D$. Subtracting its value $-3r^3/d$ at $s=0$
+gives the correction in (4) after division by $1-r^2$.
+On the angular graph $s=0$ in chart $a$, and $s=t^2 B_b^2(u+2)$ in chart $b$.
+Thus (4) may also be differentiated in $r$.
+
+\lead{The peak.}
+Shrink the radial interval about $c$ so that $F_{j,rr}<0$ uniformly for small
+$t$. The equation $F_{j,r}=0$ defines the analytic peak $C_j(t)$ since
+$F_{j,rr}(0,c)=-2K$. Set $T_j=F_j(t,C_j(t))$. Differentiation gives (1),
+with $L'(c)=2c/(1-c^2)^2$. Both fixed endpoints have values below $G$ at
+$t=0$, hence below $g$ in a common parameter neighbourhood. Strict
+monotonicity on each side of the peak gives exactly the counts in Section 1.
+The level equation has $g$-derivative $-1$, so each fold is transverse.
+
+\clearpage
+\head{4 \quad Positions and types}
+Let $\Delta=T_j(t)-g\ge0$. At equality the radius is $C_j(t)$.
+For $\Delta>0$ write $r_-<C_j(t)<r_+$ for the two radii.
+Taylor's theorem at the peak gives, for some $y$ between $C_j(t)$ and $r$,
+\[
+ \Delta=-\tfrac12 F_{j,rr}(t,y)(r-C_j(t))^2 .
+\]
+This identity also follows by applying Cauchy's mean value theorem to
+$f(x)+(r-x)f'(x)$ and $(r-x)^2$, with $f=F_j(t,\cdot)$, between
+$C_j(t)$ and $r$. The coefficient is bounded away from zero, so
+$|r-C_j(t)|=O(\sqrt\Delta)$. Analyticity now bounds its difference from
+$K$ by $O(|t|+\sqrt\Delta)$. Taking square roots on the respective sides
+gives the uniform formulas
+\begin{align}
+ r_\pm&=C_j(t)\pm\sqrt{\Delta/K}
+        +O(|t|\sqrt\Delta+\Delta),\\
+ \theta_a&=\pi,\qquad
+ \theta_{b,\sigma}=\sigma\frac{\pi}{3}
+ +\sigma\frac{d(c)^2}{6\sqrt3\,c}t+O(t^2+|t|\sqrt\Delta).
+\end{align}
+For (6) use (3) and $\dd w/\dd\theta=-\sigma\sqrt3$ at the base angle.
+In particular at the original circulation $G$, a positive $t$ leaves only
+the axial pair nearby, whereas a negative $t$ leaves four off-axis points.
+Keeping the exact $T_j(t)$ inside $\Delta$ allows (5) to apply even when
+the distance to the curve is smaller than $t^2$.
+
+\lead{Type of the points.}
+At zero strain on each bisector $\Phi_{\theta\theta}=9r^3/d^2>0$.
+This sign persists locally. The Schur complement of the angular entry
+of the Hessian at a stationary point is the derivative of $\Phi_r$ along
+the angular graph, namely $(1-r^2)F_{j,r}/r$. The polar chart is regular,
+so the sign of the Hessian determinant agrees with its Cartesian sign.
+The linearized Hamiltonian field has trace zero and determinant proportional
+to this determinant with a positive factor. The smaller root is elliptic,
+the larger hyperbolic, and the fold has rank-one Hessian.
+
+\lead{Other orientations.}
+Rotate the triangle through $\alpha$ while keeping the strain axes fixed.
+For $\theta_i=\alpha+(2i+1)\pi/3$ put $k_i=\cos 2\theta_i$ and
+$b_i=\sin 2\theta_i$. In (2) replace $3\theta$ by $3(\theta-\alpha)$.
+The angular equation gives $\theta-\theta_i=t b_i d^2/(9r)+O(t^2)$.
+Using $s=9(\theta-\theta_i)^2+O((\theta-\theta_i)^4)$ in (4) with
+$k(u)$ replaced by $\cos 2\theta$ gives
+\[
+ F_i=H+tk_iL+t^2b_i^2 M+O(t^3),\qquad
+ M=-\frac{r(1+r^3)(1+7r^3)}{18(1-r^2)} .
+\]
+Indeed the strain and ring terms contribute respectively
+$-2rd^2/[9(1-r^2)]$ and $rd(1-r^3)/[6(1-r^2)]$ to $M$.
+Formula (1) holds with $k_i$. If $k_i=0$, then
+$T_i=G+t^2M(c)+O(t^3)$ and $C_i=c+t^2 M'(c)/(2K)+O(t^3)$.
+Both coefficients are negative since $-M$ is positive with positive
+derivative on $(0,1)$. More generally, substituting (1) into the expansion of
+$F_i$ and using $H''(c)=-2K$ yields
+\[
+ T_i(t)=G+tk_iL(c)+t^2\left[b_i^2M(c)+\frac{k_i^2 L'(c)^2}{4K}\right]+O(t^3).
+\]
+The local count remains two, one or zero at each bisector by the same
+strict concavity argument. Equal $k_i$ at distinct bisectors imply
+that their angles sum to a multiple of $\pi$. Reflection about the corresponding
+strain axis preserves the triangle and gives identical thresholds.
+
+\clearpage
+\head{5 \quad Normalizations and verification}
+If the coefficient $\varepsilon$ multiplies $x^2-y^2$ in the stream function
+already scaled by $2\pi$, use $t=2\varepsilon$. In units where the
+unperturbed field is divided by the angular speed, use
+$t=2(1+g)\varepsilon$. In the latter case the threshold in these
+variables solves $g=T_j(2(1+g)\varepsilon)$. The derivative of the right
+side with respect to $g$ is $O(\varepsilon)$, so the implicit function
+theorem applies. The slopes in (1) acquire the factor $2(1+G)$.
+Equations (5)--(6) hold with the corresponding exact $t$ and $\Delta$.
+
+\lead{Lean statements.}
+The companion file \code{Strain.lean} starts with the scalar stream function
+(2) expressed in the two coordinates of Section 3. The Boolean
+\code{false} denotes $a$ and \code{true} denotes either copy of $b$.
+In this file \code{distP} denotes the ring factor $D$ and \code{D} denotes
+the formula for $H'$. The theorems in namespace \code{Strain} are organized
+as follows.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item \code{critical} and \code{onlyCritical} isolate the positive-level
+critical radius of the bisector profile. \code{Critical.dD} identifies
+the curvature there.
+\item \code{Stationary} requires both partial derivatives of \code{phi}
+to vanish. \code{reduction} proves the local equivalence to
+$w=W_j(t,r)$ and $F_j(t,r)=g$, including the first angular coefficient
+and the first radial perturbation.
+\item \code{splitting} supplies both branches, their threshold derivatives
+and their ordering for either sign. Each \code{Branch} contains a
+\code{Diagram} with the derivative of $C_j$, the stationary-point
+equivalence on a common neighbourhood, strict concavity and the
+two/one/zero alternatives in \code{Counts}.
+\item \code{Branch.positions} gives the exact angular and squared radial
+displacement identities with analytic coefficients and the indicated
+values at the fold. \code{Cap.quadratic} proves the intermediate-point
+formula used in Section 4.
+\end{itemize}
+The conversion from the physical field to local coordinates, addition of
+the two reflected copies, big-$O$ estimates from the coefficient identities,
+dynamical types and the extension to other orientations are given here
+as ordinary mathematical arguments.
+
+\head{References}
+\small
+\noindent [1] J.-R. Angilella and S. Ravichandran.
+\emph{Particle trapping in vortex crystals}.
+J. Fluid Mech. \textbf{1042} (2026), A38.
+\href{https://doi.org/10.1017/jfm.2026.11991}{doi:10.1017/jfm.2026.11991}.
+\arx{2608.02779}.\par
+\noindent [2] M. Celli, E. A. Lacomba and E. P\'erez-Chavela.
+\emph{On polygonal relative equilibria in the $N$-vortex problem}.
+\arx{0811.1785} (2008, revised 2011).\par
+\noindent [3] M. Hampton, G. E. Roberts and M. Santoprete.
+\emph{Relative equilibria in the four-vortex problem with two pairs of
+equal vorticities}. J. Nonlinear Sci. \textbf{24} (2014), 39--92.
+\arx{1208.4204}.\par
+\noindent [4] R. Luce, O. S\`ete and J. Liesen.
+\emph{Sharp parameter bounds for certain maximal point lenses}.
+\arx{1312.4778} (2014).
+\end{document}
