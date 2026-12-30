@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,68,83}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small SATURABLE DIMER}
+\fancyhead[R]{\color{ink}\small Stationary modes and detuning}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\parttitle}[1]{\section*{\color{ink}#1}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Sharp detuning bounds for five in-phase modes in a saturable dimer)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp detuning bounds for five in-phase\\[4pt]
+modes in a saturable dimer\par}
+\end{center}
+\begin{abstract}
+We determine the range of detuning for which a normalized saturable dimer can sustain five positive stationary modes when the nonlinear strength is adjustable. A two-point inequality eliminates this strength. With saturation $s\ge0$ and diagonal biases $\pm\delta$, the supremum of $2\sqrt{1+s}\,|\delta|/(2+s)$ over all five-mode configurations is
+$\sqrt{q(1-q)^2/(8(1+q))}$, where $q=(\sqrt{17}-3)/4$.
+Every smaller nonnegative scaled detuning is attainable for all sufficiently large $s$. We also give an exact count on and off the discriminant and identify the transition from one ordinary cusp to three through a quintuple root.
+\end{abstract}
+
+\parttitle{1. Model and reduction}
+Five-mode coexistence in mismatched saturable couplers was reported by Chen [1]. Our question concerns the largest mismatch allowed by coexistence, with the strength free at each fixed saturation. We consider real $g,\delta$ and positive $U,V$ with $U^2+V^2=1$. A mode is a pair $(U,V)$ admitting a real $\lambda$ such that
+\begin{equation}
+\begin{aligned}
+\lambda U&=V+\left(\delta+\frac{gU^2}{1+sU^2}\right)U,\\
+\lambda V&=U+\left(-\delta+\frac{gV^2}{1+sV^2}\right)V .
+\end{aligned}\tag{1}
+\end{equation}
+The coupling is $+1$. Multiplying both equations by $-1$ converts the opposite convention by reversing $g,\delta,\lambda$. The unbiased equations in [2, Eq.~(4)] reduce to (1) after normalization by total power $P$, removal of a common frequency shift and division by the coupling $V_{\rm c}$, with $s=P$ and $g=\gamma P/V_{\rm c}$. Here $g$ and $s$ vary independently. We count stationary states only. Stability and trapping for specified initial conditions require separate dynamical arguments.
+
+Put
+\[
+ b=\frac{4(1+s)}{(2+s)^2},\quad r=\sqrt b,\quad
+ A=\frac{2g}{(2+s)^2r},\quad D=r\delta,\quad x=\frac{r(U^2-V^2)}{2UV}.
+\]
+Then $0<b\le1$. The ratio $t=U/V$ solves $x=r(t-t^{-1})/2$, with unique positive solution $t=(x+\sqrt{b+x^2})/r$. Normalization gives $V=(1+t^2)^{-1/2}$ and $U=tV$. In particular $\sqrt{b+x^2}=r/(2UV)$. Subtracting the two equations divided by their respective amplitudes and using
+\[
+ (1+sU^2)(1+sV^2)=\frac{(2+s)^2b(1+x^2)}{4(b+x^2)}
+\]
+gives the equivalent scalar equation
+\begin{equation}
+ F(x)=D,\qquad F(x)=x-AH_b(x),\qquad
+ H_b(x)=\frac{x\sqrt{b+x^2}}{1+x^2}.\tag{2}
+\end{equation}
+Either row recovers the unique $\lambda$. The response $F$ is odd and real analytic, with $|H_b|\le1$, so it tends to opposite infinities at the two ends.
+
+\newpage
+\parttitle{2. Counting modes at every level}
+Write $J=H_b'$. Differentiating gives
+\[
+ J(x)=\frac{b+(2-b)x^2}{\sqrt{b+x^2}(1+x^2)^2},\qquad
+ J'(x)=\frac{xP_b(x^2)}{(b+x^2)^{3/2}(1+x^2)^3},
+\]
+\[
+ P_b(t)=3b(1-2b)+(2-10b+2b^2)t-3(2-b)t^2.
+\]
+The even function $J$ is positive, $J(0)=r$ and $J(+\infty)=0$. For $b\ge1/2$ set $c=0$. For $b<1/2$ let $c^2$ be the positive root of $P_b$, with $c>0$. Indeed, in the first case $P_b(t)<0$ for $t>0$ since $2-10b+2b^2\le2-8b<0$. In the second case the quadratic has opposite-sign roots. Thus $J$ increases strictly on $[0,c]$ when $c>0$ and decreases strictly on $[c,\infty)$ in every case.
+
+\begin{theorem}[Count including all equalities]
+Define $u,v$ by the following table. A positive entry solves $AJ(x)=1$ on the stated interval.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Condition & $u$ & $v$\\\midrule
+$AJ(c)\le1$ & $0$ & $0$\\
+$AJ(c)>1,\ AJ(0)\ge1$ & $0$ & $v>c$\\
+$AJ(c)>1,\ AJ(0)<1$ & $0<u<c$ & $v>c$\\\bottomrule
+\end{tabular}
+\end{center}
+Let $M=F(u)$ and $m=F(v)$. For $z\in\R$ put
+\[
+ S(z)=\ind{0<z\le M}+\ind{m\le z<M}+\ind{m<z}.
+\]
+The number of distinct modes is
+\begin{equation}
+ N=\ind{D=0}+S(D)+S(-D).\tag{3}
+\end{equation}
+It lies between one and five, with $N=5$ exactly when
+$|D|<M$ and $m<-|D|$.
+\end{theorem}
+\begin{proof}
+In the first row $F'=1-AJ$ is nonnegative and vanishes at most at isolated points. In the other rows $A>0$, and strict monotonicity of $J$ on each side of $c$ supplies the specified roots uniquely. The derivative test gives strict increase on $[0,u]$, strict decrease on $[u,v]$ and strict increase on $[v,\infty)$, ignoring zero-length segments. In the second row $F'(0)$ can vanish without affecting the decrease.
+
+The three terms of $S$ count solutions on $(0,u]$, $(u,v]$ and $(v,\infty)$, respectively, by continuity and strict monotonicity. Oddness gives (3). For $D>0$ the first term of $S(-D)$ vanishes. The five remaining terms equal one simultaneously exactly for $D<M$ and $m<-D$. At $D=0$ both first terms vanish and the origin contributes one, giving the same criterion. Negative levels follow by reflection. The limits of $F$ ensure at least one solution.
+\end{proof}
+
+For zero bias in the third row, $m<0$ means $F(x)<0$ somewhere on $x>0$. This requires and suffices that $A$ exceed the minimum of $(1+t)/\sqrt{b+t}$ for $t>0$. Here $b<1/2$, so the minimum is $2\sqrt{1-b}$ at $t=1-2b$. At equality the positive zero and the origin coexist, excluding the strictly increasing first row. Hence the unbiased five-mode interval is $2\sqrt{1-b}<A<1/\sqrt b$ for $b<1/2$.
+
+\newpage
+\parttitle{3. Folds, cusps and the fifth-order transition}
+\begin{theorem}[Discriminant]
+At fixed $b$, all multiple roots lie on
+\[
+ A(x)=1/J(x),\qquad D(x)=x-H_b(x)/J(x).
+\]
+The origin in state space gives an ordinary cusp at $(1/r,0)$ for $b\ne1/2$ and a quintuple root for $b=1/2$. When $b<1/2$ the additional states $\pm c$ give two ordinary cusps. Every remaining multiple root is a fold.
+\end{theorem}
+\begin{proof}
+Solving $F=D$ and $F'=0$ gives the displayed parametrization. Here $A>0$ and $F''=-AJ'$. Thus a point with $J'\ne0$ is a double root. At zero,
+$J''(0)=3(1-2b)/\sqrt b$. At $\pm c$ for $c>0$,
+\[
+ J''(\pm c)=
+ \frac{2c^2 P_b'(c^2)}{(b+c^2)^{3/2}(1+c^2)^3}<0,
+\]
+since the quadratic crosses down at its positive root. These nonzero derivatives give triple roots. With $G=F-D$ the determinant of the derivative of $(G,G_x)$ with respect to $(A,D)$ equals $-J(x)\ne0$. More explicitly, along the discriminant $D'=-H_b A'$. At a triple root $A'=0$, $A''\ne0$, and the second and third derivative vectors of the curve have determinant $-2J(A'')^2\ne0$. This is the ordinary semicubical cusp criterion. The off-centre cusps have opposite nonzero levels because $F$ is strictly increasing at $A=1/J(c)$ in the sense of the first row.
+
+Finally $P_{1/2}(t)=-(5/2)t-(9/2)t^2$. At the central critical state $F''$ has a zero of order three, so $F-D$ has order five. The sign analysis of $P_b$ exhausts the possibilities.
+\end{proof}
+
+\parttitle{4. Elimination of the nonlinear strength}
+Let $d=|D|$. For $0<x<y$ define
+\[
+ R_b(x,y)=\frac{xH_b(y)-yH_b(x)}{H_b(x)+H_b(y)}.
+\]
+\begin{lemma}[Two witnesses]
+At fixed $b,D$, some $A$ yields five modes if and only if $d<R_b(x,y)$ for some $0<x<y$. All admissible strengths are the union over such pairs of
+\[
+ \left(\frac{y+d}{H_b(y)},\frac{x-d}{H_b(x)}\right).
+\]
+\end{lemma}
+\begin{proof}
+If five roots exist, Theorem 1 gives $F(u)>d$ and $F(v)<-d$ with $0<u<v$. Conversely, given such inequalities at $x,y$, the values at $-y,-x,x,y$ alternate above and below $D$. The two limits and continuity give five distinct roots in disjoint open intervals. Solving the two strict inequalities for $A$ gives the stated interval. Its nonemptiness is precisely $d<R_b(x,y)$.
+\end{proof}
+The strict witnesses persist under small changes of all three controls, so this defines an open region relative to $s\ge0$.
+
+\newpage
+\parttitle{5. A sharp detuning envelope}
+For $b=0$ use the auxiliary function $H_0(x)=x^2/(1+x^2)$ on the positive axis. The value $b=0$ is a limit only.
+\begin{theorem}[Threshold, inclusion and sharp bound]
+Five modes are possible for some strength and bias exactly when $s>2+2\sqrt2$. The feasible sets of scaled levels $D$ are nested as $s$ increases. Put
+\[
+ q=\frac{\sqrt{17}-3}{4},\qquad C=\sqrt{\frac{q(1-q)^2}{8(1+q)}}.
+\]
+Every five-mode configuration satisfies
+\[
+ \frac{2\sqrt{1+s}}{2+s}|\delta|<C .
+\]
+Conversely, for each $|D|<C$ and all sufficiently large $s$, there exist $g,\delta$ with $r\delta=D$ and five modes.
+\end{theorem}
+\begin{proof}
+For $0<x<y$, positivity of $R_b$ is equivalent, after cancelling $xy$ and squaring positive quantities, to positivity of
+\[
+ (b+y^2)(1+x^2)^2-(b+x^2)(1+y^2)^2
+ =(y^2-x^2)\big[1-2b-b(x^2+y^2)-x^2y^2\big].
+\]
+This requires $2b<1$. Conversely take $y^2=1-2b$ and $x=y/2$. The bracket becomes $(1-b)(y^2-x^2)>0$. Apply Lemma 3 at $D=0$. Solving $2b<1$ for $s\ge0$ gives the stated threshold.
+
+For $0\le e<b$ the ratio $H_e(y)/H_e(x)$ exceeds $H_b(y)/H_b(x)$, since
+$(e+y^2)(b+x^2)-(b+y^2)(e+x^2)=(b-e)(y^2-x^2)>0$.
+The function $z\mapsto(xz-y)/(1+z)$ increases on $z>0$, so $R_b<R_e$. As $b=1-(s/(2+s))^2$ decreases, Lemma 3 gives inclusion and the strict majorant $R_0$.
+
+Set $p=xy$ and $w=y-x$. Direct reduction gives
+\[
+ R_0=\frac{p(1-p)w}{w^2+2p(1+p)}.
+\]
+This is nonpositive if $p\ge1$. For $0<p<1$ completing a square yields
+\[
+ R_0^2\le B(p):=\frac{p(1-p)^2}{8(1+p)},\qquad
+ B(q)-B(p)=\frac{(p-q)^2(2-2q-p)}{8(1+p)}\ge0 .
+\]
+The first inequality is equality for $w^2=2p(1+p)$. The identity follows from $2q^2+3q=1$ and its sign from $0<q<1/2$. Thus $R_0\le C$.
+Choose $w=\sqrt{2q(1+q)}$, $x=(\sqrt{w^2+4q}-w)/2$ and $y=x+w$. Then $xy=q$ and $R_0=C$. For these fixed witnesses $R_b\to C$ as $b\downarrow0$. Since $b(s)\to0$, Lemma 3 supplies a strength for every prescribed $|D|<C$ eventually. The rescalings of $g$ and $\delta$ are invertible for each finite $s$.
+\end{proof}
+
+\newpage
+\parttitle{6. Reading the bound}
+For a fixed $s>2+2\sqrt2$, define
+\[
+ T(s)=\sup_{0<x<y} R_{b(s)}(x,y).
+\]
+The positivity test and the uniform bound give $0<T(s)\le C$. The scaled levels that permit five modes form exactly the open interval $(-T(s),T(s))$. Indeed, any level inside has a strict witness by the definition of supremum. At an endpoint no strict witness exists. Theorem 4 gives $T(s)\to C$ as $s\to\infty$. In physical units the supremum of $|\delta|$ is therefore asymptotic to $C\sqrt{s}/2$. This is an optimization over strength. A sweep with fixed material constants may constrain $g$ and $s$ to a single curve and need not approach this envelope.
+
+\parttitle{7. Formal verification}
+The accompanying Lean 4 file \texttt{Saturable.lean} uses real arithmetic and ordinary set cardinality. The following declarations are in namespace \texttt{Dimer}.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.57\linewidth}@{}}
+\toprule
+Declarations & Mathematical content\\\midrule
+\texttt{physical}, \texttt{diagram} &
+The normalized positive amplitude pairs satisfying (1) correspond to scalar roots. The critical intervals and count (3) hold simultaneously for every bias.\\[4pt]
+\texttt{bounded}, \texttt{test}, \texttt{five} &
+Range of the count, equality at five and its equivalent strict witness condition.\\[4pt]
+\texttt{discriminant}, \texttt{multiplicity} &
+Parametrization, nonzero $-J$ and the exact local factor of the second derivative at each critical root.\\[4pt]
+\texttt{reach}, \texttt{nesting}, \texttt{five\_modes} &
+Strength elimination, inclusion for decreasing $b$ and the sharp threshold in $s$.\\[4pt]
+\texttt{physical\_bound}, \texttt{sharpness} &
+Strict upper bound in physical units and eventual realizability of every strictly smaller scaled magnitude.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal contact certificate is the identity $F''(y)=(y-x)^n h(y)$ with $h$ continuous at $x$ and $h(x)\ne0$. The exponents $0,1,3$ at a critical root give orders $2,3,5$ by two integrations. The geometric cusp interpretation in Section 3, the unbiased interval following Theorem 1 and the asymptotic restatement in Section 6 are analytic consequences presented in the text. The formal code uses the critical point and witness formulations directly.
+
+\parttitle{References}
+\begin{list}{}{\setlength{\leftmargin}{2em}\setlength{\labelwidth}{1.8em}}
+\item[{[1]}] Y. Chen, Mismatched nonlinear couplers with saturable nonlinearity,
+\emph{J. Opt. Soc. Am. B} \textbf{8} (1991), 986--992. DOI 10.1364/JOSAB.8.000986.
+\item[{[2]}] R. A. Vicencio and M. G. Clerc, Chaos on a saturable optical dimer,
+\emph{Chaos, Solitons \& Fractals} \textbf{153} (2021), 111488.
+DOI 10.1016/j.chaos.2021.111488.
+\end{list}
+\end{document}
