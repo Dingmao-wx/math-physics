@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,tikz}
+\definecolor{ink}{HTML}{123D53}
+\definecolor{sea}{HTML}{00736F}
+\definecolor{rust}{HTML}{A44321}
+\usepackage[colorlinks,allcolors=sea,pdftitle={Compensating a single end bond in a spin chain},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} State transfer on weighted paths}
+\fancyhead[R]{\small\sffamily\color{ink} Single-bond compensation}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta_0}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\fontsize{23}{26}\selectfont\bfseries
+Compensating a single end bond\\ in a spin chain\par}
+\vspace{5pt}
+{\color{sea}\hrule height 1pt}
+\bigskip
+\noindent\textbf{Abstract.}
+Changing the first hopping amplitude of a path from $1$ to $b$ shifts the resonance
+between its endpoints. For fixed $b>0$, we prove that adding $(1-b^2)/Q$ to
+the left boundary field restores asymptotically full transfer as the common
+field $Q$ grows. The residual error must be $o(bQ^{2-n})$ on $n$ sites.
+An all-time estimate makes this condition necessary even when the waiting
+time is unrestricted. We locate the first principal peak and derive the
+critical probability profile. The estimates are uniform in length. For a bond
+that vanishes with $Q$, a finite-chain correction can change the limiting
+peak height. The main results have been checked in Lean 4.
+
+\head{1\quad The calibration problem}
+Let $m=n-2\ge3$, $N=m+1$, and number the sites from $0$ to $N$.
+In the single-excitation basis, $H$ is real symmetric and tridiagonal.
+Its first off-diagonal entry is $b>0$ and the others are $1$.
+The only possibly nonzero diagonal entries are $H_{00}=Q+\delta$
+and $H_{NN}=Q$. With $\hbar=1$ put
+\[
+ U(t)=\exp(-\ii tH),\qquad P(t)=|U_{0N}(t)|^2=|U_{N0}(t)|^2 .
+\]
+We study the probability of moving the excitation. We allow arbitrary
+real functions $\delta(Q)$ and even integer-valued lengths $n(Q)\ge5$.
+
+\lead{Theorem 1 (fixed bond).}
+Fix $b>0$. As $Q\to+\infty$, the following conditions are equivalent.
+\begin{enumerate}
+\item There are times $t(Q)\ge0$ with $P(t(Q))\to1$.
+\item The field satisfies
+\[
+ \boxed{\displaystyle\delta(Q)=\frac{1-b^2}{Q}+o(bQ^{-m}).}
+\]
+\end{enumerate}
+More generally, if $Q^m(\delta-(1-b^2)/Q)\to 2ba$ for finite $a$, then
+\[
+  P(t_*)\longrightarrow\frac{1}{1+a^2},\qquad
+  \sup_{t\ge0}P(t)\longrightarrow\frac{1}{1+a^2},\qquad
+  t_*\sim\frac{\pi Q^m}{2b\sqrt{1+a^2}} .
+\]
+Here $t_*$ is the earliest maximum on the first principal lobe, defined
+precisely below. In the full-transfer regime any successful readout
+satisfies $\liminf bt(Q)/Q^m\ge\pi/2$.
+Small local oscillations may precede the principal peak.
+
+\newpage
+\head{2\quad Finite-chain estimates}
+For $Q\ge4$ choose $q\in[1/Q,2/Q]$ from
+\begin{equation}
+ D=1-q^{2N},\qquad y=\frac{q^m(1-q^2)}{D},\qquad
+ Q=q^{-1}+q^N y,\qquad x=q-q^N y. 
+\end{equation}
+Indeed, $0<y\le q^m$ throughout this interval. The continuous expression
+$q^{-1}+q^Ny$ is at least $Q$ at its left end and at most $Q/2+1$ at
+its right end. Every choice of root gives the estimates below. Set
+\[
+ \dd=(1-b^2)x,\qquad g=by,\qquad
+ c=\frac{\delta-\dd}{2g},\qquad w=\sqrt{1+c^2},\quad h=w^{-2}.
+\]
+Time in units of $1/g$ is denoted by $\tau=gt$. The first principal lobe
+is the interval $0\le\tau\le\pi/w$. We take its earliest maximizer
+of $P(\tau/g)$ and divide by $g$ to obtain $t_*$. This is well defined
+by continuity and compactness.
+
+\lead{Theorem 2 (uniform bounds).}
+Put $\eps=16(1+b)^2q^2$ and $K=2(1+4\pi)$. For every real $t$,
+\begin{align}
+ P(t)&\le h+2\eps, \\
+ \big|P(t)-h\sin^2(w\tau)\big|&\le
+  2\big[1+2(1+|c|)|\tau|\big]\eps .
+\end{align}
+Throughout the first lobe the right side of (3) is at most $K\eps$.
+Every maximizer $t_*$ there satisfies
+\begin{equation}
+ |P(t_*)-h|\le K\eps,\qquad
+ \left|gt_*-\frac{\pi}{2w}\right|\le\frac{\pi}{2}\sqrt{2K\eps}.
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=2.55cm,y=3.1cm]
+\draw[gray!40] (0,1)--(pi,1) (0,.5)--(pi,.5);
+\draw[->] (0,0)--(3.37,0) node[right] {$gt$};
+\draw[->] (0,0)--(0,1.17) node[above] {$P$};
+\foreach \p/\lbl in {0/0,1.570796/{\pi/2},3.141593/\pi}
+ \draw (\p,0)--++(0,-.03) node[below] {$\lbl$};
+\foreach \p/\lbl in {.5/{1/2},1/1} \node[left] at (0,\p) {$\lbl$};
+\draw[thick,ink,domain=0:3.14159,samples=65] plot (\x,{sin(deg(\x))^2});
+\draw[thick,sea,domain=0:2.80993,samples=65] plot (\x,{.8*sin(deg(sqrt(1.25)*\x))^2});
+\draw[thick,rust,domain=0:2.22144,samples=65] plot (\x,{.5*sin(deg(sqrt(2)*\x))^2});
+\foreach \p/\lbl/\col in {1/0/ink,.78/{1/2}/sea,.56/1/rust}{
+\draw[very thick,\col] (3.28,\p)--(3.5,\p) node[right] {$c=\lbl$};}
+\end{tikzpicture}
+
+\small\emph{First lobes of the analytic profile in (3).}
+Residual detuning lowers the peak and advances its location.
+\end{center}
+
+\newpage
+\head{3\quad Exact endpoint identities}
+The interior difference equation at $E=Q+x=q^{-1}+q$ has solutions
+$q^j$ and $q^{-j}$. Reflecting one solution to make it vanish at the far end
+gives
+\[
+ f_j=\frac{q^j-q^Nq^{N-j}}{D},\qquad
+ L_0=1,\quad L_j=bf_j\ (1\le j\le N),\qquad R_j=f_{N-j}.
+\]
+In particular $f_0=1$, $f_N=0$, $f_1=x$ and $f_m=y$.
+The recurrence $f_{j-1}+f_{j+1}=Ef_j$ holds on every interior site.
+At site $1$ the weighted left neighbor contributes $bL_0=bf_0$ or
+$bR_0=0$. Thus the interior equations hold for both columns, including
+the row adjacent to the modified bond. At the endpoints substitution gives
+\begin{equation}
+ (H-EI)L=g(2c e_0+e_N),\qquad (H-EI)R=g e_0. 
+\end{equation}
+For instance the first component on the left is
+$\delta+b^2x-x=\delta-\dd$. The exact zeros at the opposite ends
+prevent errors of size independent of $b$ from being divided by $g$.
+
+\lead{Interior amplitudes.}
+Write $U=U(t)$. The matrix $U$ is unitary and symmetric and commutes
+with $H$. All entries have modulus at most one. For $0<i<N$ the
+$(i,N)$ entry of $HU=UH$ gives
+\[
+ Q|U_{iN}|\le 2+b+1 .
+\]
+Here $2+b$ bounds the sum of moduli in row $i$ of $H$, and the last
+unit accounts for the neighbor of $N$. At $(i,0)$ the same argument gives
+$(Q+\delta)|U_{i0}|\le 2+2b$. Since $Qq\ge1$, putting $B=4(1+b)q$ gives
+\[
+ |U_{iN}|\le B,\qquad
+ |U_{i0}|\le B\quad\text{if }Q+\delta\ge Q/2 .
+\]
+Symmetry gives identical estimates for rows. For any complex column $z$
+whose interior components have modulus at most $B$, we have
+\begin{equation}
+ |L\tr z-z_0|\le\eps,\qquad |R\tr z-z_N|\le\eps. 
+\end{equation}
+Indeed $0\le f_j\le 2q^j$ as $q\le1/2$. The absolute sum of the interior
+coefficients in either test is at most $4(1+b)q$. Multiplication by $B$
+gives (6). No hypothesis on $z_0$ or $z_N$ enters this inequality.
+
+\lead{Why use the right endpoint?}
+The bound on the last column holds for every $\delta$, including choices
+that eliminate the large left field. Starting the evolution at $N$ makes
+the error in the time-dependent argument independent of that field.
+
+\newpage
+\head{4\quad Dynamics and the all-time bound}
+\lead{The time-dependent estimate.}
+For a fixed observation time $t$, put
+\[
+ \psi(s)=e^{\ii(E+cg)s}U(s)e_N,\qquad A=R\tr\psi,\qquad Z=L\tr\psi.
+\]
+Equation (5) gives the exact derivatives
+\[
+ A'=-\ii g(\psi_0-cA),\qquad
+ Z'=-\ii g(2c\psi_0+\psi_N-cZ).
+\]
+Take $\theta=wg(t-s)$, $u=-\ii\sin\theta/w$,
+$v=\cos\theta-\ii c\sin\theta/w$. Both have modulus at most one and
+$u'=\ii g(-cu+v)$, $v'=\ii g(u+cv)$. Hence the derivative of $F=uA+vZ$ is
+\[
+ F'=\ii g\big[u(Z-\psi_0)+v\{\vphantom{A}A-\psi_N+2c(Z-\psi_0)\}\big].
+\]
+By (6), $|F'|\le 2g(1+|c|)\eps$. At $s=0$ we have
+$F(0)=-\ii\sin(wgt)/w$. At $s=t$ we have $F(t)=Z(t)$, within $\eps$
+of $\psi_0(t)$. The mean value inequality bounds
+$|\psi_0(t)-F(0)|$ by $\eps+2g(1+|c|)\eps |t|$.
+Both amplitudes have modulus at most one, so passing to squared moduli
+costs a factor at most two. This proves (3).
+
+\lead{An independent obstruction at every time.}
+If $Q+\delta<Q/2$, the $(0,N)$ entry of $HU=UH$ yields
+$|\delta|\,|U_{0N}|\le1+b$. Thus $P\le4q^2(1+b)^2$, proving (2) in
+this case. Otherwise both endpoint rows satisfy (6), read as columns
+after transposition. The symmetry of $(H-EI)U$ gives
+\[
+ L\tr(H-EI)UR=R\tr(H-EI)UL,\qquad
+ 2c(UR)_0=(UL)_0-(UR)_N
+\]
+by (5) and $g>0$. Write $z=|U_{0N}|$ and $d=\sqrt{1-z^2}$.
+Both endpoint diagonal entries of $U$ have modulus at most $d$ by
+unitarity. Replacing each tested entry by its endpoint value using (6)
+gives $|c|z\le d+(1+|c|)\eps$. Multiply the inequality for $|c|z-d$
+by $|c|z+d\le1+|c|$ to obtain
+\[
+ (1+c^2)P-1\le(1+|c|)^2\eps\le2(1+c^2)\eps .
+\]
+This proves (2), independently of the accumulated error in (3).
+
+\lead{Peak location.}
+On the lobe, $(1+|c|)|\tau|\le2\pi$.
+Comparing the midpoint $\tau_0=\pi/(2w)$ with a maximizer
+$\tau_*=gt_*$ gives $|P(t_*)-h|\le K\eps$ and
+$h\sin^2(w(\tau_*-\tau_0))\le2K\eps$. The chord bound
+$|\sin s|\ge2|s|/\pi$ for $|s|\le\pi/2$ proves (4). \hfill$\square$
+
+\newpage
+\head{5\quad Passing to physical units}
+Two relations keep the calibration accurate even when $m$ grows with $Q$.
+We claim
+\begin{equation}
+ |yQ^m-1|\le2q^2,\qquad x-Q^{-1}=-q^Ny(1-q/Q). 
+\end{equation}
+The identity follows directly from (1). To prove the bound, put
+$\rho=Qq\ge1$. Since $mq^m\le1$ and $y\le1$,
+$m(\rho-1)=mq^{m+2}y\le q^2$. Factoring the difference of powers gives
+$\rho^m-1\le m(\rho-1)\rho^m\le q^2\rho^m$.
+Thus $\rho^m\le2$ and $\rho^m-1\le2q^2$. Now
+$1-q^2\le\rho^m(1-q^2)\le yQ^m\le\rho^m$, as claimed.
+
+\lead{Theorem 3 (varying bond).}
+Let $b=b(Q)>0$ with $b/Q\to0$, and use (1) for every $Q\ge4$.
+There are readout times with $P\to1$ if and only if
+\[
+ c\to0,\qquad\text{equivalently}\qquad
+ \delta=(1-b^2)x+o(bQ^{-m}).
+\]
+If $c\to a\in\mathbb R$, the three peak and supremum conclusions of
+Theorem 1 hold with this $b(Q)$. If $|c|\to\infty$ the supremum tends to zero.
+
+\begin{proof}
+We have $\eps\to0$ since $q\le2/Q$. Equations (2) and (4) squeeze
+both the first peak and the all-time supremum between $h-K\eps$ and
+$h+2\eps$. Also $h\to1$ is equivalent to $c\to0$. Equation (7)
+gives $gQ^m/b\to1$, which converts (4) to the stated time scale.
+If $P(t(Q))\to1$ then $c\to0$. For any fixed $\eta\in(0,\pi/2)$,
+along a subsequence with $0\le gt(Q)\le\pi/2-\eta$ we would have
+$wgt(Q)\le\pi/2-\eta/2$ eventually. Equation (3) would then bound the
+limiting upper probability by $\cos^2(\eta/2)<1$. Thus
+$\liminf bt(Q)/Q^m\ge\pi/2$.
+\end{proof}
+
+\lead{Fixed $b$ and a boundary case.}
+For fixed $b>0$, (7) gives $Q^m(x-Q^{-1})\to0$. Hence
+$Q^m(\delta-(1-b^2)/Q)\to2ba$ exactly when $c\to a$.
+This proves Theorem 1. With $\delta=(1-b^2)/Q$ one even has
+$|c|\le |1-b^2|q^N/(2b)$, so the first-peak loss is $O_b(Q^{-2})$.
+For fixed $m$ and $b=Q^{-N}$ the same simple prescription gives
+\[
+ c=\frac{(1-b^2)q^N}{2b}(1-q/Q)\longrightarrow\frac12 .
+\]
+The limiting peak is then $4/5$. Taking $\delta=\dd$ restores full
+transfer in the limit. The reflected term in (1) matters for such weak bonds.
+
+\newpage
+\head{6\quad Context and verification}
+\lead{Related work.}
+Boundary localization and the long transfer time in equal-field XX chains
+are well established. In the unit-hopping convention the leading splitting
+in Linneweber, Stolze and Uhrig \cite[Eq.~(27)]{lsu} is $2Q^{-m}$.
+Kirkland and van Bommel \cite[Theorems 33 and 34]{kv} study readout
+and sensitivity to a common loop weight. The graph results of Lin,
+Lippner and Yau \cite[Theorem 1.3]{lly} and Lippner and Shi
+\cite[Theorems 1.1 and 1.3]{ls} relate tunneling to local spectral
+symmetry. In our unlooped chain the second moments at the two ends
+are already different when $b\ne1$.
+
+Korzekwa, Machnikowski and Horodecki \cite[Sec.~III A]{kmh} discuss
+asymmetric fields for bringing terminal spins into isolated resonance
+and the resulting narrow tolerance. Other settings include weakly coupled
+networks \cite{ac} and disorder compensation in a dimerized channel
+\cite{ssh}. The two-state oscillation and the idea of tuning an asymmetric
+field predate this work. Here (5) gives an explicit field and coupling
+for a path with one modified bond. The estimates control the error at
+the long transfer time and separately exclude improvement to full transfer
+by waiting arbitrarily long at a nonzero limiting mismatch.
+
+\lead{Machine verification.}
+The accompanying Lean files use the complex matrix exponential. The
+probability is defined with the last site as input. Symmetry permits
+the opposite direction. All names below belong to the namespace
+\code{Bond}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical statement & Lean declarations\\
+\midrule
+Calibration and (5) & \code{calibrate}, \code{eigL}, \code{eigY}\\
+Equations (2) and (3) & \code{cap}, \code{curve\_bound}\\
+First lobe and (4) & \code{lobe\_error}, \code{earliest}, \code{peak\_bound}\\
+Equation (7) & \code{powerScale}, \code{shift}\\
+Varying-bond criterion and peak limits & \code{exact\_iff}, \code{peak\_law}\\
+Fixed-bond criterion and peak limits & \code{threshold}, \code{first\_peak}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supremum, earliest possible asymptotic readout, and the example
+on the preceding page are analytic consequences proved here.
+They are not separate Lean limit declarations.
+
+\begingroup\small
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{lsu} T. Linneweber, J. Stolze and G. S. Uhrig.
+Perfect state transfer in XX chains induced by boundary magnetic fields.
+\arx{1111.2686} (2011).
+\bibitem{kv} S. Kirkland and C. M. van Bommel.
+State transfer on paths with weighted loops. \arx{2112.02369} (2021).
+\bibitem{lly} Y. Lin, G. Lippner and S.-T. Yau.
+Quantum tunneling on graphs. \arx{1101.2660} (2011).
+\bibitem{ls} G. Lippner and Y. Shi.
+Strong quantum state transfer on graphs via loop edges. \arx{2404.01173} (2024).
+\bibitem{kmh} K. Korzekwa, P. Machnikowski and P. Horodecki.
+Quantum-state transfer in spin chains via isolated resonance of terminal spins.
+\arx{1403.7359} (2014).
+\bibitem{ac} A. Ajoy and P. Cappellaro.
+Perfect quantum transport in arbitrary spin networks. \arx{1207.5580} (2012).
+\bibitem{ssh} J. V. Cordeiro, R. Vieira, P. J. de L. Barbosa and E. P. M. Amorim.
+Edge-mediated quantum state transfer in Su-Schrieffer-Heeger chains:
+Resonance, scalability, and disorder compensation. \arx{2612.17290} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+
+
+
+
