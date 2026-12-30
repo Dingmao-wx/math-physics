@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={One exceptional phase difference on a biharmonic cycle}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pa}{\partial}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-3em}One exceptional phase difference\\on a biharmonic cycle}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{abstract}
+For identical oscillators on an undirected cycle with coupling
+$\sin x+a\sin 2x$, we classify the stable states having exactly one
+exceptional edge difference. Each nonconstant branch, up to reflection
+and edge placement, is indexed by an odd integer $j$ with $j/n$ in
+$(0,1/4)$ or $(3/4,1)$. Its parameter domain is an open ray whose endpoint
+is determined by a strictly decreasing scalar function. The first family
+starts at a saddle-node. The second loses stability through splitting of
+the repeated edges, with no fold in the original family. Odd cycles have
+one additional binary pattern. We give an exact count and describe
+the local equilibrium bifurcations at all stability boundaries.
+\end{abstract}
+
+\section{Model and classification}
+Let $n=m+1\ge3$. Write $\delta_i=\theta_{i+1}-\theta_i$ modulo $2\pi$,
+with cyclic indices. In a frame rotating at the common frequency the
+unit-weight equations are
+\[
+ \dot\theta_i=f(\delta_i)-f(\delta_{i-1}),\qquad
+ f(t)=\sin t+a\sin 2t,\qquad a>0 .
+\]
+We quotient by common rotation. A state of the specified type has
+$m$ differences equal to $x$ and one equal to $y\ne x$ modulo $2\pi$.
+We say it is strictly stable if all eigenvalues on the quotient are
+negative. We also examine Lyapunov stability at the endpoints.
+
+Cycle currents and winding numbers are standard tools for phase locking
+\cite{dcj}. Signed Laplacian inertia can be computed on the cycle space
+\cite{bdf}. The analogous current constraint appears in the study of
+Josephson circuits, including extensions to higher harmonics \cite{miano}.
+Our question concerns the variation of the harmonic ratio at fixed finite
+cycle size. We use the current constraint to determine the admissible
+indices, the number of stable solutions per index, and the mechanism
+at the lower limit of each branch.
+
+Set $\rho=(n-2)/n$. For each positive odd $j<n$ put $u=j\pi/n$.
+Use only the rows in Table~\ref{tab} whose index condition holds. Write
+\[
+ z=v+rd,\; b=u+\rho d,\quad
+ T(z)=\frac{\sin z\cos 2z}{\cos z(1+2\sin^2 z)},\quad
+ G(d)=T(z)-c\tan d,\quad A(d)=\frac{\sin z}{2\sin d\cos 2z}.
+\]
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llllll@{}}\toprule
+Index condition & $v$ & $r$ & $c$ & $L$ & Lower endpoint \\ \midrule
+$0<u<\pi/4$ & $u$ & $\rho$ & $\rho$ & $(\pi/4-u)/\rho$ & Saddle-node\\
+$3\pi/4<u<\pi$ & $\pi-u$ & $-\rho$ & $1$ & $(\pi-u)/\rho$ & Transverse splitting\\
+\bottomrule\end{tabular}
+\caption{The search interval for the zero of $G$ is $(0,L)$.}\label{tab}
+\end{table}
+
+\begin{theorem}\label{main}
+For each retained $j$, $G$ has exactly one zero $e_j$ in $(0,L)$.
+Write $a_j=A(e_j)$. There is one strictly stable solution for this
+index, prescribed exceptional edge and $0<x<\pi$ if and only if $a>a_j$.
+It is given by
+\[
+  A(d)=a,\qquad 0<d<e_j,\qquad
+  x=u-2d/n,\qquad y=-mx\pmod{2\pi}.
+\]
+Together with sign reversal of all differences these give every such
+stable state except for $x=\pi$, $y=0$, which occurs precisely for odd
+$n$ and is strictly stable precisely for $a>1/2$. The number on a
+labelled cycle is therefore
+\[
+ 2n\,\#\{j\text{ retained}: a>a_j\}
+       + n\,\mathbf 1_{\{n\ {\rm odd},\, a>1/2\}}.
+\]
+The count is unchanged for Lyapunov or asymptotic stability.
+\end{theorem}
+
+For example, $n=4$ has neither family, since both possible ratios
+lie on excluded boundaries. For $n=6$ the indices are $1$ and $5$,
+one of each type. The index is defined by the limiting ordinary angle
+as $a\to\infty$. It need not be interpreted as a winding number.
+
+\section{Proof of the strict classification}
+The total potential is $\sum_i U(\delta_i)$ with
+$U(t)=-\cos t-(a/2)\cos 2t$. The equation is its negative gradient.
+Closure fixes $y=-mx$ and permits reconstruction by successive addition.
+Equilibrium requires equal currents, so it reduces to $f(x)=f(y)$.
+Write $p=f'(x)$, $q=f'(y)$ and $D=p+mq$. The edge differential
+identifies the quotient tangent space with the zero-sum hyperplane.
+For arbitrary variations $w_i$ of the ordinary differences, the exceptional
+variation is $-\sum w_i$. The potential Hessian is
+\begin{equation}\label{quad}
+ p\sum w_i^2+q\Big(\sum w_i\Big)^2
+ =p\sum(w_i-\bar w)^2+mD\bar w^2.
+\end{equation}
+Consequently strict stability is equivalent to $p,D>0$, with weak
+inequalities for semidefiniteness. The case $x=0$ is uniform.
+For $x=\pi$ distinctness requires $m$ even and then
+$p=2a-1$, $q=1+2a$, as claimed. By reflection assume $0<x<\pi$.
+
+\subsection{An elementary slope bound}
+Put $H(z)=\cos z\cos 2z+2\sin z\sin 2z=\cos z(1+2\sin^2z)$.
+\begin{lemma}\label{slope}
+On $(0,\pi/4)$ one has $-1<T'(z)<1$ and
+$0<T(z)<\min(z,\pi/4-z)$.
+\end{lemma}
+\begin{proof}
+Let $s=\sin^2 z$. Direct differentiation gives
+$H^2 T'=1-8s+4s^2$ and $H^2=(1-s)(1+2s)^2$.
+The denominator minus the numerator is $s(11-4s-4s^2)$ and their sum
+is $(1-2s)(2-s+2s^2)$. Both are positive for $0<s<1/2$.
+Use $T(0)=T(\pi/4)=0$ and the mean value theorem.
+\end{proof}
+
+\subsection{Excluding all other angles}
+Choose the unique odd integer $j$ making
+\[
+ b=j\pi/2-(n-2)x/2\in[0,\pi),\qquad
+ d=b-x=j\pi/2-nx/2 .
+\]
+Then $0<j<n$, $b=u+\rho d$ and $y=b+d-\pi$ modulo $2\pi$.
+Distinctness means $\cos d\ne0$. The residual is
+\[
+ f(x)-f(y)=2\cos d\,(\sin b-2a\sin d\cos 2b).
+\]
+Thus $\sin b=2a\sin d\cos 2b$. If $b=0$ this contradicts
+$d=-x$. Adding and subtracting the slopes on this locus gives
+\begin{align}
+ p+q&=4a\cos^2d\cos 2b,\label{sum}\\
+ p\sin d\cos 2b&=\cos^2d\,(\sin b\cos 2b+H(b)\tan d),\label{p}\\
+ D\sin d\cos 2b&=n\cos^2d\,(\sin b\cos 2b-\rho H(b)\tan d).\label{D}
+\end{align}
+Indeed $p-q=2\cos d(\cos b+4a\sin d\sin 2b)$, which with
+\eqref{sum} and the current equation gives the last two identities.
+
+Suppose $p,D\ge0$. Then $m(p+q)=(m-1)p+D\ge0$. The current equation
+rules out $\cos 2b=0$, so $\cos 2b>0$ and $\sin d>0$. Since
+$-\pi<d<b<\pi$, we have $0<d<b$. Thus $z=b$ or $z=\pi-b$
+belongs to $(0,\pi/4)$. In the latter case $H(b)=-H(z)$.
+
+We first rule out $d>\pi/2$. This requires $b>3\pi/4$ and $j\ge3$.
+Put $w=\pi-d=x+z$. Then $z=(n-2)x/2-(j-2)\pi/2<(n-2)x/2$.
+Hence $T(z)<z<\rho w<\rho\tan w$, contradicting \eqref{D},
+which requires $T(z)+\rho\tan d\ge0$.
+Now $0<d<\pi/2$. For $z=b$ the slope $p$ is positive and $D\ge0$
+is exactly $T(z)\ge\rho\tan d$. Necessarily $u<\pi/4$.
+For $z=\pi-b$ the quantity $D$ is positive and $p\ge0$ is exactly
+$T(z)\ge\tan d$. Thus $\pi-u=z+\rho d<\pi/4$ by Lemma~\ref{slope}.
+In either case the remaining inequality is $G(d)\ge0$, strict for
+strict stability.
+
+\subsection{One threshold per retained index}
+Both rows require $n\ge5$, so $\rho\ge3/5$ and $0<L<\pi/2$.
+On $(0,L)$ the angle $z$ lies in $(0,\pi/4)$, and
+\[
+ G(0)>0,\qquad G(L)<0,\qquad G'=rT'(z)-c\sec^2d<0
+\]
+by $|r|\le c$ and Lemma~\ref{slope}. This proves the assertion about
+$e_j$. Conversely each $d\in(0,L)$ gives $0<x<\pi$ because
+$u\ge\pi/n$ and $2d<\pi$. The chosen $b$ lies in the defining cell.
+The current equation is $a=A(d)$, and strict stability holds precisely
+on $(0,e_j)$. The reciprocal parameter
+\[
+ B(d)=\frac{1}{2A(d)}=\frac{\sin d\cos 2z}{\sin z},\qquad
+ B'(d)=\frac{\cos d\,H(z)}{\sin^2 z}\big(T(z)-r\tan d\big)
+\]
+is continuous from $B(0)=0$ and strictly increasing up to $e_j$.
+This proves the open-ray assertion. The cell is unique, the exceptional
+edge is identifiable, and the reflected solutions are distinct for
+$0<x<\pi$. This proves the strict part of Theorem~\ref{main}.
+
+
+\section{Bifurcations and stability at equality}
+Here bifurcations refer to branches of equilibria. A transverse
+direction allows the ordinary edge differences to cease being equal.
+The permutation symmetry used below is that of the constrained
+potential and its critical-point equations. We do not assume arbitrary
+edge permutations are symmetries of the vertex dynamics.
+
+\begin{theorem}\label{bif}
+At a low-angle endpoint there is a simple saddle-node. At a high-angle
+endpoint the original family continues regularly, with a transverse
+kernel of dimension $m-1$. Each unequal two-group partition of the
+ordinary edges gives a transcritical crossing in its partition space,
+and each equal partition gives a subcritical pitchfork there.
+At the binary endpoint the kernel has dimension $m-1$, with an even
+reduced potential and negative definite quartic term. Every two-group
+partition gives a subcritical pitchfork. All nearby branches that split
+the ordinary edges at either transverse endpoint are unstable.
+\end{theorem}
+
+\begin{proof}
+\emph{Low angles.}
+At $d=e_j$ we have $B'=0$ and $B''<0$, since the expression in
+parentheses in $B'$ is $G$ and $G'<0$. Thus $A'=0$, $A''>0$.
+Since $p>0$, all nearby equilibria retain equal ordinary differences
+by local invertibility of $f$. In the scalar equation
+$F(x,a)=f(x)+f(mx)=0$, the partial derivative
+$F_a=-4\cos d\sin d\cos 2b$ is nonzero. As $\dd d/\dd x=-n/2$,
+$F_{xx}=-F_a(n/2)^2A''\ne0$. This is a fold with one soft direction
+by \eqref{quad}. The two local solutions for $a>a_j$ have opposite
+signs of $D=F_x$. At equality the derivative of the potential along
+the ordinary-angle coordinate is $mF$, so the potential has a nonzero
+cubic term.
+
+\emph{High angles.}
+Write $a_*=a_j$ and $x_*=x(a_*)$. At this endpoint $B'>0$,
+$p=0$ and $D=mq>0$. By \eqref{p},
+\[
+ p\sin d\cos 2z=\cos^2 d\,H(z)G(d).
+\]
+Thus $\dot p=\dd p/\dd a>0$ along the continuing branch. Also
+$x_*>\pi/2$ since $b>3\pi/4$ and $d\le T(z)<\pi/4$. Write
+$\kappa=f''(x_*)$. It is nonzero, since $f'(x_*)=0$ and
+$1+8a_*\cos x_*=0$ would imply $2\cos^2 x_*+1=0$.
+The kernel consists of zero-sum variations of the ordinary edges.
+There is a nonzero potential cubic on $(1,1,-2,0,\ldots)$ with the
+exceptional difference fixed.
+
+The ordinary differences can take at most two nearby values because
+$f$ has a simple turning point. Let $s,t$ be the group sizes,
+$s+t=m$, let $X=x(a)+w$ and take values $X+h,X-h$. The mean of their
+currents minus the exceptional current is
+\[
+ M=\sin X\cos h+a\sin(2X)\cos(2h)-f(-mX-(s-t)h).
+\]
+For the difference of currents divided by $2\sin h$ the exact
+continuation is $J=\cos X+2a\cos(2X)\cos h$.
+At the critical point $M_w=mq>0$, so solve $M=0$ for $w=w(a,h)$
+with $w(a,0)=0$. After substitution $J(a,0)=p(a)$ and
+$J_h=-\kappa(s-t)/m$ at the critical point. If $s\ne t$, this gives
+a transverse intersection of $h=0$ and $J=0$ in the partition space.
+If $s=t$, $w$ is even in $h$ and
+$w(a_*,h)=-\kappa h^2/(2mq)+O(h^4)$. The coefficient of $h^2$
+in the reduced $J$ is
+\[
+ \frac{\cos x_*}{2}-\frac{\kappa^2}{2mq}<0,
+\]
+using $-2a_*\cos 2x_*=\cos x_*$. Since $\dot p>0$, the two nonzero
+arms lie on the stable side $a>a_*$.
+
+On every split arm $J=0$ forces $f'(X)=O(h^2)$, so the two slopes
+are $\pm\kappa h+o(h)$. If the negative group has at least two edges,
+opposite variations on two of them give negative curvature. If it
+is a singleton, vary it by $1$ and each of the other $m-1$ ordinary
+edges by $-1/(m-1)$. The leading curvature is
+$-|\kappa h|(1-1/(m-1))<0$ since $m\ge4$. These expansions also
+show isolation of the original equilibrium at fixed $a=a_*$.
+
+\emph{Binary endpoint.}
+For even $m$, write $\mu=2a-1$ and let the ordinary differences be
+$\pi+w+\xi_i$, $\sum\xi_i=0$. The exceptional difference is $-mw$.
+The second derivative in $w$ is $mD>0$ at the endpoint. Solving for
+stationarity in $w$ gives an analytic odd function $w(\xi,\mu)$
+with no linear term by the zero-sum constraint, hence $w=O(\|\xi\|^3)$.
+The reduced potential relative to the constant branch is
+\[
+ W=\tfrac12\mu\|\xi\|^2-\frac{3+4\mu}{24}\sum\xi_i^4+O(\|\xi\|^6).
+\]
+Indeed $U(\pi+h)-U(\pi)=\cos h-1+a\sin^2h$. The remainder has the
+same order after one or two derivatives with respect to radial scaling
+$\xi\mapsto \tau\xi$ at $\tau=1$. At any nearby nonzero stationary
+point,
+\[
+ \mu\|\xi\|^2=\frac{3+4\mu}{6}\sum\xi_i^4+O(\|\xi\|^6)>0
+\]
+since $\sum\xi_i^4\ge\|\xi\|^4/m$. The second radial derivative is
+then negative. This proves isolation at equality and instability of
+all nearby split states. On the one-dimensional zero-sum space for a
+fixed two-group partition, evenness and the negative quartic term give
+a pitchfork by solving the divided stationarity equation for squared
+amplitude. Stationarity in this space implies full stationarity since
+the gradient is constant within each group. For equal groups the arms
+are exactly $\pi\pm h$ with $\cos h=1/(2a)$. Only for $m=2$ is the
+full kernel one-dimensional.
+\end{proof}
+
+To finish Theorem~\ref{main}, each critical endpoint is isolated
+at its parameter and is not a potential minimum. An arbitrarily nearby
+initial condition of lower energy cannot remain in a closed small ball
+containing no other equilibrium. Otherwise the integral of squared
+speed would be finite by gradient descent. A subsequence at times
+tending to infinity would converge to a lower-energy equilibrium.
+All other failures of semidefiniteness give a positive growth rate.
+Strictly stable states attract exponentially on the quotient.
+
+\section{Verification scope}
+The accompanying Lean file uses \code{Physical} for the equal-current
+equation, distinctness and positive constrained Hessian. Its natural
+number argument is $m$, the number of ordinary edges.
+\code{classification} and \code{binaryPhysical} treat $0<x<\pi$
+and $x=\pi$. The forward and reverse chart conversions are included.
+\code{uniqueCell}, \code{threshold} and the two window lemmas give
+uniqueness, existence and exclusion below or at the threshold.
+\code{rate} is $B$ and \code{gap} is $G$.
+\code{fold}, \code{split} and \code{transverseFactor} check the
+singularity and crossing tests. \code{twoGroups}, \code{groupJets},
+\code{transverseJets} and \code{binaryJets} verify the splitting
+identities and coefficient tests. The passage from these tests to
+local branch geometry by the implicit function theorem, reconstruction
+and counting by symmetry, and the nonlinear gradient arguments are
+given here in ordinary mathematics. The formal statements concern
+equilibria and stability tests and do not construct a flow.
+
+\begin{thebibliography}{9}
+\bibitem{dcj}
+R. Delabays, T. Coletta and P. Jacquod,
+Multistability of phase-locking and topological winding numbers in
+locally coupled Kuramoto models on single-loop networks,
+\emph{J. Math. Phys.} \textbf{57}, 032701 (2016).
+\href{https://doi.org/10.1063/1.4943296}{doi:10.1063/1.4943296}.
+\bibitem{bdf}
+J. C. Bronski, L. DeVille and T. Ferguson,
+Graph homology and stability of coupled oscillator networks,
+\href{https://arxiv.org/abs/1508.01507}{arXiv:1508.01507} (2015).
+\bibitem{miano}
+A. Miano, V. R. Joshi, G. Liu, W. Dai, P. D. Parakh, L. Frunzio
+and M. H. Devoret, Hamiltonian extrema of an arbitrary flux-biased
+Josephson circuit, \emph{PRX Quantum} \textbf{4}, 030324 (2023).
+\href{https://doi.org/10.1103/PRXQuantum.4.030324}{doi:10.1103/PRXQuantum.4.030324}.
+\end{thebibliography}
+\end{document}
+
