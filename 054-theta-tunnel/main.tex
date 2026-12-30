@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Uniform tunnelling estimates for three parallel paths}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{22,72,85}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}THREE PARALLEL PATHS}
+\fancyhead[R]{\small\color{ink}Spectral estimates}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\secx}[1]{\section*{\color{ink}#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\LARGE\bfseries\color{ink} Uniform tunnelling estimates for three\\[3pt] parallel paths with equal endpoint potentials\par}
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+The two largest eigenvalues of a theta graph with large equal endpoint potentials are exponentially close in the shortest path length. We give an expansion of their difference through relative second order with an absolute cubic remainder after scaling. The scale retains the exact decay factor of the three-way junction. A path one edge longer than a shortest path affects the linear correction to the first two-mode peak. A path two edges longer affects the quadratic correction and can cancel it exactly.
+
+\secx{1\quad Model and estimate}
+Let $u,v$ be joined by three internally disjoint unit-edge paths of lengths $\ell\le m\le n$, measured in edges. The graph has no other vertices or edges. We allow $\ell=1$ and count repeated direct edges with multiplicity if present. Let
+\[
+ H=A+Q(e_ue_u^\top+e_ve_v^\top),\qquad
+ K=\ell-1,\qquad z=\frac{2}{Q+\sqrt{Q^2+8}}.
+\]
+Here $A$ is the adjacency matrix and $Q>0$. Thus $1/z-2z=Q$. Write $a,b,c$ for the multiplicities of $0,1,2$ in the multiset $J=\{0,m-\ell,n-\ell\}$ and put
+\[
+ d=\ind{K=0},\qquad e=\ind{K=1},\qquad L=4a-da-da^2.
+\]
+\noindent\textbf{Theorem.}
+For all sufficiently large $Q$ there are exactly two eigenvalues $E_+>E_->2$, both simple. With $\Delta=E_+-E_-$ and $T=\pi/\Delta$,
+\begin{align}
+ \frac{\Delta}{2z^K}&=a+bz+(c-L)z^2+O(z^3),\tag{1}\\
+ \frac{2z^K T}{\pi}&=\frac1a-\frac{b}{a^2}z+
+ \left(\frac{b^2}{a^3}+\frac{L-c}{a^2}\right)z^2+O(z^3).\tag{2}
+\end{align}
+The threshold and both implied constants are independent of all three lengths. The time $T$ is the first maximum of the contribution of the two high modes taken together to the transfer probability.
+
+\paragraph{Context.}
+Lin, Lippner and Yau [1] obtain the distance exponent for a normalized graph operator. The one-path boundary-field expansion of Linneweber, Stolze and Uhrig [2, Eq.~(27)] and the looped-path bounds of Kirkland and van Bommel [3] concern a single chain. For adjacency dynamics the involution and loop results [4,5] already guarantee strong transfer here. We use the readout convention of [5, Sec.~1.1]. Our concern is the coefficient of each nearby path length and the uniformity of the approximation as $K$ grows.
+\newpage
+
+\secx{2\quad The two branches}
+For $s\in\{1,-1\}$ prescribe values $1,s$ at $u,v$. Write $E(x)=x^{-1}+x$ with $0<x<1$. On a path of length $r=K+1+j$, $j\in J$, define
+\[
+ f_i=\frac{x^i+s x^{r-i}}{1+s x^r},\qquad 0\le i\le r .
+\]
+The boundary values are as prescribed, $f_{r-i}=s f_i$, and multiplication by $E(x)$ gives $E(x)f_i=f_{i-1}+f_{i+1}$ in the interior. In particular
+\[
+ f_1=x+s(1-x^2)\frac{x^{r-1}}{1+s x^r}.
+\]
+This also gives the correct neighbour value $s$ for a direct edge. By reflection the second endpoint equation follows from the first. Summing the three neighbour values gives
+\begin{equation}
+ \frac1x-2x-Q=s x^K F_s(x),\qquad
+ F_s(x)=(1-x^2)\sum_{j\in J}\frac{x^j}{1+s x^{K+1+j}} .\tag{3}
+\end{equation}
+The common term $3x$ in the neighbour sum explains the choice of $z$.
+
+Suppose $z\le 1/32$. For $0<x\le 2z$ the denominators are at least $1/2$, so $0<F_s(x)\le6$. Subtract the right side of (3) and multiply by $x$. The result extends continuously to $1$ at zero and at $2z$ is at most
+\[
+ 1-8z^2-2(1-2z^2)+12z<0.
+\]
+Each branch therefore has a root $x_s$ in $(0,2z)$. Since $x^{-1}-2x$ decreases, $x_+<z<x_-$. Thus $E_s=E(x_s)$ give two distinct eigenvalues in the asserted order. Any subspace of dimension three has a nonzero vector vanishing at both endpoints. For such a vector the quadratic form of $H$ is at most twice its squared norm by $2uv\le u^2+v^2$ on the remaining path edges. Hence the spectral subspace above $2$ has dimension at most two. This proves simplicity and exhausts the high spectrum.
+
+\paragraph{Readout.}
+The high part of the transfer amplitude is $\alpha e^{itE_+}-\beta e^{itE_-}$ with $\alpha,\beta>0$ by the endpoint values. Its squared modulus is $\alpha^2+\beta^2-2\alpha\beta\cos(t\Delta)$ and first peaks at $T$. Moreover $|f_i|\le 2(x^i+x^{r-i})$ gives a total interior squared norm $O(z^2)$ by geometric summation. Thus $\alpha,\beta=1/2+O(z^2)$ and each endpoint has only $O(z^2)$ residual spectral mass. Cauchy--Schwarz bounds the residual amplitude by $O(z^2)$ uniformly in time. Consequently
+\[
+ |(e^{itH})_{uv}|^2=\sin^2(t\Delta/2)+O(z^2).
+\]
+This value estimate does not locate the first local extremum of the full oscillatory signal.
+\newpage
+
+\secx{3\quad Uniform expansion}
+Fix a branch and abbreviate $x=x_s$, $w=x/z$. Subtracting the equation for the common centre $z$ from (3) gives the exact identities
+\begin{align}
+ w-1&=-\frac{s x^{K+1}F_s(x)}{1+2zx},\tag{4}\\
+ \frac{s(E(x)-E(z))}{z^K}
+ &=w^K F_s(x)\frac{1-zx}{1+2zx}.\tag{5}
+\end{align}
+Indeed, the differences of $x^{-1}-2x$ and $x^{-1}+x$ between $x$ and $z$ have respective factors $1+2zx$ and $1-zx$ multiplying $(z-x)/(zx)$.
+
+The potentially long power in (5) requires a uniform bound. We have $0<w\le2$, $|w-1|\le6x^{K+1}$ and $x=z+O(z^2)$. By the difference of powers, $|w^K-1|\le4^K|w-1|$ for $K\ge1$. For $K\ge2$ this yields
+\[
+ |w^K-1|\le 96(4x)^{K-2}x^3\le768z^3 .
+\]
+For every $j\ge0$, simultaneously,
+\[
+ x^j=\ind{j=0}+\ind{j=1}x+\ind{j=2}x^2+O(z^3),
+\]
+since the tail is bounded by $(2z)^3$. In particular $F_s(x)=a+O(z)$. Using (4) first for $K=0$ and then for $K=1$, together with the long-power estimate, gives
+\[
+ x=z-sda z^2+O(z^3),\qquad w^K=1-sea z^2+O(z^3).
+\]
+For $j=0$ the reciprocal denominator in (3) is
+$1-sd x+(d-se)x^2+O(z^3)$.
+For $j=1,2$ multiplication by $x^j$ leaves $x^j+O(z^3)$, since $K+1+2j\ge3$. All larger offsets contribute only to the remainder. It follows that
+\[
+ F_s(x)=a+(b-sda)x+(c-a+da-sea)x^2+O(z^3).
+\]
+Substitute for $x$ and multiply by $w^K$ and $1-3z^2+O(z^3)$ in (5). With $R=ea+dab+ea^2$ the result is
+\[
+ \frac{s(E_s-E(z))}{z^K}
+ =a+(b-sda)z+(c-L-sR)z^2+O(z^3).
+\]
+Averaging the two signs gives (1). There are only three summands, every rational expansion used denominators bounded away from zero, and the only growing exponent was controlled above. The normalized gap is at least $1/2$ for all sufficiently small $z$, uniformly since $a\ge1$. Taking its reciprocal proves (2).
+\newpage
+
+\secx{4\quad Which paths change the peak?}
+Ties at the minimum contribute directly to $a$. Among the strictly longer paths, an excess of one edge introduces a linear correction $-b/a^2$ in (2). An excess of two edges subtracts $1/a^2$ per path from the quadratic coefficient. Longer detours do not occur through this order. In particular, if $b=0$, the first correction is quadratic except for the following exact cancellations.
+
+For $K\ge1$ one has $L=4a>c$. For $K=0$ one has $L=a(3-a)$ and $c\le3-a$. Thus $L=c$ holds only for $(1,3,3)$ and for the three direct edges $(1,1,1)$. In the former graph, each path of length three satisfies $E_s f_1=1+s f_1$. The endpoint equation becomes
+\[
+ (E_s-s-Q)(E_s-s)=2.
+\]
+The positive root for $E_s-s$ is independent of $s$, giving $\Delta=2$ exactly. For three direct edges $E_s=Q+3s$ and $\Delta=6$.
+
+\paragraph{Fixed shortest length.}
+If $K$ is fixed, $Qz=1-2z^2$ and $z=Q^{-1}+O(Q^{-3})$ yield
+\[
+ \frac{\Delta Q^K}{2}=a+\frac bQ+\frac{c-L-2Ka}{Q^2}+O_K(Q^{-3}).
+\]
+In (2) replace the factor $z^K$ on the left by $Q^{-K}$, replace $z$ on the right by $Q^{-1}$ and replace $L$ by $L+2Ka$. The remainder is then $O_K(Q^{-3})$. The coefficient $2Ka$ explains why the common decay scale matters for unbounded lengths.
+
+\paragraph{Formal verification.}
+In \texttt{Tunnel.lean}, \texttt{Theta.tunnel} proves (1)--(2) with absolute constants via the full coordinate eigenvalue equations. The formal proof excludes further distinct high energies by reflection and a discrete maximum principle. The lemmas \texttt{firstPeak}, \texttt{linear\_zero}, \texttt{cancel} and \texttt{specialGaps} check the two-mode maximum and the coefficient tests. The dimension argument, full-signal estimate and fixed-$K$ conversion are additional paper arguments.
+
+\secx{References}
+\small
+\noindent [1] Y. Lin, G. Lippner and S.-T. Yau. Quantum tunneling on graphs. \arx{1101.2660} (2011).\par
+\noindent [2] T. Linneweber, J. Stolze and G. S. Uhrig. Perfect state transfer in XX chains induced by boundary magnetic fields. \arx{1111.2686} (2012 revision).\par
+\noindent [3] S. Kirkland and C. M. van Bommel. State transfer on paths with weighted loops. \arx{2112.02369} (2021).\par
+\noindent [4] G. Lippner and Y. Shi. Quantifying state transfer strength on graphs with involution. \arx{2310.08690} (2023).\par
+\noindent [5] G. Lippner and Y. Shi. Strong quantum state transfer on graphs via loop edges. \arx{2404.01173} (2024).
+\end{document}
