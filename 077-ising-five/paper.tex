@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\hypersetup{pdfauthor={},pdftitle={Eleven fixed points in a five-field Curie-Weiss equation}}
+\definecolor{ink}{HTML}{174B55}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Five-field Curie--Weiss equation}
+\fancyhead[R]{\small\color{ink}Fixed points and folds}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\Large\bfseries Eleven fixed points in a five-field\\[3pt] Curie--Weiss equation\par}
+\vspace{1em}
+\noindent\textbf{Abstract.}
+For a uniform field on five equally spaced sites we determine exactly when
+the mean-field magnetization equation has eleven distinct real solutions.
+Two inner folds are already present when a second pair appears. We prove
+that the entire interval between the outer fold heights lies strictly inside
+the interval between the inner heights. A unique degenerate tangency fixes
+the lower endpoint of the admissible inverse temperatures. The endpoint is
+excluded. The proof uses separate zero counts on two intervals, a translation
+identity and rational interpolation bounds. Lean verifies the parameter
+criterion, fold order, unique tangency in its isolating box and inverse-temperature projection.
+
+\section{Statement}
+Consider the real equation
+\begin{equation}\label{eq}
+ 5m=\sum_{j=-2}^{2}\tanh\bigl(\beta(m+jh)\bigr).
+\end{equation}
+We count every solution, including unstable ones. All have $|m|<1$.
+For example, the stationary points of
+$m^2/2-(5\beta)^{-1}\sum_j\log\cosh(\beta(m+jh))$ for $\beta>0$
+are precisely these solutions. Their count alone does not imply coexistence
+of equilibrium phases. Studies of trimodal random fields include
+\cite{trim,had}, and related work on the Blume--Capel model treats
+trimodal and Gaussian fields \cite{bc}. For a general random field,
+results on propagation of chaos distinguish cases by the global maximizers
+of a variational function \cite{kl}. Here the distribution is fixed and we
+classify the parameters giving the largest possible number of stationary points.
+
+Write $T=\tanh$, $D=T'=\sech^2$, $\phi=TD$. For $\beta>0$ put
+$a=\beta|h|$, $x=\beta m$ and define
+\[
+ S_a(x)=\sum_{j=-2}^2 T(x+ja),\qquad
+ R_a(x)=S_a(x)/x,\qquad K_a(x)=xS_a'(x)-S_a(x).
+\]
+We use $R_a(0)=S_a'(0)$ for the continuous extension. Subscripts are
+suppressed when the spacing is fixed. Positive solutions correspond to
+$R(x)=5/\beta$. Odd symmetry adds their negatives and the origin.
+All terminating decimals below are rational numbers.
+
+\begin{theorem}\label{main}
+There is exactly one pair $(a_*,x_*)$ satisfying
+\[
+ 1.72<a_*<1.73,\qquad 2a_*-.2<x_*<2a_*,\qquad
+ K_{a_*}(x_*)=S_{a_*}''(x_*)=0.
+\]
+For every $a>a_*$, $K_a$ has four distinct positive zeros $x_1<x_2<x_3<x_4$.
+Their heights $r_i=R_a(x_i)$ satisfy
+\[
+ 0<r_1<r_3<r_4<r_2<R_a(0).
+\]
+Equation \eqref{eq} has at most eleven distinct real roots. Equality holds exactly when
+\[
+ \boxed{\quad\beta>0,\qquad a=\beta|h|>a_*,\qquad
+          5/r_4(a)<\beta<5/r_3(a).\quad}
+\]
+The projection onto the inverse-temperature axis is $(\beta_*,\infty)$,
+where $\beta_*=5/R_{a_*}(x_*)$.
+\end{theorem}
+
+\section{Two curvature counts}
+For $\beta\le0$ the right side of \eqref{eq} is nonincreasing. For $a=0$
+strict concavity on the positive axis gives at most one positive solution.
+Henceforth $a>0$. Since $K(0)=0$, $K'=xS''$ and $R'=K/x^2$ for $x>0$,
+two applications of Rolle's theorem reduce the upper bound to counting
+the zeros of $S''$.
+
+\begin{lemma}\label{counts}
+There are at most two zeros of $S''$ in each of $(0,3a/2)$ and
+$(3a/2,2a)$, and no others on the positive axis.
+\end{lemma}
+\begin{proof}
+Put $w=\cosh a$, $c=2w^2-1$, $d=2c^2-1$, $b=4w^3-3w$,
+$t=\cosh(2x)$. Pairing opposite shifts gives
+\[
+ S'(x)=\frac2{1+t}+\sum_{v=c,d}\frac{4(1+vt)}{(t+v)^2}.
+\]
+Differentiate with respect to $t$ and multiply by
+$-(1+t)^2(t+c)^3(t+d)^3/2$. On the inner interval make the substitution
+$t=(1+bz)/(1+z)$, $z>0$, and multiply by $(1+z)^6$. The resulting polynomial is
+\[
+ Q=A_c^3A_d^3+2A_1^2(B_c A_d^3+B_d A_c^3),\qquad
+ \begin{aligned}
+ A_v&=1+v+(b+v)z,\\
+ B_v&=v+2-v^2+(vb+2-v^2)z.
+ \end{aligned}
+\]
+For clarity, the following table gives a reproducible coefficient check.
+Substitute $w=1+s$. For each indicated $j$ expand $[z^j]Q$ in $s$,
+padding through the listed degree bound. Products use the convolution
+$[s^iz^j]UV=\sum_{k=0}^i\sum_{\ell=0}^j U_{k\ell}V_{i-k,j-\ell}$.
+\[
+\begin{array}{c|rrrrr}
+ j&0&3&4&5&6\\ \midrule
+ \text{degree bound}&18&23&23&23&23\\
+ \text{least coefficient}&320&6400&4800&1920&0\\
+ \text{constant term}&320&6400&4800&1920&320
+\end{array}
+\]
+Thus $Q/z$ is strictly convex for $z>0$. Its reciprocal term has a
+positive coefficient and its terms of degree at least two have positive
+coefficients. This proves the inner count.
+
+For the outer interval set $y=2a-x$ and write
+\[
+ H(a,y)=\tfrac12 S_a''(2a-y)=\phi(y)-\sum_{k=1}^4\phi(ka-y).
+\]
+On $(0,\infty)$ the function $(\log\phi)''=-1/\sinh^2-3D$ is strictly
+increasing. As $ka-y>y$ for $0<y<a/2$, each ratio
+$\phi(ka-y)/\phi(y)$ has strictly convex logarithm and is strictly convex.
+Their sum takes the value one at most twice. At $3a/2$ the opposite
+half-shifts cancel and the remaining three terms give $S''<0$.
+For $x\ge2a$ every argument is nonnegative and some are positive, so
+$S''<0$ there as well.
+\end{proof}
+
+In particular $K$ has at most four positive zeros and each level of $R$
+has at most five positive preimages. If there are five, there must be four
+distinct positive zeros of $K$. Including the starting zero at $0$, the
+four gaps between consecutive zeros contain four distinct zeros of $S''$.
+These exhaust Lemma~\ref{counts}. None of the positive $K$ zeros can be
+multiple. The last curvature zero lies in the outer interval and $K$ is
+strictly positive there, since $K$ subsequently decreases to its last zero.
+
+\section{Locating the degenerate tangency}
+Let $F(a,y)=K_a(2a-y)$. We use the following inequalities, proved in
+Section~\ref{cert}.
+\begin{align}
+ &F<0\quad\text{on }[1.3,1.65]\times[0,.9],\qquad
+ F(1.72,y)<0\quad(0\le y\le .2),\label{neg}\\
+ &F(1.73,.16)>0,\qquad H(1.65,.2)>0.\label{plus}
+\end{align}
+For $a\le1.3$ we have $\cosh a<2$. Take $0<y<a/2$ and set
+$u=T(y)$, $v=T(a-y)$, $p=uv$. Concavity of $\log T$ gives
+$p\le T(a/2)^2<1/3$. Addition of hyperbolic tangents yields
+\[
+ u^2+uv+v^2=T(a)^2(1+p)^2-p\le3(1+p)^2/4-p\le1.
+\]
+Since $u<v$, this means $\phi(y)\le\phi(a-y)$, excluding outer
+curvature zeros. For $1.3\le a\le1.65$ the outer interval lies inside
+the first test in \eqref{neg}. Neither case permits five positive solutions.
+
+For $a\ge1.65$, $\phi$ decreases strictly on $[1.45,\infty)$, so
+$H(a,.2)>0$. Since $H$ is negative at both ends of $[0,a/2]$, there
+are exactly two zeros there, one on each side of $.2$. Denote the smaller
+one by $y_0(a)$. As $F_y=-2(2a-y)H$, the continuous function
+\[
+ M(a)=\max_{0\le y\le .2}F(a,y)
+\]
+is attained uniquely at $y_0(a)$. This is the value at the last
+curvature zero in the $x$ coordinate. Writing $z_k=ka-y$ and $X=2a-y$ gives
+\[
+ F_a=2D(y)+D(z_1)-D(z_3)-2D(z_4)-2X\sum_{k=1}^4 k\phi(z_k).
+\]
+On $1.65\le a\le2$, $0\le y\le.2$, we have $D(y)\ge.96$ and
+$D(z_k)$ for $k=1,2,3,4$ is bounded above respectively by
+$.2,.0082,.00032,.00002$. Using $X\le4$ and $\phi<D$ gives $F_a>0$.
+It follows that $M$ is strictly increasing up to $2$. For $a\ge2$,
+$K(2a)>2a-4\ge0$, since $S'(2a)>1$ and $S(2a)<4$.
+Thus \eqref{neg}--\eqref{plus} give a unique zero $a_*$ of $M$, and
+$x_*=2a_*-y_0(a_*)$. The necessary positive last peak excludes
+all $a\le a_*$.
+
+\section{Ordering the four heights}
+Use $W=aR$ and the strictly decreasing increment on $z\ge0$
+\[
+ V(z)=S(z+a)-S(z)=T(z+3a)-T(z-2a)<2.
+\]
+The same strict decrease holds from $-a/2$ onwards by comparison of the
+absolute values of the two arguments. Set $L=W(a-.48)$. The comparisons
+needed from Section~\ref{cert} when $1.72\le a\le2.5$ are
+\begin{equation}\label{witness}
+ W(a+.34)>2,\quad L<V(a-.36),\quad
+ W(2a-y)>L\quad(0\le y\le.36).
+\end{equation}
+For $a\ge2.5$, $S(a+.34)>T(.34)+T(2.84)+T(5.34)+T(7.84)-1>2.31$
+and $S(a-.48)<2-T(.48)$. Hence $W(a+.34)>2$ and $L<1.93<V(a)$.
+
+Fix $a>a_*$. We have
+\[
+ W(a/2)=V(-a/2)>V(0)=W(a)>L,\qquad W(3a/2)<2.
+\]
+The final inequality follows by cancellation of two terms. Applying the
+mean value theorem to $W$ on the successive intervals with endpoints
+$a/2,a-.48,a+.34,3a/2$ supplies three points $u<v<w$ with signs
+$-,+,-$ for $K$. At $z=2a-y_0(a)$ the sign is positive.
+Since $K(x)\to-5$ as $x\to\infty$, the four intervening changes
+of sign exhaust the positive zeros, denoted by $x_i$ in increasing order.
+The third zero is strictly beyond $3a/2$, since otherwise Rolle's
+theorem starting at zero would give three inner curvature zeros.
+Consequently
+\[
+ a/2<x_1<x_2<3a/2<x_3<z<2a,\qquad z<x_4 .
+\]
+The five successive monotonicities of $R$ are decreasing, increasing,
+decreasing, increasing, decreasing. The inequalities at $a-.48,a,a+.34$
+imply $x_1<a<x_2$.
+
+For $v>0$ the identity
+\begin{equation}\label{translate}
+ W(v+a)=\frac{v W(v)+aV(v)}{v+a}
+\end{equation}
+moves the comparison to the preceding interval. The maximum on
+$[a/2,3a/2]$ is $W(x_2)>2$ because both endpoint values are below two.
+Iterating \eqref{translate} gives $W(x)<W(x_2)$ for $x\ge3a/2$.
+Also $W(x_2-a)>W(x_2)$ by the same identity. Since $0<x_2-a<a/2$,
+strict decrease near zero gives $W(0)>W(x_2)$.
+
+To compare the minima write $x_3=2a-y$ and $v=a-y\in[a/2,a]$.
+Then $W(v)\ge W(x_1)$ and $W(x_1)\le L$.
+If $y\ge.36$ or $a\ge2.5$, we have $V(v)>L$, so
+\eqref{translate} implies $W(x_3)>W(x_1)$. Otherwise use the last
+inequality in \eqref{witness}. This proves the asserted order.
+Each of the five monotone arcs now crosses the horizontal line exactly
+once if $r_3<5/\beta<r_4$. Conversely, five crossings force a critical
+point strictly between each consecutive pair. Thus equality at either
+boundary is excluded.
+
+\section{The projection onto inverse temperature}
+For fixed $x>0$, $R_a(x)$ is strictly decreasing in $a>0$, since
+\[
+ \partial_a R_a(x)=\frac1x\sum_{j=1}^2 j\bigl(D(x+ja)-D(x-ja)\bigr)<0.
+\]
+At $a_*$ the function $K$ strictly decreases to the right of $x_*$
+by the curvature count, so $R_{a_*}$ does too. Put $y_*=2a_*-x_*$.
+For $a_*<a\le2$, $F(a,y_*)>0$, and for $a\ge2$ we have $K_a(2a)>0$.
+These test points are beyond $3a/2$ and lie strictly between $x_3$ and
+$x_4$. In particular $x_4>x_*$, whence
+$r_4(a)<R_{a_*}(x_4)<R_{a_*}(x_*)$. This proves necessity of $\beta>\beta_*$.
+
+For sufficiency connect the following points in the $(a,x)$ plane in
+order by line segments and then follow the indicated ray:
+\[
+ (a_*,x_*)\longrightarrow(2,4-y_*)\longrightarrow(2,4),
+ \qquad (a,2a),\quad a\ge2 .
+\]
+On the middle segment with $0\le y\le.2$, $S_2'(4-y)\ge .96+.06=1.02$
+from the first two terms, $T(y)\ge.96y$ and $S_2(4-y)<4-T(y)$.
+Thus $K_2(4-y)>0$. The entire path after its starting point is inside
+the increasing outer arc. For $\beta>\beta_*$ the residual
+$S_a(x)-5x/\beta$ is positive at the start and eventually negative.
+At a zero along the path, the slope level lies strictly between
+$r_3$ and $r_4$, as required. This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Field slices.}
+Each critical zero for $a>a_*$ is simple, by the four applications of
+Rolle's theorem to $K$ with the starting zero included. Local implicit
+functions agree by their order. Hence $r_i'(a)=\partial_a R_a(x_i)<0$.
+The outer pair tends to $x_*$ at onset. Indeed $K\to-5$ uniformly for
+$a$ near $a_*$ as $x\to\infty$, and at $a_*$ the inner three sign
+tests still give two simple inner zeros. The count in Lemma~\ref{counts}
+and the negative sign at $3a_*/2$ then leave only the last tangency
+on $[3a_*/2,\infty)$. Also $r_3,r_4\le5/(1.5a)$.
+Thus for any $\beta>\beta_*$ the equations $5/r_3(a_-)=\beta$
+and $5/r_4(a_+)=\beta$ determine unique $a_-<a_+$, and the field
+range is $a_-/\beta<|h|<a_+/\beta$.
+
+
+\section{Finite certificates and interpolation}\label{cert}
+For a function with $f''\le B$, $B\ge0$, on an interval of length $h$,
+the value is at least the chord value minus $Bh^2/8$. Subtract
+$Bx^2/2$ and use concavity. On a rectangle we apply this in each
+coordinate and add the two losses.
+
+\paragraph{Arithmetic convention.}
+For every grid argument $v=n/100\ge0$, put
+$N=10^{10}$, $L_0=10202013400$ and $U_0=L_0+1$.
+The exponential series through degree six, with the tail bounded by
+$(1/50)^7/(7!(1-1/400))$, gives
+$L_0/N<\exp(1/50)<U_0/N$.
+The lower and upper bounds for $T(v)$ are
+\[
+ \frac{1}{N}\left\lfloor N\frac{L_0^n-N^n}{L_0^n+N^n}\right\rfloor,\qquad
+ \frac{1}{N}\left(1+\left\lfloor N\frac{U_0^n-N^n}{U_0^n+N^n}\right\rfloor\right).
+\]
+Use odd symmetry for negative arguments, and $D=1-T^2$ with the
+bounds on the absolute value of $T$. The same rule gives every isolated
+decimal bound used in the proof. All tabulated entries below are strict
+lower bounds rounded down for convenience.
+
+\paragraph{First table.}
+With $z_k=ka-y$, $X=2a-y$, sum over $0\le k\le4$ to get
+\[
+ \begin{aligned}
+ F_{aa}&=2\sum k(k-4)\phi(z_k)-2X\sum k^2\phi'(z_k),\\
+ F_{yy}&=-2\sum\phi(z_k)-2X\sum\phi'(z_k).
+ \end{aligned}
+\]
+Here $|\phi|\le.4$ by maximizing $u-u^3$ on $[0,1]$ and
+$\phi'=D(1-3T^2)\le1$, nonpositive for arguments at least $.7$.
+On the first rectangle in \eqref{neg}, only $k=0,1$ can contribute
+positive $\phi'$, and $X\le3.3$. Both second derivatives of $-F$
+are bounded above by $18$. On the last slice only $k=0$ can contribute
+positive $\phi'$, giving $-F_{yy}\le11$.
+\[
+\begin{array}{lll}
+ a&y&-F\\ \midrule
+ 1.30,1.40,1.50,1.60,1.65 &0,.10,\ldots,.90&.075\\
+ 1.72 &0,.04,\ldots,.20&.0058
+\end{array}
+\]
+These entries follow by replacing $T$ in $\sum T(z_k)$ by its lower
+bound and $D$ in $X\sum D(z_k)$ by its upper bound. The losses are
+at most $.045$ and $.0022$, respectively. Direct substitution gives
+$F(1.73,.16)>.004$ and $H(1.65,.2)>.004$.
+
+\paragraph{Second table.}
+Put $P_s=S_a(a+s)$, $Z=S_a(2a-y)$ and $V_0=T(4a-.36)+T(a+.36)$.
+We need positivity of
+\[
+ \begin{aligned}
+ B&=(a-.48)Z-(2a-y)P_{-.48},\\
+ C&=(a-.48)V_0-aP_{-.48},\\
+ U&=aP_{.34}-2(a+.34).
+ \end{aligned}
+\]
+On $[1.72,2.5]\times[0,.36]$, each $aa$ derivative is bounded above
+by $7$ and $B_{yy}\le2$. Here are details. For arguments at least
+$1.24,2.96,4.68,6.40$ the successive upper bounds for $D$ are
+$.29,.011,.0004,.00002$. For $s=-.48,.34$ use
+$P_s=\sum_{k=-1}^3 T(ka+s)$ and the signs of $\phi$ to obtain
+\[
+ -.30\le P_s'\le.32,\quad -.68\le P_s''\le.60,\qquad
+ Z_a\le.33,\quad Z_{aa}\le0,\qquad V_0'\le.30,\quad V_0''\le0.
+\]
+For instance, the negative part of $P_s''$ is bounded in magnitude
+by $2(.29+4\cdot.011+9\cdot.0004)$, while its positive part comes
+only from $k=-1$. Thus $B_{aa}\le2(.33)+4(.30)+5(.68)<7$.
+Likewise $C''\le2(.30)+2(.30)+2.5(.68)$ and $U''\le2(.32)+2.5(.60)$.
+Only $k=0$ can contribute positively to $Z_{yy}$, giving
+$B_{yy}\le2.02\cdot .8<2$.
+\[
+\begin{array}{lll}
+ a&y& B,C,U\\ \midrule
+ 1.72,1.76 &0,.06,\ldots,.36&.0025\\
+ 1.80,1.90,\ldots,2.50 &0,.06,\ldots,.36&.018
+\end{array}
+\]
+Use the lower bounds for $Z,V_0,P_{.34}$ and the upper bound for
+$P_{-.48}$. For $a$ through $1.80$ the combined interpolation loss is at
+most $(7\cdot.04^2+2\cdot.06^2)/8=.0023$. On the remaining intervals
+it is at most $.00965$. The strict comparisons in \eqref{witness} follow.
+
+\section{Verification and scope}
+The accompanying Lean development expresses eleven solutions as an exact
+description of the entire root set by the origin and five distinct
+positive absolute values. In namespace \code{Five}, \code{unique\_cusp}
+isolates the tangency, \code{folds} supplies the four zeros and derivative
+signs, and \code{Folds.order} compares the four critical heights and
+$R(x_2-a)$. Theorems \code{region} and \code{projection} prove the two
+parameter statements. The formal definition of admissibility includes
+$\beta>0$. The exclusion of nonpositive temperatures, the additional
+comparison with the continuous extension at zero, and the implicit
+differentiation in the field-slice observation are elementary supplements
+to the formal statements. The arithmetic checks use kernel reduction on
+integers and inequalities proved for the real functions.
+
+\begin{thebibliography}{9}
+\bibitem{trim}
+R. M. Sebastianes and V. K. Saxena,
+Phase diagram of the random-field Ising model with a trimodal distribution,
+\emph{Phys. Rev. B} \textbf{35} (1987), 2058--2060.
+\href{https://doi.org/10.1103/PhysRevB.35.2058}{doi:10.1103/PhysRevB.35.2058}.
+\bibitem{had}
+I. A. Hadjiagapiou, The random field Ising model with an asymmetric trimodal
+probability distribution, \emph{Physica A} \textbf{390} (2011), 2229--2239.
+\href{https://arxiv.org/abs/1304.6855}{arXiv:1304.6855}.
+\bibitem{bc}
+S. Mukherjee and Sumedha, Phase transitions in the Blume--Capel model
+with trimodal and Gaussian random fields,
+\emph{J. Stat. Phys.} \textbf{188} (2022), article 22.
+\href{https://arxiv.org/abs/2203.05330}{arXiv:2203.05330}.
+\bibitem{kl}
+Z. Kabluchko and M. L\"owe, Propagation of chaos in the random field
+Curie--Weiss model, \emph{J. Stat. Mech.} (2024).
+\href{https://doi.org/10.1088/1742-5468/ad8f2a}{doi:10.1088/1742-5468/ad8f2a}.
+\end{thebibliography}
+\end{document}
+
+
