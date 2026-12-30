@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,64,84}
+\definecolor{accent}{RGB}{4,109,104}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Low-temperature folds in a two-field Ising equation}
+\fancyhead[R]{\small\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[2]{\par\noindent{\Large\bfseries\color{ink}#1\quad #2}\par\medskip}
+\newcommand{\sub}[1]{\par\medskip\noindent{\bfseries\color{accent}#1.}\ }
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (The five-root region of a diluted bimodal Ising equation)}
+\begin{document}
+\thispagestyle{empty}
+{\color{accent}\sffamily\bfseries MATHEMATICAL PHYSICS\quad / \quad RESEARCH NOTE}\par
+\vspace{9pt}
+{\color{ink}\LARGE\bfseries The five-root region of a diluted\\[3pt] bimodal Ising equation\par}
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.6pt}
+\noindent
+We determine when the equation
+\begin{equation}
+ m=q\tanh(\beta m)+(1-q)\tanh(\beta(m-h))                     \tag{1}
+\end{equation}
+has five distinct real solutions at low temperature. A single fold parameter
+gives the field on both boundaries with absolute error $O(\beta^{-3})$,
+uniformly in the weight. The onset near $q=1/2$ is displaced by
+$\log(4\beta)/(4\beta)$ to leading order. The other endpoint lies near
+$1-1/\beta$. An additional, exponentially narrow layer determines which
+of two local maxima sets the upper field.
+
+\sub{Setting}
+The field law puts masses $q,1-q$ at $0,-h$. It is a specialization of
+Hadjiagapiou's mean-field equation [1, Eq.~(8)] before the auxiliary
+field in Eq.~(9) is introduced. Equivalently the two fields are
+$\pm h/2$ with a common bias $-h/2$. We count all stationary solutions,
+including unstable ones. A phase diagram obtained by comparing free
+energies answers a different question. For a related symmetric disorder
+problem with a third spin state see [2].
+
+Set $T=\beta-1$, $H=\beta h$, $x=\beta m$, $b=\beta(1-q)$ and $W=\ee^{2H}$.
+It suffices to take $H>0$ by reflection. At $H=0$ or $q\in\{0,1\}$ a
+single shifted hyperbolic tangent gives at most three roots by Rolle's
+theorem. Write
+\[
+ E=\ee^{2x},\quad t=1/E,\quad y=\beta-x,\quad z=\beta+x,\qquad
+ D=1-(2z-1)t,\quad U=(2y-1)E-1,
+\]
+\[
+ G(x,W)=(E+W)(y-zt),\quad J=U-WD,\quad V=U/D,\qquad
+ B(x)=\frac{G(x,V(x))}{2(V(x)-1)} .
+\]
+\begin{theorem}[Uniform boundary criterion]
+Let $T\ge128$ and $0<b<\beta$. Five roots require three ordered positive
+zeros $i<j<k$ of $J(\cdot,W)$. Such a triple is unique when it exists.
+Given the triple, five roots occur exactly for
+\[
+                   B(j)<b<\min\{B(i),B(k)\}.                  \tag{2}
+\]
+For any of the three parameters with $B(x)\le\beta$ one has
+\[
+ 0\le \frac12\log\frac{(2y-1)E}{D}-H\le\frac{4096}{T^2}.      \tag{3}
+\]
+\end{theorem}
+\noindent
+Thus the approximation keeps the weight coordinate exact. This avoids
+dividing by a vanishing slope near a cusp. Section 3 gives the selection
+rule at fixed $q$.
+\newpage
+\sect{1}{Counting roots and controlling the error}
+\noindent
+Clearing the positive denominators of (1) gives
+$G(x,W)=2(W-1)b$, and $G_x=J$. The right side of (1) minus $m$
+is strictly convex for $m<0$, positive at $-1$ and negative at zero.
+Consequently there is just one negative root. All roots satisfy $|m|<1$.
+For positive $x$, $D'=4(T+x)t>0$, $U'=4(T-x)E$.
+On $[0,T]$, $U>0$ by its formula. For $x\ge T$, $D>0$ since
+$\ee^{2T}\ge(1+T)^2>4T+1$. Hence every positive zero of $J$
+has $D>0$, $U>0$, $V=W$ and $x<T+1/2$.
+
+\sub{At most three stationary points}
+Differentiation gives $V'=4EK/D^2$, where
+\[
+ K=(T-x)-[4(T^2-x^2)+2T]t+(T+x)t^2
+   =(T-x)D-(T+x)t^2 U .
+\]
+On $0<x<T$,
+\[
+ K''=-16t\left[T^2-x^2+2x+T/2-1/2-(T+x-1/2)t\right]<0.
+\]
+The bracket is at least $T^2-x^2+x-T/2$, positive by concavity and
+its endpoint values. Between consecutive zeros of $J$ we have $D,U>0$
+by monotonicity of $D$ and unimodality of $U$. Rolle's theorem gives
+a zero of $K$ there, necessarily before $T$ by the second formula for $K$.
+Four positive zeros of $J$ would contradict strict concavity.
+
+If there are three, the two intervening zeros of $K$ exhaust its
+zeros in $(0,T)$, so $J$ crosses at each of the three. Since $J(0)>0$
+and $J(\beta)<0$, these are two maxima separated by a minimum.
+Now $G(0,W)=0$ and $G(\beta,W)<0$. Four distinct positive roots
+require all three stationary points by Rolle's theorem, and strict
+monotonicity on the four intervals gives exactly (2).
+
+\sub{Uniformity}
+At a stationary point $2(y-zt)=Ut+D$ and $U=WD$. The difference
+on the left of (3) equals $\frac12\log(1+1/U)\le1/(2U)$.
+For $x\le T/2$ we have $E>2T$ from $D>0$, so $U>T^2$.
+Otherwise $256E\ge T^4$ by $\ee^{T/4}\ge T/4$,
+and $E\ge2(2z-1)$, giving $D\ge1/2$. Thus $y-zt\ge1/4$ and
+\[
+ E\le4G(x,W)\le8(W-1)(T+1)\le32UT .
+\]
+This implies $T^2\le8192U$, proving (3). The bound for $h$ follows
+on division by $\beta$. Since this estimate only uses stationarity
+and $B\le\beta$, it also applies at limiting double stationary points.
+\hfill$\square$
+\newpage
+\sect{2}{Quantitative endpoint scales}
+\begin{theorem}
+Assume $T\ge1024$ and $0<b<\beta$. A positive field with five
+roots exists if
+\[
+ 1+4/T\le b,\qquad 4b<2\beta-\log T-8.
+\]
+Existence requires
+\[
+ 1-8192/T<b,\qquad 4b<2\beta-\log T+12.
+\]
+\end{theorem}
+\noindent
+In particular the lower and upper ends of the projection onto $q$ are
+$1/2+\log T/(4\beta)+O(\beta^{-1})$ and
+$1-1/\beta+O(\beta^{-2})$, respectively. The loose constants make
+the estimates elementary.
+
+\sub{Necessity}
+We have $K(0)<0$ and $K(T/2)>0$ since $\ee^T>8T+8$.
+The first of the two zeros of $K$ between the stationary points must
+therefore precede $T/2$, by strict concavity. In particular $i<T/2$.
+Here $E>2T$, $W=U/D\ge TE$ and $y-zt\le\beta-i$. Hence
+\[
+ 2b<\frac{G(i,W)}{W-1}\le(\beta-i)
+ \left(1+\frac{E+1}{W-1}\right)<\beta-i+6 .
+\]
+Since $2i>\log T$ this proves the second necessary condition.
+At $j\le T/2$, $D>0$ gives $zt<1$ and $y-zt>2$, so $b>B(j)>1$.
+At $j>T/2$, stationarity gives
+\[
+  B(j)=\frac{(E+W)^2tD}{4(W-1)}\ge D>1-8192/T,
+\]
+using $E\ge T^4/256$ and $j<T+1/2$.
+
+\sub{Sufficiency}
+Take $H=A=\beta-b$, $p=\frac12\log T$ and $u=1/T$.
+The assumptions imply $0<p<A-u<A+u<\beta$.
+For $R(x)=A\tanh x+b\tanh(x-A)-x$ we have $R(0)<0$ and
+$R(\beta)<0$. At $p$, $A(1-\tanh p)\le2$, so
+$R(p)\ge\beta-2b-p-2>0$. Also
+\[
+ b\tanh u\ge\frac{b}{T+1}>u+T^{-2},
+\]
+by $\ee^{2u}\ge1+2u$ and $Tb\ge T+4$. This gives $R(A-u)<0$.
+Since $A+u>T/2$, the bound $256\ee^{2(A+u)}\ge T^4$ shows that
+$A(1-\tanh(A+u))<T^{-2}$, so $R(A+u)>0$.
+The four sign changes and the negative root give five roots, and the
+stationary point bound excludes any more. \hfill$\square$
+
+\newpage
+\sect{3}{The two fields at fixed weight}
+\noindent
+We now refine the preceding estimates as $\beta\to\infty$.
+Let $N=Ut=2y-1-t$, $P=N-tD$ and $F=\frac12\log V$.
+Let $\ell$ be the positive zero of $D$ and let $r$ be the zero of
+$P$ to its right. In fact $1<\ell<T/4$, and
+$P'=-2+4t+(6-8z)t^2<0$ to the right of $\ell$.
+We have $P(T)>0>P(T+1/2)$. The admissible stationary parameters
+are precisely $\ell<x<r$, where
+\[
+ V=\frac{N}{tD},\qquad B=\frac{(y-zt)^2}{P},\qquad
+ 2(y-zt)=N+D=P+(1+t)D .                                     \tag{4}
+\]
+The last identities also give a continuous extension of $B$ to $\ell$.
+
+Here $K(\ell)<0$, $K(T/4)>0$, $K(T-1/4)>0$ and $K<0$ on $[T,r)$.
+The two positive signs follow by exponential decay in the formula for
+$K$. Denote the two zeros by $c<d$. Then $V$ decreases from infinity,
+increases, and decreases to one, with turns at $c,d$. Along the curve
+$W=V(x)$ we have $B'=g_W V'$, where
+\[
+ g(x,W)=\frac{G(x,W)}{2(W-1)},\qquad
+ g_W=-\frac{(E+1)(y-zt)}{2(W-1)^2}<0 .
+\]
+Thus $B$ increases, decreases and increases to infinity on the same
+arcs. Put $b_0=B(\ell)$, $b_L=B(c)$, $b_R=B(d)$.
+Their estimates below give $0<b_R<b_0<b_L<\beta$.
+
+\sub{Selection rule}
+Exactly three stationary points exist for $V(c)<W<V(d)$.
+On each arc their heights $g$ strictly decrease with $W$.
+For $b_R<b<b_L$ let $x_2,x_3$ solve $B(x)=b$ on $(c,d),(d,r)$
+respectively. For $b>b_0$ let $x_1$ solve it on $(\ell,c)$,
+and otherwise set $F(x_1)=+\infty$. The five-root set is exactly
+\[
+ b_R<b<b_L,\qquad
+ F(x_2)<H<\min\{F(x_1),F(x_3)\}.                             \tag{5}
+\]
+Indeed the middle height must be below $b$, while the first height
+is at most $b_L$ and the last must exceed $b$. At $W=V(x_2)$
+both maxima strictly exceed the middle height $b$, so the interval
+is nonempty. Inverting the decreasing heights in (2) gives (5).
+Formula (3) applies to both finite selected boundaries, with no
+separation assumption on the three inverse parameters.
+\newpage
+\sect{4}{Endpoint locations and the switch of maxima}
+\noindent
+The exact equation $D(\ell)=0$ and the equality
+\[
+ \ee^{2c}=4(T+c)+\frac{2T}{T-c}-\frac{T+c}{T-c}\ee^{-2c}
+\]
+give $\ell=\frac12\log(2\beta)+O(\log\beta/\beta)$ and
+$c=\frac12\log(4\beta)+O(\log\beta/\beta)$. Indeed $c<T/4$
+first gives $c=O(\log\beta)$ and substitution gives the estimate.
+Similarly $0<T-d<1/4$ and $K(d)=0$ give first
+$T-d=O(T\ee^{-2T})$ and then
+$T-d=2T\ee^{-2T}+O(T^2\ee^{-4T})$.
+
+By (4),
+\[
+ B=\frac{y-zt}{2}+\frac{(1+t)D}{4}+\frac{(1+t)^2D^2}{4P}.    \tag{6}
+\]
+For $\ell\le x\le T/2$ this is $y/2+1/4-zt+O(1/\beta)$.
+Near $d$ use $y^2/(2y-1)=1+(y-1)^2/(2y-1)$ in (4).
+The term linear in $t$ at $y=1$ has coefficient $2-2z$.
+Consequently
+\begin{align*}
+ b_L&=\beta/2-\tfrac14\log(4\beta)+O(\log\beta/\beta),\\
+ b_0&=\beta/2-\tfrac14\log(2\beta)-1/4+O(\log\beta/\beta),\\
+ b_R&=1-4T\ee^{-2T}+O(T^2\ee^{-4T}).
+\end{align*}
+The cusp fields are $F(c)=\log(4\beta)+O(\log\beta/\beta)$ and
+$F(d)=T+O(T\ee^{-2T})$ by (4).
+
+\sub{Left transition}
+For $s=x-c$ on compact subsets of $s>-\frac12\log2$,
+substitution into (4) and (6) gives, with $o(1)$ errors,
+\[
+ b_L-B(x)=s/2+(\ee^{-2s}-1)/4+o(1),\qquad
+ F(x)=\log(4\beta)+s-\tfrac12\log(2-\ee^{-2s})+o(1).
+\]
+The positive and negative sides give the lower and the competing
+upper field. At $b-b_0\to0^+$ the first branch instead satisfies
+\[
+ F(x_1)=\log\beta-\tfrac12\log(b-b_0)+o(1).                  \tag{7}
+\]
+Indeed the compact limits and monotonicity force $x_1-\ell=o(1)$.
+Here $D'\to2$ and (6) gives $B'=-1/2+2zt+o(1)\to1/2$.
+Thus $D\sim4(b-b_0)$ while $EN\sim4\beta^2$.
+\newpage
+\sect{5}{Outer fields and cusp widths}
+\noindent
+Write $A(b)=\sqrt{b(b-1)}-\ac\sqrt b$ for $b\ge1$.
+When $b_L-b\to\infty$ and $b\ge1$, the two fields in (5) are
+\[
+ H_\pm=\beta-b\pm A(b)+o(1).
+\]
+Indeed $x_2-c\to\infty$ by the left transition formula, whence
+$zt=o(1)$, $D=1+o(1)$. On the middle arc $y\ge1$ and (4) yields
+$B=y^2/(2y-1)+o(1)$. On the last arc $D\ge1/2$ and
+$P\ge1/(16\beta)$ by (4) for $B\le\beta$. Exponential decay gives
+the same approximation there. For bounded $b$, taking subsequences
+yields $y=b\pm\sqrt{b(b-1)}+o(1)$ in arc order. For $b\to\infty$,
+$y=2b-1/2+o(1)$ on the middle arc and $2y-1\sim1/(4b)$ on the
+last. Insertion in (3) gives the formula, with
+$F(x_3)=\beta-(1+\log(4b))/2+o(1)$ for all diverging $b$ on that arc.
+
+\sub{Unique switch}
+For the two maximum heights $M_i(W)$, indexed in increasing
+stationary position $x_i(W)$ by $i=1,3$, one has
+\[
+ (\log M_i)'=-\frac{\ee^{2x_i}+1}{(W-1)(W+\ee^{2x_i})}.
+\]
+Thus $M_3/M_1$ strictly decreases. At the lower end of the triple
+interval the first maximum merges with the minimum, and at the upper
+end the last does, giving opposite strict orderings. Their unique
+common height $b_*$ separates the last-arc upper field for $b<b_*$
+from the first-arc upper field for $b>b_*$. For each fixed
+$0<b-b_0<(1-\log 2)/4$ the first field is $O(\log\beta)$ and the
+last is asymptotic to $\beta$. Hence $b_*-b_0=o(1)$. Matching (7)
+to the last field gives $b_*-b_0\sim 2\ee\,\beta^3\ee^{-2\beta}$.
+
+\sub{Widths}
+With $v=N/D$, the slope $S=dF/dB$ extends as
+$-2(v-t)^2/[v(1+t)D(v+1)]$. At $d+w$, $B$ and $S$ converge
+locally near zero to $(1-w)^2/(1-2w)$ and $-(1-2w)/(1-w)$.
+At $c+s$, (6) gives $B''(c)\to-1$ and $S\to-2/(1-\ee^{-2s}/2)$.
+These local limits hold with derivatives by the formulas, whose
+denominators after scaling stay away from zero. At either turn $a$,
+the two displacements are $\pm\sqrt{2\delta/|B''(a)|}+O(\delta)$,
+$\delta=|b-B(a)|\to0^+$. Integrating the slope difference gives
+$H_+-H_-\sim\frac43 |S'(a)|\sqrt{2/|B''(a)|}\,\delta^{3/2}$,
+with limiting coefficients $4/3$ at $d$ and $32\sqrt2/3$ at $c$.
+
+\newpage
+\sect{6}{Formal verification and scope}
+\noindent
+The accompanying Lean 4 file \texttt{Dilute.lean} contains the following
+results in namespace \texttt{Dilute}. All estimates in Theorems 1 and 2
+are finite inequalities. In particular, the $O(\beta^{-3})$ error in
+the physical field follows from dividing the right side of (3) by
+$\beta$, with no limit exchange.
+
+\sub{Equation and multiplicity}
+\texttt{SelfConsistent} is (1). The predicates \texttt{Five} and
+\texttt{Six} assert existence of strictly increasing lists of five and
+six roots. \texttt{physical} transports the conjunction of the former
+and the negation of the latter in both directions under multiplication
+by $\beta>0$. The scaled equation is \texttt{Eqn}. The lemma
+\texttt{transform} clears its denominators.
+
+\sub{Selection and approximation}
+\texttt{count} proves the equivalence with an ordered stationary
+triple satisfying the three strict height inequalities.
+\texttt{noFour} excludes a fourth positive stationary point using
+Rolle's theorem and \texttt{noThreeK}. In the formal proof the
+negative root is controlled by monotonicity of $J$ on the far left
+and positivity on $[-T,0]$. The theorem \texttt{twoBranches} gives
+(2) for any triple and guarantees existence of that triple whenever
+there are five roots. It includes (3), also proved separately as
+\texttt{uniform} for each admissible stationary point. The
+uniqueness lemma is \texttt{sorted}.
+
+\sub{Projection}
+\texttt{endpoints} proves both implications of Theorem 2. The inner
+bound uses four disjoint intervals and a specified field, while the
+outer bound holds for every positive field.
+
+Sections 3--5 give analytical refinements. The inversion at fixed
+weight, the more precise endpoint locations, the exponentially small
+separation of the switch from $b_0$, and the cusp coefficients are
+proved here on paper. The formal statements use the parametric
+boundary criterion and the two-sided bounds for the leading scales.
+
+\vspace{12pt}
+\noindent{\large\bfseries\color{ink}References}\par
+\begingroup\small
+\noindent [1] I.~A. Hadjiagapiou.
+The random field Ising model with an asymmetric trimodal probability
+distribution. \emph{Physica A} \textbf{390} (2011), 2229--2239.
+DOI 10.1016/j.physa.2011.02.029. Equation numbers refer to
+arXiv:1304.6855v1.\par
+\noindent [2] S. Mukherjee and Sumedha.
+Phase transitions in the Blume-Capel model with trimodal and Gaussian
+random fields. \emph{Journal of Statistical Physics} \textbf{188}
+(2022), article 22. DOI 10.1007/s10955-022-02949-9.
+\endgroup
+\end{document}
