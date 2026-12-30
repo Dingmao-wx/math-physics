@@ -1,0 +1,364 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Real-spectrum thresholds with gain and loss one site in}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PT}{\mathcal{PT}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Real-spectrum thresholds with gain and loss\\[4pt] one site in}\\[8pt]
+{\large Equal real end potentials on a finite path}
+\end{center}
+\begin{abstract}
+On a seven-site path with equal real end potentials $u$ and balanced
+imaginary potentials one site inward, the highest two energies collide
+first for every $u>0$. The squared threshold decreases analytically from
+the right limit $1$ to $0$. At $u=0$ it equals $4-2\sqrt2$, and two
+pairs break simultaneously. We prove the global selection of the outer
+pair by comparing a rational maximum with two interior test values.
+For every path length at least five, a finite stationary-value formula
+selects the threshold and all breaking energies. We derive a one-sided
+limit rule at fixed-level crossings. The selection formula and the
+seven-site threshold branches have machine-checked proofs in Lean.
+\end{abstract}
+
+\section{Which collision matters?}
+Let $H$ have unit entries on its two adjacent diagonals and main diagonal
+\[
+ (u,\ \ii\gamma,\ \underbrace{0,\ldots,0}_{k},\
+        -\ii\gamma,\ u),\qquad n=k+4,\quad u\in\R,\quad \gamma\ge0.
+\]
+All remaining entries vanish. The odd paths have $k=2m-3\ge1$.
+Write $t=\gamma^2$ and
+\[
+ T(u)=\inf\{t>0:\operatorname{spec} H(u,\sqrt t)\not\subset\R\}.
+\]
+Thus the gain threshold is $\sqrt{T(u)}$. A repeated energy need
+not cause loss of reality. In this example its eigenspace still has
+dimension one, since the first amplitude determines all the others.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Seven sites & First repeated energies & First loss of reality\\
+\midrule
+$u>0$ & largest two levels & same pair at $X(u)>\max(u,\sqrt2)$\\
+$u=0$ & $\pm\sqrt2$ at $t=1$ & $\pm 2^{1/4}$ at $t=4-2\sqrt2$\\
+$u<0$ & smallest two levels & same pair at $-X(-u)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Arbitrary balanced impurity positions in a uniform chain include our
+$u=0$ case \cite{jog,ort}. Distributed gain and loss lead to other
+threshold questions \cite{luck}. Barnett and Joglekar \cite{bj}
+distinguish degeneracies from the threshold. Their exact uniform-chain
+analysis from Section 3.4 places detuning on the defects. Here the real
+potentials are on different sites. Eliminating the endpoints gives the
+energy-dependent shift $1/(x-u)$. Boundary hopping modifications such
+as those in \cite{zw} also give a different problem. Our main concern
+is how the location of the first breaking pair depends on this shift.
+
+\newpage
+\section{A finite rule for all lengths}
+Let $D_{-1}=0,\ D_0=1,\ D_{j+1}=xD_j-D_{j-1}$ and $d=x-u$.
+Expansion of the path determinant gives
+\[
+ P_t(x)=\det(xI-H)=p(x)+tq(x),\qquad
+ p=d^2D_{k+2}-2dD_{k+1}+D_k,\quad q=d^2D_k .
+\]
+Indeed, expanding at the real ends gives $p$ at zero gain. The
+linear terms in $\gamma$ cancel by reflection. The quadratic term uses
+the minor left after deleting the two defect sites. At zero gain the
+matrix is real symmetric with one-dimensional eigenspaces, so $p$
+has simple real roots.
+
+Set $G=\gcd(p,q)$ monic, $A=p/G,\ B=q/G$ and $N=n-\deg G$.
+For $c_j=2\cos(j\pi/(k+1))$, $1\le j\le k$, the factors of $G$
+are precisely the distinct $x-c_j$ satisfying
+\[
+ u=c_j\qquad\text{or}\qquad c_j\ne0,\quad u=c_j-2/c_j .
+\]
+In fact $D_k(2\cos\theta)=\sin((k+1)\theta)/\sin\theta$ by induction.
+At a zero $c$ of $D_k$,
+$p(c)=(c-u)[c(c-u)-2]D_{k+1}(c)$ with $D_{k+1}(c)\ne0$.
+Also $p(u)=D_k(u)$, proving the list.
+
+\begin{theorem}\label{rule}
+Form $W=A'B-AB'$ and $F=-A/B$. Among the real roots $\xi$ of $W$
+retain those with $B(\xi)\ne0$ and $F(\xi)>0$. Then
+\[
+ \boxed{\ T(u)=\min_\xi F(\xi)\ } .
+\]
+There are at most $2N-3$ candidates. The minimizers are exactly the
+breaking energies, each double in the moving factor $A+tB$.
+To find the first repeated energy of any kind, also include
+the positive heights $F(c)$ at roots $c$ of $G$ with $B(c)\ne0$.
+Take all ties. A coincident fixed root adds one to the multiplicity.
+\end{theorem}
+
+\begin{proof}
+The leading term of $W$ is $2x^{2N-3}$. The threshold is positive
+by simplicity and conjugation. It is finite since
+$\operatorname{tr}(H^2)=2(n-1)+2u^2-2t$ is eventually negative.
+Roots of a monic polynomial vary continuously as a multiset.
+Indeed, locally bounded coefficients bound the roots, and convergent
+subsequences of root tuples yield the limiting factorization.
+At $T$ the spectrum is real and $A+TB$ must have a multiple root,
+since otherwise its real roots would persist. Coprimality excludes zeros
+of $B$, so this gives a candidate.
+
+At any candidate with height $r\le T$, write
+$F(x)=r+h(x-\xi)^\ell+O((x-\xi)^{\ell+1})$, $h\ne0$, $\ell\ge2$.
+Nearby levels different from $r$ have at most two real roots near $\xi$
+by the derivative sign on each side. All $\ell$ roots must be real
+just below $r$. Thus $\ell=2$ and $h<0$. Just above $r$ both roots
+are nonreal, forcing $r=T$. The remaining contacts follow from
+$P_t=G(A+tB)$ and simplicity of $G$.
+\end{proof}
+
+\newpage
+\section{The outer pair on seven sites}
+Put $a=\sqrt2$. On $x>\max(a,u)$ define
+\[
+ R=\frac{D_4}{D_3}=x-\frac{x^2-1}{x(x^2-2)},\qquad z=\frac1{x-u}.
+\]
+The recurrence gives $D_j^2-D_{j-1}D_{j+1}=1$. Hence
+\begin{equation}\label{F}
+ F=1-z^2+(2z-x)R=\frac1{D_3^2}-(R-z)^2 .
+\end{equation}
+These identities also hold away from the poles on the rest of the line.
+
+\begin{theorem}\label{seven}
+For $u>0$, $T(u)$ is the maximum of \eqref{F} over
+$x>\max(a,u)$. It is attained at a unique point $X(u)$, the unique
+positive-height stationary point there. The two highest energies
+collide there. For $u<0$, negate the energies at $-u$.
+At zero potential the squared threshold is $4-2\sqrt2$ and the
+breaking energies are $\pm 2^{1/4}$.
+\end{theorem}
+
+First suppose $u>0$ and set $b=\max(a,u)$. At infinity $F\to-\infty$.
+At $b$ from the right the same holds. For $u<a$ this follows from the
+negative residue of $R$ at $a$ and $2/(a-u)>a$. For $u>a$ the term
+$-z^2$ dominates. For $u=a$ the coefficient of $(x-a)^{-2}$
+is $-3/2$. The function $R-z$ goes from $-\infty$ to $+\infty$,
+so the maximum $M$ exists and is positive.
+
+\begin{lemma}\label{bound}
+There is a $y\in(-a,0)$ with $F(y)>M$. In fact
+\[
+ M<C(u),\qquad
+ C(u)=\begin{cases}
+ 1&0<u<1/8,\\
+ 7/10&1/8\le u<2/3,\\
+ 16/25&u\ge2/3 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For $x>b$ put $w=x^2-2$ and $v=u/(x-u)$. If $w\ge1$,
+\eqref{F} gives $F\le1/3$. For $0<w\le1$ one has $x<2$ and
+$v>u/2$. Direct expansion gives, with $C=C(u)$,
+\[
+ x^2w(C-F)=w(w^2+Cw+2(C-1))+2(1-w^2)v+wv^2 .
+\]
+For $C=1$ this is positive. For $C=7/10$ or $16/25$ use respectively
+$v\ge1/16$ or $v\ge1/3$. Dropping the last term and using
+$w^3\ge(2/5)w^2-w/25$ gives the respective lower bounds
+\[
+ \frac{39}{40}w^2-\frac{16}{25}w+\frac18,\qquad
+ \frac{28}{75}w^2-\frac{19}{25}w+\frac23 .
+\]
+Both have negative discriminant and positive leading coefficient.
+
+For the interior comparison use $F(-s)=1-h^2+(2h-s)R(s)$ with
+$h=1/(s+u)$. For $s=11/10$ this decreases in $u$ since $R(s)>1/s$.
+Substitution at $u=1/8$ gives a value above $1$, and at $u=2/3$
+a value above $7/10$. For $u\ge2/3$ choose $s=3/4$.
+Then $R(s)=95/276$ and $F(-s)=273/368+(95/138)h-h^2$.
+At $h=0$ and $h=12/17$ it exceeds $7/10$, so concavity proves the
+claim throughout the required interval.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem \ref{seven}]
+For $0\le t\le M$ the signs of $P_t$ at $-\infty,-a,y,0$
+are respectively $-,+,-,+$. Indeed, $P_t(\pm a)=(\pm a)u(\pm a-u)$,
+$P_t(0)=2u$, and $P_t(y)=q(y)(t-F(y))$ with $q(y)>0$.
+There are three negative roots. On the positive side
+$P_t(u)=u(u^2-2)$. At the smaller and the larger of $u,a$ the signs
+are $-,+$ when $u\ne a$, giving two further roots. When $u=a$,
+$a$ is a fixed root and $P_t(1)=1-2u-t(1-u)^2<0$.
+Thus five distinct roots lie at or below $b$.
+
+For $t<M$ there are at least two roots above $b$. At $M$ each
+maximizer gives a root of multiplicity at least two. The degree
+forces simplicity below $M$ and a unique double root above $b$
+at $M$. Immediately above $M$ there are no roots above $b$, so
+the pair has left the real line. This proves the threshold formula.
+Any other positive stationary height would be smaller and would
+contradict simplicity. Conjugation by alternating signs, negation and
+reflection identify the spectrum at $-u$ with the negative spectrum
+at $u$.
+
+At $u=0$ the full polynomial is
+\[
+ x(x^2-2)\big[x^4+(t-4)x^2+2\big].
+\]
+The moving values of $x^2$ have sum $4-t$ and product $2$.
+At $t=1$ one equals $2$, giving crossings at the fixed energies
+$\pm a$. They remain real. The quadratic discriminant first vanishes
+at $4-2\sqrt2$, where $x^2=\sqrt2$. In increasing order these are
+collisions of levels $2,3$ and $5,6$.
+\end{proof}
+
+\subsection*{Shape of the nonzero branches}
+The maximum is nondegenerate by the degree count. Implicit
+differentiation gives real analytic $X,T$ for positive $u$, with
+\[
+ (R-z)(R'+z^2)=-D_3'/D_3^3,\qquad
+ T'(u)=2z^2(R-z)
+ \qquad (x=X(u)).
+\]
+Here $R'>0$ since $D_2/D_3$ has positive simple partial fraction
+coefficients at $0,\pm a$. Both $D_3$ and $D_3'$ are positive
+above $a$, so $T'<0$. For fixed $x>a$, sending $u$ down to zero
+gives $F(x,0)=4-x^2-2/x^2$. Letting $x$ decrease to $a$ now gives
+$\liminf_{u\downarrow0}T(u)\ge1$. Lemma \ref{bound} gives the reverse
+bound. The maximizers stay bounded by \eqref{F}. The strict decrease
+of $F(x,0)$ above $a$ forces $X(u)\to a$.
+
+As $u\to\infty$, $T(u)\le D_3(u)^{-2}$ for $u>a$.
+In fact $T(u)\sim u^{-6}$. The unique solution $s>u$ of
+$R(s)=1/(s-u)$ satisfies $s-u=1/R(s)\sim1/s$.
+Thus $D_3(s)^{-2}\le T(u)\le D_3(u)^{-2}$ gives the equivalent.
+For the gain itself the large-potential scale is $|u|^{-3}$.
+
+\newpage
+\section{Branch selection as the end potential varies}
+
+Theorem \ref{rule} gives a pointwise rule with finitely many algebraic
+branches. A branch is indexed by an ordered real root of $W$ after
+the pole test. Its domain consists of parameters where its positive
+height is no larger than every other positive height. Here are two
+refinements of this description.
+
+\subsection*{A finite subdivision of the parameter line}
+Separate the finitely many $u$ for which $G\ne1$. Elsewhere compute
+over $\mathbb Q(u)$. Take the square-free part of $p'q-pq'$ in $x$,
+then remove the gcd with $q$, obtaining $H_0$. Let $J$ be the
+square-free part in $t$ of
+\[
+ L(t)=\operatorname{Res}_x(H_0,p+tq).
+\]
+Cut the real $u$ axis at zeros and poles of the leading coefficients
+and discriminants of $H_0,J$, of $J(0)$ and of
+$\operatorname{Res}_x(H_0,q)$. Include all coefficient poles, also
+those of the division and B\'ezout identities used in removing factors
+and taking square-free parts. Equivalently, retain the nonzero leading
+coefficients and denominators at all steps of the Euclidean algorithms
+and cut at their zeros and poles. These exclusions ensure the operations
+specialize correctly. Since $p$ is simple at every real $u$ and is
+generically coprime to $q$, $J(0)$ is generically nonzero.
+
+On each resulting interval the ordered real roots of $H_0$ vary
+analytically. Heights run along the simple real roots of $J$, with
+persistent ties allowed. They cannot cross zero or exchange order.
+One rational sample therefore selects the winning indices for the
+entire interval. Recompute at the cut points using Theorem \ref{rule}.
+This construction may introduce redundant cuts.
+
+\subsection*{The direction of a jump}
+Fix $u_0$ and consider only zeros $c\ne0$ of $D_k$ for which
+$u_0=c-2/c$. Write $r_c=F(c,u_0)$ and $h_c=F_x(c,u_0)$ after
+removing the common factor at that parameter. For $\sigma=\pm1$,
+\begin{equation}\label{jump}
+ \lim_{s\downarrow0} T(u_0+\sigma s)
+ =\min\big(\{T(u_0)\}\cup
+ \{r_c:0<r_c<T(u_0),\ \sigma h_c<0\}\big).
+\end{equation}
+To prove this, first note that a nonreal pair persists under a small
+change in $u$. Hence $\limsup T(u)\le T(u_0)$. Any lower cluster value
+has a limiting multiple root by boundedness of roots and Theorem
+\ref{rule}. It is positive by simplicity at $t=0$.
+The multiple root must be a fixed-level crossing. At $c=u_0$ with
+$D_k(c)=0$, $q$ has a triple zero while $p$ has a simple zero, so no
+crossing is possible there. At the remaining crossings below $T(u_0)$
+the moving root is simple, giving $h_c\ne0$.
+
+\newpage
+The residue of $D_{k+1}/D_k$ at $c$ is $-w_c$ with
+$w_c=(4-c^2)/(2(k+1))$, by the sine formula. Using the first identity
+in \eqref{F} with $R=D_{k+1}/D_k$ yields locally
+\[
+ F(x,u)=\frac{\rho(u)}{x-c}+K(x,u),\qquad
+ \rho(u)=-w_c\left(\frac2{c-u}-c\right),
+\]
+where $K$ is analytic, $K_x(c,u_0)=h_c$ and $\rho'(u_0)<0$.
+The stationary equation is $(x-c)^2 K_x=\rho$. Opposite signs exclude
+solutions. For equal signs the local coordinate
+$(x-c)\sqrt{|K_x|}$ has nonzero derivative in $x$ at the crossing.
+It gives two stationary points for nearby $u$ on the allowed side.
+Their heights tend to $r_c$ since $\rho/(x-c)=(x-c)K_x$ there.
+Each such height bounds the threshold from above, and the preceding
+cluster argument exhausts all possible lower limits. This proves
+\eqref{jump}.
+
+\section{Scope of the formal verification}
+The accompanying Lean file uses the amplitude recursion. Start with a
+zero ghost amplitude and a unit first amplitude. The next two amplitudes
+are $d$ and $(x-\ii\gamma)d-1$. Apply $(v,w)\mapsto(xv-w,v)$
+exactly $k$ times to the pair in reverse chronological order, newest
+first. The right ghost amplitude is $d((x+\ii\gamma)v-w)-v$.
+Its vanishing is the eigenvalue condition by the first paragraph.
+\code{residual\_eq} identifies it with the pencil and \code{threshold}
+proves the finite minimum formula for the infimum defined with this
+complex recurrence. \code{full\_contacts} handles fixed levels.
+The proofs use a real-rooted polynomial inequality in place of the
+local series argument. For real-rooted $P$ and any root $y$,
+\[
+ P(x)^2\le (x-y)^2\big(P'(x)^2-P(x)P''(x)\big).
+\]
+This follows by removing $x-y$ and using the product rule.
+At a moving multiple root one can choose the side of perturbation
+where the expression in parentheses is bounded above by a constant
+times the squared perturbation. All real roots would then stay a
+uniform distance away, contradicting the vanishing product at the limit.
+
+The seven-site selection is in \code{seven\_pos}, \code{seven\_neg}
+and \code{zero\_result}, with the lower five roots in \code{five}.
+Multiplicity counts, analytic dependence, asymptotics, subdivision and
+the jump rule are justified in the text.
+
+\begingroup\small
+\begin{thebibliography}{5}\setlength{\itemsep}{2pt}
+\bibitem{jog} Y. N. Joglekar, D. Scott, M. Babbey and A. Saxena,
+Robust and fragile PT-symmetric phases in a tight-binding chain (2010).
+\arx{1008.2968}.
+\bibitem{ort} A. Ortega, T. Stegmann, L. Benet and H. Larralde,
+Spectral and transport properties of a $\PT$-symmetric tight-binding
+chain with gain and loss (2019, revised 2020). \arx{1906.10116}.
+\bibitem{luck} J.-M. Luck, An investigation of $\PT$-symmetry breaking in
+tight-binding chains (2021, revised 2022). \arx{2110.10968}.
+\bibitem{bj} J. L. Barnett and Y. N. Joglekar, Effects of detuning on
+$\PT$-symmetric, tridiagonal, tight-binding models (2023, revised 2026).
+\arx{2302.13204}.
+\bibitem{zw} M. Znojil and J. Wu, A generalized family of discrete
+PT-symmetric square wells (2013). \arx{1302.1662}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
