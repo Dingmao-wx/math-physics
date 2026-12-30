@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The first Lee--Yang zero of a triangular book}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{19,61,80}
+\definecolor{accent}{RGB}{20,102,104}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The first Lee--Yang zero of a triangular book}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\itemhead}[1]{\par\noindent\textbf{\color{accent}#1}\enspace}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{accent}\small\scshape Ferromagnetic Ising model \enspace / \enspace Finite graphs}
+\par\medskip
+\noindent{\color{ink}\LARGE\bfseries The first Lee--Yang zero of a triangular book\par}
+\medskip
+\noindent\textbf{Abstract.}
+We determine the first zero in a uniform imaginary field for $m$ triangles sharing one edge.
+At fixed positive page coupling the first two coefficients are independent of the shared edge.
+As the page coupling $J$ vanishes, the scale $mJ$ controls whether the zero approaches the origin.
+A second scale $mJ^2$ controls how much of the spine coupling survives in its leading coefficient.
+We obtain an approximation valid even when this second scale oscillates. All main claims have
+a Lean~4 verification.
+
+\sect{1\quad Model and results}
+The spine carries spins $s,r$ and the $m$ pages carry spins $\sigma_j$, all in $\{-1,1\}$.
+For finite $K,J\geq0$ we use
+\[
+ Z_m(t)=\sum_{s,r,\sigma}\exp\!\left(Ksr+it(s+r)+
+             \sum_{j=1}^m [J(s+r)+it]\sigma_j\right).
+\]
+The spine bond occurs once. The variable $t$ is half the argument of the activity $e^{2it}$.
+Write $T_m$ for the least positive real $t$ with $Z_m(t)=0$. Set
+\[
+ h=2J,\qquad q=e^{-2K},\qquad u=\tanh h,\qquad A(z)=\arccos(-z)\quad(0\le z\le1).
+\]
+
+\itemhead{Theorem 1.} For $m=0$ or $J=0$, $T_m=A(q)/2$. For $J>0$, $T_{m+1}<T_m$ for every $m\ge0$. As $m\to\infty$ at fixed $J>0$, uniformly in $K\ge0$,
+\begin{equation}
+ T_m=\frac{\pi}{2um}-\frac{\pi}{u^2m^2}+O_J(m^{-3}).
+ \tag{1}
+\end{equation}
+
+\itemhead{Theorem 2.} Fix $K\ge0$ and let $h=h_m=2J_m\to0$ with $h_m\ge0$.
+If $mh_m\to c<\infty$, then $T_m\to\tau$, where for $c=0$ we take $\tau=A(q)/2$,
+and for $c>0$ the unique $\tau\in(0,\pi/2)$ satisfies
+\begin{equation}
+ 2\tau+c\tan\tau=A(q).
+ \tag{2}
+\end{equation}
+If $mh_m\to\infty$, then
+\begin{equation}
+ mh_m T_m=A\big(q\exp(-mh_m^2/2)\big)+o(1).
+ \tag{3}
+\end{equation}
+In particular, when $\sqrt m J_m\to b\in[0,\infty]$ in this latter regime,
+$2mJ_mT_m\to A(qe^{-2b^2})$, with value $\pi/2$ at $b=\infty$.
+
+\itemhead{Context.} The strict inequality follows also from general results.
+Adding an isolated spin leaves the first zero unchanged since $T_m\le\pi/2$.
+Switching on the two new bonds at strength $J/2$ can only decrease the first zero
+\cite{cjn,err}. Raising them to $J$ strictly decreases it by edge sensitivity
+\cite[Lemma 2.20]{w}, after deleting any zero bond. Our direct proof also yields (1)--(3).
+Here the number of parallel paths grows at fixed length. The diamond hierarchical lattice
+in \cite{dhl} instead iterates a fixed edge replacement.
+
+\newpage
+\sect{2\quad A scalar equation for the first zero}
+For a fixed spine assignment the sum over pages is
+$(2\cosh(J(s+r)+it))^m$. The assignments $++$ and $--$ give conjugate terms,
+while the two opposite assignments agree. Thus
+\[
+ Z_m(t)=2e^K\left\{\Re\left[e^{2it}\big(2\cosh(h+it)\big)^m\right]
+                              + q(2\cos t)^m\right\}.
+\]
+For $0\le t<\pi/2$ define
+\[
+ \phi(t)=\arctan(u\tan t),\qquad w(t)=\frac{\cos\phi(t)}{\cosh h}.
+\]
+The positive real part of $\cosh(h+it)$ fixes its argument unambiguously.
+Indeed its real and imaginary parts are $\cosh h\cos t$ and $\sinh h\sin t$.
+Writing it as $(\cos t/w(t))e^{i\phi(t)}$ gives
+\begin{equation}
+ \frac{Z_m(t)}{2e^K(2\cos t/w(t))^m}
+   =\cos(2t+m\phi(t))+q w(t)^m .
+ \tag{4}
+\end{equation}
+For $m=0$ or $h=0$ the preceding unnormalized sum simplifies directly to
+$2e^K(2\cos t)^m(\cos(2t)+q)$. This proves the stated first zero, including the
+endpoint $q=1$. We use the convention $a^0=1$ for all $a$.
+
+\itemhead{The first crossing.} Suppose $m\ge1$ and $h>0$. Consider
+\[
+ D_m(t)=2t+m\phi(t)-A(qw(t)^m).
+\]
+The function $\phi$ increases and $w$ decreases on the half-open interval.
+Since $A$ is increasing, $D_m$ is continuous and strictly increasing.
+It starts negative. As $w(0)<1$, the point $t_*=A(qw(0)^m)/2$ lies below
+$\pi/2$, and $D_m(t_*)\ge0$. The unique crossing is a zero by (4).
+Before the crossing, the phase lies in $[0,A(qw(t)^m))\subset[0,\pi]$.
+Cosine is strictly decreasing on this last closed interval, so (4) is positive.
+This verifies that the crossing is $T_m$.
+
+At a positive interior point, adding one page increases the phase by $\phi(t)>0$
+and decreases the right side of the angle equation weakly. In particular
+$D_{m+1}(T_m)>0$ if $T_m<\pi/2$, including $m=0$.
+If $T_0=\pi/2$ the next root is already interior. This proves strict decrease.
+
+\itemhead{A bound independent of the couplings.} Assume $m\ge1$. Put $P=\phi(T_m)$ and
+$X=A(qw(T_m)^m)$. The equation yields
+\begin{equation}
+ 2T_m+mP=X,\qquad 0\le mP\le\pi,\qquad \tan P=u\tan T_m .
+ \tag{5}
+\end{equation}
+When $h=0$ take $P=0$, $X=A(q)$ and interpret the last product as zero,
+including at the pole. For $0\le x\le1$, $x\le\tan x$ by differentiation.
+Also $\sin x\le x$ and $\cos x\ge1-x^2/2$ give
+\[
+ 0\le\tan x-x\le x^3.
+\]
+Consequently $0\le m(\tan P-P)\le\pi^3/m^2$ for $m\ge\pi$.
+This error bound remains valid for arbitrarily small page couplings.
+
+\newpage
+\sect{3\quad A quantitative two-term estimate}
+Fix $h>0$. For $0\le z\le1$ the chord bound for sine on $[0,\pi/2]$ gives
+\[
+ 0\le A(z)-\pi/2\le(\pi/2)z,
+\]
+since $\sin(A(z)-\pi/2)=z$. In particular $X-\pi/2\le(\pi/2)\sech^m h$.
+Assume that
+\[
+ m\ge\max\{\pi,2\pi/u\},\qquad m^2\sech^m h\le1.
+\]
+These conditions hold eventually for fixed $h$ and are independent of $q$.
+From (5), $muT_m\le m\tan P\le2\pi$. Thus $T_m\le1$ as well as $P\le1$.
+Let $\Delta(x)=\tan x-x$ and $S_m=\pi/(2um)-\pi/(u^2m^2)$. Then
+\begin{align*}
+ (mu+2)m^2(T_m-S_m)
+   &=m^2(X-\pi/2)+m^3\Delta(P)\\
+   &\quad -u m^3\Delta(T_m)+2\pi/u^2.
+\end{align*}
+To see the identity, use $uT_m=P+\Delta(P)-u\Delta(T_m)$ in (5) and
+$(mu+2)S_m=\pi/2-2\pi/(u^2m^2)$. The four terms give the bound
+\[
+ |T_m-S_m|\le
+ \frac{\pi/2+\pi^3+u(2\pi/u)^3+2\pi/u^2}{u m^3}.
+\]
+This proves (1). The dependence on $K$ enters through the exponentially small
+angle correction. The estimate deteriorates as $u$ tends to zero.
+
+\sect{4\quad The first weak-coupling window}
+Allow $h=h_m\to0$. Two limits for the local factors will be used below.
+Write $u=hU(h)$ and $\log\cosh h=h^2L(h)$. Continuous extension gives
+\[
+ U(0)=1,\qquad L(0)=\tfrac12.
+\]
+Indeed, $U(h)=(\sinh h/h)/\cosh h$, and for $h\ne0$,
+\[
+ L(h)=\frac{\log\cosh h}{\cosh h-1}
+       \left(\frac{\sinh h}{h}\right)^2\frac{1}{\cosh h+1}.
+\]
+Both assertions now follow from the derivatives of $\sinh$ at zero and $\log$ at one.
+Since $0\le1-\cos^m P\le m(1-\cos P)\le\pi^2/(2m)$, (5) implies
+\begin{align}
+ X&=A\big(q\cos^m P\exp(-mh^2L(h))\big),\notag\\
+ 2T_m+mu\tan T_m&=X+O(m^{-2}). \tag{6}
+\end{align}
+When $mh\to c<\infty$, $mh^2\to0$ and $mu\to c$. Thus $X\to A(q)$.
+The limiting left side at a fixed interior point $t$ is $2t+c\tan t$.
+It increases strictly from zero and diverges at $\pi/2$ if $c>0$.
+For an interior solution $\tau$, the values of $2t+mu\tan t$ at fixed interior points on either side of $\tau$ eventually straddle $2T_m+mu\tan T_m$. Monotonicity traps $T_m$ between these points. When $c=0$ and $q=1$,
+each fixed $t<\pi/2$ with $t>0$ eventually gives a strict lower bound,
+and $T_m\le\pi/2$ supplies the upper bound. This proves the first limit.
+
+\newpage
+\sect{5\quad The second weak-coupling window}
+Assume $mh\to\infty$. Then $h$ is eventually positive and $mu\to\infty$.
+Since $T_m\le\tan T_m$ and $X\le\pi$, (6) gives $T_m\to0$. In particular,
+\[
+ mu\tan T_m=mhT_m\,U(h)\frac{\tan T_m}{T_m},
+ \qquad U(h)\frac{\tan T_m}{T_m}\longrightarrow1 .
+\]
+The left side stays bounded. Hence $mhT_m-X\to0$.
+
+The remaining step must accommodate large $mh^2$.
+Put $y_m=\exp(-mh^2/2)\in[0,1]$. The exponential factor in (6) is exactly
+$y_m^{2L(h)}$. From any subsequence choose a further subsequence along which
+$y_m\to b\in[0,1]$. Since $2L(h)\to1$, continuity of real powers on
+$[0,1]\times[1/2,3/2]$ gives $y_m^{2L(h)}\to b$, including when $b=0$.
+Consequently $X$ and $A(qy_m)$ both tend to $A(qb)$ there. Every subsequence
+has such a further subsequence, which proves (3) without assuming convergence of
+$mh^2$. The argument uses only continuity of $A$ at the endpoint $1$.
+
+\itemhead{Example.} For fixed $a>0$, the choice $J_m=a/\sqrt m$ gives
+\[
+ \sqrt m\,T_m\longrightarrow \frac{\arccos(-e^{-2K-2a^2})}{2a}.
+\]
+When $mJ_m\to\infty$ and $\sqrt m J_m\to0$, the scaled zero $2mJ_m T_m$ instead tends to $A(q)$.
+These two behaviors reflect the difference between the page phase, linear in
+$h$ at fixed interior $t$, and the logarithmic attenuation, quadratic in $h$.
+
+\sect{6\quad Formal verification}
+The companion file \code{BookZeros.lean} uses the namespace \code{Book}.
+Its \code{partition} lists the four spine assignments, combining the two identical
+opposite terms. The function \code{pages} sums over Boolean page configurations.
+The theorem \code{firstPhysical} identifies the least positive zero with
+\code{T m q h} using $q=e^{-2K}$ and $h=2J$. Theorems \code{Tflat},
+\code{decreasing} and \code{expansion} prove Theorem~1, including the displayed
+error constant. Theorems \code{finiteWindow} and \code{moving} prove Theorem~2.
+The statements \code{secondWindow} and \code{beyond} give the finite and infinite
+limits of $mh^2$, respectively. At the endpoint the code uses the totalized tangent
+and treats the zero coefficient separately. The proof uses no zero-location
+theorem as an input.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
+\bibitem{cjn} F. Camia, J. Jiang and C. M. Newman.
+Monotonicity of Ursell functions in the Ising model.
+\emph{Comm. Math. Phys.} \textbf{401} (2023), 2459--2482.
+\href{https://arxiv.org/abs/2207.12247}{arXiv:2207.12247}.
+\bibitem{err} F. Camia, J. Jiang and C. M. Newman.
+Erratum to: Monotonicity of Ursell functions in the Ising model.
+\href{https://arxiv.org/abs/2611.09151}{arXiv:2611.09151} (2026).
+\bibitem{w} Y. Watanabe. A covering conjecture for the first Lee--Yang zero of the
+ferromagnetic Ising model. \href{https://arxiv.org/abs/2612.02542v1}{arXiv:2612.02542v1} (2026).
+\bibitem{dhl} P. Bleher, M. Lyubich and R. Roeder. Lee--Yang zeros for DHL and
+2D rational dynamics, I. Foliation of the physical cylinder.
+\href{https://arxiv.org/abs/1009.4691}{arXiv:1009.4691} (2010).
+\end{thebibliography}
+\endgroup
+\end{document}
+
