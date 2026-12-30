@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{19,61,85}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={Resonant transfer between two leaves of a clique}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two leaves of a clique}
+\fancyhead[R]{\small\color{ink}Quantum state transfer}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dd}{\delta}
+\newcommand{\key}[1]{\textcolor{ink}{\textbf{#1}}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Resonant transfer between two leaves of a clique}\\[6pt]
+{\large Detuning, exact spectral gaps and all-time fidelity}
+\end{center}
+\begin{abstract}
+Two leaves attached to distinct vertices of a clique carry potentials $Q\pm\delta$.
+We compute their maximum transfer probability to a uniform additive error
+of order $Q^{-1}$. The tolerable mismatch grows from order $Q^{-2}$ at
+fixed nonunit size-to-potential ratio to order $Q^{-1/2}$ at resonance.
+An exact gap ratio with odd reduced denominator lowers the leading
+probability. In particular, two sequences with the same limiting
+three-level Hamiltonian can have limiting fidelities $3/4$ and $1$.
+We give a finite-parameter theorem verified in Lean~4.
+\end{abstract}
+\section{Model and main estimate}
+Let $H$ be the adjacency matrix of $K_m$, $m\ge2$, extended by two
+leaves at distinct vertices, with diagonal entries $Q+\delta,Q-\delta$
+on these leaves and zero elsewhere. All edges have weight one. Write
+\[
+ R=Q+1,\qquad A(t)=(e^{\ii tH})_{21},\qquad
+ F=\sup_{t\in\R}|A(t)|^2 .
+\]
+Real symmetry allows $t\ge0$ equivalently. We use the fidelity convention
+of Lippner and Shi \cite{LS}. Take $R\ge4$ and $\delta\in\R$. Define
+\[
+ h(x)=x^2-Rx-1,\qquad
+ P(x)=(x-m)\big(h(x)^2-\delta^2x^2\big)-2h(x).
+\]
+The five roots, shown below to be simple, are $r<s\le0<a<b<c$.
+Set $u=b-a$, $v=c-b$, $k=u/(u+v)$ and $B=-b/P'(b)$.
+Define
+\[
+ \rho(k)=\begin{cases}
+ \cos(\pi/(2q))& k=p/q\text{ in lowest terms with }q>0\text{ odd},\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+\begin{theorem}\label{thm:main}
+For every $m,R,\delta$ as above, $0<B\le1/2$ and
+\[
+ \boxed{\displaystyle \abs{\sqrt F-2B\rho(k)}\le \frac6R.}
+\]
+In fact for every real $t$,
+\begin{equation}\label{eq:wave}
+ \abs{e^{-\ii(b-1)t}A(t)-
+ B\big((1-k)e^{-\ii ut}+ke^{\ii vt}-1\big)}\le \frac6R .
+\end{equation}
+\end{theorem}
+The integer test uses the \emph{exact} gaps. Section~\ref{sec:scales}
+expresses the mismatch window in the input parameters. The estimates
+give absolute errors, including when $F$ is small.
+
+\newpage
+\section{The five modes}
+Shift $H$ by the identity. The clique block becomes the all-ones matrix
+$J_m$ with resolvent $I/x+J_m/[x(x-m)]$. Taking its Schur complement
+gives the inverse of the leaf resolvent block as
+\[
+ \frac1x\begin{pmatrix}h(x)-\delta x&0\\0&h(x)+\delta x\end{pmatrix}
+       -\frac{J_2}{x(x-m)}.
+\]
+Thus the cross entry of $(xI-H-I)^{-1}$ equals $x/P(x)$ as a rational
+identity. The uniform clique eigenvalue in this convention is $m$.
+
+\paragraph{Root locations.}
+We have $P(0)=2-m$, and for $m=2$ we have $P'(0)=1-2R<0$.
+If $\delta\ne0$, $P$ is positive at the negative root of $h$. Together
+with the negative sign at $-\infty$ and $P(0)\le0$, this gives
+$r<s\le0$. On the positive axis $z(x)=h(x)/x=x-R-1/x$ increases
+from $-\infty$ to $+\infty$. At $z=-|\delta|,|\delta|$ the signs of
+$P$ are respectively positive and negative. The signs just to the
+right of zero and at $+\infty$ give three positive roots. When
+$\delta=0$, factor $P=h((x-m)h-2)$. The second factor equals $-2$
+at both roots of $h$, equals $m-2$ at zero and tends to $+\infty$
+on the right. For $m=2$ its derivative at zero is $2R-1>0$.
+These tests again yield five distinct roots, with $b$ the positive
+root of $h$. In either case $|z(b)|\le|\delta|$.
+
+\paragraph{Middle weight.}
+Introduce nonnegative quantities
+\[
+ D=\delta^2-z(b)^2,\qquad E=bD,\qquad W=b^2(b-m)^2D .
+\]
+The equation $P(b)=0$ says $2z(b)=-(b-m)E$, or
+\begin{equation}\label{eq:center}
+ (1+E/2)(b-m)=R-m+1/b .
+\end{equation}
+Thus $b$ lies between $m$ and the positive root of $h$, so $b\ge2$.
+Differentiation of $P(x)/x=x(x-m)(z(x)^2-\delta^2)-2z(x)$ yields
+\begin{equation}\label{eq:den}
+ B^{-1}=2+2/b^2+E+W+(b-m)D+(b-m)^2D .
+\end{equation}
+In particular
+\begin{equation}\label{eq:squeeze}
+ 2+E/2+W\le B^{-1}\le3+2(E+W).
+\end{equation}
+Indeed, with $w=b-m$, $-1/4\le w+w^2\le b+b^2w^2$.
+
+\paragraph{Low modes.}
+By the spectral theorem the coefficients of $e^{\ii(x-1)t}$
+in $A(t)$ are the residues $x/P'(x)$, zero at a cancelled root.
+Let $L$ be the sum of their absolute values for $x\le0$. For the
+higher-potential leaf vector $e$,
+$\|(H+I-(R+|\delta|)I)e\|=1$. Its projection onto the nonpositive
+shifted spectrum has norm at most $1/R$. Cauchy--Schwarz over
+spectral projections gives $L\le1/R$.
+
+\newpage
+\section{Uniform reduction and the arithmetic factor}
+Write $A_0,-B,C$ for the three positive-root residues, with
+$A_0,C>0$ by their order. At time zero $|A_0+C-B|\le L$.
+With $f(x)=x/((x-r)(x-s))$, factorization gives
+\[
+ Buv=f(b)\le 1/b,\qquad C=Bk\,f(c)/f(b).
+\]
+Each of $(b-r)/(c-r)$ and $(b-s)/(c-s)$ lies in $[b/c,1]$.
+Consequently $b/c\le f(c)/f(b)\le c/b$ and
+\[
+ |C-Bk|\le\frac{Buv}{b(u+v)}
+     \le\frac{\sqrt{B/b}}{2b}.
+\]
+If $b\ge R/2$ this is at most $1/R$. Otherwise
+$EW=4bz(b)^2\ge bR^2$ and \eqref{eq:squeeze} gives $B\le1/R$.
+Then $0<C\le B+L$ implies $|C-Bk|\le2/R$.
+The total error in \eqref{eq:wave} is at most
+$2L+2|C-Bk|$, proving the uniform assertion.
+
+\begin{lemma}
+For $0<k<1$, the supremum of
+$|(1-k)e^{-\ii kx}+k e^{\ii(1-k)x}-1|$ over $x\in\R$ is $2\rho(k)$.
+\end{lemma}
+\begin{proof}
+The squared modulus $g(x)$ has derivative
+\[
+ g'(x)=8k(1-k)\sin(x/2)\sin(kx/2)\sin((1-k)x/2).
+\]
+In the interior of $[2\pi n,2\pi(n+1)]$, exactly one of the last
+two factors vanishes at any critical point. If $kx=2\pi j$,
+the product of the first and last sines is $(-1)^j\sin^2(x/2)$
+and the derivative of the middle sine is $(-1)^jk/2$.
+Thus $g''(x)>0$. Interchanging $k$ and $1-k$ covers the other
+case. The maximum on each such interval occurs at an endpoint,
+where $g(2\pi n)=4\sin^2(\pi nk)$. For irrational $k$ use density of
+integer multiples modulo one. For $k=p/q$ reduced, $np$ visits every
+residue modulo $q$. The closest distance to $1/2$ modulo one is
+zero for even $q$ and $1/(2q)$ for odd $q$.
+\end{proof}
+Putting $x=(u+v)t$ proves Theorem~\ref{thm:main}.
+
+\paragraph{A three-level realization for all times.}
+Let $g_\pm=(\sqrt{uv(1+2B)}\pm\sqrt{uv(1-2B)})/2$ and
+\[
+ K=\begin{pmatrix}0&0&g_+\\0&0&g_-\\g_+&g_-&v-u\end{pmatrix}.
+\]
+Since $g_+^2+g_-^2=uv$ and $g_+g_-=Buv$, the cross resolvent
+is $Buv/[x(x+u)(x-v)]$. Its residues are $B(1-k),-B,Bk$.
+Thus the approximant in \eqref{eq:wave} is $(e^{\ii tK})_{21}$.
+This construction concerns the measured entry only.
+
+\newpage
+\section{The window in the original parameters}\label{sec:scales}
+Let $R\to\infty$ along any sequence with $m\ge2$. Set
+\[
+ S=\sqrt R(m-R),\qquad d=\sqrt R\,\delta,\qquad
+ X=d^2(1+S^2)=R\delta^2+R^2(R-m)^2\delta^2.
+\]
+\begin{corollary}\label{cor:window}
+We have $F\to0$ if and only if $X\to\infty$, and
+$\liminf F>0$ if and only if $X$ stays bounded.
+When $|S|\to\infty$,
+\begin{equation}\label{eq:off}
+ F=\frac1{1+S^2d^2}+o(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+By \eqref{eq:center} and $EW=4bz(b)^2$,
+\[
+ b\delta^2=E(1+W/4),\qquad
+ [b(R-m)+1]^2\delta^2=W(1+W/4)(1+E/2)^2 .
+\]
+Their sum $Y$ satisfies $E+W\le Y\le(1+E+W)^4$.
+If $R/2\le b\le 2R$, then $X\le10Y$ and $Y\le10X$.
+To see this, put $a_*=(R-m)\delta$ and use
+$(ba_*)^2\le2(ba_*+\delta)^2+2\delta^2$ and
+$(ba_*+\delta)^2\le2(ba_*)^2+2\delta^2$.
+For $|\delta|\le1$, the bounds on $b$ follow from $|z(b)|\le1$.
+For $|\delta|>1$ and $b\ge R/2$ we have $Y\ge R/2$, while $b<R/2$
+implies $B^{-1}\ge R$. Thus
+\[
+ \min(R,X)\le10(2/B)^4,\qquad
+ B^{-1}\le3+20X\quad\text{if }|\delta|\le1.
+\]
+Together with $\sqrt3/2\le\rho(k)\le1$ these prove both equivalences,
+by passing to subsequences if necessary.
+
+For \eqref{eq:off}, first suppose $X$ stays bounded. Then
+$E,W=O(1)$, $b=R+O(R^{-1/2})$ and $E\le b\delta^2=o(1)$.
+The second identity above gives $W(1+W/4)=S^2d^2+o(1)$.
+The last two terms of \eqref{eq:den} have magnitudes
+$\sqrt{WE/b^3}$ and $W/b^2$, so
+$B^{-1}=2\sqrt{1+S^2d^2}+o(1)$.
+Also $r,s=O(1/R)$, since for $x\le-3/R$ we have $h(x)\ge2$
+and $|\delta x|\le h(x)/2$ eventually, hence $P(x)<0$. Therefore
+\[
+ v-u=m+2R-3b-r-s\sim m-R,\qquad
+ buv=(1+O(R^{-2}))/B.
+\]
+It follows that $\min(k,1-k)\to0$, forcing $\rho(k)\to1$.
+This proves \eqref{eq:off} for bounded $X$. Both sides tend to zero
+for $X\to\infty$. Every subsequence has a further subsequence in one
+of these two cases.
+\end{proof}
+
+When $m/Q\to\alpha\ne1$ with $\alpha$ finite, the half-width in
+$\delta$ is asymptotic to $1/(|1-\alpha|Q^2)$. For $m=Q$ it is
+asymptotic to $1/R$. With $|S|\to\infty$ and $Sd$ bounded,
+$\min(u,v)\sim 2\sqrt{1+S^2d^2}/(R|m-R|)$. At time $\pi/\min(u,v)$
+the probability is within $o(1)$ of $F$ by \eqref{eq:wave}.
+
+\newpage
+\section{A local Hamiltonian and two distinct limits}
+For $S\to\sigma$, $d\to\eta$ finite, let $y_1<y_2<y_3$ be the
+eigenvalues of
+\[
+ T=\begin{pmatrix}\eta&0&1\\0&-\eta&1\\1&1&\sigma\end{pmatrix},
+ \qquad U=y_2-y_1,\quad V=y_3-y_2.
+\]
+\begin{corollary}
+Locally uniformly in real $\tau$, with $t=\tau\sqrt R$,
+\[
+ e^{-\ii Qt}A(t)\longrightarrow (e^{\ii\tau T})_{21}.
+\]
+For the all-time maximum,
+\[
+ F=\frac{4\rho(k)^2}{(UV)^2}+o(1),\qquad k\longrightarrow U/(U+V).
+\]
+\end{corollary}
+\begin{proof}
+Substitution gives, locally uniformly in $y$,
+\[
+ R^{-1/2}P(R+y/\sqrt R)\longrightarrow
+ (y-\sigma)(y^2-\eta^2)-2y=\det(yI-T).
+\]
+In the order $1,3,2$ the matrix is tridiagonal with nonzero
+off-diagonal entries. Its eigenvectors are determined by the first
+coordinate, so the roots are simple. Opposite signs at the two ends
+of arbitrarily small intervals about the three roots locate
+$\sqrt R(a-R),\sqrt R(b-R),\sqrt R(c-R)$ in these intervals eventually.
+Since $buv=(1+O(R^{-2}))/B$ as before, $B\to1/(UV)$.
+The cross resolvent of $T$ is $1/\det(yI-T)$. Its residues agree with
+the limits of $B(1-k),-B,Bk$. Now use \eqref{eq:wave} and the
+uniform convergence of each phase on bounded $\tau$ intervals.
+The all-time assertion follows independently from Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{At the center.}
+When $\sigma=0$, the limiting gaps both equal $\sqrt{2+\eta^2}$.
+Here $k\to1/2$ implies $\rho(k)\to1$, because odd denominators must
+diverge. Thus $F\to4/(2+\eta^2)^2$. The resonant center is
+$m=Q+1$ to this accuracy, and both $m-R$ and $\delta$ have
+scale $R^{-1/2}$. The limiting readout time in units of $\sqrt R$
+is $\pi/\sqrt{2+\eta^2}$ for the first maximum.
+
+\paragraph{A discontinuity realized by the graph.}
+For $\delta=0$, $UV=2$ and the limiting ratio equals
+$(1-\sigma/\sqrt{\sigma^2+8})/2$. At $\sigma=1$ it is $1/3$.
+For each large integer $m$, set $R=m-s_*/\sqrt m$ and vary $s_*$
+near $1$. Simple ordered roots vary continuously. At the endpoints
+of any fixed small interval about $1$, the limiting ratios strictly
+straddle $1/3$. Thus for all sufficiently large $m$ the intermediate
+value theorem realizes both $1/3$ and irrational values arbitrarily
+close to $1/3$. Use intervals of radii $1/j$ and successively larger
+thresholds for $m$. The resulting two sequences have $S\to1$ and
+the same $T$, yet $F\to3/4$ and $F\to1$, respectively.
+
+\newpage
+\section{Related results and verification}
+\paragraph{Relation to earlier work.}
+Lin, Lippner and Yau \cite{LLY} analyze large potentials and local
+symmetry for a normalized operator on a fixed graph. Kirkland and
+van Bommel \cite{KvB} study equal endpoint loops on paths, including
+the dependence on readout time. Lippner and Shi \cite[Theorem 3.1]{LS}
+give a degree-dependent equal-loop estimate whose proof uses
+$Q>2m$ with $m$ the maximum degree. In our graph the maximum degree
+is precisely the clique size. In particular the resonant window
+lies outside that regime.
+
+The distinction between two- and three-mode transport is established
+in the weak-coupling literature \cite{W,A}. Spectral upper bounds
+and their arithmetic attainability have been studied using torus
+dynamics \cite{J}. Our calculation for the growing clique combines
+an all-time error estimate with a closed loss factor for the three
+dominant modes. The example on the previous page explains why the
+scaled local Hamiltonian alone does not determine the answer.
+
+\paragraph{Formal statement.}
+The Lean theorem \texttt{Tunnel.two\_leaves} starts with a finite
+clique vertex type, two different attachment indices, $Q\ge3$ and
+an arbitrary real mismatch. It verifies the maximum-amplitude bound
+and the uniform modulus estimate with constant $10$ in place of $6$,
+the finite window bounds of Section~\ref{sec:scales}, and
+$1/2\le\rho\le1$. Here $\rho=\sup_{n\in\Z}|\sin(\pi nk)|$.
+The separate lemmas \texttt{full}, \texttt{balanced} and
+\texttt{odd\_case} evaluate it. For a reduced fraction the required
+integer representation of $1/q$ follows by B\'ezout's identity.
+The theorem \texttt{clique\_transfer} also constructs the couplings
+of $K$. The limiting arguments and the tighter constant in
+Theorem~\ref{thm:main} are analytic results in this paper.
+
+The formal proof uses the exponential series. The clique coordinates
+enter the recurrence through the two neighbours and their sum over
+the whole clique. Polynomial interpolation supplies the initial
+spectral weights. For a nonpositive root the formal proof bounds
+each residue separately by $1/R$, giving $L\le2/R$. It uses
+$|C-Bk|\le1/b$ for $b\ge R/2$ and $|C-Bk|\le3/R$ otherwise.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{A} A. Ajoy and P. Cappellaro, Perfect quantum transport in arbitrary spin networks.
+\href{https://arxiv.org/abs/1207.5580}{arXiv:1207.5580} (2012).
+\bibitem{J} E. Jonckheere, F. Langbein and S. Schirmer, Information transfer fidelity in spin networks and ring-based quantum routers.
+\href{https://arxiv.org/abs/1408.3765}{arXiv:1408.3765} (2014).
+\bibitem{KvB} S. Kirkland and C. M. van Bommel, State transfer on paths with weighted loops.
+\href{https://arxiv.org/abs/2112.02369}{arXiv:2112.02369} (2021).
+\bibitem{LLY} Y. Lin, G. Lippner and S.-T. Yau, Quantum tunneling on graphs.
+\href{https://arxiv.org/abs/1101.2660}{arXiv:1101.2660} (2011).
+\bibitem{LS} G. Lippner and Y. Shi, Strong quantum state transfer on graphs via loop edges.
+\href{https://arxiv.org/abs/2404.01173}{arXiv:2404.01173} (2024).
+\bibitem{W} A. W\'ojcik, T. \L uczak, P. Kurzy\'nski, A. Grudka, T. Gdala and M. Bednarska,
+Multiuser quantum communication networks.
+\href{https://arxiv.org/abs/quant-ph/0608107}{arXiv:quant-ph/0608107} (2006).
+\end{thebibliography}
+\endgroup
+\end{document}
+
