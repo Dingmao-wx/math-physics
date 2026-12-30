@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Two bound states on a half-chain}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\title{\vspace{-2em}Two bound states on a half-chain\\[3pt]
+\large Inverse boundary weights and simultaneous edge resonances}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+A half-line Jacobi matrix has two variable diagonal entries and one variable
+positive bond at the boundary. Fix any two distinct energies outside the
+free band. We determine exactly the pairs of first-site spectral masses
+that can occur. Their tail-to-site mass ratios have constant product,
+and either mass determines all three coefficients. Equal masses minimize
+their sum and maximize the smaller one. A rescaling extends the inverse
+formulas to resonances. We also give the two edge counts, including
+equality cases, and a cubic expansion of each emerging gap with an
+explicit fourth-order remainder valid for unequal detunings.
+\end{abstract}
+
+\section{The chain and its boundary data}
+On $\ell^2(\{1,2,\ldots\})$ take the Jacobi matrix $J$ with diagonal
+$(u,v,0,\ldots)$ and positive off-diagonal $(t,1,1,\ldots)$, where
+$u,v\in\R$ and $t>0$. The free operator is multiplication by $2\cos\theta$
+under the sine transform. Finite-rank perturbation preserves its essential
+spectrum $[-2,2]$. We count eigenvalues strictly outside this interval.
+A resonance at an endpoint means a nonzero bounded solution there.
+
+The finite-matrix count of Korotyaev and Leonova
+\cite[Theorem 1.1, (1.20) and (2.29)]{KL} specializes to testing
+the two matrices with diagonals $(u,v\pm1)$ and bond $t$ against their
+respective edges. We give an elementary proof that also tracks equality.
+Damanik and Simon \cite[(1.23), Theorem 1.6]{DS} describe canonical
+weights for finite-range perturbations. See also Kozhan \cite{K}
+on spectral measures and inverse resonance data. In our case the
+boundary polynomial in the decay variable $z$ is
+$(1-uz+z^2)(1-vz)-t^2 z^2$. Prescribing its two physical zeros
+leaves freedom in the coefficients. Our inverse question concerns the
+projection onto two masses when that freedom is retained. The resulting
+formula eliminates the remaining polynomial data.
+
+Write $\ee(w)=w+w^{-1}$ for real $|w|\ge1$. On each open exterior ray
+this parametrizes the corresponding energy ray bijectively. For
+distinct $a>b$ in this domain set
+\[
+ h=1-(ab)^{-1}>0,\qquad L(w)=1-w^{-2}.
+\]
+Then $\ee(a)-\ee(b)=h(a-b)$. The positivity holds also at opposite
+endpoints.
+
+\begin{theorem}[Boundary equation]\label{boundary}
+An exterior eigenvalue or endpoint resonance at $\ee(w)$ is equivalent to
+\begin{equation}\label{root}
+ (\ee(w)-u)(w-v)=t^2.
+\end{equation}
+For $|w|>1$ let $P_w$ be the squared first coordinate of a unit
+eigenvector. Its tail-to-site ratio is
+\begin{equation}\label{odds}
+ X_w=\frac{1-P_w}{P_w}=\frac{M_w}{L(w)},\qquad
+ M_w=\frac{(\ee(w)-u)^2}{t^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+A vanishing first coordinate forces every coordinate to vanish.
+Normalize it to one. Write $f_n$ for coordinate $n+2$. The first
+two equations give
+\[
+ t f_0=\ee(w)-u,\qquad t+v f_0+f_1=\ee(w)f_0.
+\]
+The free recurrence has modes $w^{\pm n}$. Square summability forces
+$f_n=f_0w^{-n}$ outside the band. At $w=\pm1$ the general solution
+is $(c_1+c_2n)w^n$ and boundedness gives the same formula for $f_n$.
+Thus $(w-v)f_0=t$, proving both directions of \eqref{root}. It also
+excludes a square-summable endpoint solution. The eigenvector is unique
+up to scale, and summing its squared tail gives \eqref{odds}.
+\end{proof}
+
+\section{Two energies and one measured mass}
+\begin{theorem}[Complete inverse description]\label{inverse}
+Fix $a>b$, $|a|,|b|\ge1$. Both parameters solve \eqref{root} precisely for
+\begin{equation}\label{curve}
+ b<v<a,\qquad u=\ee(a)-h(v-b),\qquad
+ t=\sqrt{h(a-v)(v-b)} .
+\end{equation}
+There is no third parameter in the closed exterior rays. Every $m>0$
+occurs exactly once as $M_a$, with
+\begin{equation}\label{mix}
+ M_aM_b=h^2,\qquad v=\frac{ma+hb}{m+h}.
+\end{equation}
+For strictly exterior energies the attainable pairs $(X_a,X_b)$ are exactly
+\begin{equation}\label{K}
+ X_a>0,\qquad X_aX_b=K,\qquad
+ K=\frac{h^2}{L(a)L(b)}>1.
+\end{equation}
+In particular any $P_a\in(0,1)$ determines a unique chain by
+$m=L(a)(1-P_a)/P_a$ and \eqref{mix}--\eqref{curve}.
+\end{theorem}
+\begin{proof}
+Subtract the two boundary equations and divide by $a-b$. This gives
+$\ee(a)-u=h(v-b)$ and $\ee(b)-u=-h(a-v)$.
+Substitution yields $t^2=h(a-v)(v-b)$, so $v$ lies strictly between
+the two parameters. Reversing these steps proves sufficiency. Three
+ordered roots would require $v$ to lie in two disjoint successive
+open intervals. Now
+\[
+ M_a=h\frac{v-b}{a-v},\qquad M_b=h\frac{a-v}{v-b}.
+\]
+The first ratio increases from zero to infinity. Solving for $v$
+gives \eqref{mix}, including the endpoint cases where $M_w$ remains
+the squared second coordinate after first-site normalization.
+Equation \eqref{odds} gives the claimed range, with strictness from
+$h^2-L(a)L(b)=(a^{-1}-b^{-1})^2$. No point mass is assigned to a
+resonance.
+\end{proof}
+
+\begin{theorem}[Optimal sharing]\label{sharp}
+Let $|a|,|b|>1$ and $k=\sqrt K$. Among chains with these two energies,
+\[
+ \frac{2}{1+k}\le P_a+P_b<1,\qquad
+ \min(P_a,P_b)\le\frac{1}{1+k}.
+\]
+Both attained bounds characterize the same unique chain, with
+$X_a=X_b=k$.
+\end{theorem}
+\begin{proof}
+Put $X=X_a$. Then $P_a=1/(1+X)$ decreases strictly and
+$P_b=X/(X+K)$ increases strictly. They meet at $k$, proving the
+claim about their minimum. Direct subtraction gives
+\[
+ P_a+P_b-\frac{2}{1+k}=
+ \frac{(k-1)(X-k)^2}{(1+k)(1+X)(X+K)},\qquad
+ 1-P_a-P_b=\frac{(K-1)X}{(1+X)(X+K)} .
+\]
+Theorem~\ref{inverse} realizes every $X>0$. The sum tends to one as
+$X$ tends to zero or infinity.
+\end{proof}
+For example, if $a\downarrow1$ and $b\uparrow-1$, then the largest
+possible smaller mass is
+$\sqrt{L(a)L(b)}/(h+\sqrt{L(a)L(b)})\sim\sqrt{(a-1)(-1-b)}$.
+Indeed $h\to2$ and $L(w)/(|w|-1)\to2$ at either endpoint.
+This comparison permits arbitrary relative rates.
+
+\section{Phase diagram}
+For $s=\pm1$ set $A=2-su$, $B=1-sv$, $D=AB-t^2$, suppressing
+the dependence on $s$. Write $w=s(1+x)$ and $g=x^2/(1+x)$.
+For $x\ge0$ we have $s\ee(w)=2+g$ and \eqref{root} becomes
+\begin{equation}\label{F}
+ (A+g)(B+x)=t^2.
+\end{equation}
+\begin{theorem}[Two edge counts]\label{count}
+Apply the following rule once for each sign. The middle column counts
+the eigenvalues with $s\ee>2$. The last column counts resonances at $2s$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Condition & Open ray & Endpoint\\
+\midrule
+$D<0$ & 1 & 0\\
+$D=0,\ B>0$ & 0 & 1\\
+$D=0,\ B<0$ & 1 & 1\\
+$D>0,\ B>0$ & 0 & 0\\
+$D>0,\ B<0$ & 2 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+The function $g$ is strictly increasing from zero to infinity. Both
+factors in \eqref{F} increase strictly. Where positive, their product
+increases strictly. Where negative, their product decreases strictly.
+If $B<0$, the product is zero at $-B$ and tends to infinity thereafter.
+Any root beyond $-B$ has two positive factors, so exactly one occurs.
+Before $-B$ a root needs two negative factors and occurs in $(0,-B)$
+exactly when $AB>t^2$, by continuity and monotonicity on that branch.
+For $B\ge0$ only the positive branch can contribute an open root, which
+occurs exactly when $AB<t^2$. At $x=0$ equality is the resonance
+condition. If $B=0$, then $D<0$.
+\end{proof}
+The ordered open counts $(N_+,N_-)$ exhaust
+$(0,0),(1,0),(0,1),(1,1),(2,0),(0,2)$ by Theorem~\ref{inverse}.
+Witnesses $(u,v,t)$ in this order are
+$(0,0,1),(3,0,1),(-3,0,1),(0,0,2),(4,3,1),(-4,-3,1)$.
+
+\section{Simultaneous thresholds}
+\begin{theorem}\label{double}
+Both endpoints resonate precisely on
+\[
+ u=-2v,\qquad t^2=2(1-v^2),\qquad |v|<1 .
+\]
+Near any fixed point of this curve let $d_s=t^2/A-B$.
+The three numbers $(v,d_+,d_-)$ are local coordinates.
+There is one open state on side $s$ exactly when $d_s>0$.
+For that state put $d=d_s$ and $H_0=t^2/A^2$ at the current parameters.
+Then
+\begin{align*}
+ x&=d-H_0d^2+O(d^3),\\
+ s\ee-2&=d^2-(1+2H_0)d^3+O(d^4).
+\end{align*}
+The remainders are locally uniform, including paths tangent to either
+threshold. For a gap defined as zero on an inactive side the second
+formula holds with $d=\max(d_s,0)$.
+\end{theorem}
+\begin{proof}
+The curve follows by taking $(a,b)=(1,-1)$ in \eqref{curve}.
+Both $A$ and $B$ are positive on each side there, so Theorem~\ref{count}
+gives the sign test. Put $C_s=1-sv+d_s$. The inverse is
+$u=2(C_+-C_-)/(C_++C_-)$ and $t=\sqrt{(2-u)C_+}$.
+This is regular near the curve, proving independence of the two signs.
+
+To track the error even when one detuning is very small, define
+\[
+ c=\frac{t^2}{A(A+g)},\quad q=\frac{c}{1+x},\quad
+ p=\frac{1}{1+qx},\quad U=\frac{p^2}{1+x},\quad
+ V=qp^2(1+p)+\frac{p^3}{1+x}.
+\]
+Equation \eqref{F} gives $d=x+cg=x+qx^2$, hence
+$0\le x\le d$, $x=pd=d-qp^2d^2$ and $g=Ud^2$.
+Since $d^2-g=(d+x)cg+xg$, we obtain
+$g=d^2-U[p+c(p+1)]d^3$.
+Use $1-p=qp^2d$, $1-U=Vd$, and $H_0-c=cg/A$ to get the exact formula
+\begin{align*}
+ g&=d^2-(1+2H_0)d^3+Rd^4,\\
+ R&=V(1+2H_0)+U\left[qp^2(1+c)+2cUd/A\right].
+\end{align*}
+The denominators stay uniformly away from zero in a sufficiently small
+neighborhood. Thus $R$ is bounded and $qp^2=H_0+O(d)$ by the mean
+value theorem in $x$. The identities hold at $d=x=0$ as well.
+\end{proof}
+
+\section*{Formal verification}
+The companion Lean file uses real sequences with first coordinate one.
+Taking real and imaginary parts suffices for this real recurrence.
+Theorems \texttt{normalize}, \texttt{spectral\_data}, \texttt{threshold}
+and \texttt{no\_edge} handle the boundary problem.
+The inverse and optimization results use \texttt{fiber},
+\texttt{product\_M}, \texttt{inverse\_M}, \texttt{realize\_M},
+\texttt{attainable}, \texttt{determine}, \texttt{sharp} and
+\texttt{optimal}. The count is expressed by \texttt{parameter} and
+\texttt{ray\_count} as two disjoint branches with at most one root
+each. The threshold analysis uses \texttt{double\_edge},
+\texttt{chart}, \texttt{active}, \texttt{expansion} and
+\texttt{remainder\_limit}. The last two check the exact rational
+identities and convergence of the coefficients.
+The essential-spectrum background, illustrative parameters, and
+elementary asymptotic interpretations are given here in prose.
+
+\begin{thebibliography}{9}
+\bibitem{DS} D. Damanik and B. Simon,
+Jost functions and Jost solutions for Jacobi matrices, II.
+Decay and analyticity, \arx{math/0502487} (2005).
+\bibitem{KL} E. Korotyaev and E. Leonova,
+Inverse problems for Jacobi operators with finitely supported
+perturbations, \arx{2206.06242} (2022).
+\bibitem{K} R. Kozhan,
+Finite range perturbations of finite gap Jacobi and CMV operators,
+\arx{1410.7272} (2014).
+\end{thebibliography}
+\end{document}
