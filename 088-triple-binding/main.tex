@@ -1,0 +1,300 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,pdfauthor={},pdftitle={Relative splitting and mixing at three lattice defects}]{hyperref}
+\definecolor{ink}{RGB}{18,60,80}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Three lattice defects}
+\fancyhead[R]{\small\color{ink}Relative splitting and mixing}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sh}{\operatorname{arsinh}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Relative splitting and mixing at three\\[4pt] lattice defects near resonance\par}
+\end{center}
+\begin{abstract}
+Two exponentially small couplings can differ by an unbounded factor even
+as three defect strengths approach equality. We estimate each even level
+relative to both isolated levels on the integer chain. Evaluating the same
+coupling at two different spectral parameters gives relative asymptotics for
+both adjacent gaps and every nonzero source weight, with no restriction on
+the rate of detuning. A single scalar Lipschitz estimate controls both
+displacements. The main results include a Lean verification.
+\end{abstract}
+
+\sect{The joint limit}
+On $\ell^2(\Z)$ let $Hu(j)=u(j-1)+u(j+1)+V_j u(j)$, where
+$V_{\pm n}=a>0$, $V_0=b>0$, and all other entries vanish. Take positive
+integers $n\to\infty$ and $b\to a$ with $a$ fixed. Write $f\sim g$ for
+$f/g\to1$ jointly in these parameters. For $s>0$ put
+\[
+ E(s)=\sqrt{4+s^2},\quad k(s)=\sh(s/2),\; q(s)=e^{-k(s)},\;
+ t(s)=q(s)^n,\quad m(s)=\sqrt{a(s+b)}\,t(s).
+\]
+The isolated energies are $E(a)$ and $E(b)$. For $\sigma\in\{-1,+1\}$ set
+\begin{align}
+ F_\sigma(d,z)&=\tfrac12(d+\sigma\sqrt{d^2+4z^2}),\qquad v=a/E(a),\notag\\
+ X_\sigma&=F_\sigma(b-a,m(a)),\qquad Y_\sigma=F_\sigma(a-b,m(b)).
+ \label{eq:xy}
+\end{align}
+A mode of energy $E(s)$ is a linear combination of $q(s)^{|j-p|}$ for
+$p=-n,0,n$. Its \emph{source weights} are the three squared coefficient
+moduli divided by their sum, in that order.
+
+\begin{theorem}\label{thm}
+Eventually there are exactly three eigenvalues outside $[-2,2]$.
+They are simple and ordered $E_-<E_o<E_+$ with parities even, odd, even.
+Their signed displacements satisfy
+\begin{align}
+ E_o-E(a)&\sim -v a\,t(a)^2,\qquad E_\sigma-E_o\sim v X_\sigma,\label{eq:gaps}\\
+ E_\sigma-E(a)&\sim v X_\sigma,\qquad E_\sigma-E(b)\sim v Y_\sigma.\label{eq:iso}
+\end{align}
+The odd weights are $(1/2,0,1/2)$. Each even weight is relatively
+asymptotic to the corresponding entry of
+\begin{equation}\label{eq:weights}
+ \left(\frac1{2(1+R_\sigma)},\frac{R_\sigma}{1+R_\sigma},
+ \frac1{2(1+R_\sigma)}\right),\qquad R_\sigma=X_\sigma/Y_\sigma>0 .
+\end{equation}
+\end{theorem}
+Both $X_\sigma$ and $Y_\sigma$ have sign $\sigma$. The two reference
+points in \eqref{eq:xy} matter most for a vanishing weight, as shown in
+Section~\ref{sec:examples}.
+
+\newpage
+\sect{Exact reduction and counting}
+Let $H_0$ denote the free adjacency operator. Its Fourier multiplier is
+$2\cos\theta$, so its spectrum is $[-2,2]$. A positive perturbation excludes
+energies below $-2$. Outside the band a finite-rank perturbation can only
+introduce eigenvalues, by factoring out the free resolvent and applying
+finite-dimensional invertibility on the perturbation range. Within the
+closed band the two free tails are oscillatory, or affine times a sign at
+an endpoint. Square summability forces them to vanish, then the recurrence
+forces the entire solution to vanish.
+
+Every energy above $2$ equals $E(s)$ for a unique $s>0$. For $q=q(s)$
+we have $q^{-1}+q=E(s)$ and $q^{-1}-q=s$. Hence $g_p(j)=q^{|j-p|}$ obeys
+$(E(s)-H_0)g_p=s\delta_p$. In particular these kernels are independent.
+The eigenvalue equation is equivalent to
+\begin{equation}\label{eq:green}
+ u=\sum_{p\in\{-n,0,n\}} c_p g_p,\qquad s c_p=V_p u(p).
+\end{equation}
+Indeed the difference between the two sides of the first identity, with
+coefficients from the second, solves the free equation and is square
+summable. It vanishes since $E(s)>2$. The converse follows by substitution.
+A decaying solution on the right tail has one free amplitude and determines
+the solution everywhere by recurrence. Thus each eigenvalue is simple,
+and reflection acts by a sign.
+
+In the odd subspace take coefficients $(1,0,-1)$. In the even subspace
+the outer coefficients cannot both vanish by \eqref{eq:green}, so take
+$(1,C,1)$. With $t=t(s)$ the latter satisfy
+$s=a(1+t^2+Ct)$ and $(s-b)C=2bt$, so $s\ne b$. The respective scalar
+conditions are
+\begin{align}
+ O(s)&=s-a+at^2=0,\label{eq:odd}\\
+ P(s)&=(s-a)(s-b)-a(s+b)t^2=0,\qquad C=\frac{2bt}{s-b}.\label{eq:even}
+\end{align}
+Each positive root reconstructs a mode. An even root must lie below
+$\min(a,b)$ or above $\max(a,b)$. In the upper interval
+$(s-a)(s-b)/(s+b)$ increases strictly and $at^2$ decreases.
+
+For the odd and lower even roots use $j=0$ and $j=1$, respectively, in
+\[
+ f_j(s)=\log\frac a{a-s}+j\log\frac{b+s}{b-s}-2nk(s).
+\]
+For $j=0$ omit the second term and take $0\le s<a$. For $j=1$ take
+$0\le s<\min(a,b)$. The equations are equivalent to $f_j=0$ on the
+respective positive intervals. Since $f_j(0)=0$ and
+\[
+ f_j'(s)=\frac1{a-s}+j\frac{2b}{b^2-s^2}-\frac{2n}{E(s)}
+\]
+is strictly increasing, Rolle's theorem allows at most one positive root.
+
+For any fixed $0<\eta<a$, eventually $P(a\pm\eta)>0>P(a)$ and
+$O(a-\eta)<0<O(a)$. Thus all three roots exist and tend to $a$.
+At the lower even root $s_-$ one has
+$O(s_-)(s_--b)=2as_-t(s_-)^2>0$, hence $O(s_-)<0$.
+This places the odd root $s_o$ strictly between $s_-$ and $a$, below $s_+$.
+
+\newpage
+\sect{Relative estimates at the two isolated levels}
+Let $I=[a/2,3a/2]$ and take $b\in I$. Because $k'(s)=1/E(s)$,
+\[
+ m'(s)=m(s)\left(\frac1{2(s+b)}-\frac{n}{E(s)}\right).
+\]
+Thus for a constant $K_a$ independent of $b$ and $n$,
+\begin{equation}\label{eq:lip}
+ \sup_{s\in I}\left(|m'(s)|+\left|\frac{d}{ds}[-at(s)^2]\right|\right)
+ \le L_n=K_a(1+n)q(a/2)^n=o(1).
+\end{equation}
+The key fact is that $|\partial_z F_\sigma(d,z)|=2z/\sqrt{d^2+4z^2}\le1$
+for every $z>0$, uniformly in $d$. Equation~\eqref{eq:even} gives two
+identities for the same root, with the same choice of sign,
+\[
+ s_\sigma-a=F_\sigma(b-a,m(s_\sigma)),\qquad
+ s_\sigma-b=F_\sigma(a-b,m(s_\sigma)).
+\]
+Subtract the expression frozen at the point on the left of each identity.
+All roots eventually lie in $I$, so
+\begin{align}
+ |s_\sigma-a-X_\sigma|&\le L_n|s_\sigma-a|,\notag\\
+ |s_\sigma-b-Y_\sigma|&\le L_n|s_\sigma-b|.\label{eq:rel}
+\end{align}
+In particular the error automatically scales with the smaller displacement
+when that displacement is exponentially tiny. No estimate of
+$t(b)/t(a)-1$ was needed. Applying \eqref{eq:lip} to \eqref{eq:odd} gives
+$|s_o-a+at(a)^2|\le L_n|s_o-a|$.
+
+The odd displacement is negligible on either signed gap scale. Indeed,
+$X_\sigma\to0$ and its quadratic equation gives
+\[
+ \frac{t(a)^2}{X_\sigma}
+ =\frac{X_\sigma-(b-a)}{a(a+b)}\longrightarrow0.
+\]
+Consequently $(s_\sigma-s_o)/X_\sigma\to1$. For any $s,c\to a$,
+\[
+ E(s)-E(c)=(s-c)\frac{s+c}{E(s)+E(c)}.
+\]
+The last factor tends to $v$, proving \eqref{eq:gaps} and \eqref{eq:iso}.
+
+It remains to normalize the even coefficients. At $s=s_\sigma$, the
+central to total outer ratio is
+\begin{equation}\label{eq:ratio}
+ r=\frac{C^2}{2}
+   =\frac{2b^2}{a(s+b)}\frac{s-a}{s-b}\sim \frac{X_\sigma}{Y_\sigma},
+\end{equation}
+by \eqref{eq:even} and \eqref{eq:rel}. Since
+$|(1+r)/(1+R_\sigma)-1|\le |r/R_\sigma-1|$, the three normalized weights
+$(1/2,r,1/2)/(1+r)$ obey \eqref{eq:weights} even when $r$ tends to zero or
+infinity. The odd formula follows at once from its coefficients.
+This proves Theorem~\ref{thm}.\hfill$\square$
+
+\newpage
+\sect{Mixing and two detuning regimes}\label{sec:examples}
+\paragraph{What the weights measure.}
+Equation~\eqref{eq:green} shows that if the three squared site values are
+normalized by their sum, their central to outer ratio is $r(a/b)^2$ in
+the even case. This correction tends to one, so \eqref{eq:weights} also
+describes these conditional site probabilities. The odd case is exact.
+
+For a spatial interpretation, summing the geometric tails and the interval
+between two sites a distance $d$ apart gives
+\[
+ \|g_p\|^2=N^2=\frac{1+q^2}{1-q^2},\qquad
+ \langle g_p,g_{p+d}\rangle=q^d(d+N^2).
+\]
+The normalized kernels have Gram matrix tending to the identity, since
+$q$ is eventually bounded away from one and the separations are $n,2n$.
+For coefficients of Euclidean norm one, the sum of normalized kernels
+with these coefficients therefore has norm $1+o(1)$ uniformly over the
+coefficients. Replacing each normalized kernel by its isolated counterpart
+at parameter $a$ or $b$ changes the sum by $o(1)$ in $\ell^2$. This follows
+by translation and dominated convergence with geometric majorant
+$q(a/2)^{|j|}$. The resulting wave function approximation is absolute in
+norm. It does not identify exponentially small source weights with the
+probabilities in extended spatial cells.
+
+\paragraph{Resonant scale.}
+Write $\delta=b-a$. If $\delta/t(a)\to D\in\R$, then $n|\delta|\to0$.
+The mean value theorem gives $t(b)/t(a)\to1$. In units of $v t(a)$,
+after subtracting $E(a)$, the limiting levels are the eigenvalues of
+\[
+ \begin{pmatrix}0&a&0\\a&D&a\\0&a&0\end{pmatrix},
+ \qquad 0,\quad \frac{D\pm\sqrt{D^2+8a^2}}2 .
+\]
+Indeed \eqref{eq:xy} gives these scaled even shifts, and
+$Y_\sigma/t(a)\to(-D+\sigma\sqrt{D^2+8a^2})/2$.
+Substitution in \eqref{eq:weights} gives the limiting central weights
+$\tfrac12(1+\sigma D/\sqrt{D^2+8a^2})$. For $D=0$ each even state carries
+one half in the center and one quarter on each side.
+
+\paragraph{Slow detuning.}
+For $\delta=n^{-1/2}$ the mean value theorem now gives
+$\log(t(b)/t(a))=-\sqrt n/E(\xi_n)$ with $\xi_n$ between $a$ and $b$.
+Thus $t(b)/t(a)\to0$. The quadratic formulas, rationalizing small
+differences, give
+\[
+ X_+\sim\delta,\qquad Y_+\sim 2a^2 t(b)^2/\delta,\qquad
+ X_-\sim -2a^2 t(a)^2/\delta .
+\]
+The lower gap $E_o-E_-$ is asymptotic to $2v a^2 t(a)^2/\delta$.
+Each outer weight of the upper state is asymptotic to
+$a^2 t(b)^2/\delta^2$. Substituting $t(a)$ in this last expression would
+overestimate the weight by a factor diverging to infinity.
+
+\newpage
+\sect{Relation to prior work}
+A single lattice point perturbation is treated by Hiroshima et
+al.~\cite{hiroshima}. For three sites, Kumar and Maslov~\cite{kumar}
+analyze adjacent impurities of possibly different central and outer
+strengths in Fig.~8 and Appendix~A. Their separation is one in our units.
+Consiglio et al.~\cite{consiglio} study three equidistant magnetic defects
+of equal strength. Up to energy shift, reflection and the alternating
+site gauge, their single-particle equations give the equal-strength
+chain. Their Fig.~3 records the thresholds $an=1,3$, also obtained from
+$f'_j(0)=0$ here. For continuous triple delta wells, Tanimu and
+Muljarov~\cite{tanimu} give an analogous parity reduction. Distant
+localized perturbations in continuous space have a general asymptotic
+theory, for example Borisov~\cite{borisov}.
+
+Our focus is the joint limit with moving central strength. The two
+evaluations of the coupling in \eqref{eq:xy} yield relative estimates for
+both signed distances and the individual weights, including the scale
+separation in Section~\ref{sec:examples}. The argument does not require
+a novelty claim for the scalar equations or for the equal-strength
+thresholds.
+
+\sect{Formal verification and scope}
+The accompanying file \code{Triple.lean} uses real sequences indexed by
+$\Z$. The predicate \code{Sq} requires summability of the squares.
+Theorems \code{Triple.spec} and \code{Triple.classify} derive the two
+equations and the mode profiles from the recurrence. Theorem
+\code{Triple.modes} gives the normalized coefficient identities.
+Theorem \code{Triple.splitting} combines the exact eventual count outside
+the closed band, ordering, both displacements, the adjacent gaps and the
+relative weights. The parameters are functions on an arbitrary filter
+with $n\to\infty$ and $b\to a$. Choosing the product filter gives the joint
+limit. The proof uses vanishing divided differences in place of the
+explicit bound \eqref{eq:lip}.
+
+The real formulation suffices since real and imaginary parts solve the
+same recurrence and each profile spans a real line. This complex extension,
+the discussion of the continuous band, the explicit derivative bound and
+the interpretations and examples in Section~\ref{sec:examples} are
+analytical supplements. No limit with $a\to0$ is asserted.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{hiroshima} F. Hiroshima, I. Sasaki, T. Shirai and A. Suzuki,
+Note on the spectrum of discrete Schr\"odinger operators,
+\href{https://arxiv.org/abs/1209.0522}{arXiv:1209.0522} (2012).
+\bibitem{kumar} A. Kumar and D. L. Maslov,
+Effective lattice model for collective modes in a Fermi liquid with spin-orbit
+coupling, \href{https://arxiv.org/abs/1701.02781}{arXiv:1701.02781} (2017).
+\bibitem{consiglio} M. Consiglio et al.,
+Long-distance genuine multipartite entanglement between magnetic defects
+in spin chains, \href{https://arxiv.org/abs/2501.12446}{arXiv:2501.12446} (2025).
+\bibitem{tanimu} A. Tanimu and E. A. Muljarov,
+Resonant states in double and triple quantum wells,
+\href{https://doi.org/10.1088/2399-6528/aae86a}{J. Phys. Commun. \textbf{2}, 115008} (2018).
+\bibitem{borisov} D. I. Borisov,
+Distant perturbations of the Laplacian in a multi-dimensional space,
+\href{https://arxiv.org/abs/math-ph/0608006}{arXiv:math-ph/0608006} (2006).
+\end{thebibliography}
+\endgroup
+\end{document}
