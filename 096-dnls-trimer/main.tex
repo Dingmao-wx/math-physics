@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[margin=26mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{154964}
+\usepackage[colorlinks=true,urlcolor=ink,pdfauthor={},pdftitle={Energy crossings at the dark state of an open nonlinear trimer}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily OPEN NONLINEAR TRIMER}
+\fancyhead[R]{\small\color{ink}\sffamily Stationary states}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\dark}{u_{\mathrm d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} Energy crossings at the dark state\\[3pt] of an open nonlinear trimer\par}
+\medskip
+\textbf{Abstract.}
+For a real cubic trimer with unit hopping and a tunable central potential, we determine every asymmetric stationary state with the energy of the antisymmetric dark state. For positive nonlinearity the two possible potentials are $2$ and $-2$, with distinct strict thresholds on the nonlinearity. A product of the endpoint amplitudes controls both the energy difference and an exact count of the branches meeting the dark state. At the exceptional coupling the potential varies to fourth order in the symmetry-breaking amplitude.
+
+\heading{1 \quad Model and energy crossings}
+Let $g,v\in\R$ and $u=(a,b,c)\in\R^3$ with $a^2+b^2+c^2=1$. We study
+\begin{equation}
+ b+ga^3=\lambda a,\qquad a+c+vb+gb^3=\lambda b,\qquad b+gc^3=\lambda c .
+\end{equation}
+These are the constrained critical point equations for half the energy
+\[
+ E(u)=2b(a+c)+vb^2+\tfrac g2(a^4+b^4+c^4).
+\]
+The state $\dark=(1,0,-1)/\sqrt2$ has $\lambda=g/2$ and $E(\dark)=g/4$.
+We call a state asymmetric if $a^2\ne c^2$. We identify global signs by taking $a>c$ for such states. A pair consists of the two states related by $(a,b,c)\mapsto(-c,-b,-a)$.
+
+\begin{theorem}
+Every asymmetric solution has $gt\ne0$ for $t=-gac$, and
+\begin{equation}
+ E(u)-E(\dark)=\tfrac g4(a+c)^4(1-t^2)(1+3t^2).
+\end{equation}
+For $g>0$, exactly one asymmetric pair has dark-state energy in each of the following cases, and none elsewhere.
+\[
+\begin{array}{cccc}
+\toprule
+ v&\text{range}& t &\text{endpoint signs}\\ \midrule
+ 2 & g>2&1&\text{opposite}\\
+ -2& g>6&-1&\text{equal}\\ \bottomrule
+\end{array}
+\]
+For $g<0$ apply the table to $(-g,-v)$ and reverse the sign of $b$ and $\lambda$ in the resulting solutions.
+\end{theorem}
+
+\textbf{Relation to earlier work.}
+Buonsante, Franzosi and Penna [1,2] analyzed this open chain, including the central-depleted-well state, a quartic reduction, admissibility and fixed-point diagrams. In (6) of [2] set $x=(a,-b,c)$, $\tau=4/g$, $\nu=-2v/g$, $m=2\lambda/g$ for $g>0$. The dark boundary becomes $\nu=-1-\tau^2/4$. The energy comparison in [3, Fig.~2] concerns a dimer approximation. Here (2) compares each asymmetric state directly with the dark state. Its equality sets become $\nu=-\tau$ for $0<\tau<2$ and $\nu=\tau$ for $0<\tau<2/3$.
+
+\newpage
+\heading{2 \quad Exact reduction and proof of Theorem 1}
+Set $s=a+c$ and $d=a-c$. Asymmetry means $sd\ne0$. Subtracting the endpoint equations of (1) and dividing by $d$ yields
+\[
+ \lambda=g(a^2+ac+c^2)=gs^2+t,\qquad b=-ts,
+\]
+where the second equality for the amplitudes follows by substitution at the left endpoint. If $t=0$, the middle equation would give $s=0$. This rules out $g=0$ as well.
+
+Normalization gives $s^2(1+t^2)=1-2t/g$, and the middle equation gives $vt=1+t^2+gts^2(1-t^2)$. Hence
+\begin{align}
+ s^2&=S_g(t):=\frac{g-2t}{g(1+t^2)},&
+ d^2&=D_g(t):=S_g(t)+\frac{4t}{g}, \tag{3}\\
+ v&=V_g(t):=\frac1t+t+(g-2t)\frac{1-t^2}{1+t^2}. \tag{4}
+\end{align}
+Conversely, fix $gt\ne0$ satisfying (4) with $S_g(t),D_g(t)>0$. Choose
+\[
+ s=\pm\sqrt{S_g(t)},\qquad d=\sqrt{D_g(t)},\qquad
+ (a,b,c)=\left(\frac{s+d}{2},-ts,\frac{s-d}{2}\right).
+\]
+Then $ac=(s^2-d^2)/4=-t/g$, and (3) gives unit norm. The endpoint equations follow by expanding $(gs^2+t)a-ga^3$ and $(gs^2+t)c-gc^3$, both equal to $-ts$. Equation (4) gives the remaining equation. The two signs of $s$ give exactly one pair. Distinct values of $t$ cannot produce the same state, since $t$ is recovered from $a,c$.
+
+\heading{The energy difference}
+Write $S=s^2$. Normalization and (4) yield
+\[
+ a^4+c^4=(1-b^2)^2-2t^2/g^2,\qquad
+ v=1/t+g-t-2gb^2 .
+\]
+Substitute these identities into the energy. Since $b^2=t^2 S$,
+\begin{align*}
+ E(u)-g/4
+ &=-(t+t^3)S-gt^4S^2+g/4-t^2/g\\
+ &=\frac{(g-2t)^2}{4g}-gt^4 S^2\\
+ &=\frac{gS^2}{4}\big[(1+t^2)^2-4t^4\big].
+\end{align*}
+This proves (2). Equality requires $t=\pm1$, where
+\[
+ v=2t,\qquad S_g(t)=\frac{g-2t}{2g},\qquad D_g(t)=\frac{g+6t}{2g}.
+\]
+For $g>0$ strict positivity gives precisely the table. The excluded endpoints have $s=0$ at $g=2,t=1$ or $d=0$ at $g=6,t=-1$. Changing the signs of $g,v,b,\lambda$ preserves (1) and reverses the energy, which proves the negative case. \hfill$\square$
+
+\newpage
+\heading{3 \quad Degeneracy and exact branch counts}
+At $\dark$, a tangent vector is $(x,y,x)$. The Hessian of $E/2-\lambda\|u\|^2/2$ in the orthonormal tangent basis $(1,0,1)/\sqrt2,(0,1,0)$ is
+\[
+ \begin{pmatrix}g&\sqrt2\\ \sqrt2&v-g/2\end{pmatrix}.
+\]
+Thus the constrained kernel has dimension one precisely when
+\begin{equation}
+ g(v-g/2)=2, \tag{5}
+\end{equation}
+and is trivial otherwise. Indeed the linearized equations on the tangent space reduce to $y=-gx$ and $2x+(v-g/2)y=0$. This is a statement about real constrained critical points. The dynamical stability diagram involves additional conditions [2].
+
+\begin{theorem}
+Take $g>0$, $h=g/2$ and $C=h+1/h$. Count asymmetric pairs with $ac<0$. If $g\le2$, the count is one for $v>C$ and zero for $v\le C$. If $g>2$, define $k\in(1,h)$ by $K(k)=g$, where
+\[
+ K(t)=\tfrac14(3t^3+9t-3/t-1/t^3).
+\]
+There is a unique such $k$. With $M=V_g(k)$ we have $M<2<C$ and the following counts.
+\[
+\begin{array}{c|cccc}
+ &v<M&v=M&M<v<C&v\ge C\\ \hline
+ 0<t<k&0&0&1&1\\
+ t=k&0&1&0&0\\
+ k<t<h&0&0&1&0\\ \hline
+ \text{total}&0&1&2&1
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The condition $ac<0$ forces $t>0$. In this range the two positivity tests in (3) reduce to $t<h$. We have $V_g(0+)=+\infty$, $V_g(h)=C$, $V_g(1)=2$ and
+\[
+ V'_g(t)=\frac{4t(K(t)-g)}{(1+t^2)^2},\qquad
+ K(h)-2h=\frac{(h^2-1)(3h^2+1)(h^2+1)}{4h^3}.
+\]
+On the positive axis $K'>0$ and $K(1)=2$. If $h\le1$ then $K(t)<g$ for $0<t<h$, giving strict decrease. If $h>1$, then $K(1)<g<K(h)$, giving $k$ and strict decrease followed by strict increase. In particular $M<V_g(1)$ and $V_g''(k)>0$. The intermediate value theorem and the strict exclusion of $h$ now give every entry.
+\end{proof}
+For $g>2$ the branch $k<t<h$ lies below the dark energy by (2). On $0<t<k$ the energy passes from below to above the dark energy as $v$ increases through $2$. For $0<g\le2$ the entire opposite-sign branch lies above the dark energy.
+
+\newpage
+\heading{4 \quad Which pairs are local?}
+For fixed $g>0$ each sign of $s$ gives a continuous arc in (3)--(4) ending at $\dark$ as $t\uparrow h$. Conversely, any asymmetric state approaching $\dark$ has $t\to h$ and therefore $v\to C$. For $g>2$ the open condition $t>k$ isolates exactly the last branch of Theorem 2 near $\dark$. In particular the pair that persists at $v=C$ in the first row of the table is separated from $\dark$.
+
+For fixed $g>0$ and $v$ sufficiently close to $C$, there are two nearby asymmetric states on the side $v>C$ if $g\le2$, and on the side $v<C$ if $g>2$. There are none on the other side or at equality. Global sign reversal gives the same count at $-\dark$. For negative $g$, use $(-g,-v)$ throughout this rule.
+
+\textbf{Order of contact.}
+As $S_g'(h)=-2/[g(1+h^2)]$, the inverse function theorem gives a smooth local coordinate $s$ on the joined arc. For $h\ne1$,
+\[
+ v-C=-\tfrac12g(1+h^2)V_g'(h)s^2+O(s^4)
+\]
+with nonzero coefficient. For $g=2$ the exact identity
+\[
+ V_2(t)-2=S_2(t)^2\left[\frac{(1+t^2)^2}{t}+2(1+t)(1+t^2)\right]
+\]
+gives $v-2=12s^4+O(s^6)$. The two-parameter count at this point includes both branches of the table. Indeed $|V_2(t)-V_g(t)|\le|g-2|$, while $V_2(t)-2\ge(t-1)^2/t$. Thus
+\[
+ (t-1)^2\le t\big(|v-2|+|g-2|\big).
+\]
+Since $0<t<g/2$, all admissible roots approach $1$ as $(g,v)\to(2,2)$. Equations (3) then force $s\to0$ and $d\to\sqrt2$. The two-pair region reaches this point since $1<k<h$ implies $k\to1$ and $M\to2$.
+
+\heading{Formal verification}
+The accompanying Lean file proves the constrained kernel test, reconstruction, energy identity and equality cases (\code{constrained}, \code{chart}, \code{gap}, \code{levels}). Theorems \code{small\_count} and \code{large\_count} express the counts by disjoint intervals. The file proves the continuous attachment, localization bound and exact quartic identity. The Taylor expansions and physical interpretation are given here.
+
+\heading{References}
+\small
+[1] P. Buonsante, R. Franzosi and V. Penna. Dynamical instability in a trimeric chain of interacting Bose-Einstein condensates. \href{https://doi.org/10.1103/PhysRevLett.90.050404}{Phys. Rev. Lett. \textbf{90}, 050404 (2003)}.
+
+[2] P. Buonsante, R. Franzosi and V. Penna. Control of unstable macroscopic oscillations in the dynamics of three coupled Bose condensates. \href{https://doi.org/10.1088/1751-8113/42/28/285307}{J. Phys. A \textbf{42}, 285307 (2009)}.
+
+[3] P. Buonsante, R. Franzosi and V. Penna. Persistence of mean-field features in the energy spectrum of small arrays of Bose-Einstein condensates. \href{https://doi.org/10.1088/0953-4075/37/7/067}{J. Phys. B \textbf{37}, S229--S238 (2004)}.
+\end{document}
