@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,pdfauthor={},pdftitle={First loss of spectral reality in a dimerized chain}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Ga}{\Gamma_m}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\im}{Im}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE First loss of spectral reality in a dimerized chain\\[4pt]
+with gain and loss at its ends}\\[10pt]
+{\large A finite-size estimate near equal hopping strengths}
+\end{center}
+\begin{abstract}
+For an open chain of $2m$ sites with alternating bonds $t,1$ and imaginary
+potentials $\pm i\gamma$ at the ends, we study the first appearance of
+nonreal eigenvalues. At $t=1+a/m$ the threshold tends to
+$\exp(\min\{a,0\})$. On the strong-end-bond side we bound its excess above
+one by $1/(m-1-2/a)$ for all sufficiently large $m$. The proof evaluates
+a logarithmic derivative at a nonreal zero of an auxiliary quadratic.
+This gives a finite-size obstruction to a real spectrum without tracking
+eigenvalue collisions.
+\end{abstract}
+
+\section{Threshold and scaling}
+Let $m\ge1$ be an integer. Write $H$ for the complex symmetric tridiagonal
+matrix on $2m$ sites whose off-diagonal entry on bond $(j,j+1)$ equals
+$t>0$ for odd $j$ and $1$ for even $j$. The diagonal vanishes except for
+$H_{11}=i\gamma$ and $H_{2m,2m}=-i\gamma$. Set
+\[
+ \Ga(t)=\inf\{\gamma\ge0:\sigma(H)\not\subset\R\}.
+\]
+A repeated real eigenvalue by itself does not witness a nonreal spectrum.
+The infimum also avoids any assumption about later returns to reality.
+
+\begin{theorem}\label{main}
+For $a\in\R$ and $t=1+a/m$, the following estimates hold.
+\begin{align}
+ a\le0,\quad m>|a|:\qquad&
+ \Ga(t)=t^m,\quad
+ 0\le e^a-\Ga(t)\le \frac{e^a a^2}{m+a},\label{minus}\\
+ a>0,\quad m\ge\max\{4,a,8/a\}:\qquad&
+ 0\le \Ga(t)-1\le\frac{1}{m-1-2/a}.\label{plus}
+\end{align}
+Thus for $n=2m$ sites and fixed $c$,
+\[
+ \Gamma_{n/2}(1+c/n)=e^{\min\{c/2,0\}}+O_c(n^{-1}).
+\]
+\end{theorem}
+
+Complex boundary potentials in the SSH chain were studied in
+\cite{zhu,jin}. Barnett and Joglekar \cite[Theorem 3 and Eq.~(66)]{bj}
+give a polynomial reduction, a zero-mode criterion and real-root
+inclusions. Their parameters here are $r=t$, $\mu=0$, $\beta=\gamma^2$
+and their band variable is $-x$ in the notation below. The weak-bond
+formula is consistent with, and can also be recovered from, those root
+counts. The issue in \eqref{plus} is a simultaneous limit of bond ratio
+and gain. The edge-state analysis in \cite[Sec.~4.5]{bj} neglects
+exponentially small terms at fixed parameters. We obtain a quantitative
+bound directly at finite length.
+
+\newpage
+\section{Reduction and the subcritical region}
+Use the variables
+\[
+ b=t^{-1},\quad h=\gamma^2,\quad
+ x=\frac{1+t^2-E^2}{2t},\qquad x_0=\frac{1+t^2}{2t}\ge1 .
+\]
+For an eigenvector $v$, introduce ghost amplitudes
+$v_0=i\gamma v_1$ and $v_{2m+1}=-i\gamma v_{2m}$.
+Since every bond is nonzero, $v_1=0$ would propagate zeros along the chain.
+Normalize $v_1=1$. One cell sends $(u,v)=(v_{2j+1},v_{2j})$ to
+$(Ew-tu,w)$ with $w=(Eu-v)/t$. This linear map has determinant one and
+trace $-2x$. By Cayley--Hamilton the signed right boundary residual
+$D_j=(-1)^j(v_{2j+1}+i\gamma v_{2j})$ satisfies
+\[
+ D_{j+2}=2xD_{j+1}-D_j,\quad D_0=1-h,\quad D_1=2x-(1+h)b.
+\]
+Define $A_0=1,B_0=0$ and
+\[
+ B_{j+1}=A_j+xB_j,\qquad A_{j+1}=xB_{j+1}-B_j .
+\]
+The same recurrence and initial values give
+\begin{equation}\label{d}
+ D_m(x)=(1+h)(x-b)B_m(x)+(1-h)A_m(x).
+\end{equation}
+Here $A_m=T_m$ and $B_m=U_{m-1}$ for $m\ge1$ in Chebyshev notation.
+Both cell equations are reversible, so $D_m(x)=0$ is equivalent to the
+mode condition for each $E$ with $E^2=2t(x_0-x)$. A real spectrum is
+therefore equivalent to all roots being real and at most $x_0$.
+
+\begin{lemma}\label{lower}
+The zero-energy condition is $h=t^{2m}$, and
+$\min\{1,t^m\}\le\Ga(t)\le t^m$.
+\end{lemma}
+\begin{proof}
+Substitution in the recurrence gives $t^mD_m(x_0)=t^{2m}-h$ by induction.
+For $h>t^{2m}$ this is negative, whereas $D_m$ has leading term $2^m x^m$.
+A real root to the right of $x_0$ yields a nonreal energy.
+
+Suppose $0\le h<1$ and $h\le t^{2m}$. For complex $x$ put
+$W_j=\im(A_j\overline{B_j})$. The two recurrence equations give
+\[
+ W_{j+1}-W_j=\im(x)(|B_{j+1}|^2+|B_j|^2).
+\]
+As $B_1=1$, $W_m$ has the strict sign of $\im x$ off the real axis.
+Taking the imaginary part of \eqref{d} times $\overline{B_m}$ excludes
+such roots.
+
+On $x\ge1$, induction gives $A_j>0$ and $B_{j+1}>0$.
+The quotients $R_j=A_j/B_j$ for $j\ge1$ are increasing there, since
+$R_1=x$ and $R_{j+1}=x-1/(x+R_j)$. Hence $D_m/B_m$ is strictly increasing
+and is nonnegative at $x_0$. This excludes all higher roots.
+\end{proof}
+
+\newpage
+\section{A finite-length obstruction to a real spectrum}
+\begin{theorem}\label{upper}
+Let $t>1$ and $1<p<m$. If
+\begin{equation}\label{crit}
+ (2m-p)^2<4m(m-p)p^2(1-b^2),
+\end{equation}
+then the chain has a nonreal energy at $\gamma=\sqrt{(p+1)/(p-1)}$.
+In particular this value bounds $\Ga(t)$ from above.
+\end{theorem}
+\begin{proof}
+At this strength \eqref{d} equals $2P/(p-1)$, where
+$P=p(x-b)B_m-A_m$. Differentiate the two recurrences, using
+$A_{j+1}=xA_j+(x^2-1)B_j$ for the first component. Induction from
+$j=0$ gives
+\[
+ A'_m=m B_m,\qquad (1-x^2)B'_m=x B_m-m A_m .
+\]
+Indeed, substituting the inductive identities in the derivative of
+$A_{j+1}$ gives $(j+1)(A_j+xB_j)$, and in $(1-x^2)B'_{j+1}$ gives
+$xB_{j+1}-(j+1)A_{j+1}$. Eliminating $A_m$ now gives
+\begin{align*}
+ (1-x^2)P'(x)&=mp(x-b)P(x)-Q(x)B_m(x),\\
+ Q(x)&=(m-p)(1-x^2)-px(x-b)+mp^2(x-b)^2 .
+\end{align*}
+With $y=x-b$, this quadratic is
+\[
+ m(p^2-1)y^2-(2m-p)b\,y+(m-p)(1-b^2).
+\]
+Its discriminant equals
+$(2m-p)^2-p^2[1+4m(m-p)](1-b^2)$,
+strictly negative by \eqref{crit}. Choose the root $z$ with $\im z>0$.
+
+If all roots of $P$ were real, then $P(z)\ne0$ and factorization with
+multiplicities would imply
+\[
+ \im\frac{P'(z)}{P(z)}
+   =-\im z\sum_{P(r)=0}|z-r|^{-2}\le0 .
+\]
+At our chosen point the differential identity instead gives
+\[
+ \im\frac{P'(z)}{P(z)}
+  =mp\,\im\frac{z-b}{1-z^2}
+  =\frac{mp\,\im z}{|1-z^2|^2}\bigl(|z-b|^2+1-b^2\bigr)>0 .
+\]
+Consequently some root is nonreal, as is the corresponding energy.
+\end{proof}
+
+For example, $m=4,t=2,p=3$ gives $25<108$ in \eqref{crit}, hence
+$\Gamma_4(2)\le\sqrt2$ although zero energy requires $\gamma=16$.
+Thus the zero-mode criterion alone can substantially overestimate the
+first threshold. The proof gives a witness of broken spectral reality,
+without identifying which pair collided first.
+
+\newpage
+\section{The scaling window}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $a\le0$, Lemma~\ref{lower} gives $\Ga(t)=t^m$.
+The bounds $1-u^{-1}\le\log u\le u-1$ at $u=1+a/m>0$ give
+\[
+ a-\frac{a^2}{m+a}\le m\log t\le a.
+\]
+Apply $1-e^{-s}\le s$ with $s=a-m\log t$ to obtain \eqref{minus}.
+
+For $a>0$ under the stated size conditions put $p=m-2/a$.
+Then $m>p\ge3m/4>1$ and
+\[
+ 1-b^2=\frac{a(2m+a)}{(m+a)^2}\ge\frac{a}{2m}.
+\]
+Dividing \eqref{crit} by $p^2$, its left side is at most $25/9$
+and its right side is at least $4$. The two finite-length bounds give
+\[
+ 1\le\Ga(t)\le\sqrt{1+\frac{2}{p-1}}\le 1+\frac1{p-1}.
+\]
+This proves \eqref{plus}. The site convention follows by taking $a=c/2$.
+\end{proof}
+
+The upper bound in \eqref{plus} is $m^{-1}+O_a(m^{-2})$ for fixed
+positive $a$. We make no assertion of a matching lower bound for the
+excess. More generally, if $m^2(1-b^2)\ge4$ and $t>1$, one can take
+$p=m-[m(1-b^2)]^{-1}$ in Theorem~\ref{upper}. Indeed $m\ge3$,
+$p\ge3m/4$ and the same comparison gives $25/9<4$.
+
+\paragraph{Formal verification.}
+The accompanying Lean file uses the normalized site equations
+(\texttt{siteMode\_iff}) and the boundary residual (\texttt{mode\_iff}).
+Theorems \texttt{zeroMode}, \texttt{bounds} and \texttt{exactWeak}
+cover Lemma~\ref{lower} and its weak-bond consequence.
+The proof of \texttt{strong} builds a nonreal root in \texttt{complexRoot}
+and converts it into a nonreal energy. The quantitative conclusions are
+\texttt{weakWindow} and \texttt{strongWindow}. The limits are
+\texttt{windowLimit} and \texttt{siteWindow}. The general substitution
+in the preceding paragraph is a paper corollary.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{zhu} B. Zhu, R. L\"u and S. Chen,
+PT symmetry in the non-Hermitian Su--Schrieffer--Heeger model with complex
+boundary potentials. \emph{Phys. Rev. A} \textbf{89}, 062102 (2014).
+\href{https://arxiv.org/abs/1405.5591}{arXiv:1405.5591}.
+\bibitem{jin} L. Jin, P. Wang and Z. Song,
+Su--Schrieffer--Heeger chain with one pair of PT-symmetric defects.
+\emph{Sci. Rep.} \textbf{7}, 5903 (2017).
+\href{https://arxiv.org/abs/1709.10225}{arXiv:1709.10225}.
+\bibitem{bj} J. L. Barnett and Y. N. Joglekar,
+Effects of detuning on PT-symmetric, tridiagonal, tight-binding models.
+\href{https://arxiv.org/abs/2302.13204v2}{arXiv:2302.13204v2} (2026).
+\end{thebibliography}
+\end{document}
