@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153E54}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={},pdftitle={Two adjacent springs in an infinite chain}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\half}{\tfrac12}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\id}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+\noindent{\small\color{ink}\textsc{Spectral theory of harmonic chains}}\par
+\vspace{5pt}
+{\LARGE\bfseries Two adjacent springs in an infinite chain\par}
+\vspace{3pt}
+{\large Exterior modes and the attainable top frequency at fixed total stiffness\par}
+\vspace{7pt}
+\hrule
+\medskip
+\noindent\textbf{Abstract.}
+Two consecutive bonds in a unit chain have arbitrary positive stiffnesses.
+We count all exterior modes using two decreasing scalar functions.
+At fixed total stiffness $s$, the top angular frequency is constant for
+$s\le 4/3$. Above this threshold its attainable values form a half-open
+interval. We determine both endpoints, every minimizing allocation and
+the exact resonance curve. A finite-support Weyl test connects the
+infinite equations to the spectral optimization in a Lean formalization.
+
+\head{1. Model and spectral classification}
+Let $c_0=a>0$, $c_1=b>0$ and $c_j=1$ for $j\in\Z\setminus\{0,1\}$.
+The masses are one. With $Du_j=u_{j+1}-u_j$, the stiffness operator on
+$\ell^2(\Z)$ is $K=D^*cD$. Write $\lambda=\omega^2$ and
+$W(a,b)=\sqrt{\max\sigma(K)}$. Thus $W$ includes the upper band edge
+even in the absence of localized vibration. Put
+\[
+ s=a+b,\qquad r=(a-b)^2,\qquad p=ab=(s^2-r)/4,\qquad H(s)=(s-2)(s-4).
+\]
+For $\half\le t<1$ define $E=t(1-t)$, $C=1-t^2$, $L=1/E$, $f=\sqrt{L}$ and
+\[
+ D_t=(1+t)s+\sqrt{t^2s^2+(1+2t)r},\qquad
+ P(t)=\frac{(1-t)D_t}{2},\qquad M(t)=Cs-P(t).
+\]
+The subscript distinguishes the scalar $D_t$ from the difference operator.
+
+\begin{theorem}
+The spectrum consists of $[0,4]$ and the following simple eigenvalues.
+For each $B\in\{P,M\}$ with $B(\half)>1$, include $L(t_B)$, where
+$B(t_B)=1$ has exactly one solution in $(\half,1)$. When both occur,
+$t_P>t_M$. The tests at the edge are
+\[
+ P(\half),\,M(\half)=\frac{3s\ \pm\sqrt{s^2+8r}}{8}
+ \quad\text{in decreasing order}.
+\]
+Equality to one gives a bounded resonance at $4$, never a square-summable
+mode. This happens precisely when $r=H(s)$.
+\end{theorem}
+
+\noindent In particular, the entire phase diagram uses only linear comparisons in $r$.
+A star denotes an additional upper-edge resonance. Entries count modes above the band.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Budget & $r<H(s)$ & $r=H(s)$ & $r>H(s)$\\
+\midrule
+$0<s\le 4/3$ & 0 & infeasible & infeasible\\
+$4/3<s\le 2$ & 0 & $0^*$ & 1\\
+$2<s<4$ & infeasible & infeasible & 1\\
+$s\ge 4$ & 2 & $1^*$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Only $0\le r<s^2$ is allowed. At $s=2,4$ the case $r<H(s)$ is empty.
+
+\newpage
+\head{2. Sharp budget law}
+Set
+\[
+ u_s=\begin{cases}
+ 1/2 & s\le 2,\\
+ (1+\sqrt{9-16/s})/4 & s>2,
+ \end{cases}
+ \qquad
+ v_s=\begin{cases}
+ 1/2 & s\le 4/3,\\
+ \sqrt{1-1/s} & s>4/3.
+ \end{cases}
+\]
+\begin{theorem}
+For fixed $s>0$, the set of attainable values of $W(a,b)$ is
+\[
+ \begin{cases}
+ \{2\} & 0<s\le4/3,\\
+ [f(u_s),f(v_s)) & s>4/3.
+ \end{cases}
+\]
+For $s\le2$ every allocation with $r\le H(s)$ minimizes $W$, and these
+are all the minimizers. For $s>2$ the unique minimizer is $a=b=s/2$.
+Increasing $r$ strictly increases $W$ whenever the larger value of $W$
+exceeds $2$. For $s>4/3$ the supremum is approached precisely when
+$\min(a,b)\to0$.
+\end{theorem}
+\noindent If one asks only for the highest localized frequency, discard $2$ from
+these sets. In particular, for $4/3<s\le2$ neither endpoint is attained
+under that convention. Changing all masses to a common $m>0$ multiplies
+angular frequencies by $m^{-1/2}$.
+
+\head{Relation to earlier work}
+Takeno, Kashiwamura and Teramoto [1, Sections 2--4] study critical
+conditions and frequencies for a single impurity and a pair of like
+impurities. Their symmetric single-site force-constant change includes
+$a=b$ with the central mass unchanged. The tension variable
+$g=cDu$ gives $DD^*g=\lambda c^{-1}g$ for $\lambda>0$, with inverse
+$u=D^*g/\lambda$. Consequently the present two bonds also describe
+two neighboring masses $1/a,1/b$ in a uniform spring chain. The constrained
+quantity is the sum of the inverse masses. A pair of like masses covers
+only the diagonal in this representation.
+
+Allen, Aubin and Doak [2] derive surface and single-impurity modes
+using exponential decay. Theocharis et al. [3] examine contacts in
+granular crystals where impurity masses and contact properties can
+change together. An additive single-point potential [4] leads to a
+different spectral equation. Our focus is the joint classification for
+independently variable bonds and the full attainable range under a
+linear stiffness constraint. In particular, convexity of the upper
+spectral endpoint under affine changes of $K$ and reflection symmetry
+already imply weak minimality at the equal split. These observations
+alone leave the plateau and strictness open.
+
+\head{A check at the transition}
+At $s=2$ the uniform chain has a bounded alternating solution at the
+edge. Every unequal split at the same budget creates exactly one
+exterior mode. At $s=4$ the equal split has one exterior mode and a
+second branch exactly at threshold. Unequal splits there leave just
+one exterior mode and remove the resonance.
+
+\newpage
+\head{3. Proof of the mode test}
+The bounded operator $K$ is self-adjoint and nonnegative by its
+factorization. In the uniform chain the Fourier symbol is $2-2\cos k$.
+Truncated plane waves supported arbitrarily far from the modified
+bonds show that $[0,4]$ remains in the spectrum. The error is confined
+to a fixed number of boundary sites while the squared norm grows with
+the length. For $\lambda>4$ the free operator minus $\lambda$ is
+invertible. After multiplication by its inverse the perturbed problem
+has the form $I+R$ with finite-rank $R$. Injectivity implies invertibility
+by restricting to $\operatorname{ran}R$ and solving for the correction
+there. Thus every upper exterior spectral point is an eigenvalue.
+Section 5 gives the alternative estimate used in the formal proof.
+
+Multiply the displacements by alternating signs, choosing the central
+mass at site 1 as the positive reference. Write $z$ for its transformed
+displacement and $x_n,y_n$ for the two rays starting at sites $0,2$,
+respectively, with $n=0$ nearest to the centre. The free rows and the
+three remaining equations are
+\begin{align*}
+ X_{n+2}+X_n&=(\lambda-2)X_{n+1}\qquad(X=x,y),\\
+ \lambda x_0 &= x_0+x_1+a(x_0+z),\\
+ \lambda y_0 &= y_0+y_1+b(y_0+z),\\
+ \lambda z &= a(x_0+z)+b(y_0+z).
+\end{align*}
+For $\lambda\ge4$ the parameter $\lambda=L(t)$ is unique, since $E$
+decreases strictly from $1/4$ to zero. Write $q=(1-t)/t$, so
+$\lambda-2=q+q^{-1}$. The first differences $X_{n+1}-qX_n$
+are multiplied at each step by $q^{-1}$. If $q<1$, boundedness forces
+them to vanish. At $q=1$ a constant nonzero difference would give
+linear growth. Thus every bounded ray has $X_n=q^nX_0$.
+The tails are square summable for $t>1/2$. At the edge a nonzero
+constant tail is excluded by square summability. Two zero tails force
+$z=0$. The same absence of eigenvalues holds inside the band, where
+the two characteristic roots are distinct and unimodular, and at zero,
+where there is a repeated root $-1$.
+
+Put $A=a(x_0+z)$ and $B=b(y_0+z)$. Since
+$\lambda-1-q=1/(1-t)$, the three equations yield
+\[
+ x_0=(1-t)A,\quad y_0=(1-t)B,\quad z=E(A+B),\qquad
+ \begin{pmatrix}1-aC&-aE\\ -bE&1-bC\end{pmatrix}
+ \binom AB=0 .
+\]
+Conversely, these formulas reconstruct the solution from any kernel
+vector. As $aE>0$, the kernel is one-dimensional exactly at the zeros of
+\[
+ F(t)=(1-aC)(1-bC)-abE^2=1-Cs+(1-t)^2(1+2t)p .
+\]
+For example $(A,B)=(aE,1-aC)$ works at every such zero. This also
+proves simplicity and rules out lost solutions at a vanishing diagonal entry.
+
+\newpage
+\head{4. Branch separation and optimization}
+The two scalar branches satisfy
+\[
+ P+M=Cs,\qquad PM=(1-t)^2(1+2t)p,\qquad F=(1-P)(1-M).
+\]
+These identities follow by squaring the radical in $D_t$. In particular
+$P>M$ for $t<1$ in the prescribed domain. Two useful expressions are
+\[
+ 2P=Cs+\sqrt{C^2r+4pE^2},\qquad
+ M=\frac{2p(1-t)(1+2t)}{D_t}.
+\]
+Both $C$ and $E$ decrease strictly and are nonnegative. Thus $P$
+decreases strictly. The numerator of $M$ decreases strictly since
+$(1-t)(1+2t)=1+t-2t^2$, and its denominator increases strictly.
+Both branches extend continuously to zero at $t=1$. This proves the
+root tests and the ordering in Theorem 1.
+
+At $t=1/2$, direct substitution gives $F=(H(s)-r)/8$.
+As $r$ increases from $0$ toward $s^2$, $P(1/2)$ increases from $s/2$
+toward $3s/4$ and $M(1/2)$ decreases from $s/4$ toward zero.
+Hence $s\le2$ precludes a second mode and $s\ge4$ guarantees a first.
+Between these budgets one branch starts above one and the other below.
+The sign of $F$ and the strict edge tests now give the table, including
+both equal-split endpoints.
+
+For the budget argument only, allow $r=s^2$ in $P$. Define $T(r)$ as
+the unique $t\in[1/2,1)$ satisfying
+\[
+ P(t)\le1,\qquad (t-1/2)(1-P(t))=0 .
+\]
+For positive springs $W=f(T(r))$. At each fixed $t<1$, $P$ increases
+strictly with $r$ by the radical formula. This gives monotonicity of
+$T$ and strict increase whenever the right-hand parameter has $T>1/2$.
+At $r=0$ and $r=s^2$ the branch reduces respectively to
+\[
+ \frac{s}{2}(1-t)(1+2t),\qquad s(1-t^2).
+\]
+Solving the two endpoint tests gives precisely $T(0)=u_s$ and
+$T(s^2)=v_s$. The edge table gives the complete set with $T=1/2$.
+
+If $u_s<t<v_s$, then $P(t)$ is below one at $r=0$ and above one at
+$r=s^2$. Continuity in $r$ gives a unique intermediate $r$, realized by
+$a,b=(s\pm\sqrt r)/2$. This proves the full interval assertion. If
+$v_s>1/2$, strict comparison excludes the upper endpoint and bounds
+$T$ away from it on any subinterval $r\le s^2-\varepsilon$. Conversely,
+as $r\to s^2$ every interior value of $T$ is eventually exceeded.
+Since $\min(a,b)=(s-\sqrt r)/2$, this proves the last assertion of
+Theorem 2.
+
+\head{An edge expansion}
+At any positive critical allocation $F'_t(1/2)=s-3p/2=(12-5s)/4\ne0$.
+As a branch emerges, its root tends to $1/2$ by strict monotonicity
+and continuity. The mean value theorem and $L-4=(2t-1)^2/E$ give
+$\lambda-4\sim16F(1/2)^2/F'_{\rm crit}(1/2)^2$. In particular, at
+fixed $s=2$ the shift is asymptotic to $(a-b)^4$.
+
+\newpage
+\head{5. The spectral test used in Lean}
+For real $\lambda$, the formal definition \id{Spec} accepts a real
+square-summable eigenmode or a sequence of real, finitely supported unit
+vectors with residual norms tending to zero. This is equivalent to
+membership in the spectrum here. Indeed, a self-adjoint operator minus
+$\lambda$ bounded below in norm has closed range and zero kernel, hence
+dense range and a bounded inverse. In the absence of such a lower
+bound, one may take a real or imaginary part with no larger relative
+residual, approximate by finite truncations and normalize. Conversely
+a bounded inverse rules out either witness.
+
+For an exterior point let $\delta$ be its distance to $[0,4]$, and
+$\sigma=1$ above the band or $-1$ below. On a ray $x$ let
+$e_i=x_i+x_{i+2}-(\lambda-2)x_{i+1}$. Then
+\[
+ \delta^2 x_{i+1}^2 \le
+ \delta(x_i^2+x_{i+2}^2-2x_{i+1}^2)+e_i^2 .
+\]
+The difference is $(x_i+x_{i+2}-2\sigma x_{i+1})^2$ plus
+$\delta$ times the sum of the squares of $x_i-\sigma x_{i+1}$ and
+$x_{i+2}-\sigma x_{i+1}$. Summation for finitely supported rays gives
+\[
+ \delta^2\sum_{i\ge0}x_i^2\le(\delta^2+\delta)x_0^2+\sum_{i\ge0}e_i^2.
+\]
+The same bound holds on the right. A unit approximate sequence has a
+coordinatewise convergent subsequence by compactness of the countable
+product of intervals $[-1,1]$. The estimates prevent all three
+central coordinates from vanishing in the limit. Each residual row
+vanishes there, giving a nonzero bounded solution. Above the band
+Section 3 applies. Below zero, the free recurrence makes $|x_n|$ and
+$|y_n|$ convex and thus nonincreasing by boundedness. The adjacent
+equations imply $|x_0|,|y_0|\le |z|$, contradicting the central equation
+unless all entries vanish. Finally, a constant normalized block on the
+left ray has squared residual $(a^2+(2-a)^2+2)/N$ at $4$ for block
+length $N\ge2$.
+
+\head{Formal scope}
+In \id{Adjacent.lean}, \id{spectralPartition} gives the ordered root
+tests and the resonance condition. The results
+\id{topExists}, \id{spectralBudget}, \id{sharpEnds} and \id{sharpEquality}
+give Theorem 2 in terms of the spectral maximum. The paper supplies the
+operator interpretation, the interior-band discussion, the sequential
+description of optimizing allocations and the edge expansion.
+
+\head{References}
+\small
+\noindent[1] S. Takeno, S. Kashiwamura and E. Teramoto.
+Frequencies of localized lattice vibrations in one- and three-dimensional
+lattices. \emph{Prog. Theor. Phys. Suppl.} \textbf{23} (1962), 124--140.
+\href{https://doi.org/10.1143/PTPS.23.124}{doi:10.1143/PTPS.23.124}.\par
+\noindent[2] P. B. Allen, S. Aubin and R. B. Doak. Surface phonons and other
+localized excitations (1999). \href{https://arxiv.org/abs/cond-mat/9908199}{arXiv:cond-mat/9908199}.\par
+\noindent[3] G. Theocharis et al. Localized breathing modes in granular crystals
+with defects. \emph{Phys. Rev. E} \textbf{80} (2009), 066601.
+\href{https://doi.org/10.1103/PhysRevE.80.066601}{doi:10.1103/PhysRevE.80.066601}.\par
+\noindent[4] F. Hiroshima, I. Sasaki, T. Shirai and A. Suzuki.
+Note on the spectrum of discrete Schr\"odinger operators (2012).
+\href{https://arxiv.org/abs/1209.0522}{arXiv:1209.0522}.
+\end{document}
+
