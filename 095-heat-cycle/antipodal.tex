@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Loss of a weak heat peak on an even cycle}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{20,69,88}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\noindent{\color{ink}\large\bfseries #1}\par\smallskip}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\textup{:#1}}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lean}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Loss of a weak heat peak on an even cycle\par}
+\medskip
+\noindent\textbf{Abstract.}
+Two antipodal point sources of unequal strength diffuse on a cycle. We give a strictly monotone equation for the time at which the weaker source ceases to be a local maximum. For a fixed ratio of strengths, we identify the first lattice correction to this time under diffusive scaling. The proof uses the distance between the sources to eliminate successive spectral modes. This gives a strict derivative bound at the limiting crossing without theta function identities.
+
+\bigskip
+\head{1.\quad The crossing time}
+\noindent
+Let $n\ge2$ and $0<q<1$. Number the vertices of $C_{2n}$ modulo $2n$, starting at the weaker source. We use rate one along each edge, so the temperature solves
+\[
+ \partial_t U_j=U_{j-1}-2U_j+U_{j+1},\qquad
+ U_j(0)=q\,\mathbf1_{\{j=0\}}+\mathbf1_{\{j=n\}} .
+\]
+Reflection gives $U_{-1}=U_1$. We ask when $U_0>U_1$ first fails. Write $s=t/n^2$ and put
+\[
+ a_{nk}=2n^2(1-\cos(\pi k/n)),\quad b_k=\pi^2 k^2,\quad c_k=q+(-1)^k.
+\]
+Use $w_{nk}=1$ for $1\le k<n$ and $w_{nn}=1/2$. Define
+\[
+ F_n(s)=\sum_{k=1}^{n}w_{nk}c_k a_{nk}\e^{-a_{nk}s},\qquad
+ F(s)=\sum_{k\ge1}c_k b_k\e^{-b_ks}\quad(s>0).
+\]
+
+\noindent\textbf{Theorem.}
+The equation $F_n(s)=0$ has a unique positive root $s_n$. At time $t_n=n^2s_n$ the weaker source and both its neighbours have equal temperature. The weaker source is a strict local maximum before $t_n$ and a strict local minimum afterwards. The function $\e^{a_{n1}s}F_n(s)$ is strictly decreasing on $[0,\infty)$.
+
+The limiting equation $F(\sigma)=0$ has a unique positive solution and $F'(\sigma)<0$. For each fixed $q$,
+\[
+ \boxed{\displaystyle
+ \frac{t_n}{n^2}=\sigma-\frac{1}{12n^2}
+     \left(1+\frac{\sigma F''(\sigma)}{F'(\sigma)}\right)+O_q(n^{-4}).}
+\]
+The displayed coefficient is the term of order $n^{-2}$ and may be used without any nonvanishing assumption. For total jump rate one, double the times.
+
+\medskip
+\noindent\textbf{A check on the normalization.}
+For $n=2$, the two distinct positive eigenvalues in physical time are $2$ and $4$. The half weight gives $t_2=\tfrac12\log((1+q)/(1-q))$. A full weight at the highest frequency would already give the wrong answer on the square.
+
+\newpage
+\head{2.\quad A monotone finite equation}
+\noindent
+Let $p_s(j)$ be the solution for unit mass at zero, evaluated at physical time $n^2s$. The elementary cycle expansion is
+\[
+ p_s(j)=\frac1n\left(\frac12+\sum_{k=1}^n
+       w_{nk}\e^{-a_{nk}s}\cos(\pi jk/n)\right).
+\]
+Each cosine solves the eigenvalue equation. At $s=0$ the expression equals the real part of the average of the $2n$ powers of $\exp(\pi\mathrm i j/n)$ from power $0$ to $2n-1$. This proves the initial condition. Pairing conjugate modes explains the two endpoint weights. Uniqueness of the finite linear system gives $U_j(n^2s)=qp_s(j)+p_s(j-n)$, hence
+\[
+ 2n^3\bigl(U_0(n^2s)-U_1(n^2s)\bigr)=F_n(s).
+\]
+In particular $F_n(0)=2n^3q$. Suppress $n$ in the subscripts of $a_k,w_k$. Write $F_n=qA_n-B_n$ with
+\[
+ A_n=\sum_{k=1}^n w_ka_k\e^{-a_ks},\qquad
+ B_n=\sum_{k=1}^n (-1)^{k+1}w_ka_k\e^{-a_ks}.
+\]
+The rates satisfy $0<a_1<\cdots<a_n$. Consequently $\e^{a_1s}A_n$ decreases strictly to $a_1$. Alternating signs make the corresponding assertion for $B_n$ less immediate.
+
+\medskip
+\noindent\textbf{Eliminating the slow modes.}
+With $D=\dd/\dd s$, one has $B_n=nDp_s(n)$. Each application of the cycle Laplacian expands the support of a vector by at most one edge. The distance from $0$ to $n$ therefore gives
+\[
+ D^\ell B_n(0)=0\quad(0\le\ell<n-1).
+\]
+Set $H_0=B_n$ and $H_j=(D+a_j)H_{j-1}$ for $1\le j<n$. Then $H_j(0)=0$ for $j<n-1$. Each step kills one more exponential, leaving
+\[
+ H_{n-1}(s)=w_na_n\prod_{i=1}^{n-1}(a_n-a_i)\,\e^{-a_ns}>0 .
+\]
+For $j=n-2,\ldots,0$, use
+\[
+ D\bigl(\e^{a_{j+1}s}H_j(s)\bigr)=\e^{a_{j+1}s}H_{j+1}(s).
+\]
+Descending induction from the zero initial values gives $H_j(s)>0$ for $s>0$. In particular $\e^{a_1s}B_n$ increases strictly from zero to $a_1$, the latter limit following from the first term. Thus $\e^{a_1s}F_n$ decreases strictly from $2n^3q$ to $(q-1)a_1<0$. This proves the finite assertions. The stronger source remains a strict peak since its corresponding gap is $(A_n-qB_n)/(2n^3)>0$.
+
+\newpage
+\head{3.\quad The limiting zero and the lattice correction}
+\noindent
+Let $A$ and $B$ be the infinite series obtained from $A_n,B_n$ by replacing $a_{nk}$ by $b_k$ and each weight by one. For $1\le k\le n$, the chord and tangent bounds on sine give
+\[
+ 4k^2\le a_{nk}=4n^2\sin^2(\pi k/(2n))\le b_k .
+\]
+This provides a summable majorant on $s\ge\delta>0$, also after any fixed number of time derivatives. We have $A_n\to A$, $B_n\to B$ and $F=qA-B$.
+
+The pointwise limit $\e^{b_1s}B(s)$ is nonnegative and nondecreasing. In particular it is bounded on $(0,1]$. The function $\e^{b_1s}A(s)$ diverges as $s\downarrow0$, by taking the limit in arbitrarily long finite partial sums. Its derivative is strictly negative, as seen from the second term and the signs of all other derivatives. Hence
+\[
+ \frac{\dd}{\dd s}\bigl(\e^{b_1s}F(s)\bigr)
+ \le -q b_2(b_2-b_1)\e^{-(b_2-b_1)s}<0.
+\]
+At infinity the tilted series tends to $(q-1)b_1$ by dominated convergence starting at $s=1$. This proves existence, uniqueness and simplicity of $\sigma$. Comparing $F_n$ at any two positive arguments straddling $\sigma$ gives $s_n\to\sigma$.
+
+\medskip
+\noindent\textbf{Expanding the gap.}
+Uniformly in the retained frequencies, Taylor's formula for cosine gives
+\[
+ a_{nk}=b_k-\frac{b_k^2}{12n^2}+O(b_k^3/n^4),\qquad
+ |a_{nk}-b_k|\le C b_k^2/n^2.
+\]
+For $f_s(x)=x\e^{-sx}$, the first two $x$-derivatives on $[a_{nk},b_k]$ are bounded by $C_M(1+b_k)\e^{-4\delta k^2}$ when $\delta\le s\le M$. Consequently
+\[
+ f_s(a_{nk})= f_s(b_k)-\frac{b_k^2}{12n^2}f_s'(b_k)
+   +O_M\bigl(n^{-4}(1+b_k)^5\e^{-4\delta k^2}\bigr).
+\]
+The errors sum absolutely. The adjustment at $k=n$ and the tails of both approximating sums are exponentially small in $n^2$. On this compact time interval we obtain
+\[
+ F_n=F+n^{-2}G+O_{\delta,M,q}(n^{-4}),\qquad
+ G(s)=\frac1{12}\sum_{k\ge1}c_k b_k^2(sb_k-1)\e^{-b_ks}
+     =\frac{F'(s)+sF''(s)}{12}.
+\]
+Take a compact neighbourhood of $\sigma$ on which $|F'|$ stays bounded away from zero. The mean value theorem at $s_n$ gives $s_n-\sigma=O_q(n^{-2})$. Substitution and Taylor expansion now yield
+$0=F'(\sigma)(s_n-\sigma)+n^{-2}G(\sigma)+O_q(n^{-4})$, proving the formula.
+
+\newpage
+\head{4.\quad Shape of the profile and scope of verification}
+\noindent\textbf{No additional peaks.}
+For $0\le i<n$ consider $g_i=p_s(i)-p_s(i+1)$. Reflection at $0,n$ gives $g'=Tg$, where $T/n^2$ has off-diagonal entries one on the path, diagonal entries $-2$ in the interior and $-3$ at the ends. With $K=\exp(sT)$ one has $g_i=K_{i0}$. Every entry of $K$ is positive for $s>0$, by adding a scalar multiple of the identity to make the generator entrywise nonnegative and using paths in the exponential series.
+
+For $i<j$ the minors
+\[
+ M_{ij}=K_{i0}K_{j,n-1}-K_{j0}K_{i,n-1}
+\]
+are positive as well. Differentiation gives the sum of the two coordinate actions of $T$ on the ordered pairs, with zero boundary values at collision. Initially only $M_{0,n-1}=1$ is nonzero. The ordered pairs are connected by single nearest-neighbour moves, since one can first move the left coordinate to zero and then the right coordinate to $n-1$. The same exponential argument applies. Thus $K_{i0}/K_{i,n-1}$ decreases strictly with $i$. The successive gaps of $U$ are $qK_{i0}-K_{i,n-1}$, so their signs can change only from positive to negative. At the crossing every gap except the first is strictly negative.
+
+\medskip
+\noindent\textbf{Formal verification.}
+The Lean file \lean{Antipodal.lean} uses distance from the weak source on the reflected path. The declarations \lean{initial}, \lean{heatODE}, \lean{evenHeat} and \lean{reflectEnd} check the data, evolution and endpoint identities. Theorems \lean{weakGap}, \lean{finiteRoot} and \lean{disappearance} give the exact gap and the change of sign. The proof of \lean{limitRoot} uses \lean{negative} for the tilted derivative. For fixed $s>0$ and $c\in\mathbb R$, \lean{corrected} and \lean{affine} give
+\[
+ n^2\bigl(F_n(s+c/n^2)-F(s)\bigr)\longrightarrow G(s)+cF'(s).
+\]
+At $s=\sigma$, testing $c$ on either side of $-G(\sigma)/F'(\sigma)$ proves \lean{firstCorrection}. The stronger remainder in Section 3 and the profile argument above are analytical supplements outside the formal claim.
+
+\medskip
+\noindent\textbf{Related work.}
+Dowker [1] gives the discrete circle kernel. Elimination here is related to exponential passage-time laws for birth and death chains [2]. Circular scale space [3] addresses persistence of modes for continuous kernels. Heat-kernel scaling and lattice expansions appear in [4,5]. Our question concerns the zero of a weighted neighbour difference and its displacement on a finite mesh.
+
+\smallskip
+{\small\noindent
+[1] J. S. Dowker, \emph{Heat-kernels on the discrete circle and interval}, \arxiv{1207.2096}.\par
+\noindent[2] J. A. Fill, \emph{The passage time distribution for a birth-and-death chain}, \arxiv{0707.4042}.\par
+\noindent[3] S. Huckemann et al., \emph{The circular SiZer}, \arxiv{1404.3300}.\par
+\noindent[4] G. Chinta, J. Jorgenson and A. Karlsson, \emph{Zeta functions, heat kernels and spectral asymptotics on degenerating families of discrete tori}, \arxiv{0806.2014}.\par
+\noindent[5] P. Gurevich, \emph{Asymptotics of parabolic Green's functions on lattices}, \arxiv{1504.02673}.}
+\end{document}
