@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Strict locking on two cycles with a repulsive common edge}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{20,62,84}
+\definecolor{accent}{RGB}{0,105,105}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Strict locking on two cycles}
+\fancyhead[R]{\small\color{ink}Signed Kuramoto networks}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\sect}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries PHASE LOCKING \quad / \quad EXACT THRESHOLDS}\par
+\bigskip
+\noindent{\color{ink}\LARGE\bfseries Strict locking on two cycles with a\\[3pt] repulsive common edge}\par
+\bigskip
+\noindent\textbf{Abstract.}
+Consider two identical cycles joined along a single edge of weight $-a$.
+On cycles of length at least four, a single twist of the outer perimeter
+remains strictly stable for every $a\ge0$. Two triangles instead require
+$a>1$ for a nonconstant strictly stable state. We classify the individual
+branches by two integers and give their open stability intervals. A branch
+with nonzero mean path increment can disappear at finite strength precisely
+in cycle lengths congruent to $2$ modulo $4$. An acute-angle constraint on
+the two paths determines the upper endpoint. The main results have a
+Lean~4 verification in edge coordinates.
+
+\sect{1 \quad The question of existence}
+Let the cycles have length $n\ge3$ and set $m=n-1$. Their common edge
+joins $S$ to $T$. The rest of the graph consists of two internally disjoint
+paths of length $m$ from $S$ to $T$. All path edges have unit weight.
+For phases in $\R/(2\pi\Z)$ the equation is
+\[
+  \dot\theta_i=\omega+\sum_{j\sim i}w_{ij}\sin(\theta_j-\theta_i),
+  \qquad w_{ij}=w_{ji},\quad w_{ST}=-a,\quad a\ge0 .
+\]
+Summation cancels the internal forces, so a locked state rotates at $\omega$.
+We work in that rotating frame. Strict stability means that the Jacobian is
+negative definite modulo common phase shifts. We retain the vertex labels.
+
+\begin{thm}[Global threshold]
+The strengths admitting a nonconstant strictly stable lock form the set
+\[
+ \mathcal E_n=
+ \begin{cases}
+ (1,\infty) & n=3,\\
+ [0,\infty) & n\ge4 .
+ \end{cases}
+\]
+There is no finite upper threshold. The constant state is strictly stable
+exactly for $a<2/m$.
+\end{thm}
+
+\sect{Related results}
+Loop currents and winding numbers organize stable states on cycles [1].
+The planar analysis in [2] singles out the case of one shared edge, and
+[3] treats balanced states after adding an edge across a cycle. Signed
+Laplacian inertia for two loops is studied in [4]. The oriented signed
+cycle of [5] has different balance equations. In the circuit description
+of [6], a negative cosine coupling corresponds to a phase shift of $\pi$.
+Our focus is the exact range in $a$ for each pair of labels. In particular,
+a reduction that identifies the two path increments would omit the
+persistent perimeter twist and all finite upper endpoints for branches
+with nonzero mean.
+\newpage
+
+\sect{2 \quad Reduction to two increments}
+Orient both paths from $S$ to $T$. Write $X_i,Y_i\in[-\pi,\pi]$ for their
+edge increments and $D=\sum_i X_i$. Closure requires
+$\sum_i X_i-\sum_iY_i\in2\pi\Z$. Conversely, fixing the phase at $S$ and
+summing increments along each path reconstructs a configuration. The two
+lifts of an angle of size $\pi$ coincide on the circle. This ambiguity on
+path edges will disappear under strict stability.
+
+At each internal vertex the two incident currents cancel. Hence $\sin X_i$
+is constant along the first path and $\sin Y_i$ along the second. The
+remaining balance equation is
+\[
+ \sin X_1+\sin Y_1=a\sin D .
+\]
+Differentiating the sine interaction gives the negative Jacobian form
+\[
+ Q=\sum_i\cos X_i\,p_i^2+\sum_i\cos Y_i\,q_i^2-a\cos D\,d^2,
+ \qquad \sum_i p_i=\sum_iq_i=d .
+\]
+The real edge differences $p,q$ of a perturbation satisfy only this equality.
+Indeed one recovers the perturbation by summation starting at zero at $S$.
+Thus $Q$ must be positive for every such pair other than $(0,0)$.
+
+\begin{lem}[Path rigidity]
+Every strictly stable lock has constant path increments $x,y$ in
+$(-\pi/2,\pi/2)$. Within this range the necessary and sufficient conditions are
+\begin{align*}
+  m(x-y)&=2\pi k,\quad k\in\Z,\\
+  \sin x+\sin y&=a\sin(mx),\\
+  \cos x+\cos y&>ma\cos(mx).
+\end{align*}
+\end{lem}
+\begin{proof}
+The cosines on each path have equal absolute value by current balance.
+If one is nonpositive, put perturbation differences $1,-1$ on that edge
+and another edge of the same path, with all others zero. Such an edge
+exists since $m\ge2$. This gives $Q\le0$. Thus every path cosine is positive,
+and injectivity of sine on the acute interval forces constant increments.
+With $c=\cos x$ and $e=\cos y$ we obtain
+\[
+ Q=c\sum_i(p_i-d/m)^2+e\sum_i(q_i-d/m)^2+
+       \left(\frac{c+e}{m}-a\cos(mx)\right)d^2 .
+\]
+Taking $p_i=q_i=1$ proves necessity of the strict inequality. Positivity
+of all three coefficients proves sufficiency.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+For $m\ge3$ take $x=\pi/m$ and $y=-\pi/m$. The endpoint currents cancel,
+and the stability margin is $2\cos(\pi/m)+ma>0$.
+
+For $m=2$, closure and $|x-y|<\pi$ force $x=y$. A nonconstant solution has
+$\sin x\ne0$, so $2\sin x=a\sin(2x)$ gives $a\cos x=1$. This requires
+$a>1$. Conversely, $x=y=\pm\arccos(1/a)$ then gives margin
+$2\cos x-2a\cos(2x)=2a\sin^2x>0$. Finally, $x=y=0$ gives margin $2-ma$.
+\end{proof}
+\newpage
+
+\sect{3 \quad Which individual locks disappear?}
+Write $u=(x+y)/2$, $v=(x-y)/2=k\pi/m$. Then $|k|<m/2$,
+$|u|<B=\pi/2-|v|$, and with
+\[
+ C=2\cos v,\qquad s(u)=\sin(mu+k\pi),\qquad t(u)=\cos(mu+k\pi)
+\]
+the last two conditions of Lemma 2 become
+\[
+ C\sin u=a s(u),\qquad C\cos u>ma\,t(u).                 \tag{1}
+\]
+The two signs of $u$ are related by interchange of paths and negation of
+all phases. This preserves $k$ and the stability condition.
+
+\begin{thm}[Branch intervals]
+For each admissible $k$, the state $u=0$ is strictly stable for all
+$a\ge0$ if $k$ is odd, and precisely for $0\le a<C/m$ if $k$ is even.
+Only $k=0$ gives the constant state in this family.
+
+For $u>0$, use the integers $j$ satisfying
+\[
+ 0\le j<m/2-|k|,\qquad j+k\ \text{even}.
+\]
+Set $L=j\pi/m$, $R=\min\{B,L+\pi/m\}$. On $[L,R]$ the function
+\[
+ F(u)=\cos u\,s(u)-m\sin u\,t(u)
+\]
+has a unique zero $z$. If $z=R$ the branch is empty. Otherwise precisely
+one strictly stable state with $L<u<R$ exists for each $a\in(\alpha,\beta)$,
+where
+\[
+ \alpha=
+ \begin{cases} C/m & j=0,\\
+ C\sin z/s(z) & j>0,\end{cases}
+ \qquad
+ \beta=
+ \begin{cases}
+ +\infty & R=L+\pi/m,\\
+ 2\cos^2 v & R=L+\pi/(2m).
+ \end{cases}
+\]
+No such state exists outside this open interval. Each solution has a distinct
+partner with negative mean. These rules exhaust all strictly stable locks.
+\end{thm}
+
+\begin{proof}
+Substitution into (1) proves the assertion at zero. When $u>0$, (1) forces
+$a>0$ and $s(u)>0$. Taking $\ell=\lfloor(mu+k\pi)/(2\pi)\rfloor$ puts
+$mu+k\pi-2\ell\pi$ strictly between $0$ and $\pi$. Hence
+$j=2\ell-k$ is the unique index with $j\pi<mu<(j+1)\pi$ and the stated
+parity. The bound $u<B$ gives the upper constraint on $j$. Conversely these
+indices give the positive parts of $s$ in $(0,B)$. Since $m(B-L)/\pi$
+is a positive integer or half-integer, $m(R-L)$ is $\pi$ or $\pi/2$.
+
+On each open interval the equality in (1) gives $a=C\sin u/s(u)$.
+After substitution the inequality in (1) is equivalent to $F(u)>0$.
+Differentiation gives
+\[
+ F'(u)=(m^2-1)\sin u\,s(u)>0 .
+\]
+At the left endpoint $F(L)=-m\sin L\le0$. At the right endpoint
+$F(R)=m\sin R>0$ for a full interval and $F(R)=\cos R\ge0$ for a half
+interval. This proves existence and uniqueness of $z$ and gives the strict
+range $z<u<R$.\renewcommand{\qedsymbol}{}
+\end{proof}
+\newpage
+
+\sect{4 \quad Endpoints and finite loss}
+\noindent\textit{Completion of the proof of Theorem 3.}
+On $[z,R]$ put $r(u)=s(u)/\sin u$, with the continuous extension
+$r(0)=m$ when $z=0$. Indeed $z=0$ occurs exactly for $j=0$, in which
+case $k$ is even. For $z<R$,
+\[
+ r'(u)=-F(u)/\sin^2u<0\qquad (z<u<R).
+\]
+Continuity and strict decrease give a unique solution if and only if
+$r(R)<C/a<r(z)$. At a full right endpoint $r(R)=0$. At a half endpoint
+$s(R)=1$ and $R=B$, so $C/r(R)=C\sin B=2\cos^2v$. These are exactly the
+bounds in the theorem. The left limit has $F=0$ or $u=0$. At the finite
+right limit a path increment reaches the boundary of the acute interval.
+Neither endpoint belongs to the positive-mean branch. Uniqueness of the
+increments, $k$ and $j$ rules out double counting. \hfill$\square$
+
+\medskip
+\noindent\textbf{Finite upper endpoints.}
+A nonempty positive-mean interval has finite upper endpoint precisely when
+\[
+ m\equiv1\pmod4,\qquad 0<|k|<m/2,\qquad j=(m-1)/2-|k|.
+\]
+Indeed, half width means $m=2(j+|k|)+1$, and $j+k$ even then gives the
+congruence. Conversely the displayed conditions imply half width and the
+required parity. When $k=0$ a half interval ends at $R=\pi/2$ and
+$F(R)=0$, making the branch empty. For $k\ne0$, $R<\pi/2$ and $F(R)>0$.
+In particular, every $n\equiv2\pmod4$ with $n\ge3$ admits finite loss by
+taking $k=1$ and the indicated $j$.
+
+\noindent\textbf{Example.}
+For two hexagons, $m=5$. Set $c=\cos(2\pi/5)$. The choice $k=2,j=0$
+gives the finite interval $(2c/5,2c^2)$. The $k=1,u=0$ lock survives
+through both ends of this interval.
+
+\sect{Verification and scope}
+The file \texttt{Shared.lean} starts from the edge equations and the
+quadratic form of Section 2. Theorems \texttt{reduction} and \texttt{threshold}
+prove Lemma 2 and Theorem 1. The label arguments use
+\texttt{coordinates}, \texttt{centre}, \texttt{reflect}, \texttt{covering} and
+\texttt{numbered}. The reciprocal test is verified in
+\texttt{Wave.root}, \texttt{branch} and \texttt{upper}. The rotating-frame interpretation, the
+translation from vertices to differences, and the final restatement of
+the interval formulas are explained here. We make no assertion about
+nonhyperbolic attraction.
+
+\sect{References}
+{\small\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
+[1] R. Delabays, T. Coletta and P. Jacquod. Multistability of phase-locking and
+topological winding numbers in locally coupled Kuramoto models on single-loop networks.
+\href{https://arxiv.org/abs/1512.04266}{arXiv:1512.04266} (2016).\par
+[2] R. Delabays, T. Coletta and P. Jacquod. Multistability of phase-locking in
+equal-frequency Kuramoto models on planar graphs.
+\href{https://arxiv.org/abs/1609.02359}{arXiv:1609.02359} (2017).\par
+[3] F. Kaiser and K. Alim. Order parameter allows classification of planar graphs
+based on balanced fixed points in the Kuramoto model.
+\href{https://arxiv.org/abs/1809.10000}{arXiv:1809.10000} (2019).\par
+[4] J. C. Bronski, L. DeVille and T. Ferguson. Graph homology and stability of
+coupled oscillator networks. \href{https://arxiv.org/abs/1508.01507}{arXiv:1508.01507} (2015).\par
+[5] R. Delabays, P. Jacquod and F. D\"orfler. The Kuramoto model on oriented and
+signed graphs. \href{https://arxiv.org/abs/1807.11410}{arXiv:1807.11410} (2019).\par
+[6] A. Miano et al. Hamiltonian extrema of an arbitrary flux-biased Josephson circuit.
+\href{https://arxiv.org/abs/2302.03155}{arXiv:2302.03155} (2023).\par}
+\end{document}
+
+
