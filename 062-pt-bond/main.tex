@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,pdfauthor={},pdftitle={Real-spectrum reentry in a six-site chain}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{19,65,83}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}SIX-SITE CHAIN}\rhead{\small\color{ink}REAL SPECTRUM AND EXCEPTIONAL POINTS}
+\cfoot{\small\thepage}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\emergencystretch{1.6em}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\spec}{\mathcal S}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\linespread{1.08}\begin{document}
+{\color{ink}\LARGE\bfseries Real-spectrum reentry in a six-site chain\\[3pt]
+with a tunable central bond\par}
+\medskip
+\textbf{Abstract.}
+A single change in the hopping strength can make an endpoint gain--loss
+chain regain an entirely real spectrum as the gain increases.
+For six sites the central hopping $t$ must satisfy
+$1+1/\sqrt 2<t^2<2$ for recovery on an interval of positive length.
+At $t^2=2$ recovery occurs only at one point, where four eigenvalues
+coalesce at zero. We prove the global phase diagram by combining a cubic
+discriminant with an affine inequality in the squared gain. A Lean~4
+verification starts with the six coordinate equations.
+
+\sect{1. Model and result}
+Let $H$ be the complex symmetric tridiagonal matrix with diagonal
+$(i\gamma,0,0,0,0,-i\gamma)$ and off-diagonals $(1,1,t,1,1)$, where
+$t>0$ and $\gamma\in\R$. Reflection followed by complex conjugation fixes $H$.
+Write
+\[
+ x=t^2,\quad y=\gamma^2,\quad d=x-y,\quad p=xy,\quad
+ A=4+d,\quad B=4+2d-p.
+\]
+The set $\spec_x$ consists of $y\ge0$ for which every eigenvalue is real.
+This convention includes defective matrices. An exceptional point of order
+$k$ means a Jordan block of size $k\ge2$ at the specified eigenvalue.
+
+\textbf{Theorem.} Membership $y\in\spec_x$ is equivalent to the three conditions
+\[
+ d\ge0,\qquad B\ge0,\qquad
+ \Delta=A^2B^2-4B^3-4A^3d-27d^2+18ABd\ge0 .
+\]
+Put $c=1+1/\sqrt2$. The sections in squared gain have the following form.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Central hopping & $\spec_x$ & Endpoints\\
+\midrule
+$0<x\le c$ & $[0,x]$ & \\
+$c<x<2$ & $[0,a]\cup[b,x]$ & $0<a<b<x$\\
+$x=2$ & $[0,a]\cup\{2\}$ & $0<a<2$\\
+$x>2$ & $[0,a]$ & $0<a<x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed polynomial test determines the endpoints. At fixed $y$ the
+admissible $x$ form an interval, possibly empty. In the entire parameter
+plane the only blocks of size at least three are of size four at
+$E=0$, $x=y=2$.
+
+For instance, $t=1$ gives $|\gamma|\le1$, and weakening the bond further
+gives $|\gamma|\le t$. Reentry requires a strengthened bond. To recover
+the diagram in the original variables, take square roots on each axis
+and reflect the gain coordinate about zero.
+
+\newpage
+\sect{2. Two tests for spectral reality}
+Expanding $\det(EI-H)$ at the central bond gives a product of two
+three-site determinants minus $x$ times the product of the two outer
+two-site determinants. Indeed a nonzero permutation term that crosses
+the bond must use it in both directions. The determinants on the two sides
+are conjugate in their coefficients and have the forms
+\[
+ E(E^2-2)\mp i\gamma(E^2-1),\qquad E^2-1\mp i\gamma E.
+\]
+Consequently the characteristic polynomial is $F(E^2)$ with
+\[
+ F(z)=z(z-2)^2-d(z-1)^2-pz=z^3-Az^2+Bz-d.
+\]
+Reality of all energies is equivalent to reality and nonnegativity of
+all three roots, counted with multiplicity. This implies $d,B\ge0$ by
+the product and pairwise sum formulas. The product of the three squared
+root differences expands to $\Delta$. A conjugate nonreal pair and a
+real root give a strictly negative product, since the squared difference
+within the pair is negative and the other two factors multiply to a
+positive number. Thus $\Delta\ge0$ characterizes three real roots.
+If also $d,B\ge0$, every term in $F(z)$ is nonpositive for $z<0$ and
+the cubic term is strictly negative. This proves the polynomial test.
+In particular $\spec_x$ is closed.
+
+When $y=x$ the factorization is $F(z)=z((z-2)^2-x^2)$, giving precisely
+$x\le2$. For $0\le y<x$ a different criterion reveals how the sections
+change with $x$:
+\[
+ y\in\spec_x\quad\Longleftrightarrow\quad
+ \text{there exists }z\in(0,2)\text{ with } F(z)\ge0. \tag{1}
+\]
+In fact $F(2)=-d-2p<0$, so some root $r$ exceeds $2$. Then
+$r(r-2)^2\ge d(r-1)^2$ gives $r>d$. In the factorization
+$F(z)=(z-r)Q(z)$, the monic quadratic $Q$ satisfies
+\[
+ Q(0)=d/r>0,\qquad Q(2)>0,\qquad
+ \text{axis of symmetry at }(4+d-r)/2<2.
+\]
+If its roots are real and nonnegative, their midpoint lies in $(0,2)$
+and $Q$ is nonpositive there. Conversely if $Q$ is nonpositive somewhere
+in $(0,2)$, the two positive endpoint values force two roots there,
+allowing a double root. This proves (1).
+
+For fixed $z$ in (1), the test takes the form
+\[
+ F(z)=z(z-2)^2-x(z-1)^2+y\big((z-1)^2-xz\big)\ge0. \tag{2}
+\]
+Its failure is a strict affine inequality in $y$. Intersecting these
+failures over $z$ gives a convex set. Hence within $[0,x)$ there can
+be at most one gap. At $y=0$, $z=1$ gives $F(1)=1$, so the first
+real interval has positive length.
+
+\newpage
+\sect{3. The opening and closure of the gap}
+Set $u=2-c$. Then $0<u<1/2$ and $(1-u)^2=cu$. The decisive feature of
+this choice is the identity
+\[
+ F(u)=u(c-x)(c+y).
+\]
+For $x\le c$ it supplies a witness for every $0\le y<x$. The diagonal
+test supplies the endpoint. To see why the same $c$ is sharp, put
+\[
+ D=\frac{2cu^2}{1-u^2},\qquad R=2c+D.
+\]
+Thus $D=Ru^2$, $0<D<c$ and $R>2$. At $x=c$, $y=c-D$ we have
+\[
+ F(z)=(z-u)^2(z-R).
+\]
+Both monic cubics have the same quadratic and constant coefficients,
+and both vanish at $u\ne0$, so the linear coefficients agree as well.
+Increasing $x$ along $y=x-D$ now gives
+\[
+ F(z)=(z-u)^2(z-R)-(x-c)(x+c-D)z .
+\]
+For $x>c$ this is strictly negative throughout $(0,2)$. Thus $y=x-D$
+lies inside a gap for every such $x$.
+
+If $x<2$, choose $z$ with $0<z<2-x$. At $y=x$ this gives $F(z)>0$.
+Continuity gives a real interval just below $x$, and $x$ itself belongs
+to the section. The gap is open by closedness of $\spec_x$, so its two
+endpoints have exactly the stated strict inequalities.
+
+If $x\ge2$, every $z\in(0,2)$ gives $F(z)<0$ at $y=x$.
+By affinity, any successful witness at $y<x$ succeeds for all smaller
+nonnegative gains. The resulting initial interval ends strictly below
+$x$ because of the gap just exhibited. Only for $x=2$ does the diagonal
+test add back the endpoint. Finally, at fixed $y$, the slope in $x$ is
+$-(z-1)^2-yz\le0$. Each witness persists as $x$ decreases toward $y$.
+If $y>0$, the limiting inequality at $x=y$ forces $y<2$ and the
+diagonal test applies. This proves the assertion for fixed gain.
+
+\sect{4. Exceptional points}
+The first five rows of the eigenvalue equation determine all amplitudes
+from the first one, since each forward hopping is nonzero. Hence each
+eigenvalue has geometric multiplicity one. At $E\ne0$ substitution of
+$E^2$ preserves root multiplicity. A triple root $h$ of $F$ would be real
+and satisfy $d=h^3$, $4+d=3h$, $p=4+2h^3-3h^2$.
+For $h\ge-2$ one has $h^3-3h+4=(h+2)(h-1)^2+2>0$.
+For $h<-2$ one has $p<0$. Both are impossible.
+
+Zero occurs exactly on $x=y$. There the explicit factors give a double
+zero except at $x=2$, where the polynomial is $E^4(E^2-4)$.
+This proves the order claim. In particular the double root $u$ at the
+opening of the gap gives two separate second-order blocks at
+$\pm\sqrt{u}$.
+
+\newpage
+\sect{5. Relation to earlier models}
+The uniform endpoint chain of Jin and Song [1] includes the slice
+$t=1$. Joglekar and Barnett [2] distinguish the hopping inside and outside
+a gain--loss pair. Placing that pair at the endpoints leaves just one
+interior hopping strength. Luck [3] studies gain and loss patterns on a
+uniform chain. The two-periodic endpoint geometry of Barnett and Joglekar
+[4] has bonds $(a,b,a,b,a)$ at six sites. It coincides with the present
+family only at uniform hopping.
+
+Restoration under increasing gain has precedents in modulated
+Aubry--Andr\'e potentials [5] and in a Kitaev chain with a gain--loss
+pair [6]. Here a single positive central hopping controls the entire
+reentry window. The distinction between interval recovery and an isolated
+real point matters because the latter carries the fourth-order block.
+
+\sect{6. Formal verification}
+The accompanying file \texttt{Bond.lean} uses a six-coordinate complex
+vector. In namespace \texttt{Bond}, \texttt{T} represents $H-EI$ with
+left diagonal entry $s=i\gamma$. The statement \texttt{RealSpectrum}
+quantifies over all complex energies admitting a nonzero kernel vector.
+The proof of \texttt{eigen} uses a polynomial vector $W(E)$ obtained by
+backward substitution, with final coordinate $t$ and residual
+$(H-EI)W(E)=-F(E^2)e_1$. Transpose symmetry and the nonzero first
+coordinate of an eigenvector give the reverse implication.
+
+The kernel checks \texttt{domain} for (1) and the diagonal case, and
+\texttt{spectralTest} for the polynomial inequalities. The latter uses
+$\Delta=\operatorname{disc}(Q)Q(r)^2$ in the interior.
+The theorems \texttt{low}, \texttt{bound}, \texttt{twoParts} and
+\texttt{onePart} classify the sections in squared variables.
+\texttt{reentry} and \texttt{recovery} separate the two endpoint
+conventions, and \texttt{bondMonotone} treats varying $x$.
+The theorem \texttt{higher} checks the chain equations directly.
+It identifies all chains of length at least three, proves existence of a
+length-four chain there and excludes length five. The determinant
+expansion and the second-order observations in Section 4 are explanatory
+arguments in the text.
+
+\sect{References}\raggedright
+\small
+[1] L. Jin and Z. Song, Solutions of PT symmetric tight-binding chain and its equivalent Hermitian counterpart (2009), \arx{0904.1513}.
+
+[2] Y. N. Joglekar and J. L. Barnett, Origin of maximal symmetry breaking in even PT-symmetric lattices (2011), \arx{1108.6083}.
+
+[3] J.-M. Luck, An investigation of PT-symmetry breaking in tight-binding chains (2022), \arx{2110.10968v2}.
+
+[4] J. L. Barnett and Y. N. Joglekar, Effects of detuning on PT-symmetric, tridiagonal, tight-binding models (2026 revision), \arx{2302.13204v2}.
+
+[5] C. Liang, D. D. Scott and Y. N. Joglekar, PT-restoration via increased loss-gain in PT-symmetric Aubry--Andr\'e model (2014), \arx{1402.2544}.
+
+[6] K. S. Agarwal and Y. N. Joglekar, PT-symmetry breaking in a Kitaev chain with one pair of gain-loss potentials (2021), \arx{2103.07058}.
+\end{document}
+
