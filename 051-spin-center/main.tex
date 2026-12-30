@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Resonant transfer on an odd path with a central defect}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\tp}{\tau_*}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Resonant transfer on an odd path\\[4pt]with a central defect}
+\end{center}
+\begin{abstract}
+A unit-edge path on $2n+3$ sites carries potential $Q$ at both ends.
+We show that setting its middle potential to $Q-Q^{-1}$ gives end-to-end
+transfer probability $1-O(Q^{-2})$ at time $\pi Q^n/\sqrt{2}$.
+This is the earliest possible limiting perfect transfer on the $Q^n$ scale.
+The middle potential must be accurate to $o(Q^{-n})$ to retain that limit.
+We prove an explicit amplitude estimate uniform in both length and detuning.
+The proof tests the exact evolution against three geometric tails and uses
+conservation of the generator norm to control their contribution.
+\end{abstract}
+
+\section{The transfer law}
+Number the sites from $0$ to $2n+2$, where $n\ge1$.
+Let $H$ be the adjacency matrix of the path plus a diagonal potential equal
+to $Q\ge2$ at $0,2n+2$, to $Q+\delta$ at $n+1$, and to zero elsewhere.
+Write
+\[
+ r=Q^{-1},\quad g=r^n,\quad \lambda=Q+r,\quad
+ D=(\delta+r)/g,\quad \tau=gt .
+\]
+Start at the bare left endpoint. Write $L,C,R$ for the left, middle and
+right entries of $\psi(t)=\exp(-\ii t(H-\lambda I))e_0$.
+The scalar shift preserves the transfer probability $|R(t)|^2$.
+For $D\in\R$ define the frequencies and weights by
+\[
+ a=\frac{D+\sqrt{D^2+8}}2,\quad b=\frac{D-\sqrt{D^2+8}}2,\quad
+ w_a=\frac{-b}{a-b},\quad w_b=\frac{a}{a-b}.
+\]
+The resulting transfer profile is
+\[
+ A_D(\tau)=\frac{w_a\ee^{-\ii a\tau}+w_b\ee^{-\ii b\tau}-1}{2}.
+\]
+
+\begin{theorem}\label{main}
+For every $n\ge1$, $Q\ge2$, $\delta\in\R$ and $t\ge0$,
+\begin{align*}
+ |R(t)-A_D(\tau)|&\le48(1+\tau)Q^{-2},\\
+ \big|\,|R(t)|^2-|A_D(\tau)|^2\,\big|&\le96(1+\tau)Q^{-2}.
+\end{align*}
+In particular, at $t=\tau Q^n$ with fixed $D,\tau$ the limiting
+probability is $|A_D(\tau)|^2$, even if $n$ varies with $Q$.
+\end{theorem}
+
+\begin{theorem}\label{cal}
+Let $\tp=\pi/\sqrt{2}$. At $t=\tp Q^n$ the probability tends to one
+if and only if $\delta=-Q^{-1}+o(Q^{-n})$.
+For the exact choice $\delta=-Q^{-1}$ the loss is at most
+$96(1+\tp)Q^{-2}$. For each $s<\tp$ with $s\ge0$, the probability on
+$0\le t\le s Q^n$ stays bounded away from one as $Q\to\infty$, uniformly
+in $n$ and $\delta$.
+\end{theorem}
+
+\noindent
+The statements concern bounded scaled times. A detuned chain may transfer
+on a longer time scale. The three-site case $n=0$ is elementary. Subtracting
+$QI$ gives the exact three-site matrix of Section~\ref{timing} with
+parameter $\delta$, so no compensation is needed there.
+
+\newpage
+\section{Why the middle site needs a correction}
+\paragraph{Seven sites.}
+For $n=2$, eliminate the two ordinary sites on each arm at energy $E>2$.
+The inverse on one arm is
+\[
+ \left(\begin{array}{rr}E&-1\\-1&E\end{array}\right)^{-1}
+ =\frac{1}{E^2-1}\begin{pmatrix} E&1\\1&E\end{pmatrix}.
+\]
+Thus $s(E)=E/(E^2-1)$ is added to each endpoint, $2s(E)$ to the
+middle, and the two effective couplings are $1/(E^2-1)$.
+The antisymmetric energy $E_0$ satisfies $E_0=Q+s(E_0)$.
+Matching the effective diagonals at this energy requires
+$\delta_0=-s(E_0)=-r+r^5+O(r^7)$, as derived below.
+The leading correction alone suffices for the dynamics. For
+$\delta=-1/Q+D/Q^2$, Theorem~\ref{main} gives $A_D(t/Q^2)$ up to
+$O(Q^{-2})$ for bounded $t/Q^2$. In particular, $\delta=-1/Q$ gives
+limiting probability $\sin^4(\tau/\sqrt2)$, with first peak at
+$t=\pi Q^2/\sqrt2$. Leaving all three potentials equal gives $D=Q$
+and probability $O(Q^{-2})$ on this scale by Section~\ref{timing}.
+
+\paragraph{Matching at the odd eigenvalue.}
+For any $n\ge1$, set $P_0=1$, $P_1=E$ and
+$P_{k+1}=EP_k-P_{k-1}$. Expansion along the first row identifies $P_k$
+as the determinant of $EI$ minus the ordinary $k$-site adjacency matrix.
+Cofactors give the diagonal and opposite-end resolvent entries
+$s=P_{n-1}/P_n$ and $h=1/P_n$ respectively. The matrix on the three
+distinguished sites after elimination is
+\[
+ \begin{pmatrix}Q+s&h&0\\h&Q+\delta+2s&h\\0&h&Q+s\end{pmatrix}.
+\]
+In the odd sector the centre vanishes. The positive decreasing function
+$s$ gives a unique $E_0>Q$ solving $E_0=Q+s(E_0)$, since the arm
+spectrum is below $2$ and $s(E)\to0$ as $E\to\infty$.
+At $\lambda=r^{-1}+r$ the recurrence gives
+\[
+ P_k(\lambda)=r^{-k}\frac{1-r^{2k+2}}{1-r^2},\qquad
+ r-s(\lambda)=r^{2n+1}\frac{1-r^2}{1-r^{2n+2}} .
+\]
+The derivative of the resolvent is minus its square, hence
+$|s'(E)|\le(E-2)^{-2}$ for $E>2$. Apply the mean value theorem to
+$E-Q-s(E)$ between $E_0$ and $\lambda$ to obtain
+\[
+ \delta_0=-s(E_0)=-r+(\lambda-E_0)=-r+r^{2n+1}(1+O(r^2)).
+\]
+The matching condition refers to a particular energy. It need not
+maximize the finite-$Q$ readout probability.
+
+\paragraph{Related work.}
+Lin, Lippner and Yau~\cite[Thm.~1.4(c)]{LLY} already established faster
+tunnelling through a third well under symmetry assumptions.
+The endpoint and middle have different two-step return counts here.
+Results for two weighted loops~\cite{KV,LS} treat a different potential.
+Resonant transport using two attached impurities~\cite{CMF} also exploits
+three dominant levels. Our focus is the uniform error as the middle
+potential moves through resonance on the unit-edge path.
+
+\newpage
+\section{Testing the exact evolution}
+Write $X_j,Y_j$ for amplitudes at distance $j$ from the left and right
+ends on their respective arms, $1\le j\le n$. Set
+$X_0=L$, $Y_0=R$ and $X_{n+1}=Y_{n+1}=C$.
+Unitarity gives $\norm{\psi}=1$ and
+$\norm{(H-\lambda I)\psi}^2=1+r^2$, since the generator commutes
+with its exponential and $(H-\lambda I)e_0=e_1-r e_0$.
+The row of any ordinary site $j$ therefore gives
+\[
+ (r^{-1}+r)|\psi_j|\le 2+\sqrt{1+r^2}\le3(1+r^2),
+ \qquad |\psi_j|\le3r .
+\]
+Define three scalar observables
+\[
+ L^*=L+\sum_{j=1}^n r^j X_j,\quad R^*=R+\sum_{j=1}^n r^j Y_j,\quad
+ C^*=C+\sum_{j=1}^n r^j(X_{n+1-j}+Y_{n+1-j}).
+\]
+Each single tail has modulus at most $3r^2/(1-r)\le6r^2$ and vanishes
+initially. The identity $\lambda r=1+r^2$ gives a telescoping sum
+\[
+ \sum_{j=1}^n r^j(X_{j-1}+X_{j+1}-\lambda X_j)
+   =rL-X_1+g(C-rX_n).
+\]
+Adding the endpoint row and using the same identity on reversed arms
+gives, with primes denoting derivatives in $\tau$,
+\begin{align*}
+ \ii (L^*)'&=C-rX_n, &\ii (R^*)'&=C-rY_n,\\
+ \ii (C^*)'&=L+R+DC-r(X_1+Y_1).
+\end{align*}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Consider $M=L+\beta R+zC$ for
+$(\beta,z)\in\{(-1,0),(1,a),(1,b)\}$, and form $M^*$ with starred
+entries. The identities $z\beta=z$ and $1+\beta+zD=z^2$ give
+\[
+ \ii (M^*)'=zM+e,\qquad e=-r\big(X_n+\beta Y_n+z(X_1+Y_1)\big).
+\]
+The leakage and tail estimates give $|e|,\ |M^*-M|\le B_z=12(1+|z|)r^2$. Since $M^*(0)=1$, the derivative of $\ee^{\ii z\tau}M^*$ is bounded
+in modulus by $(1+|z|)B_z$. Integration and removal of the tail give
+\[
+ |M-\ee^{-\ii z\tau}|\le [1+\tau(1+|z|)] B_z
+      \le 24(1+\tau)(1+z^2)r^2 .
+\]
+Both weights are positive. Their sum is one, their first moment vanishes
+and their second moment equals $-ab=2$. Consequently the weighted sum
+of the two symmetric observables is $L+R$, with total error at most
+$72(1+\tau)r^2$. Subtract the antisymmetric observable and divide by two.
+This gives the first estimate even when one frequency is arbitrarily
+large. Since $|R|,|A_D|\le1$, factoring the difference of squared moduli
+gives the second.
+\end{proof}
+
+
+\newpage
+\section{Readout and detuning}\label{timing}
+The effective Hamiltonian and its three unnormalized eigenvectors are
+\[
+ K_D=\begin{pmatrix}0&1&0\\1&D&1\\0&1&0\end{pmatrix},\qquad
+ (1,0,-1)^T,\quad (1,a,1)^T,\quad (1,b,1)^T.
+\]
+Their eigenvalues are $0,a,b$. The right entry of
+$\exp(-\ii \tau K_D)(1,0,0)^T$ is $A_D(\tau)$.
+For finite $d$, replacing $D$ by $d$ adds at most $\tau|D-d|$
+to the amplitude error. Indeed, differentiate
+$\exp(-\ii(\tau-u)K_D)\exp(-\ii uK_d)$ and integrate from zero to
+$\tau$, using unitarity and $\norm{K_D-K_d}=|D-d|$.
+
+\begin{proof}[Proof of Theorem~\ref{cal}]
+At $D=0$ the roots are $\pm\sqrt2$ and the weights are equal. Thus
+$A_0(\tau)=-\sin^2(\tau/\sqrt2)$, giving the stated loss bound by
+Theorem~\ref{main}. Continuity gives sufficiency when $D\to0$.
+
+For necessity, put $x=\min(a,-b)$. Then $x^2+|D|x=2$, and the root
+of modulus $x$ carries weight at least $1/2$. A chord of the unit circle
+satisfies
+\[
+ |\ee^{\ii\theta}-1|\le 2-\tfrac12(1+\cos\theta).
+\]
+Indeed, the squared length is $2-2\cos\theta$ and $\sqrt u\le1+u/4$
+for $u\ge0$. Apply the triangle inequality to the two weighted chords
+in $2A_D$ and retain the loss only from the smaller frequency. Then
+\[
+ |A_D(\tau)|\le1-\frac{1+\cos(x\tau)}{8}.
+\]
+If $|D|\ge\varepsilon>0$, then
+$x\le y=(\sqrt{\varepsilon^2+8}-\varepsilon)/2<\sqrt2$.
+At time $\tp$, monotonicity of cosine on $[0,\pi]$ bounds the
+loss in modulus below by $(1+\cos(y\tp))/8>0$.
+The error in Theorem~\ref{main} tends uniformly to zero, so any
+subsequence with $|D|\ge\varepsilon$ prevents limiting perfect transfer.
+For $0\le\tau\le s<\tp$, use $x\tau\le\sqrt2s$ to obtain the positive
+lower bound $(1+\cos(\sqrt2s))/8$ on the profile loss for all $D$.
+\end{proof}
+
+\paragraph{Other readouts.}
+At fixed $D$ the equality $|A_D(\tau)|=1$ requires both phases to equal
+$-1$ by equality in the triangle inequality, and this suffices. Hence
+$a\tau=p\pi$ and $-b\tau=q\pi$ for positive odd integers $p,q$, or
+\[
+ \tau=\pi\sqrt{pq/2},\qquad D=\sqrt2\,(p-q)/\sqrt{pq}.
+\]
+Thus later perfect limits need not have zero scaled detuning.
+For $D\ne0$ the larger frequency in modulus is at least $|D|$ and its
+weight is at most $2/D^2$, while $x\le2/|D|$. Bounding the smaller
+chord by $x\tau$ gives $|A_D(\tau)|\le \tau/|D|+2/D^2$. In particular
+$|D|\to\infty$ suppresses transfer throughout each bounded scaled interval.
+
+\newpage
+\section{The localized states}
+Here we give a spectral interpretation for bounded $D$.
+Subtracting the two symmetric mode estimates in Section~3 gives
+\[
+ C(t)=\frac{\ee^{-\ii a\tau}-\ee^{-\ii b\tau}}{a-b}
+        +O\big((1+\tau)r^2\big).
+\]
+The largest central probability in this profile is $4/(D^2+8)$,
+attained when the two phases are opposite. The balanced value $D=0$
+is its unique maximizer.
+
+Let $J$ embed the three coordinates at their respective sites and let
+$V$ have columns $v_L,v_C,v_R$ given by the real coefficient vectors
+of $L^*,C^*,R^*$. Their geometric tails give $\norm{V-J}=O(r)$
+independently of $n$. The row identities in Section~3 hold algebraically
+for every input vector. Transposing them gives
+\[
+ (H-\lambda I)V=gJK_D+F,\qquad \norm F\le 4gr .
+\]
+Indeed the error columns contain respectively one, two and one ordinary
+basis vectors with coefficient $-gr$. For each unit eigenvector $u$
+of $K_D$ with eigenvalue $z$, the preceding estimates yield
+\[\norm{(H-\lambda I-gzI)Vu}=O(gr),\qquad \norm{Vu}=1+O(r).\]
+
+Expanding in an orthonormal eigenbasis of $H$ gives an eigenvalue within
+$O(gr)$ of each $\lambda+gz$. These intervals are disjoint for large $Q$,
+because the three $z$ values have a positive minimum separation on any
+bounded detuning interval. All three energies exceed $2$. Removing the
+three distinguished rows and columns leaves two paths of norm at most
+$2$, so interlacing permits at most three such eigenvalues. In each
+expansion, every other energy lies at distance at least a constant times
+$g$ from $\lambda+gz$. The projection onto all these other eigenspaces therefore
+has norm $O(r)$ on $Vu$. After adjusting phase, the three unit eigenvectors
+are within $O(r)$ of their respective $Ju$. This argument explains the
+localized modes without using a spectral approximation to propagate
+the state over long times.
+
+\paragraph{Formal verification.}
+The accompanying Lean file starts with the exponential of the shifted
+path generator. In namespace \texttt{Spin}, \texttt{transfer},
+\texttt{probability} and \texttt{limit} give Theorem~\ref{main} and the
+fixed-length limit. The uniform estimates also apply to varying lengths.
+The results \texttt{readout}, \texttt{calibration}, \texttt{detuning}
+and \texttt{early} give the peak bound, sufficiency, the positive loss
+for separated detuning and the pre-peak profile gap used in
+Theorem~\ref{cal}. The resolvent expansion, spectral interpretation
+and classification of later readouts are analytic supplements.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{LLY} Y. Lin, G. Lippner and S.-T. Yau.
+Quantum tunneling on graphs. \href{https://arxiv.org/abs/1101.2660}{arXiv:1101.2660} (2011).
+\bibitem{KV} S. Kirkland and C. M. van Bommel.
+State transfer on paths with weighted loops.
+\href{https://arxiv.org/abs/2112.02369}{arXiv:2112.02369} (2021).
+\bibitem{LS} G. Lippner and Y. Shi.
+Strong quantum state transfer on graphs via loop edges.
+\href{https://arxiv.org/abs/2404.01173}{arXiv:2404.01173} (2024).
+\bibitem{CMF} X. Chen, R. Mereau and D. L. Feder.
+Asymptotically perfect efficient quantum state transfer across uniform chains with two impurities.
+\href{https://arxiv.org/abs/1511.00038}{arXiv:1511.00038} (2015).
+\end{thebibliography}
+\endgroup
+\end{document}
+
