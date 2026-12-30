@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{21,72,86}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Frequency dipoles on cycles}
+\fancyhead[R]{\small\color{ink}Winding and stability}
+\fancyfoot[C]{\small\thepage}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Ordering the locking thresholds of a frequency dipole on a cycle)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Ordering the locking thresholds of a\\[4pt]
+frequency dipole on a cycle\par}
+\end{center}
+\smallskip
+\begin{abstract}
+A unit Kuramoto cycle has two nonzero injections of opposite sign.
+We determine the interval of admissible injection strengths at every winding and
+terminal separation. For adjacent terminals a stable branch can continue past
+a right angle. Its endpoint requires a scalar root, yet two thresholds on the
+same cycle can always be compared by integer arithmetic. The continuation
+breaks certain ties and never reverses a strict comparison. We give both the
+strict and semidefinite versions and a Lean verification in edge coordinates.
+\end{abstract}
+\head{1\quad Model and result}
+On the simple cycle of length $n\ge3$ consider
+\[
+  \dot\theta_i=P_i-\sum_{j\sim i}\sin(\theta_i-\theta_j),
+  \qquad P_S=\omega,\quad P_R=-\omega,\quad P_i=0\ (i\ne S,R),
+\]
+where $\omega\ge0$. A locked state has common angular velocity zero by summation.
+Both paths run from $S$ to $R$. Denote their lengths by $l,n-l$, and write
+$p$ for the principal phase drop on each edge. The sum of drops on the first
+path minus that on the second is $2\pi q$ with $q\in\Z$. Reversing the
+orientation replaces $(l,q)$ by $(n-l,-q)$. For graph distance use $l\le n/2$
+and fix the first path. Stability is strict if the Jacobian is negative definite
+modulo rotations, and weak if it is negative semidefinite. Weak stability
+here makes no assertion about nonlinear dynamics.
+
+Start with $a=l,\ b=n-l,\ k=4q+b-a$. If $k<0$, replace
+$(a,b,k)$ by $(b,a,-k)$. Put
+\[
+ t=\frac{k\pi}{2b},\qquad E=\mathbf 1_{\{a=1,\ 0<t<\pi\}}.
+\]
+\begin{theorem}
+For $4|q|>n$ there is no weakly stable lock. Otherwise $0\le t\le\pi$.
+Define $T=1+\cos t$ if $E=0$. If $E=1$, define
+\[
+ T=\cos\delta+\cos(t-\delta/b),\qquad
+ b\sin\delta=\sin(t-\delta/b),\qquad 0<\delta<\pi/(2b),
+\]
+where the indicated root is unique.
+The weak range is $[0,T]$ and the strict range is $[0,T)$.
+Here $T=0$ exactly for $4|q|=n$.
+\end{theorem}
+\begin{theorem}
+For any two admissible pairs $(l,q)$ on the same cycle, the larger
+threshold belongs to the smaller $k/b$. At equal $k/b$, the larger $E$
+wins. Equality holds precisely when both keys agree.
+\end{theorem}
+
+\newpage
+\head{2\quad Reduction without an angle restriction}
+Set $X_i=\pi/2-p_i$ on the first path and $Y_j=\pi/2-p_j$ on the second.
+Allow both representatives at the cut for the moment, so that the coordinates
+lie in $[-\pi/2,3\pi/2]$. Conservation at interior vertices makes $\cos X_i$
+constant along its path and likewise for $\cos Y_j$. Source balance is then
+$\cos X_i+\cos Y_j=\omega$ for all $i,j$. Conversely, these equations and
+the winding constraint suffice. Accumulating phase drops from a chosen
+source phase gives the same sink phase modulo $2\pi$ on both paths.
+
+For vertex perturbations let $u_i,v_j$ denote their real drops along these
+paths. Their sums coincide. Conversely every such pair arises by integration,
+uniquely modulo constant shifts. Differentiating the vector field gives the
+negative Jacobian form
+\[
+ Q(u,v)=\sum_i\sin X_i\,u_i^2+\sum_j\sin Y_j\,v_j^2,
+ \qquad \sum_i u_i=\sum_j v_j .
+\]
+Thus strict and weak stability mean positivity off zero and nonnegativity,
+respectively, on this subspace.
+
+\begin{lemma}
+At a weakly stable lock the coordinates on each path are constant, say
+$x,y$. A path of length at least two must have its coordinate in $[0,\pi]$,
+with endpoints excluded for strict stability. Subject to these conditions
+the remaining stability test is
+\[
+ b\sin x+a\sin y\ge0
+\]
+with strict inequality in the strict case.
+\end{lemma}
+\begin{proof}
+On a path of length at least two the absolute weights are equal, since the
+cosines agree. Suppose a weight is $-c<0$. Assign drops $1+c,-1$ there and
+on another edge of the same path, and $c$ on one opposite edge, with zeros
+elsewhere. Then $Q\le -c(1+c)^2+c+c^2<0$. All weights on this path are
+therefore nonnegative. A zero forces all of them to vanish, precluding
+strict positivity by testing drops $1,-1$ on that path. The allowed
+coordinate interval now reduces to $[0,\pi]$, where cosine is injective.
+Constancy on a single edge is automatic.
+
+Write $m$ for the common sum. Removing the respective means $m/a,m/b$
+leaves two zero-sum vectors. Their contributions are nonnegative and, in
+the strict case, positive whenever either vector is nonzero, since a singleton
+has no deviations. The remaining contribution is
+$m^2(b\sin x+a\sin y)/(ab)$. Taking constant vectors proves necessity.
+\end{proof}
+
+In the new coordinates winding reads $by-ax=(4q+b-a)\pi/2$ before
+normalization. Swapping the paths negates this equation and preserves
+the form and injection. Henceforth
+\[
+ by-ax=bt,\qquad \omega=\cos x+\cos y,\qquad t\ge0.
+\]
+
+\newpage
+\head{3\quad The two branches}
+Suppose $\sin x<0$. Then $a=1$, $b\ge2$, and
+$\sin y\ge-b\sin x>-\sin x>0$. Hence $|\cos y|<|\cos x|$, so the
+nonnegative injection forces $\cos x>0$. In the allowed box this gives
+$x=-r$ with $0<r<\pi/2$. Also $0<y<\pi$ and
+$\cos y>-\cos r=\cos(\pi-r)$, so $y<\pi-r$.
+Consequently $0<by+r<b\pi$. The same argument for $\sin y<0$
+would give $ax-by>0$, impossible in the chosen orientation.
+In particular the principal cut is never reached.
+
+\paragraph{Nonnegative weights.}
+Here $0\le x,y\le\pi$ and $y=t+ax/b$. Thus $t\le\pi$, and
+$\cos x+\cos y\ge0$ is equivalent to $x+y\le\pi$. For $t\le\pi$ the
+entire branch is parametrized by
+\[
+ 0\le x\le L=\frac{b(\pi-t)}{a+b}.
+\]
+The injection decreases continuously from $1+\cos t$ to zero, strictly
+when $L>0$. For $x>0$ both angles are interior and stability is strict.
+At $x=0$ stability is weak and it is strict exactly when $E=1$ by
+Lemma 3. At $t=\pi$ this branch consists of a single point.
+
+\paragraph{A negative weight.}
+Only $E=1$ remains. Write $c=\pi/(2b)$ and set
+\[
+ g(r)=b\sin r-\sin(t-r/b),\qquad
+ F(r)=\cos r+\cos(t-r/b).
+\]
+For $x=-r$ the stability test is $g(r)\le0$. The strict chord bound
+$\sin c>2c/\pi=1/b$ shows that $r<c$, since $\sin r\le1/b$
+and $0<r<\pi/2$. We have $g(0)<0<g(c)$ and on $[0,c]$
+\[
+ g'(r)=b\cos r+b^{-1}\cos(t-r/b)\ge b/2-1/b>0 .
+\]
+This proves existence and uniqueness of $\delta$ and restricts $r$ to
+$[0,\delta]$. Conversely $\sin(t-\delta/b)=b\sin\delta>0$ and
+$-\pi<t-\delta/b<\pi$, whence $0<t-r/b<\pi$ throughout this segment.
+All these points satisfy the test, strictly up to the final point.
+Since $F'=-g/b$, the injection increases strictly from $1+\cos t$ to
+$F(\delta)$. This also proves that the correction is positive.
+
+\paragraph{Completion of Theorem 1.}
+Before normalization, feasibility of $t\le\pi$ says
+$-2l\le 4q+n-2l\le 2(n-l)$, equivalently $4|q|\le n$.
+Equality gives $t=\pi$. Combining the two branches proves the asserted
+intervals, including the empty strict interval at $T=0$.
+
+\newpage
+\head{4\quad Why the correction cannot reverse the order}
+Take $t'=k'\pi/(2b')<t=k\pi/(2b)\le\pi$. The two baseline thresholds
+are strictly ordered by the decrease of cosine on $[0,\pi]$. The only
+potential reversal occurs when the pair with angle $t$ has $E=1$.
+In that case $b=n-1\ge b'$. The positive integer $kb'-k'b$ gives
+\[
+ t-t'=\frac{\pi(kb'-k'b)}{2bb'}
+ \ \ge\ \frac{\pi}{2bb'}\ \ge\ \frac{\pi}{2b^2}
+ \ >\ \frac{\delta}{b}.
+\]
+The corrected argument remains strictly above $t'$. Thus
+\[
+ T=\cos\delta+\cos(t-\delta/b)
+ \ <\ 1+\cos t'\ \le\ T'.
+\]
+For equal angles one correction gives a strict advantage, while two
+corrections use the same $b=n-1$ and the same unique root. This proves
+Theorem 2.
+
+\paragraph{Reading the order at fixed winding.}
+In the original orientation put $h=n/2+2q$. Then
+\[
+ \frac{t}{\pi}=
+ \begin{cases}
+ (h-l)/(n-l),&l\le h,\\
+ (l-h)/l,&l>h.
+ \end{cases}
+\]
+When $0<h<n$, these expressions are strictly decreasing on the left
+and strictly increasing on the right. Hence $T$ strictly increases up to
+$h$ on the left and strictly decreases on the right. Cross comparisons
+use Theorem 2, including when $h$ lies between consecutive integers.
+The value $2$ occurs exactly at $l=h$ since a corrected endpoint has
+$\delta>0$. For $h=0,n$ all weak thresholds vanish.
+
+\paragraph{Example.}
+Take $n=36$ and $q=-6$, so $h=6$. The three separations below are
+all graph distances. The subscript on $T$ denotes the separation.
+\[
+\begin{array}{c|ccc}
+ l & 1 & 2 & 7\\ \hline
+ t/\pi & 5/35 & 4/34 & 1/7\\
+ E & 1 & 0 & 0
+\end{array}
+\qquad\qquad
+ T_2>T_1>T_7 .
+\]
+The adjacent pair beats the pair at distance seven despite their identical
+baseline. The strict comparison with distance two survives the continuation.
+No root evaluation is needed.
+
+\paragraph{Orientation.}
+If only the absolute winding is prescribed, either orientation may realize
+it. The union of the corresponding intervals uses the larger of the two
+thresholds, determined by the same integer comparison.
+
+\newpage
+\head{5\quad Prior results and verification}
+Delabays, Coletta and Jacquod [1] describe loop currents, the winding
+classification and the continuation of stable branches with one large
+phase difference as coupling varies. Changing a common coupling $K>0$
+at fixed injection is equivalent here to dividing the injection by $K$.
+Bronski, DeVille and Ferguson [2, Sec.~4] study the longest stable link.
+Their equal-step construction on $n-1$ edges gives an adjacent pair of
+opposite injections. In their notation the boundary condition is
+\[
+ \cos\zeta+(n-1)\cos((n-1)\zeta)=0 .
+\]
+Indeed the long path has drop $\zeta$, the single edge has drop
+$(n-1)\zeta$ modulo $2\pi$, and the two cosines are the corresponding
+weights in Lemma 3. We use this relation with a winding-specific root
+interval. The comparison across different terminal separations then rests
+on the integer gap in Section 4. Small Josephson rings with off-center
+current injection also arise in the rectification models of [3], which
+include time-dependent driving and magnetic flux.
+
+\paragraph{Formal statement.}
+The accompanying file \texttt{Dipole.lean} takes the cycle in its edge
+coordinates. The definition \texttt{Lock} quantifies over both full arrays
+of angles. It requires their box bounds, the source equation for every
+pair of edges, winding and the quadratic test on all nonzero compatible
+perturbations. The pairwise equations imply path conservation by subtraction.
+The two integrations and differentiation explaining this representation
+are given in Section 2. The verification starts with these edge equations
+and concerns spectral stability.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Lean declaration in \texttt{Dipole} & Mathematical content\\ \hline
+\texttt{reduce} & Equivalence with the two scalar angles\\
+\texttt{fold\_spec}, \texttt{rising} & Root existence, location and uniqueness\\
+\texttt{parameters}, \texttt{strict\_angle} & Normalization and winding bounds\\
+\texttt{exact\_range}, \texttt{endpoint} & Both stability intervals and critical case\\
+\texttt{interior\_positive} & Positive threshold in the strict regime\\
+\texttt{Cell.ranking}, \texttt{rational\_order} & All comparisons, ties and integer test\\
+\hline
+\end{tabular}
+\end{center}
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{a} R. Delabays, T. Coletta and P. Jacquod.
+Multistability of phase-locking and topological winding numbers in locally
+coupled Kuramoto models on single-loop networks.
+\emph{J. Math. Phys.} \textbf{57}, 032701 (2016). arXiv:1512.04266.
+\bibitem{b} J. C. Bronski, L. DeVille and T. Ferguson.
+Graph homology and stability of coupled oscillator networks.
+arXiv:1508.01507 (2015), Sec.~4, Eqs.~(4.2)--(4.5).
+\bibitem{c} M. F. Carusela, V. P. Ramunni and V. I. Marconi.
+Modeling rectification effects in mesoscopic superconducting devices.
+\emph{Physica C} \textbf{471}, 432--436 (2011). arXiv:1101.0159.
+\end{thebibliography}
+\endgroup
+\end{document}
