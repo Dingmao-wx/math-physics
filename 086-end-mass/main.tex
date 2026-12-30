@@ -1,0 +1,217 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{173950}
+\definecolor{teal}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Allocation of end masses and the first frequency gap of a fixed chain},
+pdfauthor={},pdfcreator={}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}End masses and the first frequency gap}
+\fancyhead[R]{\small\color{teal}Fixed chains}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\head}[2]{\par\medskip{\large\bfseries\color{navy}#1\quad #2\par}\smallskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{G_s}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\LARGE\bfseries\color{navy}Allocation of end masses and the first\\[3pt]
+frequency gap of a fixed chain\par}
+\smallskip\noindent{\color{teal}\rule{\linewidth}{1.1pt}}
+\begin{abstract}
+A fixed amount of extra mass is distributed over the two outermost sites of a finite chain. We give a finite polynomial test for every maximizer and minimizer of the separation of its first two angular frequencies. The test remains valid when a mode is independent of the distribution. A translation identity for a rational function prevents the gap from being locally constant. For two or three sites, concentration maximizes the gap at every positive load. For every longer chain, small loads reverse this ordering. An open range of loads requires strictly unequal positive additions for at least one of the two optimization problems. The decision theorem and these changes of regime are verified in Lean~4.
+\end{abstract}
+
+\head{1}{The allocation problem}
+The $n\ge2$ moving sites have unit nearest-neighbour springs and a unit spring from each end site to a fixed wall. A mode of angular frequency $w$ satisfies
+\[
+ z_{j+1}=(2-m_jw^2)z_j-z_{j-1},\qquad z_0=z_{n+1}=0.
+\]
+The interior masses equal one, and $m_1=1+u,\ m_n=1+v$ with $u,v\ge0$.
+Write $k=n-2$, $s=u+v$ and $p=uv$. At fixed $s$, the product ranges over $[0,b]$, where $b=s^2/4$. Its inverse, up to reflection, is
+\[
+                  \{u,v\}=\left\{\frac{s+\sqrt{s^2-4p}}2,
+                                     \frac{s-\sqrt{s^2-4p}}2\right\}.
+\]
+We optimize $\G(p)=y-x$ for the first two positive frequencies $x<y$. Taking the difference of their squares would change the objective.
+
+\tagline{Background}
+The uniform interior permits the trigonometric analysis used for quasi-uniform tridiagonal matrices \cite{bv}. In the path-graph gap problem of Jarret and Jordan \cite{jj}, a potential varies on the diagonal. Here changing the masses changes the adjacent couplings as well when one passes to a symmetric standard eigenproblem. The optimization variable also enters both frequencies through the same polynomial pencil. This dependence will give a finite list of possible allocations.
+
+\tagline{Regimes}
+For $s>0$, call $p=0$ concentrated, $p=b$ balanced, and $0<p<b$ interior. Interior means that both added masses are positive and different. At $s=0$ there is only one allocation. The next section gives the test for each regime, including ties.
+
+\newpage
+\head{2}{A finite decision rule}
+Use the uniform continuants
+\[
+ U_0=1,\qquad U_1=2-w^2,\qquad U_{j+2}=(2-w^2)U_{j+1}-U_j .
+\]
+All polynomials below use $w$ as their variable. Define
+\begin{align*}
+ A(w)&=U_{k+2}(w)-sw^2U_{k+1}(w),& B(w)&=w^4U_k(w),\\
+ D_p(w)&=A(w)+pB(w),& J_p(w)&=D_p'(w).
+\end{align*}
+For a division-free evaluation, differentiate the recurrence using $V_0=0$, $V_1=-2w$, $V_{j+2}=(2-w^2)V_{j+1}-2wU_{j+1}-V_j$. Thus
+\[
+ J_p=V_{k+2}-s(2wU_{k+1}+w^2V_{k+1})+p(4w^3U_k+w^4V_k).
+\]
+
+\begin{theorem}[Allocation test]\label{test}
+For any $k\ge0$ and $s\ge0$ form the set of rows $(p,x,y)$ satisfying
+\begin{align}
+ &0\le 4p\le s^2,\quad 0<x<y,\quad D_p(x)=D_p(y)=0,\notag\\
+ &\forall z\in[0,y],\qquad D_p(z)=0\ \Longrightarrow\ z=x\ \text{or}\ z=y,\notag\\
+ &p=0\quad\text{or}\quad 4p=s^2\quad\text{or}\quad
+ B(x)J_p(y)=B(y)J_p(x). \label{row}
+\end{align}
+The set is finite and nonempty. Keep every row for which $y-x$ is greatest, respectively least, among the rows. The inverse formula in Section~1 applied to the retained products gives exactly all maximizing, respectively minimizing, allocations.
+\end{theorem}
+
+\noindent Run the following tests independently for each direction of optimization. More than one test can succeed.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Allocation present & Necessary and sufficient condition\\
+\midrule
+Concentrated & A retained row has $p=0$.\\
+Balanced & A retained row has $4p=s^2$.\\
+Interior & A retained row has $0<4p<s^2$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tagline{Recovering the load intervals}
+For fixed $n$ the six tests are first-order real polynomial conditions in $s$. For example, keeping a maximum row adds the condition $y-x\ge w-z$ for every row $(q,z,w)$ satisfying the same test. Real quantifier elimination \cite{bpr} gives one-variable sign conditions. Isolate the real roots of their nonzero polynomials on $s\ge0$ and evaluate the tests on each point and intervening interval. Merging cells with identical outcomes recovers all changes of regime, including isolated ties. The decision rule places no efficiency claim on general elimination.
+
+\newpage
+\head{3}{Proof of the decision rule}
+Normalize a nonzero solution by $z_1=1$, possible by the recurrence. Starting at the left wall, the value after the first mass and $j$ unit sites is
+$L_j=U_{j+1}-uw^2 U_j$. With $L_{-1}=1$, the right wall condition is
+\[
+              (2-(1+v)w^2)L_k-L_{k-1}=D_p(w)=0 .
+\]
+This proves the reduction to $p$ even for $k=0$.
+
+\begin{lemma}\label{roots}
+The first two positive roots exist and all positive roots are simple. Their ordered branches extend analytically in $p$ near every feasible product, and depend continuously on the feasible pair $(s,p)$.
+\end{lemma}
+\begin{proof}
+For consecutive shooting polynomials $f,g$, newest first, set $W=f'g-fg'$. Initially $f=2-mw^2$, $g=1$, so $W=-2mw$. Appending a mass $t$ replaces $f,g$ by $(2-tw^2)f-g,f$ and $W$ by $W-2tw f^2$. Thus $W<0$ for $w>0$, which gives simplicity and strict decrease of $f/g$ between poles. The values at zero are consecutive positive integers.
+
+For two sites the new polynomial has signs $+,-,+$ at $0,\sqrt{2/m},2$, respectively, since both masses are at least one. Its first two zeros straddle the middle point, and the preceding polynomial has signs $+,-$ at them. Inductively, if $a<b'$ are the first two roots of $f$ with $g(a)>0>g(b')$, then the next polynomial has signs $+,-,+$ at $0,a,b'$. The ratio test gives exactly one root in each intervening interval. At the new roots $f$ has signs $+,-$. In particular $J_p(x)<0<J_p(y)$.
+
+Simple roots have analytic local branches by the implicit function theorem. To see that their order persists, use small disjoint intervals about the two roots where the derivative keeps its sign. The remainder of the compact interval from zero to just beyond the second root stays free of roots under small parameter changes. This argument also applies at boundary allocations.
+\end{proof}
+
+Implicit differentiation now gives
+\[
+                 \G'(p)=\frac{B(x)}{J_p(x)}-\frac{B(y)}{J_p(y)} .
+\]
+Every interior optimum satisfies the last equality of \eqref{row}. Compactness supplies both extrema. The remaining issue is whether the candidate list can be infinite.
+
+\tagline{A fixed mode}
+If $B(w)=0$ at a root of $D_p$, then $A(w)=0$ as well, so the same $w$ solves the equation for every product. The derivative formula uses only $J_p$ in the denominators. Thus it covers a fixed mode directly. A method based on solving for $p=-A(w)/B(w)$ would have to treat this case separately.
+
+\newpage
+\begin{lemma}\label{flat}
+The gap cannot be constant on any open interval of the analytic branches through a feasible product.
+\end{lemma}
+\begin{proof}
+A positive common root of $D_p$ and $B$ must satisfy $U_k=0$. The recurrence then gives $(2-(1+s)w^2)U_{k+1}=0$. Consecutive continuants have no common zero, so at most one positive frequency can be such a root.
+Suppose $y-x=d>0$ locally. The two derivatives are equal and cannot both vanish, by the preceding common-root observation. Hence the local image of $x$ contains an interval. Eliminating the product from the two root equations gives
+\[
+                     A(z)B(z+d)=A(z+d)B(z)
+\]
+throughout that interval, hence identically as polynomials. Evaluate this identity and its derivative at zero. Since $A(0)=k+3$ and $B(0)=B'(0)=0$, we obtain $B(d)=B'(d)=0$. This contradicts the simplicity of positive zeros of $U_k$ from the Wronskian argument. For $k=0$ the polynomial $B$ has no positive zero at all.
+\end{proof}
+
+\medskip
+\noindent\textit{Completion of Theorem~\ref{test}.}
+Infinitely many stationary products would accumulate at some point of $[0,b]$. Analyticity of the derivative across that point would make the gap locally constant, contrary to Lemma~\ref{flat}. Thus there are finitely many products, each with a unique ordered pair of first roots. The endpoints and the stationary products contain every optimizer, so comparing the rows gives both implications of the test.\hfill$\square$
+
+\head{4}{Changes of regime with length and load}
+\begin{theorem}\label{regimes}
+For $n=2,3$ the gap is strictly decreasing in $p$ at every positive load. For $n\ge4$ the following hold.
+\begin{enumerate}
+\item At all sufficiently small positive loads the gap is strictly increasing in $p$. Concentration minimizes it and balance maximizes it.
+\item Put $a=2\sin(\pi/(2(n-1)))$. If $(1+s)a^2\ge2$, the gap is strictly decreasing in $p$. Concentration maximizes it and balance minimizes it.
+\item At some positive load the two endpoint gaps agree. On an open interval containing such a load, one fixed direction of optimization requires an interior allocation for every optimizer.
+\end{enumerate}
+\end{theorem}
+The bound in part 2 is a sufficient load for the decreasing regime. The exact allocation test of Theorem~\ref{test} applies also below this bound.
+
+\newpage
+\tagline{Large loads}
+When $k=0$, $B(w)>0$ for $w>0$, so the derivative formula gives strict decrease. For $k\ge1$ let $a$ be the first positive zero of $U_k$. The identity
+\[
+       U_j(2\sin(\theta/2))\sin\theta=\sin((j+1)\theta)
+\]
+follows by induction. Thus $a$ has the stated value and $U_{k+1}(a)=-1$. Since $L_k(0)>0>L_k(a)$, choose $z\in(0,a)$ with $L_k(z)=0$. The continuant identity
+$U_k L_{k-1}-U_{k-1}L_k=1$ follows by the recurrence. It gives $D_p(z)=-1/U_k(z)<0$, so $x<a$.
+
+At $a$ we have $D_p(a)=(2-(1+s)a^2)U_{k+1}(a)$. Under the stated bound this is nonnegative, hence $y\le a$ because $D_p$ is negative between $x$ and $y$. Thus $B(x)>0$ and $B(y)\ge0$, proving strict decrease. For $n=3$ the value $a^2=2$ covers every load.
+
+\tagline{Small loads}
+Let $n\ge4$, $N=n+1$, $\theta=\pi/N$, and $w(t)=2\sin(t/2)$. At zero load the first roots are $x=w(\theta)$ and $y=w(2\theta)$. Differentiating the sine identity and using $U_k(w(t))\sin t=\sin((N-2)t)$ gives, at either angle,
+\[
+       \frac{B(w(t))}{U_n'(w(t))}
+            =-\frac{w(t)^5(4-w(t)^2)\cos t}{2N}.
+\]
+Indeed $U_n'(w(t))\cos(t/2)\sin t=N\cos(Nt)$ and
+$U_k(w(t))=-2\cos(Nt)\cos t$. Now $\cos\theta\ge\cos(\pi/5)>4/5$,
+$\cos(2\theta)>1/4$, $y/x>3/2$, and $4-y^2>5/2$. Therefore
+\[
+  y^5(4-y^2)\cos(2\theta)>
+     x^5(3/2)^5(5/2)(1/4)>4x^5\ge x^5(4-x^2)\cos\theta .
+\]
+The product derivative at $(s,p)=(0,0)$ is strictly positive. Lemma~\ref{roots} and the gap derivative formula give continuity of this derivative on the feasible region. Since $0\le p\le s^2/4$, positivity holds throughout the product interval for sufficiently small positive $s$.
+
+\tagline{Interior allocations}
+The continuous difference $\G(s^2/4)-\G(0)$ changes sign between the two regimes. At a positive zero $s_*$, Lemma~\ref{flat} supplies an interior product whose gap differs strictly from the common endpoint value. Hold this product fixed. It remains feasible and its strict comparison with both endpoints persists on an open interval about $s_*$. This excludes both endpoints for the same direction of optimization throughout the interval and proves Theorem~\ref{regimes}.\hfill$\square$
+
+\newpage
+\head{5}{Scope of the verification}
+The Lean file uses the scalar shooting recurrence with $k$ interior sites. The result \code{decision} in the namespace \code{EndMass} proves the finite test, the equivalence with optimizing over all added masses, and the three allocation predicates for both directions. The results \code{heavy\_opt}, \code{small}, and \code{open\_phase} give the regime statements. The formal large-load condition uses the first positive root of $U_k$. The sine identity above identifies it explicitly. The formalization proves the decision rule over real numbers. General quantifier elimination and root isolation are external methods for evaluating it.
+
+\tagline{Proof map}
+The following declarations can be checked independently of any numerical instance. The product variable is the product of the added loads throughout.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Claim & Lean declarations\\\midrule
+Shooting and the first two roots & \code{chain}, \code{spectrum}, \code{correct}\\
+Analytic branches & \code{branch}, \code{charts}, \code{regular}\\
+Nonconstant gap & \code{noTranslate}, \code{nonflat}\\
+Finite stationary set & \code{stationary\_finite}\\
+Polynomial row test & \code{jac}, \code{row}, \code{tables}\\
+Original mass constraints & \code{allocation}, \code{decision}\\
+Large loads and short chains & \code{heavy\_drop}, \code{heavy\_opt}, \code{short}\\
+Joint continuity and low loads & \code{motion}, \code{initial}, \code{small}\\
+Equal endpoint values & \code{tie}\\
+Open interval of interior choices & \code{open\_phase}\\\bottomrule
+\end{tabular}\end{center}
+\tagline{Interpretation}
+The test compares every feasible stationary row with the two endpoint rows. It does not require a specified number of stationary products or a specified number of load transitions. The open-interval conclusion is existential in the direction of optimization. For a given length and load, the decision rule identifies the winning products separately for the minimum and maximum.
+\begingroup\small
+\begin{thebibliography}{3}\setlength{\itemsep}{1pt}
+\bibitem{bv} L. Banchi and R. Vaia, Diagonalization of quasi-uniform tridiagonal matrices, \href{https://arxiv.org/abs/1207.7307}{arXiv:1207.7307} (2012).
+\bibitem{jj} M. Jarret and S. P. Jordan, The fundamental gap for a class of Schr\"odinger operators on path and hypercube graphs, \href{https://arxiv.org/abs/1403.1473}{arXiv:1403.1473} (2014).
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., \href{https://doi.org/10.1007/3-540-33099-2}{Springer} (2006).
+\end{thebibliography}
+\endgroup
+\end{document}
+
