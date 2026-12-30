@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,82}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\head}[1]{\noindent{\small\color{ink}\textsf{HARMONIC CHAINS}\hfill\textsf{#1}}\par
+\vspace{-5pt}\noindent{\color{ink}\rule{\linewidth}{0.55pt}}\par\vspace{4pt}}
+\setlength\parindent{1em}
+\setlength\parskip{3pt}
+\raggedbottom
+\pdfinfo{/Title (Perfect transmission through one mass and two springs)}
+\begin{document}
+\head{01 \quad CLASSIFICATION}
+{\noindent\LARGE\bfseries Perfect transmission through one mass\\[4pt] and two independently tunable springs\par}
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+A single mass between identical harmonic leads can transmit perfectly at an
+isolated frequency only if its two springs agree. We give a sign test for
+existence and prove that every isolated reflection zero is simple. A different
+phenomenon occurs at the upper cutoff, where unequal springs can sustain
+partial transmission. We determine the unique unordered pair of spring
+compliances that both improves low-frequency transparency and preserves
+positive transmission at the cutoff.
+
+\sect{1 \quad A test using two endpoint values}
+Let the mass at site zero of an infinite chain be $m>0$ and the spring
+constants on its left and right be $a,b>0$. All other masses and springs
+are one. Use compliances $c=1/a$, $d=1/b$ and squared frequency
+$x=\omega^2$. With time dependence $e^{-i\omega t}$, a right-going wave
+has multiplier $z=e^{ik}$, where $0<k<\pi$ and $x=2-2\cos k$.
+Write $T$ for transmitted power divided by incident power. Define
+\[
+ A=1+m-c-d,\qquad B=m\left(cd-\frac{c+d}{2}\right),\qquad
+ C=m(c-d),\qquad H=A+4B .
+\]
+\begin{theorem}
+Two distinct points of $0<x<4$ with $T=1$ force $m=c=d=1$,
+in which case the whole band is transparent. For any other cell there
+is exactly one such point if and only if
+\[
+                 c=d\qquad\text{and}\qquad AH<0.
+\]
+It lies at $x_*=-A/B$. The reflection amplitude has a simple zero and
+$1-T$ has a double zero there. Otherwise the open band contains no
+transparent point.
+\end{theorem}
+For instance, $m=1$ and $a=b=2/3$ give $A=-1$, $B=3/4$ and $H=2$,
+so perfect transmission occurs at $\omega=2/\sqrt{3}$. Any unequal
+perturbation separating the two spring constants removes exact transparency.
+
+\smallskip
+\noindent\textbf{Context.}
+Zhang et al.\ [1] derived transmission formulas for atomic junctions.
+Mart\'inez et al.\ [2] studied single and double impurities in compressed
+granular chains. Their single-impurity radius sweep links the mass to
+the contact stiffness. Here even equal contacts can be tuned independently
+of mass. The general Jacobi theory [3] already permits partial transmission
+at a resonant edge. Our focus is the parameter classification, orders
+and simultaneous tuning in this three-parameter family.
+
+\newpage
+\head{02 \quad SCATTERING}
+\sect{2 \quad A sum of squares for the reflected power}
+Let $K_n$ be the stiffness between $n$ and $n+1$, and $M_n$ the mass
+at $n$. Displacement $U_n$ and right bond force $F_n$ satisfy
+\[
+ F_n=K_n(U_{n+1}-U_n),\qquad F_n=F_{n-1}-xM_nU_n .
+\]
+The uniform recurrence has distinct roots $z,z^{-1}$. Normalize at
+the two sites next to the cell, setting
+\[
+ U_n=z^{n+1}+r z^{-(n+1)}\quad(n\le -1),\qquad
+ U_n=t z^{n-1}\quad(n\ge 1).
+\]
+Set $s=\sqrt{x(4-x)}/2$, $h=z-1=-x/2+is$ and $g=\bar h$. Then
+$hg=x$ and $h+g=-x$. The equations at $-1,1$ require $F_{-1}=h+gr$
+and $F_0=-gt$. The two extensions and the middle mass give
+\[
+ \binom{t}{-gt}=\begin{pmatrix}p&q\\ u&v\end{pmatrix}
+ \binom{1+r}{h+gr},\qquad
+ \begin{array}{ll}
+ p=1-mxd,&q=c+d-mxcd,\\
+ u=-mx,&v=1-mxc .
+ \end{array}
+\]
+Conversely this relation restores all three site equations by taking
+$U_0=1+r+c(h+gr)$. The matrix has determinant $pv-qu=1$.
+Eliminating $t$ gives $Dr=N$ with
+\begin{align*}
+ D&=u+(p+v)g+qg^2,\\
+ N&=-(u+pg+vh+qx)=x(A+Bx+iCs).
+\end{align*}
+For $L(w)=p+qw$ and $J(w)=u+vw$, compare the squared moduli of
+$J(w)+gL(w)$ at $w=g,h$. The pure squares cancel by conjugation.
+The remaining difference is
+$2\operatorname{Re}\{g[L(g)J(h)-L(h)J(g)]\}
+=2\operatorname{Re}\{g(h-g)\}(pv-qu)=4s^2$.
+Thus $|D|^2=|N|^2+4s^2>0$, and substitution gives
+$r=N/D$ and $t=(g-h)/D$.
+
+The conserved current $\operatorname{Im}(\overline{U_n}F_n)$ is
+$s(1-|r|^2)$ on the left and $s|t|^2$ on the right. Consequently
+\begin{equation}
+ P(x)=(A+Bx)^2+C^2\,\frac{x(4-x)}4,\qquad
+ T=|t|^2=\frac{4-x}{4-x+xP(x)},\qquad 1-T=|r|^2 .
+\end{equation}
+Interchanging $c,d$ preserves $T$, so either incidence direction gives the same test.
+
+\begin{proof}[Proof of Theorem 1]
+Equation (1) requires $C=0$ and $A+Bx=0$. The first gives $c=d$.
+If the affine function is identically zero, then $B=mc(c-1)=0$
+forces $c=1$, and $A=0$ forces $m=1$. The converse is immediate.
+Otherwise an interior root exists precisely for opposite endpoint signs.
+At such a root $N=xB(x-x_*)$ with $B\ne0$. Since $D$ is analytic
+and nonzero, the orders follow. Both $dx/dk$ and $dx/d\omega$ are
+positive inside the band.
+\end{proof}
+
+\newpage
+\head{03 \quad THRESHOLDS}
+\sect{3 \quad The two band edges}
+The traveling waves coalesce at an edge and carry zero current there.
+Throughout, edge transmission means the limit from inside the band.
+
+\begin{theorem}
+At $x=0$ the limiting power transmission is one. For a nonuniform
+cell the order of $r$ in $\sqrt{x}$ is one if $A\ne0$, two if
+$A=0$ and $C\ne0$, and three if $A=C=0$. At the other edge,
+\[
+ \lim_{x\uparrow4}T(x)=
+ \begin{cases}0 & H\ne0,\\[2pt]
+ (1+4C^2)^{-1} & H=0 .
+ \end{cases}
+\]
+The limit equals one precisely for $c=d=1/2$ or $c=d=(1+1/m)/2$.
+In either case a nonuniform cell has a simple reflection zero in
+$\sqrt{4-x}$. A bounded nonzero mode at $x=4$ exists precisely when $H=0$.
+\end{theorem}
+\begin{proof}
+At the lower edge $D/\sqrt{x}\to-2i$ and $s/\sqrt{x}\to1$.
+Use $N=x(A+Bx+iCs)$, taking the first nonzero coefficient in the
+order $A,C,B$. Vanishing of all three forces uniformity as above.
+
+At the upper edge $D(4)=-4H$. If $H\ne0$, (1) gives
+$T\sim(4-x)/(4H^2)$. Otherwise $A+Bx=-B(4-x)$, so cancellation yields
+\begin{equation}
+ T(x)=\frac{1}{1+xB^2(4-x)+C^2x^2/4}.
+\end{equation}
+In particular $|D|^2/(4-x)\to4(1+4C^2)$.
+Complete transmission requires $C=0$, hence $c=d$, for which
+$H=(1-2c)[1+m(1-2c)]$. These two factors give the stated branches.
+For a nonuniform cell on them $B\ne0$ and $N=-xB(4-x)$, giving
+the claimed order. In each local square-root variable the numerator
+and denominator are analytic, so cancellation gives the indicated
+amplitude orders as well as the power asymptotics.
+
+At $x=4$ each uniform tail is $(-1)^n$ times an affine function of $n$.
+Boundedness kills the slope. By recurrence, zero amplitude on the left
+forces the entire solution to vanish. Normalize the left state to
+$(1,-2)$ and write the right state as $(w,2w)$. The transfer relation
+requires $w=p-2q$ and $u-2v=2w$ at $x=4$, equivalent to $-4H=0$.
+Invertibility prevents $w=0$. This gives uniqueness up to scale.
+At zero frequency the same argument with constant tails gives the
+global translation. Neither mode is square summable.
+\end{proof}
+The connection to [3] follows by conjugating the dynamical operator
+by the square root of the mass matrix. If the result is $L$, then
+$I-L/2$ is a Jacobi operator with free off-diagonal entries $1/2$.
+The resonant transmission amplitude in [3, following (2.16)] uses
+the ratio of tail normalizations. Equation (2) evaluates the power
+directly in the cell parameters.
+
+\newpage
+\head{04 \quad INVERSE DESIGN}
+\sect{4 \quad Simultaneous compensation}
+Can the lower-edge reflection be reduced to order at least two while
+maintaining positive transmission at the upper edge? The uniform chain
+is counted as having reflection of every order.
+\begin{proposition}
+For fixed mass this is possible exactly when $m\ge1$. The unordered
+pair of compliances is unique and is given by
+\[
+ c_\pm=\frac{1+m\pm\sqrt{m^2-1}}2 .
+\]
+The resulting power transmission throughout the open band is
+\[
+                 T(x)=\frac{1}{1+m^2(m^2-1)x^2/4}.
+\]
+\end{proposition}
+\begin{proof}
+Theorem 2 requires $A=H=0$, equivalent to $A=B=0$. Hence
+$c+d=2cd=1+m$. Squaring the difference gives
+$(c-d)^2=m^2-1$. Positivity of $m$ forces $m\ge1$. Conversely the two
+displayed roots are positive since $(1+m)^2>m^2-1$, and have exactly
+the required sum and product. Substituting $B=0$ and $C^2=m^2(m^2-1)$
+in (2) proves the formula.
+\end{proof}
+For $m>1$ the two springs must differ. Thus this design sacrifices all
+interior perfect transmission and has a strictly intermediate upper
+limit. For example $m=\sqrt{2}$ gives $c-d=1$ in one orientation and
+$T(x)=1/(1+x^2/2)$, with upper limit $1/9$.
+
+\sect{5 \quad Formal verification}
+The companion Lean file \texttt{Chain.lean} uses $x$ and the positive
+compliances as coordinates. In namespace \texttt{Chain.Cell},
+\texttt{sites} solves the three site balances and Hooke laws for the
+prescribed lead waves. \texttt{powers} verifies (1).
+\texttt{full}, \texttt{count}, \texttt{none}, \texttt{location} and
+\texttt{orderAtRoot} cover Theorem 1, with continuous nonvanishing
+factors for both orders. \texttt{lower}, \texttt{upper}, \texttt{topClear},
+\texttt{acoustic}, \texttt{optical} and \texttt{threshold} cover the limits,
+loss orders and bounded-tail matching. \texttt{jointDesign},
+\texttt{construct} and \texttt{jointPower} give the design result.
+The lead recurrence interpretation, physical current, analytic
+continuation in local coordinates and square summability discussion
+are supplied in the text.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Z} L. Zhang, P. Keblinski, J.-S. Wang and B. Li,
+Interfacial thermal transport in atomic junctions,
+\emph{Phys. Rev. B} \textbf{83}, 064303 (2011). arXiv:1101.5225.
+\bibitem{M} A. J. Mart\'inez, H. Yasuda, E. Kim, P. G. Kevrekidis,
+M. A. Porter and J. Yang, Scattering of waves by impurities in
+precompressed granular chains, \emph{Phys. Rev. E} \textbf{93},
+052224 (2016). arXiv:1602.08651.
+\bibitem{E} I. Egorova, M. Holzleitner and G. Teschl,
+Properties of the scattering matrix and dispersion estimates for Jacobi
+operators, \emph{J. Math. Anal. Appl.} \textbf{434}, 956--966 (2016).
+arXiv:1506.06555.
+\end{thebibliography}
+\endgroup
+\end{document}
+
