@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{135760}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},pdftitle={A sharp half-cell bound for interface modes in a diatomic chain}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DIATOMIC CHAINS}
+\fancyhead[R]{\small\sffamily Interface localization}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\head}[1]{\par\addvspace{10pt}{\large\bfseries\color{ink}#1\par}\nobreak\smallskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries A sharp half-cell bound for interface modes\\[3pt] in a diatomic chain\par}
+\vspace{6pt}
+\textbf{Abstract.}
+A spring of stiffness $t$ joins two light ends of alternating chains. One gap
+mode leaves this spring unstretched. A second mode stretches it and disappears
+at $t=1/2$. We give a rational approximation to the amplitude decay length of
+the second mode. Its error is strictly less than half a cell over the full
+range of positive mass contrasts and admissible nonnegative couplings.
+Both signed endpoints are sharp. The same estimate yields the constant
+term in the length as the mode meets the optical band.
+
+\head{1 \quad Model and results}
+On each side, read the masses outwards as $1,m,1,m,\ldots$, with $m>1$.
+All springs except the central one have stiffness one. For squared frequency
+$\lambda=\omega^2$, the displacement $u_j$ satisfies
+\[
+ \lambda M_j u_j=k_{j-1}(u_j-u_{j-1})+k_j(u_j-u_{j+1}),
+\]
+where $k_j$ joins sites $j$ and $j+1$. Count square-summable modes with
+multiplicity. The mass norm is equivalent to the ordinary norm.
+Real amplitudes suffice since real and imaginary parts solve the same equations.
+
+In a periodic tail the two-site Bloch equations have off-diagonal entries
+$-(1+e^{\pm ik})$ and diagonal entries $2-\lambda,2-m\lambda$.
+Their determinant vanishes when $(2-\lambda)(2-m\lambda)=2+2\cos k$.
+The right side ranges from $0$ to $4$, giving bands $[0,2/m]$ and
+$[2,2+2/m]$. We count modes only in the open gap $G=(2/m,2)$.
+
+\textbf{Theorem 1 (mode count).}
+The even mode has $\lambda=1+1/m$ for every $t$.
+An odd mode exists precisely for $t<1/2$. Each parity gives at most
+one mode up to scaling. Thus for physical couplings the count is
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Coupling & $t=0$ & $0<t<1/2$ & $t\ge 1/2$\\
+\midrule
+Independent modes in $G$ & 2 & 2 & 1\\
+Distinct squared frequencies & 1 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Theorem 2 (uniform length estimate).}
+Let $a=1-2t$ and suppose $0<a\le 1$. Write $\xi$ for the odd-mode
+amplitude decay length in two-site cells. Then
+\[
+ \boxed{\displaystyle
+ \left|\xi-\frac{1+ma^2}{2(m-1)a}\right|<\frac12 .}
+\]
+The signed error approaches both endpoints as the parameters vary.
+For fixed $m$, as $\delta=1/2-t\downarrow0$,
+\[
+ \xi=\frac{1}{4(m-1)\delta}+\frac12+o(1),
+ \qquad 2-\lambda\sim 8(m-1)\delta^2 .
+\]
+
+\newpage
+\head{2 \quad Selecting the decaying solution}
+Reflection in the central bond commutes with the equations. Adding and
+subtracting the outward sequences on the two sides separates the even and
+odd channels. The inverse map takes half their sum and half their difference.
+In the even channel the central bond exerts no force. In the odd channel the
+force on a light end of displacement $x_0$ is $-2t x_0$.
+
+Let $x_n,y_n$ be the light and heavy amplitudes of cell $n\ge0$ on one side.
+Write $D=2-\lambda$ and $B=m\lambda-2$, both positive in $G$. In this
+section use $a=1$ for the even channel and $a=1-2t$ for the odd channel.
+The equations become
+\begin{equation}
+ x_{n+1}=-x_n-B y_n,\qquad y_{n+1}=D x_{n+1}-y_n,\qquad y_0=(D-a)x_0 .
+ \label{motion}
+\end{equation}
+A nonzero solution has $x_0\ne0$, so normalize $x_0=1$.
+
+\textbf{Necessity.}
+The matrix taking a cell vector to the next is
+$\left(\begin{smallmatrix}-1&-B\\-D&1-DB\end{smallmatrix}\right)$.
+Its determinant is one, so the determinant of any two solutions evaluated
+at the same cell is constant. Apply this to a decaying solution and its
+one-cell shift. Both vanish at infinity, hence the determinant is zero.
+Cell one is a multiple $r$ of cell zero. Iteration gives the same ratio at
+every step and $|r|<1$. With $h=y_0$, equations \eqref{motion} give
+\[
+ 1+r=-Bh,\qquad (1+r)h=Dr .
+\]
+Thus $h<0$ and $r<0$. Set $q=-r\in(0,1)$. Substituting $h=D-a$ gives
+$D=a(1-q)$, so $a>0$, $h=-a q$ and $Ba q=1-q$. In particular,
+\begin{equation}
+ (1-q)(1+ma^2q)=2(m-1)a q,\qquad
+ \lambda=2-a(1-q),\qquad (x_n,y_n)=(-q)^n(1,-a q).
+ \label{root}
+\end{equation}
+
+\textbf{Sufficiency and simplicity.}
+For $a>0$ put $b=ma^2$ and $K=2(m-1)a$. The polynomial
+$P(q)=bq^2+(1+K-b)q-1$ is negative at zero and positive at one.
+Its roots have opposite signs, giving exactly one root in $(0,1)$.
+For this root, $D=a(1-q)>0$ and $B=(1-q)/(a q)>0$. Formula
+\eqref{root} satisfies \eqref{motion} and its squared norm is a convergent
+geometric series. Normalization fixes the whole sequence. At $a=1$ the
+root is $1/m$, yielding the stated even mode. At a common frequency the
+determinant of the two decaying solutions vanishes again. Equal normalized
+initial vectors imply equal $a$, or $t=0$. Conversely the two channels
+coincide on the half-line when $t=0$ and extend independently.
+
+\textbf{Edges.}
+At $D=0$, the heavy amplitudes alternate with constant magnitude.
+Decay forces them to vanish, and then the light amplitudes alternate too.
+At $B=0$ the argument starts with the light sites. Neither edge supports a
+localized mode. At $a=D=0$ the odd solution $((-1)^n,0)$ stays bounded
+but fails to decay. This completes the proof of Theorem 1.
+
+\newpage
+\head{3 \quad A uniform estimate with optimal constants}
+The ratio of successive cell norms is $q$, so $q^n=\exp(-n/\xi)$ with
+$\xi=1/(-\log q)$. Retain $b=ma^2$ and $K=2(m-1)a$. Let $s=1-q$ and
+$R=(1+b)/K$. Two algebraic facts control the estimate. First, from
+$s(1+bq)=Kq$ we obtain
+\begin{equation}
+ \frac1s=\frac{1/q+b}{K}=R+\frac{1}{1+bq}.
+ \label{id}
+\end{equation}
+Second, the restriction $0<a\le1$ gives
+\[
+ (1-bq)(1+q)=2q(1-a)(1+ma)\ge0 ,
+\]
+where we used $P(q)=0$. Consequently $0<bq\le1$.
+
+\textbf{Logarithmic bounds.}
+For $0<x<1$ consider
+\[
+ F(x)=x-\frac1x-2\log x,\qquad
+ H(x)=\log x+\frac{2(1-x)}{1+x}.
+\]
+They vanish at one. Their derivatives are $(1-x)^2/x^2$ and
+$(1-x)^2/[x(1+x)^2]$, respectively. Both functions are strictly
+negative on $(0,1)$. Rearranging at $x=q$ yields
+\[
+ \frac1s-\frac1{1+q}=\frac{2q}{1-q^2}
+       <\xi<\frac{1+q}{2(1-q)}=\frac1s-\frac12 .
+\]
+Combining with \eqref{id} proves the more precise interval
+\begin{equation}
+ \frac1{1+bq}-\frac1{1+q}<\xi-R<
+ \frac1{1+bq}-\frac12 .
+ \label{error}
+\end{equation}
+The first term in each endpoint belongs to $[1/2,1)$. Since $q>0$,
+this proves the absolute bound in Theorem 2.
+
+\textbf{Sharpness and the critical law.}
+For fixed $m$, as $a\downarrow0$ we have $s=Kq/(1+bq)\le K\to0$.
+Both endpoints in \eqref{error} tend to $1/2$. As
+$R=1/[2(m-1)a]+ma/[2(m-1)]$, the two-term expansion follows from
+$a=2\delta$. Also
+\[
+ \frac{2-\lambda}{a^2}=\frac{s}{a}=\frac{2(m-1)q}{1+bq}
+ \longrightarrow 2(m-1).
+\]
+For the other endpoint take $a=1$ and let $m\to\infty$. Here
+$\xi=1/\log m\to0$ and $R=(1+m)/[2(m-1)]\to1/2$.
+Thus the lower error limit is $-1/2$. This proves Theorem 2.
+
+\textbf{Units.}
+With nearest-neighbor spacing $\ell$, a cell has length $2\ell$.
+The physical amplitude length $L$ obeys
+$\lim_{t\uparrow1/2}(1/2-t)L=\ell/[2(m-1)]$.
+A length defined by decay of squared amplitude is half as large.
+
+\newpage
+\head{4 \quad Relation to earlier calculations}
+The light-ended free chain in Allen, Aubin and Doak \cite[Sec.~V]{allen}
+already gives the even-channel frequency, cell multiplier and decay length.
+The reflection reduction shows exactly why these are independent of the
+central stiffness. Bastawrous and Hussein \cite[Fig.~1(b)]{bh} study
+finite chains with adjustable end springs. The odd boundary condition
+here corresponds to a wall spring of stiffness $2t$ at a light end.
+Our far-end condition is square summability on the half-line.
+
+A second description explains the need for a decay test. Multiply the
+displacement at each site by the square root of its mass and alternate the
+sign from site to site. Subtract $1+1/m$ from the resulting operator and
+scale it by $\sqrt m$. The hopping becomes one and the diagonal alternates
+between $v$ and $-v$, with a shift $u$ at the first site, where
+\[
+ E=\sqrt m\,(\lambda-1-1/m),\qquad v=(m-1)/\sqrt m,\qquad u=-a\sqrt m .
+\]
+For $u\ne0$, elimination in \eqref{root} gives
+$(E-v-u)(E+v-1/u)=1$. Its roots agree with the candidate energies
+in Iantchenko and Korotyaev \cite[Prop.~5.1]{ik} at unit hopping,
+$p=1$ and $q_1=u$. We therefore treat the candidate energies as known.
+
+For this specialization, interpreting both real roots as square-summable
+states would give a contradiction. Their sum is $u+1/u$, unbounded as
+$u\to0$, while the operator norm is at most $2+v+|u|$ by the two shifts
+and the diagonal bound. Equation \eqref{root} retains the decaying root in
+the internal gap. We make no classification of the exterior gaps. Our
+quantitative result concerns the uniform error after this selection.
+
+\head{5 \quad Scope of the formal proof}
+The accompanying Lean file uses real sequences and $w=\lambda$.
+\code{all\_modes} proves the equivalence between the original square-summable
+equations and the two explicit profiles, including inactive channels.
+\code{counts} gives both existence tests and the degeneracy criterion.
+\code{edge} excludes decaying half-chain solutions at either edge.
+\code{half\_cell}, \code{upper\_sharp} and \code{lower\_sharp} give the uniform estimate
+and its endpoint limits. \code{second\_term}, \code{critical} and \code{detachment}
+prove the limits in $t$ for length and in $a$ for energy.
+The Bloch interpretation, comparison to prior work, complexification and
+conversion to physical units are given in the text.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{allen} P. B. Allen, S. Aubin and R. B. Doak.
+Surface phonons and other localized excitations. \arx{cond-mat/9908199} (1999).
+\bibitem{bh} M. V. Bastawrous and M. I. Hussein.
+Closed-form existence conditions for band-gap resonances in a finite periodic
+chain under general boundary conditions. \arx{2108.00828} (2021).
+\bibitem{ik} A. Iantchenko and E. Korotyaev.
+Schr\"odinger operator on the zigzag half-nanotube in magnetic field.
+\arx{0906.1231v2} (2010).
+\end{thebibliography}
+\endgroup
+\end{document}
