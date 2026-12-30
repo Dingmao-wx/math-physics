@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={Counting central-gap states in a finite dimer chain},pdfauthor={},pdfcreator={}}
+\definecolor{ink}{RGB}{23,63,87}
+\definecolor{accent}{RGB}{0,106,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}FINITE DIMER CHAINS}
+\fancyhead[R]{\footnotesize\color{ink}Equal end potentials}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parthead}[1]{\par\bigskip\noindent{\color{ink}\large\bfseries #1}\par\smallskip}
+\newcommand{\labelhead}[1]{\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\small\bfseries SPECTRAL THEORY \quad / \quad FINITE CHAINS}\par
+\vspace{9pt}
+\noindent{\color{ink}\LARGE\bfseries Counting central-gap states in a finite\\[3pt]
+dimer chain with equal end potentials}\par
+\medskip
+\noindent\textbf{Abstract.}
+We count the eigenvalues in the open central gap of an even dimer chain for every positive pair of hoppings and every real common end potential. A half-step transfer map separates the two boundary conditions into disjoint monotone branches. The count can drop to zero on a short chain even on the side of the transition that supports a half-line mode. We compute both finite-chain divergence coefficients of the amplitude decay length and a common scaling formula for the two branches.
+
+\parthead{1. The two thresholds}
+Let $H$ be the real symmetric tridiagonal matrix of order $2n$, $n\ge1$, with successive off-diagonal entries $a,b,\ldots,b,a$ (just $a$ if $n=1$), where $a,b>0$. Its first and last diagonal entries equal $u\in\R$ and all others vanish. The periodic problem has off-diagonal Bloch entry $a+b e^{ik}$, so $E^2=a^2+b^2+2ab\cos k$. We count eigenvalues in $(-D,D)$ with $D=|a-b|$. For $a=b$ the interval is empty. Otherwise put
+\[
+ d=a-b,\qquad s=d/D,\qquad v=|u|,\qquad
+ t=s\,\frac{v-b}{v+b},\qquad L=\frac{nD}{a}.
+\]
+\labelhead{Theorem 1}The number of central-gap states is exactly
+\[
+ \boxed{\displaystyle N=\ind_{\{0<t<L\}}+\ind_{\{1/L<t\}}.} \tag{1}
+\]
+Each contribution comes from a single simple eigenvalue. At equality the corresponding band-edge root is excluded. This convention includes the simultaneous contacts at $L=t=1$.
+
+\noindent For $L>1$ the count increases from zero to one and then to two as $t$ passes $0$ and $1/L$. For $L<1$ there is only a single window $0<t<L$, since $t\le1$. At $L=1$ this window is $0<t<1$. A reachable threshold $r$ corresponds to $v=b(1+sr)/(1-sr)$ when the denominator is nonzero.
+
+\labelhead{Two checks}At $u=0$ a pair occurs exactly when $b/a>1+1/n$. For $n=1$ and $a>b$, the eigenvalues $u\pm a$ give exactly one gap state for $b<v<2a-b$ and none elsewhere, as predicted by (1).
+
+\labelhead{Relation to earlier work}Marques and Dias [1] identify the reversal at $v=b$ and note finite-size effects. General band-edge equations are available in the spring-chain formulation [2]. Song and Xu [3] analyze long chains including boundary parameters near their special values. Our question concerns the separate root counts at every size and their decay scales, including roots whose decay length exceeds the sample size.
+
+\newpage
+\parthead{2. A monotone factorization}
+\labelhead{Proof of Theorem 1}Conjugating by alternating site signs and negating the matrix sends $(u,E)$ to $(-u,-E)$. Take $u\ge0$. A nonzero eigenvector has nonzero first entry by successive elimination, hence can be normalized to first entry $b$. This also proves simplicity by symmetry of $H$ and uniqueness of the resulting recursion.
+
+Multiply both amplitudes in cell $j$ by $(-1)^j$, starting at $j=0$, and denote the resulting amplitudes by $A_j,B_j$. At a cut write $(X,Y)=(A_j,B_{j-1})$, $(X',Y')=(A_{j+1},B_j)$. The equations, with two ghost values encoding the ends, are
+\[
+ aY'=EX+bY,\qquad bX'=aX-EY',\qquad
+ (X_0,Y_0)=(b,-u),\qquad bX_n+uY_n=0. \tag{2}
+\]
+Eliminating the ghost values recovers the two end rows, so the equivalence is exact even at $E=0$.
+
+Parametrize the closed gap by $E=d(2x-1)$, $0\le x\le1$, and set
+\[
+ q=q(x)=\frac{Dx}{b+dx},\qquad p=q(1-x),\qquad
+ M=\begin{pmatrix}1&p\\ q&1\end{pmatrix}.
+\]
+The denominators are positive and $(b+dx)(a-dx)=ab+D^2x(1-x)$, so $1-pq>0$. In coordinates $P=X-Y$, $R=s(X+Y)$, substitution in (2) gives
+\[
+ \binom{P'}{R'}=\frac{M^2}{1-pq}\binom{P}{R},\qquad
+ w_0=\binom{P_0}{R_0}=(b+u)\binom{1}{-t}.
+\]
+Indeed the diagonal entry is $1+2D^2x(1-x)/(ab)$ and the lower left entry is $2Dx(a-dx)/(ab)$. Interchanging $x$ and $1-x$ gives the upper right entry.
+
+The last equation of (2) says that $w_0$ and $w_n$ pair to zero under the symmetric form $[(P,R),(U,V)]=PV+RU$. The map $M$ is self-adjoint for this form. Thus $[M^nw_0,M^nw_0]=0$, equivalently one of its coordinates vanishes. Both cannot vanish since $M$ is invertible.
+
+Write $M^n=\left(\begin{smallmatrix}c&e\\f&c\end{smallmatrix}\right)$. Induction gives $qe=pf$, $c>0$, and $e,f\ge0$. The ratios $f/c$ and $e/c$ are $Z_n(x)$ and $Z_n(1-x)$, where
+\[
+ Z_0=0,\qquad Z_{j+1}=\frac{q+Z_j}{1+pZ_j}.
+\]
+The two alternatives are therefore
+\[
+ Z_n(x)=t \qquad\text{or}\qquad t Z_n(1-x)=1. \tag{3}
+\]
+The update is strictly increasing in a nonnegative input since $1-pq>0$. At a fixed input it increases strictly with $x$ since $q$ increases and $p$ decreases. Hence $Z_n$ is continuous and strictly increasing for $n\ge1$, with endpoint values $0,L$. Its open range is $(0,L)$. Applying this to both alternatives in (3) proves (1). \hfill$\square$
+
+\newpage
+\parthead{3. Decay length at each contact}
+For $0<x<1$ define
+\[
+ h=\sqrt{pq},\quad \kappa=\log\frac{1+h}{1-h},\quad
+ \xi=\frac1\kappa,\quad t_\infty(x)=\frac h p,\quad
+ T=\tanh(n\kappa/2).
+\]
+The amplitude length $\xi$ is in cells. In individual site spacings the length is $2\xi$. The two eigenvectors $(1,\pm h/p)$ of $M$ have eigenvalues $1\pm h$. The normalized cell transfer thus has multipliers $e^{\pm\kappa}$. In a finite sample both exponentials can contribute. On the half-line the growing coefficient must vanish, so $t=t_\infty$. This is sufficient and necessary for summability and has one solution for every positive $t$ since $\sqrt{q/p}$ increases from zero to infinity.
+
+\labelhead{Theorem 2}The two curves in (3) are respectively
+\[
+ t_1(x)=t_\infty(x)T,\qquad t_2(x)=t_\infty(x)/T. \tag{4}
+\]
+For fixed $n$ put
+\[
+ C_1=\frac{nD}{b},\qquad C_2=\frac{b}{Dn}+\frac{D(n^2-1)}{3bn},
+ \qquad K=\frac{4D^2}{ab}.
+\]
+As $x\downarrow0$ one has
+\[
+ \boxed{\displaystyle
+ \xi^2(t_1-0)\longrightarrow C_1/K,\qquad
+ \xi^2(t_2-1/L)\longrightarrow C_2/K,\qquad
+ \xi t_\infty\longrightarrow a/(2D).} \tag{5}
+\]
+At $x\uparrow1$ use $t_1(x)^{-1}=t_2(1-x)$ and $\xi(x)=\xi(1-x)$. In particular $\xi^2(1/t_1-1/L)\to C_2/K$. Only contacts approachable from the allowed potential range describe physical limits.
+
+\labelhead{Proof}The eigenvectors give
+\[
+ Z_n(x)=\frac h p\,\frac{(1+h)^n-(1-h)^n}{(1+h)^n+(1-h)^n}.
+\]
+This yields (4) by (3) and reflection. For the second coefficient it is useful to differentiate the rational update before taking any limit. Since $q'(x)=Db/(b+dx)^2$ and $p'(x)=-q'(1-x)$,
+\[
+ Z'_{j+1}(0)-Z'_j(0)=\frac D b,\qquad
+ Z'_{j+1}(1)-Z'_j(1)=\frac{Db}{a^2}+\frac D b\,j(j+1)\frac{D^2}{a^2}.
+\]
+Here $Z_j(1)=jD/a$. Summing gives $Z'_n(0)=C_1$ and $Z'_n(1)/L^2=C_2$, the latter being the derivative of $1/Z_n(1-x)$ at zero. Finally $h^2/x\to D^2/(ab)$ and $\kappa/h\to2$ by differentiating the log ratio at zero. Thus $\kappa^2/x\to K$ and $t_\infty/\kappa\to a/(2D)$, proving (5). \hfill$\square$
+
+\newpage
+\parthead{4. From finite chains to the half-line}
+\labelhead{Physical detuning}The branch parametrizations are strictly increasing and continuous, so approaching a critical value on the branch forces the corresponding band-edge limit. For $v_c$ finite,
+\[
+ t(v)-t(v_c)=\frac{2sb(v-v_c)}{(v+b)(v_c+b)}.
+\]
+For a contact in (5) with $t(v_c)=0$ or $1/L$, respectively, this gives
+\[
+ \xi\sqrt{|v-v_c|}\longrightarrow
+ \sqrt{\frac{C_i}{K}\frac{(v_c+b)^2}{2b}}.
+\]
+At $t=L$ multiply the second coefficient on the right (outside the square root) by $L$, since the derivative magnitude of inversion there is $1/L^2$. At the half-line threshold the result is $\xi |v-b|\to ab/D$. These formulas distinguish the finite inverse square-root divergence from the half-line simple pole.
+
+\labelhead{Theorem 3}Let $x=x_n\to0$ through the open interval with $n\kappa(x_n)\to z\in(0,\infty)$. Then $\xi/n\to1/z$ and
+\[
+ \frac{nD}{a}\,t_1(x_n)\longrightarrow \frac z2\tanh(z/2),
+ \qquad
+ \frac{nD}{a}\,t_2(x_n)\longrightarrow \frac z2\coth(z/2).
+\]
+\labelhead{Proof}For $w=n\kappa$, the exact products in (4) give
+\[
+ \frac{nD}{a}t_i=
+ \underbrace{\frac{2D}{a}\xi t_\infty}_{\displaystyle\to1}
+ \frac w2
+ \begin{cases}
+ \tanh(w/2),&i=1,\\
+ \coth(w/2),&i=2.
+ \end{cases}
+\]
+The common prefactor depends only on $x$ and tends to one by (5). The two profiles start at zero and one respectively. The first increases strictly by positivity and monotonicity of $\tanh$ on the positive axis. The derivative of the second has the sign of $\sinh w-w>0$. \hfill$\square$
+
+\parthead{5. Scope and prior results}
+For equal masses and alternating springs starting at $a$, attach wall springs of stiffness $b-u$ at both ends. The dynamical matrix is $(a+b)I-H$, so $\omega^2=a+b-E$. A nonnegative wall realization is always available after reflecting the sign of $u$ if needed. This identifies the present band edges with the general boundary-surface method of [2, Eqs.~(17)--(20)]. In the notation of (2) the edge equations at $x=0,1$ reduce to
+\[
+ R_0(P_0+L R_0)=0,\qquad P_0(R_0+L P_0)=0.
+\]
+The general edge equations already locate candidate contacts. The factorization inside the gap proves which side contributes a root and excludes additional roots. The analysis in [3, Lemmas 4.13--4.16 and Theorems 4.17, 4.20] treats long chains with independent boundary stiffnesses. We specialize to equal ends to obtain the two exact monotone curves and coefficients at every size. Modes beyond the outer bands are outside our count.
+
+\newpage
+\parthead{6. Formal verification}
+The accompanying Lean file \code{Dimer.lean} uses real arithmetic and natural-number iteration. Its only imports are from mathlib. All names below are in the namespace \code{Chain}. The formal parameter record assumes $a,b,D>0$, $s^2=1$ and $a-b=sD$. The result \code{parameters} supplies such a record for every positive unequal pair. The uniform case is \code{emptyUniform}.
+
+\labelhead{Site formulation}The predicate \code{SiteState} quantifies over all cut amplitudes satisfying the two end equations, the $n$ pairs of site equations and a nonzero physical amplitude. The equivalence \code{site\_iff} derives the normalized shooting formulation. The proof of \code{siteCount} establishes finiteness and the exact cardinality of the set of real energies in the open gap. It uses \code{spectral}, \code{noBoth} and \code{reflect} to implement (3), disjointness and negative potentials. The elementary identification with the symmetric matrix and the interpretation of simplicity are given in Section 2.
+
+\labelhead{Length formulation}The theorem \code{modes} verifies the two eigenvectors of the half step and both cell multipliers. The functions \code{z} and \code{upper} represent $t_1$ and $t_2$, and \code{bulk} represents the decaying slope $t_\infty$. The theorems \code{closedZ} and \code{closedUpper} prove (4) with $\tanh(w/2)$ written as $(e^w-1)/(e^w+1)$. The limits \code{finiteLengths} and \code{bulkLength} give (5) directly. Theorem \code{window} gives the two limits of $n t_i$ before multiplication by $D/a$.
+
+\labelhead{Interpretation}The identities \code{tune} and \code{tuneD} verify the change of end potential and its nonzero derivative. The conversion to unsquared physical lengths, the half-line summability interpretation, the elementary profile monotonicity and the spring analogy are explained in the text. The formalization uses the site equations in a staggered gauge and the decaying multiplier definition of length. It does not develop a general spectral theory of infinite operators.
+
+\parthead{References}
+\noindent[1]\quad A. M. Marques and R. G. Dias.
+Multihole edge states in Su-Schrieffer-Heeger chains with interactions.
+\arxiv{1610.04510}, version 2 (2017), Sec.~II and Figs.~1--2.
+
+\medskip
+\noindent[2]\quad M. V. Bastawrous and M. I. Hussein.
+Closed-form existence conditions for band-gap resonances in a finite periodic chain under general boundary conditions.
+\arxiv{2108.00828} (2021).
+
+\medskip
+\noindent[3]\quad H. Song and H. Xu.
+Analytical estimations of edge states and extended states in large finite-size lattices.
+\arxiv{2511.07875}, version 2 (2026), Sec.~4.
+\end{document}
