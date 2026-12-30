@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Two prescribed states for a three-site discrete Schrodinger operator)}
+\definecolor{ink}{RGB}{19,65,83}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} THREE-SITE POTENTIALS}
+\fancyhead[R]{\small\color{ink} Inverse data and band edges}
+\fancyfoot[C]{\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sect}[1]{\par\medskip\noindent{\color{ink}\large\bfseries #1}\par\smallskip}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+{\noindent\LARGE\bfseries\color{ink} Two prescribed states for a three-site\\[3pt]
+discrete Schr\"odinger operator\par}
+\medskip
+\noindent\textbf{Abstract.}
+Can a state below a lattice band and another above it determine three
+site potentials if the difference between the two outer values is known?
+We give an explicit inverse with two, three or four solutions. Either
+energy can lie exactly at a band edge, where we require a bounded
+non-square-summable solution. One transition in the count comes from
+coalescing solutions and the other from a singular, inconsistent matching
+system. For equal outer values we also classify simultaneous resonances
+and give detachment laws valid along paths of arbitrary contact order.
+
+\sect{1. The data and the count}
+On the integer line take
+\[
+ (Lu)_n=(2+V_n)u_n-u_{n-1}-u_{n+1},\qquad
+ (V_{-1},V_0,V_1)=(a+h,b,a-h)
+\]
+with real parameters and $V_n=0$ elsewhere. The free Fourier symbol
+$2-2\cos k$ gives the band $[0,4]$, unchanged as essential spectrum by
+finite-rank perturbation. Fix the \emph{signed} half-difference $h$ and prescribe
+\[
+ E_-=2-U(q),\qquad E_+=2+U(r),\qquad U(t)=t+t^{-1},\quad q,r\ge1 .
+\]
+This covers each pair $E_-\le0$, $E_+\ge4$ uniquely since $U$ increases
+strictly from $2$ to infinity on $[1,\infty)$. At an exterior energy we
+ask for a nonzero $\ell^2$ solution. At an edge we ask for a bounded
+solution outside $\ell^2$, called a resonance here. We impose no condition
+on other eigenvalues. Put
+\[
+ M=\frac{q+r}{2},\qquad K=\frac{2(q+r)}{U(q)+U(r)}
+   =\frac{2qr}{qr+1},\qquad H=h^2 .
+\]
+Thus $0<K\le qr\le M^2$.
+\begin{thm}
+The number of real pairs $(a,b)$ realizing both prescribed states is
+\[
+ \begin{cases}
+ 4 & H<M^2-K\ \text{or}\ H>M^2,\\
+ 3 & H=M^2-K,\\
+ 2 & M^2-K<H\le M^2 .
+ \end{cases}
+\]
+Each admissible $a$ determines $b$ uniquely. Section 2 gives all pairs.
+\end{thm}
+For example, with $q=r=1$ the count is three at zero contrast,
+two for $0<|h|\le1$, and four for $|h|>1$. At zero contrast, moving even
+one prescribed energy strictly outside the band gives four solutions
+since then $qr>1$ and $K<M^2$.
+
+\sect{An explicit ambiguity}
+For $h=0$ and $q=r=2$ the prescribed energies are $-1/2$ and $9/2$.
+The reconstruction below gives two pairs with $a=\pm2$ and $b=-a$,
+and two with $a=\pm\sqrt{12/5}$ and $b=-5a/4$. In the first family one
+specified state is odd. In the second both are even. Even the parity
+of the states can therefore be ambiguous for the same two energies.
+
+\newpage
+\sect{2. Matching and inversion}
+\begin{lem}
+Write $E=2-sU(t)$, $s\in\{1,-1\}$, $t\ge1$. Set
+$A=t+s(a+h)$, $B=U(t)+sb$, $C=t+s(a-h)$.
+The requested state exists precisely when
+\[
+                 ACB=A+C. \tag{1}
+\]
+Its solution space among bounded solutions then has dimension one.
+\end{lem}
+\begin{proof}
+Write $u_n=s^{|n|}w_n$. On either ray the free recurrence has roots
+$t,t^{-1}$. Boundedness eliminates the growing term when $t>1$
+and the linear term at the double root $t=1$. Hence
+$w_{\pm(1+j)}=c_\pm t^{-j}$ for $j\ge0$. For $t>1$ these tails are
+square summable. For $t=1$ square summability would force both to vanish.
+The three equations left are
+\[
+ Ac_-=w_0=Cc_+,\qquad Bw_0=c_-+c_+ .
+\]
+A zero left amplitude forces the entire solution to vanish. Take
+$c_-=1$, giving $w_0=A$ and $c_+=BA-1$. The last compatibility
+condition is (1), including when $A$ or $C$ vanishes.
+\end{proof}
+
+\noindent\textit{Proof of Theorem 1.}
+Use the shifted variable $z=a+(q-r)/2$ and put
+\[
+ u=M+z=q+a,\quad v=M-z=r-a,\quad P=u^2-H,\quad Q=v^2-H .
+\]
+Equation (1) on the two sides reads
+\[
+ P(U(q)+b)=2u,\qquad Q(U(r)-b)=2v. \tag{2}
+\]
+If $P=Q=0$ then $u^2=v^2$ and $u+v=2M>0$, so $z=0$ and
+$H=M^2$. Conversely these values force both coefficients to vanish.
+They are inconsistent with (2). Otherwise compatibility is exactly
+\[
+ (U(q)+U(r))PQ=2(uQ+vP).
+\]
+Indeed take $b=2u/P-U(q)$ if $P\ne0$, and $b=U(r)-2v/Q$ otherwise.
+The displayed identity ensures the other equation. Set $W=M^2+H$
+and $T=W-z^2$. Then $PQ=T^2-4M^2H$ and $uQ+vP=2M(T-2H)$, giving
+\[
+ F(T)=T^2-KT-(4M^2-2K)H=0,\qquad
+ T_\pm=\frac{K\pm\sqrt{K^2+4(4M^2-2K)H}}2 .
+\]
+For each root with $W\ge T$ take $z=\pm\sqrt{W-T}$, counting zero
+once and discarding the inconsistent case above. Recover
+$a=z-(q-r)/2$ and then $b$ as in (2).
+
+Since $T_-\le0<T_+$, the smaller root gives two distinct solutions.
+The sign of $W-T_+$ is the sign of
+$F(W)=(M^2-H)(M^2-H-K)$ because $W-T_->0$. A positive sign adds
+two solutions, a negative sign adds none. Equality at $H=M^2-K$
+adds one, whereas at $H=M^2$ the zero candidate is invalid.
+Distinct retained values of $z$ give distinct $a$.\hfill$\square$
+
+\newpage
+\sect{3. Equal outer values and detachment}
+Set $h=0$ and use $t=1+x$ with $x\ge0$. For a fixed side $s$ define
+\[
+ c=1+sa,\qquad d=2+sb,\qquad D=2-cd,\qquad
+ g(x)=U(1+x)-2=\frac{x^2}{1+x}.
+\]
+The function $g$ is the unsigned distance from the corresponding edge.
+Equation (1) factors into two alternatives
+\[
+   c+x=0 \quad\text{(odd)},\qquad
+   (c+x)(d+g(x))=2 \quad\text{(even)}. \tag{3}
+\]
+Indeed $c_+=-1$ in the first case and $c_+=1$ in the second.
+
+\begin{thm}
+The resonances occur at both edges exactly for
+\[
+                 (a,b)=(0,0),\quad(-1,1),\quad(1,-1).
+\]
+Near any of these points, on a side which was odd, a state detaches
+exactly for $c<0$ and its distance is $c^2/(1-c)$. On a side which was
+even, a state detaches exactly for $D>0$. Its distance satisfies
+\[
+             g(x)\sim D^2/d_0^2,
+\]
+where $d_0$ denotes $d$ at the unperturbed point. In either case the
+detaching state is unique near that edge.
+\end{thm}
+
+\begin{proof}
+At $x=0$ the odd condition cannot hold on both sides. The two mixed
+cases give $(-1,1)$ and $(1,-1)$. If both are even, adding and subtracting
+the equations $(1\pm a)(2\pm b)=2$ gives $ab=0$, $2a+b=0$.
+Each listed pair satisfies the conditions.
+
+Near an odd side we can take $|c|<1/8$ and $0<d<4$. For
+$0\le x<1/8$ one has $0\le g(x)\le x$, so the even product is less
+than $2$. This leaves $x=-c$, yielding the claim. Other states away
+from the edge play no role here.
+
+Near an even side, $c,d>0$. The even product increases strictly
+from $cd$ to infinity on $x\ge0$, while $c+x>0$. Thus there is
+exactly one positive root for $D>0$ and none otherwise. At a root
+\[
+ D=x\left(d+\frac{(c+x)x}{1+x}\right),\qquad
+ 0\le x\le D/d,\qquad
+ g(x)=\frac{D^2}{(1+x)\left(d+(c+x)x/(1+x)\right)^2}.
+\]
+As the parameters return to the resonant point through states with
+$x>0$, the bound forces $x\to0$ and the denominator tends to
+$d_0^2>0$. This argument requires no regularity of the parameter path.
+\end{proof}
+In each case equality in the sign test retains the threshold resonance.
+The zero potential is included because the support may be a subset of
+the three sites. Requiring all three values nonzero removes the origin.
+
+\newpage
+\sect{4. Tangencies and relation to previous work}
+At the origin $D=-s(2a+b)-ab$ and $d_0=2$. Both states therefore
+detach exactly when $-ab>|2a+b|$ locally. In particular, along
+$a=t,\ b=-2t$, the detuning on both sides is $2t^2$, giving
+$g\sim t^4$ on each side. The two states lie on opposite sides of the band.
+
+At $(-s,s)$ write $a=-s+\alpha$, $b=s+\beta$. On side $s$ the odd
+state detaches for $-s\alpha>0$ and has distance asymptotic to $\alpha^2$.
+On side $-s$ one has $D=s(\alpha+2\beta)-\alpha\beta$ and $d_0=1$.
+Along $\beta=-\alpha/2$ this gives a distance asymptotic to
+$\alpha^4/4$ on that side, for either sign of $\alpha$.
+
+\sect{Context}
+The even equation in (3) is equivalent to the extended Hubbard cubic
+of Valiente and Petrosyan [1, Eq.~(7)] with $J_K=1$, on-site interaction
+$b$, nearest-neighbour interaction $a$ and decay factor $s/(1+x)$.
+Lakaev and Ozdemir [2, Thm.~5.5] count eigenvalues in the even space.
+Hiroshima, Muminov and Kuljanov [3, Secs.~3--5] analyze the threshold
+curves with $\lambda=-a$, $\mu=-b/2$ after dividing our operator by two.
+Here resonance refers specifically to bounded solutions in position
+space. The odd channel also occurs in [4, Thms.~4.2 and 4.6].
+We use these forward equations as background. The inverse question in
+Theorem 1 specifies only two states and an ordered potential difference.
+The full-line scattering data in [5] and the half-line problem in [6]
+have different inputs.
+
+\sect{Formal verification}
+{\raggedright
+The Lean file \code{Lattice.lean} uses real rays indexed from the two
+outer sites and one central value. Real and imaginary parts reduce
+complex existence to real existence. Theorems \code{parametrize},
+\code{matching} and \code{physical} justify the change of variables.
+Theorems \code{inverse}, \code{classify}, \code{size} and \code{physicalCounting}
+prove the reconstruction and count. Theorem \code{physicalThreshold}
+gives the three points. The odd and even birth and limit theorems
+prove the local laws, with limits stated for sequences.
+The essential-spectrum background and the path substitutions above
+are included in the text.\par}
+
+\sect{References}
+{\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+[1] M. Valiente and D. Petrosyan, Scattering resonances and two-particle
+bound states of the extended Hubbard model, arXiv:0903.4574 (2009).\par
+[2] S. N. Lakaev and E. Ozdemir, The existence and location of eigenvalues
+of the one particle discrete Schroedinger operators, arXiv:1505.03645 (2015).\par
+[3] F. Hiroshima, Z. Muminov and U. Kuljanov, Threshold of discrete
+Schr\"odinger operators with delta potentials on $n$-dimensional lattice,
+arXiv:1804.05339 (2018).\par
+[4] S. S. Ulashov and S. I. Khamidov, Explicit bound states and threshold
+resonances for two identical fermions on a one-dimensional lattice,
+arXiv:2608.28125 (2026).\par
+[5] E. Korotyaev, Inverse resonance scattering for Jacobi operators,
+arXiv:0808.2805 (2008).\par
+[6] E. Korotyaev and E. Leonova, Inverse problems for Jacobi operators
+with finitely supported perturbations, arXiv:2206.06242 (2022).\par}
+\end{document}
