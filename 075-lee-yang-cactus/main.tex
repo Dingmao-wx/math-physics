@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[bookmarks=false,colorlinks=true,urlcolor=teal,citecolor=teal,
+ pdftitle={Balancing two cycles advances the first Lee-Yang zero},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{RGB}{16,74,80}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}ISING MODEL\enspace / \enspace FINITE GRAPHS}
+\fancyhead[R]{\small Two cycles with a common vertex}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink}Balancing two cycles advances\\[3pt]
+the first Lee--Yang zero\par}
+\vspace{5mm}
+\noindent\textbf{Abstract.}
+Consider two cycles meeting at a single vertex. For a fixed total length
+and a common positive Ising coupling, the first positive imaginary-field
+zero decreases strictly as the shorter cycle grows. We prove a stronger
+comparison of the partition sums on one interval containing all the first
+zeros. A two-term determinant factors the change under a transfer of one
+edge. The sign follows from the ordering of the first roots of a real
+recurrence.
+
+\section{The comparison}
+Let $G_{a,b}$ be the union of cycles of lengths $a,b\ge3$ with just one
+common vertex and no other identifications. Set $N=a+b$. At reduced
+coupling $K>0$ and uniform reduced field $\ii t$, use the normalization
+\[
+ Z_{a,b}(t)=e^{-KN}\!
+ \sum_{\sigma\in\{-1,1\}^{V}}
+ \exp\!\left(K\sum_{uv\in E}\sigma_u\sigma_v
+                +\ii t\sum_{v\in V}\sigma_v\right).
+\]
+Thus each disagreeing edge contributes $q=e^{-2K}$ and each agreeing
+edge contributes $1$. The removed factor is positive. Write
+$\tau_{a,b}$ for the least $t>0$ with $Z_{a,b}(t)=0$.
+
+\begin{theorem}
+For every $0<q<1$ the first zeros exist. If
+$a+b=c+e=N$ and $a<c\le e$, then $\tau_{c,e}<\tau_{a,b}$.
+Consequently the unique minimizing unordered pair is
+$\{\lfloor N/2\rfloor,\lceil N/2\rceil\}$, and the maximizing pair is
+$\{3,N-3\}$.
+\end{theorem}
+
+For instance, at $N=10$ the order is
+$\tau_{5,5}<\tau_{4,6}<\tau_{3,7}$. It holds at every positive finite
+temperature for a fixed positive exchange. With the activity
+$\lambda=e^{2\ii t}$, the corresponding first angle is $2\tau_{a,b}$.
+The proof below also covers positive lengths if a cycle of length two
+denotes two parallel edges and one of length one denotes a loop.
+
+\paragraph{Related comparisons.}
+The coupling monotonicity of Camia, Jiang and Newman
+\cite[Theorem 2]{cjn} compares coordinatewise ordered interactions
+(see also \cite{err}). A change of cycle lengths preserves the sum of
+the couplings, so such an ordering would force every coordinate to
+agree. Watanabe \cite[Corollary 3.9]{wat} compares a cactus with its
+finite covers. Here both connected graphs have $N-1$ vertices, so a
+cover between them could only be an isomorphism. We compare the lengths
+directly, without using either theorem.
+
+\newpage
+\section{One interval for all splittings}
+Put $z=e^{\ii t}$, $x=\cos t$, $d=1-q^2$. Define $U_j=U_j(t)$ by
+\[
+ U_0=0,\qquad U_1=1,\qquad U_{j+2}=2xU_{j+1}-dU_j.
+\]
+These functions depend on $q$ but are independent of the splitting.
+Counting the field at the destination of each step gives the matrix
+\[
+ T=\begin{pmatrix} z & qz^{-1}\\ qz & z^{-1}\end{pmatrix},
+ \qquad P_j=(T^j)_{++}.
+\]
+Indeed, multiplication sums over intermediate spins. A closed walk of
+length $j$ starting at the shared spin counts its field once, on return.
+The two walks together count that field twice. Correcting the extra
+factor and flipping all spins in the negative-root contribution gives
+\[
+ F_{a,b}(t):=\tfrac12 Z_{a,b}(t)=\operatorname{Re}(z^{-1}P_aP_b).
+\]
+The identity $T^2=2xT-dI$ gives $T^j=U_jT-dU_{j-1}I$ for $j\ge1$
+by induction. In the $++$ entry of $T^aT^b$, the intermediate negative
+spin contributes $q^2 U_a U_b$. Thus $P_aP_b=P_N-q^2U_aU_b$ and
+\begin{equation}
+ F_{a,b}= U_N-dxU_{N-1}-q^2xU_aU_b. \label{sum}
+\end{equation}
+Only the last product distinguishes the splittings.
+
+\begin{lemma}
+For $0\le q<1$ and $N\ge2$, the first positive zero $s_N$ of $U_N$
+exists and is at most $\pi/2$. For every $1\le j<N$ we have
+$U_j>0$ throughout $[0,s_N]$. Every $\tau_{a,b}$ with $a+b=N$
+exists and is at most $s_N$.
+\end{lemma}
+\begin{proof}
+At $t=0$ the differences $U_{j+1}-U_j$ start at $1$ and increase
+by $q^2 U_j$ at the next step. Induction gives $U_j(0)>0$ for $j\ge1$.
+Now $s_2=\pi/2$ and $U_1=1$. If the first two claims hold at $n\ge2$,
+then
+\[
+ U_{n+1}(s_n)=-dU_{n-1}(s_n)<0.
+\]
+Continuity gives a zero in $(0,s_n)$. The zero set on $[0,s_n]$
+is compact, hence has a least element $s_{n+1}$, and $U_{n+1}$ stays
+positive before it. Since $s_{n+1}<s_n$, all the required lower
+indices are positive even at $s_{n+1}$. This completes the induction.
+
+At $s_N$ the first term in \eqref{sum} vanishes and both remaining
+terms are nonpositive. At $0$ the spin sum is positive, since the two
+constant configurations have weight one and all terms are nonnegative.
+The same compactness argument gives $\tau_{a,b}\le s_N$ and positivity
+of $F_{a,b}$ before this zero.
+\end{proof}
+
+\newpage
+\section{Transferring one edge}
+Suppose $b\ge a+2$. The real recurrence gives
+\[
+ U_{a+1}U_{b-1}-U_aU_b=d^aU_{b-a-1}.
+\]
+For $a=0$ this is immediate. For $a\ge1$, expanding $U_{a+1}$ and
+$U_b$ cancels the terms in $2x$ and leaves
+$d(U_aU_{b-2}-U_{a-1}U_{b-1})$, proving the identity by induction.
+Subtracting \eqref{sum} for the two splittings yields the exact change
+\begin{equation}
+ F_{a+1,b-1}(t)-F_{a,b}(t)
+   =-q^2\cos(t)\,d^a U_{b-a-1}(t). \label{change}
+\end{equation}
+\begin{proof}[Proof of Theorem 1]
+Here $N\ge4$, so $s_N<s_2=\pi/2$. Also $1\le b-a-1<N$.
+Lemma 2 therefore makes the right side of \eqref{change} strictly
+negative on the entire interval $[0,s_N]$ for $0<q<1$.
+Iterating $c-a$ times gives $F_{c,e}<F_{a,b}$ there. At
+$t=\tau_{a,b}$ the former is negative, so it has already crossed zero.
+This proves the strict comparison. The extreme values of the shorter
+simple cycle length are $3$ and $\lfloor N/2\rfloor$, as claimed.
+\end{proof}
+
+\paragraph{Endpoints.}
+For $q=1$ the spins are independent, giving
+$Z_{a,b}=(2\cos t)^{N-1}$ and first zero $\pi/2$.
+For $q=0$ only the two constant configurations remain, giving
+$Z_{a,b}=2\cos((N-1)t)$ and first zero $\pi/(2(N-1))$.
+Both endpoints give ties. The first zeros approach these values:
+the finite sum converges uniformly on compact intervals, so there are
+no zeros bounded away below either limiting first zero. At $q=0$ use
+the sign change across that zero for the upper bound, and at $q=1$
+use $\tau_{a,b}\le\pi/2$.
+
+\paragraph{Formal verification.}
+In \code{Cactus.lean}, \code{walk} sums over Boolean spins and
+\code{IsFirst} uses the least positive zero of the complex sum.
+The declarations \code{formula}, \code{window}, \code{first\_in},
+\code{det} and \code{products} implement the proof above.
+Theorems \code{ordering}, \code{balanced} and \code{thermal} give
+the order and minimum. The endpoint checks cover the free first zero
+and equality across frozen splittings. The limiting argument and the
+explicit frozen zero are analytical observations outside the formalization.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{cjn} F. Camia, J. Jiang and C. M. Newman.
+Monotonicity of Ursell functions in the Ising model.
+\emph{Commun. Math. Phys.} \textbf{401} (2023), 2459--2482.
+\href{https://arxiv.org/abs/2207.12247}{arXiv:2207.12247}.
+\bibitem{err} F. Camia, J. Jiang and C. M. Newman.
+Erratum to: Monotonicity of Ursell functions in the Ising model (2026).
+\href{https://arxiv.org/abs/2611.09151}{arXiv:2611.09151}.
+\bibitem{wat} Y. Watanabe.
+A covering conjecture for the first Lee--Yang zero of the ferromagnetic
+Ising model (2026).
+\href{https://arxiv.org/abs/2612.02542v1}{arXiv:2612.02542v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
