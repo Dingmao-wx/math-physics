@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{22,65,88}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Uniform tunnelling near half flux on an even cycle},pdfauthor={},pdfcreator={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Uniform tunnelling on an even cycle}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\newcommand{\sect}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\LARGE\bfseries\color{ink}Uniform tunnelling near half flux\\[3pt] on an even cycle\par}
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.6pt}
+\begin{quote}\small
+Two equal on-site potentials create a pair of high-energy states on a magnetic cycle.
+We estimate their splitting with a relative error uniform in the length and in the flux, even when destructive interference makes the splitting arbitrarily small. A trial state at the half-flux energy retains the exact cancellation factor in the residual. We also bound the transfer probability at every time and locate the first crossing of a prescribed probability.
+\end{quote}
+
+\sect{1. The uniform estimate}
+Consider the cycle $C_{2m}$ with $m\ge2$. Its Hermitian adjacency matrix $H$ has
+$|H_{j,j+1}|=1$ and $\prod_{j=0}^{2m-1} H_{j,j+1}=e^{\ii\phi}$,
+with indices taken modulo $2m$. Add $Q\in\R$ to the diagonal at $0$ and $m$.
+Write $P(t)=|(e^{-\ii tH})_{m0}|^2$. For $Q>0$ put
+\[
+ q=\frac{2}{Q+\sqrt{Q^2+4}},\qquad c=\cos(\phi/2),\qquad G=4Qq^m|c|.
+\]
+
+\noindent\textbf{Theorem.}
+For any real $Q$, the identity $P(t)=0$ for every $t\ge0$ holds exactly when
+$\phi\equiv\pi\pmod{2\pi}$. For $Q\ge64$ there are precisely two eigenvalues above $2$, counted with multiplicity. Their absolute difference $\Delta$ satisfies
+\begin{align}
+ |\Delta-G|&\le 300Q^{-2}G, \label{gap}\\
+ |P(t)-\sin^2(\Delta t/2)|&\le 128Q^{-2}\qquad (t\in\R). \label{dyn}
+\end{align}
+If $c\ne0$, then $\Delta>0$ and the first phase opposition of this pair occurs at $T=\pi/\Delta$, with
+\begin{equation}
+ |GT-\pi|\le600\pi Q^{-2},\qquad P(T)\ge1-128Q^{-2}.\label{time}
+\end{equation}
+
+For fixed $m$ and $0\ne h=\phi-\pi\to0$, as $Q\to\infty$ we obtain
+\[
+ \Delta=2|h|Q^{1-m}\bigl(1+O_m(Q^{-2}+h^2)\bigr),\qquad
+ T=\frac{\pi Q^{m-1}}{2|h|}\bigl(1+O_m(Q^{-2}+h^2)\bigr).
+\]
+There is no lower bound on $|h|$. Indeed $Qq=1-q^2$ and
+$2|\sin(h/2)|=|h|(1+O(h^2))$. For variable $m$, retaining $q^m$ matters.
+If $m/Q^2\to b<\infty$, then $m\log(Qq)\to-b$, giving a factor $e^{-b}$ relative to the fixed-length leading scale.
+
+\sect{Context}
+Large potentials induce tunnelling on graphs \cite{lly} and high-fidelity transfer on paths and graphs with loops \cite{kv,ls}. Exact suppression on even cycles is established in the chiral walk literature \cite{zi,sett,song}. In a continuous circular double well the leading term also exhibits cosine interference \cite[Theorem 1.4]{bhr}. An additive remainder there allows the leading term to vanish within the error. Here the right side of \eqref{gap} itself vanishes at cancellation.
+\newpage
+\sect{2. Two sectors and a common trial energy}
+A diagonal unitary gauge puts the phase $z=e^{\ii\phi/2}$ on the two bonds with row indices $m-1$ and $2m-1$ and phase $1$ elsewhere in the forward direction. Choose successive diagonal phases to match the desired entries along the first $2m-1$ bonds. The product condition fixes the last entry. This preserves probabilities and eigenvalues.
+
+The two isometries $v\mapsto(v,\pm v)/\sqrt2$ give orthogonal invariant sectors. In these coordinates the restrictions are $A_w$, $w=z,-z$, with
+\[
+ (A_w v)_j=v_{j-1}+v_{j+1}+Q\mathbf1_{\{j=0\}}v_0,\qquad
+ v_{-1}=\bar w v_{m-1},\quad v_m=w v_0
+\]
+for $0\le j<m$. When $m=2$ the two contributions at the same neighbour add. With $U_w(t)=e^{-\ii tA_w}$, the transfer amplitude in this gauge equals
+\begin{equation}
+ \tfrac12\bigl((U_z(t))_{00}-(U_{-z}(t))_{00}\bigr).\label{amp}
+\end{equation}
+If $c=0$, then $-z=\bar z$ and $A_{-z}=A_z^{\mathsf T}$. Transposing the exponential preserves its diagonal. Conversely the $m$th derivative of a vanishing amplitude at zero is zero. The two shortest walks, neither of which can use a diagonal step, give $(H^m)_{m0}=z+\bar z=2c$. This proves the blocking criterion for all $Q$.
+
+\sect{Construction of the high states}
+Henceforth $u=2/Q\le1/32$ with $Q\ge64$. For $0<x\le u$ put
+$E(x)=x^{-1}+x$, $B(x)=x^{-1}-x$, $a=x^m$ and $d=1-a^2$. Set
+\[
+ f_j(w,x)=\frac{(1-wa)x^j+(w-a)x^{m-j}}{d}\qquad (0\le j\le m).
+\]
+Here $f_0=1$ and $f_m=w$. Each geometric term satisfies the interior recurrence at energy $E(x)$. Substitution of $f_1$ and $\bar w f_{m-1}$ at zero gives, on the first $m$ coordinates,
+\begin{equation}
+ (A_w-E(x)) f=R(w,x)e_0,\qquad
+ dR(w,x)=Qd-B(x)(1+a^2-2a\Rea w).\label{res}
+\end{equation}
+The polynomial $xdR$ takes the value $-1$ at zero and is positive at $u$, since $Qu=2$ and $2(1-a^2)>(1+a)^2$ there. A root $x_w\in(0,u)$ gives an eigenvalue $\lambda_w=E(x_w)>2$. Each sector has at most one such eigenvalue counting multiplicity. Every two-dimensional subspace contains a nonzero vector with coordinate zero at the well. Its Rayleigh quotient is at most $2$ by $2|v_jv_k|\le |v_j|^2+|v_k|^2$ on each bond. This excludes a two-dimensional spectral subspace above $2$. Since $E$ is strictly decreasing here, the root is unique.
+
+Choose $r=x_{\ii}$. Equation \eqref{res} gives the exact identities
+\begin{equation}
+ Q=B(r)\frac{1+r^{2m}}{1-r^{2m}},\qquad
+ R(w,r)=K\Rea w,\qquad K=\frac{2Qr^m}{1+r^{2m}}.\label{K}
+\end{equation}
+The same energy $E(r)$ now serves both sectors, for every flux.
+
+As a check, for $m=2$ each sector is a two-by-two matrix with off-diagonal entry $1+\bar w$. Its high eigenvalue is $(Q+\sqrt{Q^2+8+8\Rea w})/2$. Rationalizing the difference gives
+\[
+ \Delta=\frac{8|c|}{\sqrt{Q^2+8+8c}+\sqrt{Q^2+8-8c}},
+\]
+which has leading term $4|c|/Q$ even for vanishingly small nonzero $c$.
+\newpage
+\sect{3. Relative splitting and dynamics}
+For $0<x\le u$ the bound $(1+a)/d\le2$ gives
+$|f_j(w,x)|\le2(x^j+x^{m-j})$. Summing geometric series yields
+\begin{equation}
+ \max_{1\le j<m}|f_j|\le4u,\qquad \sum_{j=1}^{m-1}|f_j|\le8u.\label{tail}
+\end{equation}
+Write $v=f(w,x_w)$ and $D=\lambda_w-E(r)$. Multiplication of \eqref{res} at $r$ by $v^*$ gives
+\[
+ D\,v^* f(w,r)=K\Rea w,\qquad |v^* f(w,r)-1|\le32u^2 .
+\]
+Consequently $|D-K\Rea w|\le32u^2|D|$. This step avoids subtracting two approximations whose individual errors could exceed the gap.
+
+\sect{Replacing the implicit scale}
+Let $g=2Qq^m$. Since $B(q)=Q$ and $B$ decreases, \eqref{K} implies $q\le r$. In fact
+\[
+ 1-\frac qr=\frac{(Q-B(r))q}{1+qr}\le 2r^{2m}
+\]
+by $Qq\le1$. Bernoulli's inequality gives
+$1-(q/r)^m\le 2mr^{2m}\le 2r^2$, using $m\le4^{m-1}$ and $r\le1/2$.
+Thus
+\[
+ 1-u^2\le\frac{K}{g}=\frac{(r/q)^m}{1+r^{2m}}\le
+ \frac{1}{1-2u^2}\le1+4u^2.
+\]
+It follows that $|D|\le (1+4u^2)g|\Rea w|/(1-32u^2)\le2g|\Rea w|$. Inserting this bound above yields
+\[
+ |D-g\Rea w|\le (64+4)u^2 g|\Rea w|\le75u^2g|\Rea w|.
+\]
+Subtract the two estimates with signed leading terms for $w=z,-z$ and use the reverse triangle inequality. Since $G=2g|c|$, we obtain \eqref{gap} including $c=0$. If $G>0$, then $\Delta\ge G/2$ and $|GT-\pi|=\pi|G-\Delta|/\Delta$, giving the first bound in \eqref{time}.
+
+\sect{An estimate uniform in time}
+Fix $w$ and abbreviate $U=U_w(t)$. The entries of $U$ have modulus at most one by unitarity. For $j\ne0$, the $(j,0)$ entry of $A_w U=U A_w$ has at most two hopping terms on the left. The right side has $Q U_{j0}$ and two hopping terms. Hence $|U_{j0}|\le4/Q=2u$. As $v^*U=e^{-\ii t\lambda_w}v^*$ and $v_0=1$, \eqref{tail} gives
+\[
+ |U_{00}-e^{-\ii t\lambda_w}|
+ \le\sum_{j=1}^{m-1}|v_j|\,|U_{j0}|\le16u^2.
+\]
+Taking the half-difference in \eqref{amp} preserves the error bound. Both amplitudes have modulus at most one. Squaring their moduli costs a factor of at most two, and the ideal squared modulus is $\sin^2(\Delta t/2)$. This proves \eqref{dyn} and the remaining bound of \eqref{time}.\hfill$\square$
+\newpage
+\sect{4. Which transfer time?}
+For $c\ne0$, the explicit time $\pi/G$ also gives high fidelity. From \eqref{gap} and \eqref{dyn},
+\[
+  1-P(\pi/G)\le \frac{128}{Q^2}+\left(\frac{150\pi}{Q^2}\right)^2,
+\]
+since $1-\sin^2(\pi/2+s)\le s^2$. This choice needs no eigenvalue computation. Replacing $\Delta$ by $G$ in the profile for arbitrarily many periods would instead accumulate phase error.
+
+Put $\eta=128/Q^2$. For $\eta<p\le1-\eta$, let $t_p$ denote the first nonnegative time at which $P(t)=p$. This time exists and satisfies
+\[
+ \frac{2}{\Delta}\arcsin\sqrt{p-\eta}\le t_p\le
+ \frac{2}{\Delta}\arcsin\sqrt{p+\eta}.
+\]
+Indeed, before the left endpoint the upper envelope from \eqref{dyn} is strictly below $p$. At the right endpoint the lower envelope is at least $p$. Continuity and compactness give a first crossing. For fixed $0<p<1$ the function $\arcsin\sqrt p$ has bounded derivative in a neighbourhood of $p$, so
+\[
+ t_p=\frac{2\arcsin\sqrt p}{G}\bigl(1+O_p(Q^{-2})\bigr).
+\]
+At the moving level $1-\eta$, the phase $\Delta t_{1-\eta}$ lies between $\pi-2\arcsin\sqrt{2\eta}$ and $\pi$. Thus $Gt_{1-\eta}=\pi+O(Q^{-1})$. Every maximizer on $[0,2T]$ obeys $|\Delta t-\pi|\le2\arcsin\sqrt{2\eta}$ by comparison with $P(T)$. These statements allow small rapid oscillations and require no assertion of perfect transfer at finite $Q$.
+
+\sect{Scope of the formal check}
+The companion Lean 4 development uses half-length $n+2$ for $n\in\mathbb N$.
+The matrix \texttt{ringH} uses the two-bond gauge. Theorems \texttt{Flux.physical} and \texttt{Flux.top\_pair} verify the amplitude and the high eigenspaces of this full matrix.
+Theorems \texttt{Flux.uniform} and \texttt{Flux.exact\_zero} establish the finite bounds and the criterion $\cos(\phi/2)=0$. The formal proof of necessity differentiates the two equal return functions, propagating their equality along the paths. The gauge reduction, asymptotic expansions and crossing consequences are given analytically in this paper.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{lly} Y. Lin, G. Lippner and S.-T. Yau, Quantum tunneling on graphs, \arx{1101.2660} (2011).
+\bibitem{kv} S. Kirkland and C. M. van Bommel, State transfer on paths with weighted loops, \arx{2112.02369} (2021).
+\bibitem{ls} G. Lippner and Y. Shi, Strong quantum state transfer on graphs via loop edges, \arx{2404.01173} (2024).
+\bibitem{zi} Z. Zimbor\'as et al., Quantum transport enhancement by time-reversal symmetry breaking, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3734483/}{Sci. Rep. 3, 2361} (2013).
+\bibitem{sett} A. Sett, H. Pan, P. E. Falloon and J. B. Wang, Zero transfer in continuous time quantum walks, \arx{1902.11115} (2019).
+\bibitem{song} X. Song and H. Lin, Zero transfer on mixed graphs, \arx{2608.10643} (2026).
+\bibitem{bhr} V. Bonnaillie-No\"el, F. H\'erau and N. Raymond, Semiclassical tunneling and magnetic flux effects on the circle, \arx{1505.04524} (2015).
+\end{thebibliography}
+\endgroup
+\end{document}
+
