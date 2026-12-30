@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={When two heat peaks merge on a circle}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{18,66,79}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}When two heat peaks merge on a circle}
+\fancyhead[R]{\small\color{ink}Circular heat flow}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tz}{T_{\rm lin}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} When two heat peaks merge on a circle\par}
+\vspace{6pt}
+{\large Strict dependence on separation and mass ratio}
+\end{center}
+\begin{abstract}
+Two point sources diffuse on a circle. We determine how long their two maxima persist. The transition time increases strictly as the sources move apart or their masses become more balanced. Only equal antipodal sources keep two peaks forever. A log ratio of heat-kernel derivatives reduces the count of maxima to a single crossing problem. For small separation the transition time differs from its real-line analogue by an exponentially small relative error, uniformly over all mass ratios. We also give an explicit algebraic error bound and a Lean verification of the phase diagram and that bound.
+\end{abstract}
+\sect{1\quad The transition}
+Write $\HH_t$ for the mass-one heat kernel of $\partial_t=\partial_x^2$ on
+$\R/(2\pi\mathbb Z)$. Let $0<a\le\pi$ be the shorter distance and let
+$p=\min(q,1/q)$ for a positive ratio $q$ of the two masses. With $m=a/2$ the profile, up to a rigid motion and a common positive multiplier, is
+\[
+ u(d,t)=p\HH_t(m-d)+\HH_t(m+d).
+\]
+A peak means a strict local maximum. We count distinct points, including at the transition itself.
+
+\begin{theorem}
+For each $(a,p)$ there is a unique $T\in(0,\infty]$ such that $u$ has two peaks for $0<t<T$ and one for every finite $t\ge T$. The map $T(a,p)$ is strictly increasing in each variable and $T=\infty$ exactly at $(\pi,1)$.
+\end{theorem}
+
+\begin{theorem}
+Let $s\ge0$ solve $\sinh s-s=-\log p$, and set
+\[
+ \Tz=\frac{a^2}{8\cosh^2(s/2)}.
+\]
+For $0<a\le1/4$ one has $|T/\Tz-1|\le 2a^2$. As $a\downarrow0$ the same relative error is $O(\exp(-c/a^2))$ for an absolute $c>0$, uniformly in $0<p\le1$.
+\end{theorem}
+
+Thus the unnormalized ratio gives opposite strict directions on the two sides of $1$. For example, equal nearby sources merge at time $a^2/8$ to leading order. A diffusion coefficient $D>0$ divides all times by $D$.
+
+The circular scale-space theory of Huckemann et al.\ [1] controls the number of modes as smoothing increases. Critical bandwidths also occur in circular testing [2]. Here we compare the transition times of \emph{different} initial measures. The real-line threshold in Theorem 2 is classical [3]. Its uniform accuracy under wrapping requires a separate estimate.
+
+\newpage
+\sect{2\quad A comparison for one kernel}
+Normalize $K_t(x)=\HH_t(x)/\HH_t(\pi)$. Jacobi's formulas [4] give, for $z=\cos x$,
+\[
+ K_t(x)=F_t(z),\qquad
+ F_t(z)=\prod_{n=0}^\infty\frac{c_n+z}{c_n-1},\qquad
+ c_n=\cosh((2n+1)t).
+\]
+Indeed, $2\pi\HH_t(x)=1+2\sum_{j\ge1}e^{-j^2t}\cos(jx)$ is
+$\theta_3(x/2,e^{-t})$. Taking the quotient of the products at $x$ and $\pi$ cancels the factors independent of $x$. All our peak comparisons are invariant under this normalization.
+
+Put $H_t=F_t'$, $J_t=\log H_t$, and $B_t=J_t'$, where primes refer to $z$. Define
+\[
+ w_n=(c_n+z)^{-1},\qquad S=\sum_n w_n,\qquad P=\sum_n w_n^2 .
+\]
+Then $H_t=F_tS>0$, and
+\[
+ B_t(z)=S-P/S,\qquad S-w_0\le B_t(z)\le S.                 \tag{1}
+\]
+The series and the differentiated series used here converge uniformly on $[-1,1]$ for $t$ in any compact subinterval of $(0,\infty)$. Indeed, they admit geometric majorants times polynomials in $n$, and the logarithms of the product factors are at most $2/(c_n-1)$.
+
+\begin{lemma}
+$B_t(z)$ is positive and strictly decreasing separately in $t$ and $z$.
+For $z_1<z_2$ in $[-1,1]$, the difference $J_t(z_2)-J_t(z_1)$ decreases strictly from infinity to zero as $t$ increases.
+\end{lemma}
+\begin{proof}
+Each weight decreases strictly in either variable. The partial derivative of $S-P/S$ with respect to $w_i$ is
+\[
+ \frac{(S-w_i)^2+P-w_i^2}{S^2}>0.
+\]
+The partial derivatives are bounded by $2$, so termwise differentiation along either parameter is valid. Also $S>w_0$. As $t$ tends to infinity, $S(t,-1)\to0$ by dominated convergence. As $t\downarrow0$, the sum of the terms with $n\ge1$ at $z=1$ diverges, since each fixed term tends to $1/2$. Integrating (1) between the two arguments proves the claim.
+\end{proof}
+
+On $0<x<\pi$ the negative spatial derivative $g_t(x)=-K_t'(x)$ and its logarithmic slope satisfy
+\[
+ g_t(x)=\sin x\,H_t(\cos x)>0,\qquad
+ L_t(x)=\frac{g_t'(x)}{g_t(x)}=\cot x-\sin x\,B_t(\cos x).       \tag{2}
+\]
+In particular $L_t$ is strictly increasing in time. Its sign is that of
+$C_t(x)=\cos x-\sin^2 x\,B_t(\cos x)$. This expression decreases strictly up to $\pi/2$ and is negative thereafter. Consequently $g_t$ has a unique maximum at a point $b(t)\in(0,\pi/2)$. By (1), $b(t)$ increases continuously and strictly from $0$ to $\pi/2$.
+
+\newpage
+\sect{3\quad Counting peaks by a log ratio}
+We first consider $0<m<\pi/2$. For $|d|<m$ set
+\[
+ R_t(d)=\log g_t(m+d)-\log g_t(m-d).
+\]
+It is odd, $R_t(0)=0$, and $R_t(m-)=+\infty$. The derivative of the normalized two-source profile equals $p g_t(m-d)-g_t(m+d)$, with the sign of $\log p-R_t(d)$. For $0<d<m$, Lemma 1 makes $R_t(d)$ strictly increasing in $t$.
+
+\begin{lemma}
+On $0\le d<m$ the ratio logarithm is strictly increasing if $C_t(m)\ge0$. Otherwise it first decreases strictly to a unique minimum and then increases strictly.
+\end{lemma}
+\begin{proof}
+Suppress $t$. By (2),
+\[
+ R'(d)=\frac{\sin(2m)-W(d)}{\sin(m-d)\sin(m+d)},\qquad
+ W(d)=\sin(m-d)\sin(m+d)\sum_{\pm}\sin(m\pm d)B(\cos(m\pm d)).
+\]
+We show $W$ strictly decreases. Truncate $F$ to its first $N$ factors. The polynomial has $N$ distinct roots below $-1$, so its derivative has $N-1$ roots $-c$ below $-1$ by Rolle's theorem. The corresponding $B_N$ is the sum of $1/(z+c)$ over these roots. Equation (1) with finite sums gives $B_N\to B$.
+
+Write $u=\cos m$ and $x=\cos d$. The contribution of a single root to $W_N(d)/(x+u)$ is
+\[
+ 2\sin m\,
+ \frac{(x-u)(cx+u)}
+ {(x-u)^2+2u(c+1)(x-u)+2u^2(c+1)+c^2-1}.
+\]
+This follows by multiplying the two denominators and using
+$\sin(m-d)\sin(m+d)=x^2-u^2$. Put $v=x-u$, $A=u(c+1)$ and $D=2u^2(c+1)+c^2-1$. The fraction becomes $(cv^2+Av)/(v^2+2Av+D)$. Its derivative has numerator
+\[
+ A(2c-1)v^2+2cDv+AD>0 .
+\]
+The quotient $W_N(d)/(\cos d+u)$ is therefore nonincreasing in $d$, a property inherited by the limit. Since $W(d)>0$ on $[0,m)$ and the removed factor decreases strictly, $W$ decreases strictly. Finally $W(m)=0$ and $R'(0)=2L(m)$. These facts prove the two alternatives.
+\end{proof}
+
+By reflection, the profile has two peaks on the short arc exactly when
+\[
+                 \exists\, d\in(0,m)\quad R_t(d)<\log p.       \tag{3}
+\]
+Indeed, for $p<1$ there is one downward crossing of the profile derivative on the strong half. On the weak half a negative-to-positive crossing followed by a positive-to-negative crossing occurs precisely in (3). Tangency gives no peak. For $p=1$ the midpoint is either the sole peak or a valley between the two peaks, by the same lemma. The equality $C_t(m)=0$ gives a sole peak.
+
+\newpage
+\sect{4\quad The other arc and the critical time}
+On the complementary arc use the same coordinates with half-length $M=\pi-m$. For $|d|<\pi-M$ the formula of Lemma 2 for $R'$ applies with $m$ replaced by $M$. Now $\sin(2M)<0$ and $W>0$. The log ratio decreases strictly, so a zero of the profile derivative can only give a minimum. For $\pi-M\le d<M$ the two terms of the derivative give a strictly positive sum, since $g_t(M-d)>0$ and $g_t(M+d)\le0$. For $-M<d\le-(\pi-M)$ the sign is negative. The sources themselves have nonzero derivative. This proves the global criterion (3).
+
+\paragraph{Nonantipodal sources.}
+Set $\tau=b^{-1}(m)$. By Lemma 2, the minimum
+$\rho(t)=\min_{0\le d<m} R_t(d)$ equals zero for $t\ge\tau$ and is negative for $t<\tau$. It is continuous, since $R_t(d)\to+\infty$ at the right endpoint locally uniformly in positive time. Comparing at the interior minimizer for the later of two times proves strict increase on $(0,\tau)$. Lemma 1 applied at any fixed $0<d<m$ gives $\rho(0+)=-\infty$. Hence
+\[
+ T(a,p)=
+ \begin{cases}
+ \rho^{-1}(\log p),&0<p<1,\\
+ \tau,&p=1 .
+ \end{cases}
+\]
+This establishes strict increase in $p$ and gives a single peak at equality.
+
+\paragraph{Antipodal sources.}
+For $m=\pi/2$ the ratio on the positive half takes the form
+\[
+ R_t(d)=J_t(-\sin d)-J_t(\sin d),\qquad 0<d<\pi/2 .
+\]
+It decreases strictly to $\lambda(t)=J_t(-1)-J_t(1)$. Both arcs are reflections of one another, with no interior peak. The strong endpoint is always a peak. The weak endpoint is a peak exactly if $\lambda(t)<\log p$, including the case $p=1$. At equality the derivative toward it is strictly negative in the open positive half. Thus (3) remains valid. By Lemma 1, $\lambda$ increases strictly and continuously from $-\infty$ to zero. Consequently $T(\pi,p)=\lambda^{-1}(\log p)$ for $p<1$, and $T(\pi,1)=\infty$.
+
+\paragraph{Comparing separations.}
+Fix $a_1<a_2\le\pi$ and first suppose $p<1$. At $t=T(a_1,p)$ let $x=m_1-d_*$ be the distance from the weak source to the unique contact, where $m_i=a_i/2$ and $d_*>0$ minimizes $R_t$ for $m_1$. We have $b(t)<m_1$, hence
+\[
+ g_t(a_2-x)<g_t(a_1-x)=p\,g_t(x)
+\]
+because $a_1-x>m_1$ and $a_2-x<\pi$. For $m_2$ the point $d=m_2-x$ witnesses (3), proving the strict comparison. For $p=1$ use strict increase of $b^{-1}$ and the infinite antipodal value. This finishes Theorem 1.
+
+
+\newpage
+\sect{5\quad A uniform bound with explicit constants}
+For $0<d<m$ write $v=d/m$ and $f(v)=\log(1+v)-\log(1-v)$. The line kernel has log ratio
+\[
+ R^{\,0}_t(d)=f(v)-md/t .
+\]
+There is a unique $r\in[0,1)$ satisfying
+\[
+ \log p=f(r)-\frac{2r}{1-r^2}.                               \tag{4}
+\]
+The right side decreases from zero to $-\infty$ with derivative $-4r^2/(1-r^2)^2$. Substitution gives $r=\tanh(s/2)$ with $s$ as in Theorem 2. Convexity of $f$ on $[0,1)$ gives
+\[
+ f(v)-\log p\ge\frac{2v}{1-r^2}.
+\]
+Equality holds at $v=r$. For $r=0$, $f(v)/v\to2$ as $v\downarrow0$. Therefore the existence condition in (3) for $R^{\,0}_t$ holds exactly for
+$t<\Tz=m^2(1-r^2)/2$.
+
+To compare kernels we first bound $S(t,1)$. The derivative of
+$P_0(x)=(1-e^{-x})/(1+e^{-x})$ is $(\cosh x+1)^{-1}$, decreasing for $x>0$. Sum the upper and lower rectangle bounds over the intervals from $(2n+1)t$ to $(2n+3)t$. Since $0\le P_0(t)\le t$,
+\[
+ 2t(S(t,1)-w_0(t,1))\le 1-P_0(t)\le 2t S(t,1).
+\]
+By (1), $w_0(t,1)\le1/2$, and
+$(1+z)/(c_n+z)\le 2/(c_n+1)$ for $-1<z\le1$, so
+\[
+ 1-2t\le 2tB_t(z)\le\frac{2(1+t)}{1+z}.                     \tag{5}
+\]
+Suppose $0<m\le1/8$, $t\le m^2$ and $0<x\le2m$. The inequalities
+$x-x^3/4\le\sin x\le x$ and $\cos x\ge1-x^2/2$ imply
+$|\cot x-1/x|\le x$ and $\sin x\ge x(1-m^2)$. By (5),
+\[
+ 1-4m^2\le \frac{2t\sin x}{x}B_t(\cos x)\le1+4m^2 .
+\]
+Indeed the upper bound follows from $(1+m^2)/(1-m^2)\le1+4m^2$. Thus (2) gives
+\[
+ \left|L_t(x)-\left(\frac1x-\frac{x}{2t}\right)\right|
+       \le 8m^2\,\frac{x}{2t}.
+\]
+Integrate from $m-d$ to $m+d$ and put $\delta=8m^2$. The resulting inequalities are
+\[
+ R^{\,0}_{t/(1+\delta)}(d)\ \le R_t(d)\ \le R^{\,0}_{t/(1-\delta)}(d).      \tag{6}
+\]
+At $t=(1+\delta)\Tz<m^2$ the left bound excludes (3), while all positive $t<(1-\delta)\Tz$ satisfy (3) by the right bound. This proves the explicit estimate, including the equal-mass case.
+
+\newpage
+\sect{6\quad The exponentially small error}
+The comparison (6) also works with an exponentially small $\delta$. A direct estimate on the periodic images proves this without locating a perturbed minimizer. This matters when $p$ is close to $1$, since the minimizing point of the real-line comparison then approaches the midpoint.
+
+For this argument restore the mass-one normalization. The periodization of the real-line heat kernel has Fourier coefficients $e^{-j^2t}/(2\pi)$, so it equals $\HH_t$. Differentiation gives
+\[
+ -\HH_t'(x)=\frac{x\,e^{-x^2/(4t)}+Q_t(x)}{2t\sqrt{4\pi t}},\qquad
+ Q_t(x)=\sum_{k\ne0}(x+2\pi k)e^{-(x+2\pi k)^2/(4t)} .
+\]
+For $|x|\le1$ and $0<t\le1$, each summand and each of its first three derivatives is bounded in absolute value by
+\[
+ C t^{-3}(1+|k|)^4 \exp\!\left(-\frac{(2\pi-1)^2 k^2}{4t}\right).
+\]
+This follows by direct differentiation and $|x+2\pi k|\ge (2\pi-1)|k|$. The majorant is summable. Factoring out the exponential for $|k|=1$ leaves a sum bounded uniformly for $t\le1$.
+
+The remainder $Q_t$ is odd. In particular the even function
+\[
+ E_t(x)=e^{x^2/(4t)}\int_0^1 Q_t'(ux)\dd u
+\]
+equals $e^{x^2/(4t)}Q_t(x)/x$ away from zero. This representation removes the apparent singularity at a source. The estimates give
+\[
+ \|E_t\|_{C^2[-1,1]}
+ \le C t^{-5} \exp\!\left(-\frac{(2\pi-1)^2-1}{4t}\right)
+ \le C' e^{-c_1/t}
+\]
+for an absolute $c_1>0$. For small $t$, $1+E_t\ge1/2$ and the same exponential estimate holds for $\log(1+E_t)$. Its derivative at zero vanishes by evenness. Two applications of the fundamental theorem of calculus therefore give, for $0<x<y\le1$,
+\[
+ |\log(1+E_t(y))-\log(1+E_t(x))|
+ \le C(y^2-x^2)e^{-c_1/t}.
+\]
+In the log ratio the common normalization cancels. Taking $x=m-d$, $y=m+d$ yields
+$|R_t(d)-R_t^{\,0}(d)|\le 4Cmd\,e^{-c_1/t}$. For $t\le m^2=a^2/4$ we may bound $4Ct e^{-c_1/t}$ by a single $\delta=C_2 e^{-c/a^2}$ independent of the masses. For sufficiently small $a$ this is less than $1/2$. Inequality (6) holds with this choice and $(1+\delta)\Tz<m^2$, so the preceding comparison proves Theorem 2.
+
+\newpage
+\sect{7\quad Formal verification and scope}
+The accompanying Lean 4 development uses a single module, \texttt{Heat.lean}. Its kernel is the normalized Jacobi product from Section 2, written as the exponential of a sum of logarithms. The theorem \texttt{Heat.jacobi} proves convergence of the product to that definition. The classical identification of this product with the ratio of Fourier series uses [4] outside Lean. No shape or monotonicity hypotheses on a kernel enter the formal statements.
+
+The following theorems use the full separation $a$ and the weaker-to-stronger ratio $p$. The variable $d$ ranges over a half-open interval of length $2\pi$. Strict local maximality is expressed by strict inequalities in a punctured neighborhood on the real line, including at the representative of the seam.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{.30\linewidth}p{.65\linewidth}@{}}
+\hline
+\textbf{Theorem in \texttt{Heat}} & \textbf{Conclusion}\\ \hline
+\texttt{phase} & The peak set has exactly two points before the critical time and exactly one thereafter.\\
+\texttt{finite\_positive} & The critical time lies in $(0,\infty)$ off the equal antipodal pair. The exceptional value is $\top$ by definition.\\
+\texttt{separation} & Strict increase in $a$ at fixed $p$, with the endpoint included.\\
+\texttt{balance} & Strict increase in $p$ at fixed $a$, with the endpoint included.\\
+\texttt{expansion} & Unique parameter (4), leading term $a^2(1-r^2)/8$, and relative error at most $2a^2$ for $a\le1/4$.\\ \hline
+\end{tabular}
+\end{center}
+
+The formal proof uses finite differences of the sums in (1), a polynomial root count for Lemma 2, and a compactness argument for contact at the transition. In particular, a tangential zero need not be classified by a nonzero second derivative. The exponential refinement in Section 6 is a separate analytic result. The explicit estimate in Section 5 is the error bound verified in Lean.
+
+\sect{References}
+\begingroup\small
+\newcommand{\refitem}[1]{\par\noindent\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{[#1]}}
+\refitem{1} S. Huckemann, K.-R. Kim, A. Munk, F. Rehfeldt, M. Sommerfeld, J. Weickert and C. Wollnik.
+The circular SiZer, inferred persistence of shape parameters and application to early stem cell differentiation.
+\emph{Bernoulli} \textbf{22} (2016), 2113--2142. \href{https://doi.org/10.3150/15-BEJ722}{doi:10.3150/15-BEJ722}.
+\refitem{2} J. Ameijeiras-Alonso et al.
+Fire seasonality identification with multimodality tests.
+\emph{Annals of Applied Statistics} \textbf{13} (2019), no.~4, Eq.~(2.4).
+\href{https://doi.org/10.1214/19-AOAS1273}{doi:10.1214/19-AOAS1273}.
+\refitem{3} H. Holzmann and S. Vollmer.
+A likelihood ratio test for bimodality in two-component mixtures with application to regional income distribution in the EU.
+\emph{AStA Advances in Statistical Analysis} \textbf{92} (2008), 57--69, Example~1.
+\refitem{4} NIST Digital Library of Mathematical Functions, Chapter 20, Theta Functions,
+\href{https://dlmf.nist.gov/20.2.E3}{Eq.~20.2.3} and
+\href{https://dlmf.nist.gov/20.5.E3}{Eq.~20.5.3}.
+\endgroup
+\end{document}
