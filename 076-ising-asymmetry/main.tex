@@ -1,0 +1,201 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
+ pdftitle={The seven-root window for a trimodal random field},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sech}{\operatorname{sech}}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The seven-root window for a trimodal random field\par}
+\smallskip
+{\large An exact threshold for unequal outer weights}
+\end{center}
+
+\begin{abstract}
+For the mean-field Ising equation with fields $-h,0,h$, we determine exactly
+which changes in the outer weights preserve seven distinct real solutions.
+At fixed temperature, field strength and central weight, the admissible
+biases form a symmetric open interval, possibly empty, before exclusion
+of zero bias. Its radius is determined by three positive critical points
+of a single bias-independent function. A derivative count proves that no
+other interval can occur. We give a monotone root isolation procedure,
+an explicit nonempty example and a Lean proof of the criterion.
+\end{abstract}
+
+\section{The bias threshold}
+
+Let $w_-,c,w_+>0$ sum to one. Write $\delta=w_+-w_-$, so that
+$w_\pm=(1-c\pm\delta)/2$ and $|\delta|<1-c$. We count all distinct
+real solutions of
+\begin{equation}
+ m=M(m):=w_-\tanh(\beta(m-h))+c\tanh(\beta m)+w_+\tanh(\beta(m+h)).
+ \tag{1}
+\end{equation}
+This is the stationarity equation in Hadjiagapiou \cite{had}, Eq.~(8),
+with the coupling scale set to one. That paper then introduces a compensating
+field in Eq.~(9) and uses a Landau expansion. The unequal-amplitude
+model of \cite{anis} also uses compensation. We keep (1) unchanged and
+count unstable as well as stable solutions. Thus seven solutions do not
+assert coexistence of seven equilibrium phases.
+
+For finite $\beta,h\in\R$ put $a=\tanh(\beta h)$, $b=a^2$, $s=1-b$,
+$x=\tanh(\beta m)$ and $D=1-x^2$. Both $s$ and $D$ are positive. Define
+\begin{align*}
+ F(m)&=b(m-cx)+s\,\frac{m-x}{D},\\
+ H(m)&=1-bx^2+2s\beta mx-\beta cbD^2-\beta s(1+x^2).
+\end{align*}
+
+\begin{theorem}
+Equation (1) has at most seven distinct roots. The function $H$ has at most
+three distinct positive zeros. Seven roots occur if and only if there
+are three such zeros $p<q<r$ and
+\[
+ \boxed{\quad |a\delta|< L,\qquad L=\min\{-F(p),\,F(q),\,-F(r)\}.\quad}
+\]
+In that case all seven roots are simple.
+\end{theorem}
+
+For $\beta>0$ and $h\ne0$, the requested asymmetric region is therefore
+empty if the triple is missing or $L\le0$. Otherwise it is exactly
+\[
+             0<|\delta|<\min\{1-c,L/|a|\}.
+\]
+In particular, removing the bias from a seven-root model always preserves
+all seven roots. For $\beta\le0$, $m-M(m)$ is strictly increasing and
+has one zero. For $h=0$ and $\beta>0$, its derivative
+$1-\beta\sech^2(\beta m)$ has at most two zeros, giving at most three roots.
+
+\newpage
+\section{Proof of the threshold}
+
+The addition law for $\tanh$ gives
+\[
+ M(m)=cx+\frac{(1-c)sx+a\delta D}{1-bx^2},
+ \qquad m-M(m)=\frac{D}{1-bx^2}\bigl(F(m)-a\delta\bigr).
+ \tag{2}
+\]
+The multiplier is positive everywhere. The bias selects a level $v=a\delta$
+of the odd function $F$. Since $|M(m)|<1$, the difference $F-v$
+is negative for $m\le-1$ and positive for $m\ge1$.
+Using $x'=\beta D$ in the expression for $F$ gives $DF'=H$.
+In particular $H$ is even.
+
+\begin{lemma}
+The function $H$ has at most six distinct real zeros.
+\end{lemma}
+\begin{proof}
+If $\beta=0$ then $H=1$. Otherwise $x$ is a one-to-one coordinate
+on the real line with range $(-1,1)$. Use $\beta m=\operatorname{arctanh}x$,
+and differentiate $H$ successively with respect to $x$. The three
+derivatives are
+\begin{align*}
+ J&=-2bx+2s\left(\beta m+\frac{x}{D}\right)+4\beta cbxD-2\beta sx,\\
+ K&=-2b+\frac{4s}{D^2}+4\beta cb(1-3x^2)-2\beta s,\\
+ N&=x\left(\frac{16s}{D^3}-24\beta cb\right).
+\end{align*}
+For instance, the derivative of $\operatorname{arctanh}x+x/D$ is
+$2/D^2$. The factor in parentheses in $N$ increases strictly with
+$|x|$. Thus $N$ has at most three zeros. Rolle's theorem bounds the
+numbers of zeros of $K,J,H$ by four, five and six, respectively.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Evenness now bounds the number of positive zeros of $H$ by three.
+Rolle's theorem applied to $F-v$ gives the seven-root bound.
+If there are seven distinct roots, each of the six intervening gaps
+contains a zero of $H$. These exhaust its zeros. The list is symmetric,
+so zero itself cannot occur in it, and the list is $-r,-q,-p,p,q,r$.
+No root of $F-v$ lies on this list, hence each root is simple,
+also for (1) by (2). Starting with the negative sign on the left, we get
+\[
+\begin{array}{c|rrrrrr}
+m&-r&-q&-p&p&q&r\\ \hline
+\operatorname{sign}(F(m)-v)&+&-&+&-&+&-
+\end{array}
+\]
+By oddness, each reflected pair gives two strict inequalities. For
+example $F(-p)>v$ and $F(p)<v$ say exactly $-F(p)>|v|$.
+Combining the pairs gives the stated minimum.
+
+Conversely, the strict test yields all six displayed signs. Adding
+points far enough to the left and right gives seven disjoint open
+intervals with opposite endpoint signs. Continuity supplies a root
+in each. The upper bound rules out any additional roots.
+\end{proof}
+
+If $0<L/|a|<1-c$ with $a\ne0$, equality at either bias endpoint
+places a root at a critical point by (2). Its derivative vanishes there,
+so the strict boundary cannot be included. Several critical values
+may tie without affecting this conclusion.
+
+\newpage
+\section{Evaluating the test}
+
+Assume $\beta>0$ and $h\ne0$. Work on $0<x<1$ and use
+$m=\operatorname{arctanh}(x)/\beta$ when evaluating $F,H,J$.
+All computations below are independent of $\delta$.
+
+\begin{enumerate}
+\item The only candidate for an interior zero of $N$ satisfies
+$D^3=2s/(3\beta cb)$. Retain $x=\sqrt{1-D}$ only if $0<D<1$.
+\item Split $(0,1)$ at these zeros and find the zeros of $K$.
+Split again using just the zeros of $K$ to find those of $J$,
+then use the zeros of $J$ to find those of $H$.
+\item At each stage, test internal division points separately for
+equality to zero. On each open piece the derivative is nonzero and
+continuous, so opposite endpoint signs give a unique interior zero
+and all other sign pairs give none. Use the actual value at $0$
+and the limit $+\infty$ at $1$ for each of $K,J,H$, as follows
+directly from their formulas.
+\end{enumerate}
+This is a finite test using exact real comparisons and inversions
+of strictly monotone functions. It makes no claim that fixed-precision
+arithmetic can resolve equality at a critical level.
+
+\subsection*{An explicit asymmetric range}
+Take $c=1/3$, $h=2/3$, $\beta\ge24$ and $|\delta|\le1/12$.
+Replace each hyperbolic tangent by the sign of its argument to obtain
+$M_\infty$. At the following points the signs are uniform in this range.
+\[
+\begin{array}{c|cccccc}
+m&-5/6&-1/2&-1/6&1/6&1/2&5/6\\ \hline
+M_\infty&-1&\delta-1/3&\delta-1/3&\delta+1/3&\delta+1/3&1\\
+\operatorname{sign}(m-M_\infty)&+&-&+&-&+&-
+\end{array}
+\]
+The margins are at least $1/12$. Every argument has magnitude at
+least $4$, so $|M-M_\infty|\le 2/(e^8+1)<1/12$ since $e^4\ge5$.
+The signs persist, and appending $-1$ and $1$ gives seven crossings.
+
+\subsection*{Formal verification}
+In \texttt{Trimodal.lean}, \texttt{seven\_iff} proves the criterion for (1)
+with arbitrary real $\beta,h$. The predicates \texttt{Seven} and
+\texttt{Eight} use ordered witnesses. The proof combines
+\texttt{residual}, \texttt{six\_limit} and \texttt{window\_iff}.
+It obtains sign alternation by injectivity between critical points,
+using Rolle's theorem. Simplicity, the isolation instructions and the
+worked example are paper deductions outside the formal statement.
+
+\begin{thebibliography}{2}
+\small
+\bibitem{had}
+I.~A. Hadjiagapiou, The random field Ising model with an asymmetric
+trimodal probability distribution, \emph{Physica A} \textbf{390}
+(2011), 2229--2239. \href{https://arxiv.org/abs/1304.6855}{arXiv:1304.6855}.
+\bibitem{anis}
+I.~A. Hadjiagapiou, The random field Ising model with an asymmetric and
+anisotropic trimodal probability distribution,
+\href{https://arxiv.org/abs/1304.2525}{arXiv:1304.2525} (2013).
+\end{thebibliography}
+\end{document}
