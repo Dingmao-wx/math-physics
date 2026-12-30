@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={},pdftitle={Bistability in a frustrated Kuramoto triangle}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{19,65,80}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Frustrated Kuramoto triangle}
+\fancyhead[R]{\small\color{ink}Stable equilibria}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\huge\bfseries Bistability in a frustrated Kuramoto\\[3pt] triangle with opposite detunings\par}
+\vspace{5pt}\noindent{\color{ink}\rule{\linewidth}{1.1pt}}
+\begin{abstract}
+A pair of sine-coupled oscillators repels across one edge and attracts through a third oscillator. We count stable phase locks for every repulsive strength and every opposite detuning of the pair. A scalar second-harmonic relation gives a fold threshold, but a transverse mode caps the bistable half-width at one. Above a computable coupling, a single stable lock persists beyond that cap. We include all equality cases and give a Lean verification of the counts and the topological boundary.
+\end{abstract}
+\section{Exact counts}
+Take three labelled phases modulo $2\pi$ with
+\begin{equation}\label{sys}
+ \dot\theta_i=\nu_i+\sum_{j\ne i}K_{ij}\sin(\theta_j-\theta_i),\quad
+ \nu=(\omega,-\omega,0),\quad K_{12}=-a,\quad K_{13}=K_{23}=1,
+\end{equation}
+where $K$ is symmetric, $a\ge0$ and $\omega\in\R$. We identify common rotations only. The velocities sum to zero, so a lock has zero common frequency. With a factor $1/3$ in front of the sum, replace $\omega$ below by $3\omega$.
+
+Write $N$ for the number of Lyapunov stable equilibria on the rotation quotient and $N_{\rm lin}$ for the number with strictly negative linearized eigenvalues there. A brace indicator equals one when its condition holds and zero otherwise. For $a>1/2$ put
+\begin{equation}\label{threshold}
+ c=\frac{1+\sqrt{1+32a^2}}{8a},\qquad
+ M=(2ac-1)\sqrt{1-c^2},\qquad W=\min\{1,M\}.
+\end{equation}
+Set $M=W=0$ for $0\le a\le1/2$.
+
+\begin{theorem}\label{main}
+Every stable equilibrium is locally asymptotically stable. For $0\le a\le1/2$,
+\[
+ N=\ind{|\omega|<1},\qquad
+ N_{\rm lin}=N-\ind{a=1/2,\ \omega=0}.
+\]
+For $a>1/2$ the two counts coincide and are given by
+\begin{equation}\label{sum}
+ N=N_{\rm lin}=\ind{-1<\omega<M}+\ind{-M<\omega<1}.
+\end{equation}
+The maximum is two, attained at zero detuning for every $a>1/2$. The common bistable set $B$ and its frontier in the parameter plane are
+\[
+ B=\{a>1/2,\ |\omega|<W(a)\},\qquad
+ \partial B=\{a\ge1/2,\ |\omega|=W(a)\}.
+\]
+\end{theorem}
+
+\newpage
+\section{Which scalar roots are stable?}
+Put $b=\pi/2$ and take the relative phases to be $t+x,t-x$ with
+\[
+ -b\le x<b,\qquad -\pi<t\le\pi .
+\]
+The phase difference determines $2x$ uniquely in $[-\pi,\pi)$, then the first relative phase determines $t$. This represents every quotient state once. All local variations use a lift to $\R^2$, including variations across a chart seam. Adding and subtracting the relative velocities in \eqref{sys} gives
+\begin{equation}\label{flow}
+ \dot x=\omega-\cos t\sin x+a\sin(2x),\qquad \dot t=-3\sin t\cos x .
+\end{equation}
+In the order $(x,t)$ this is $-\operatorname{diag}(1,3)\nabla V$ for the local potential
+\[
+ V(x,t)=-\cos t\cos x+\tfrac a2\cos(2x)-\omega x .
+\]
+The linearization is similar to $-D^{1/2}(\nabla^2 V)D^{1/2}$ with $D=\operatorname{diag}(1,3)$. Thus strict linear stability means positive definiteness of the Hessian.
+
+\begin{lemma}\label{min}
+Lyapunov stability is equivalent to strict local minimality of $V$ at an equilibrium. Each such minimum attracts a neighborhood.
+\end{lemma}
+\begin{proof}
+Equilibria are isolated. When $\cos x=0$ the first equation fixes $\cos t$. Otherwise $\sin t=0$, and the first equation for either value of $\cos t$ is a nonconstant trigonometric polynomial equation in $x$. It has finitely many roots per period, as multiplication by $e^{2ix}$ makes it a nonzero polynomial in $e^{ix}$.
+
+Take any sufficiently small closed ball around the equilibrium in a lift, with no other equilibrium in it. Every forward trajectory remaining in that ball converges to its center. Indeed, $\dot V=-V_x^2-3V_t^2$ and $V$ is bounded below on the ball. A nonstationary limit point would have a neighborhood where $-\dot V$ is bounded below by a positive number. Repeated visits to a smaller neighborhood would give infinite time in the larger one by bounded speed, a contradiction. Compactness now gives convergence.
+
+At a strict minimum, the minimum value on the sphere exceeds the central value. Nearby trajectories start below the sphere minimum and cannot leave. This applies to arbitrarily small balls. Conversely, if strict minimality fails, arbitrarily close distinct points have potential no higher than the central value. These points are nonstationary, so their trajectories immediately decrease the potential and cannot converge to the center. They must leave the fixed ball.
+\end{proof}
+
+If $\cos x=0$, $V$ is constant along the $t$ direction and $V_{tt}=0$. Both tests fail. In the interior, $\cos x>0$ forces $\sin t=0$ at equilibrium. The choice $t=\pi$ gives $V_{tt}<0$. Only $t=0$ remains, with
+\begin{equation}\label{scalar}
+ f(x)=\sin x-a\sin(2x)=\omega,\qquad -b<x<b .
+\end{equation}
+
+\newpage
+\section{Counting and locating the boundary}
+At $t=0$ the Hessian is diagonal with entries $f'(x)$ and $\cos x$. Also,
+\[
+ V(x,t)-V(x,0)=\cos x(1-\cos t),\qquad
+ \frac{\dd}{\dd x}V(x,0)=f(x)-\omega.
+\]
+Thus the first count uses roots at which $f-\omega$ crosses from negative to positive, and the strict linear count uses roots of positive slope. The crossing test follows from isolation of the roots and the mean value theorem on either side.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The function $f$ is odd with $f(b)=1$. For $z=\cos x$,
+\[
+ f'(x)=p(z)=z+2a-4az^2=z(1-2a)+2a(1-z)(1+2z).
+\]
+If $a\le1/2$ the last expression is positive for $0<z\le1$ except at $a=1/2$, $z=1$. The function increases strictly on $[-b,b]$, splitting at zero if needed. At the exceptional equilibrium $\omega=0$, $V(x,0)-V(0,0)=(1-\cos x)^2/2$.
+
+For $a>1/2$, $p(0)>0>p(1)$ and the two roots have opposite signs. The positive root is $c$ in \eqref{threshold}. Put $d=\arccos c\in(0,b)$. Then $f$ decreases strictly from $-d$ to $d$, so $f(d)=-M<0$. At the two folds $f-\omega$ has the same sign on both sides of the root. The remaining two open intervals give the entire count:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Half-difference & Image under $f$ & Endpoint mechanisms, left to right\\
+\midrule
+$(-b,-d)$ & $(-1,M)$ & transverse zero, fold\\
+$(d,b)$ & $(-M,1)$ & fold, transverse zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each map is strictly increasing with positive derivative. This proves \eqref{sum}. Both images contain zero, and their intersection is $(-W,W)$. The extension of $M$ is continuous since $c\to1$ at onset. Hence $B$ is open and its closure satisfies the weak inequalities. Every equality point with $a>1/2$ is approached vertically from within $B$, and $(1/2,0)$ is approached along $\omega=0$. This proves the frontier formula.
+\end{proof}
+
+\noindent\textbf{Where the mechanisms exchange roles.}
+For $a>1/2$, $M$ is the maximum of $a\sin(2x)-\sin x$ on $[0,b]$. Its interior maximizer $d$ has $\sin(2d)>0$, so increasing $a$ increases the maximum strictly. Evaluation at $\pi/4$ gives unbounded growth. Set $u=c^2$. Then $2a=c/(2u-1)$ and $M=(1-u)^{3/2}/(2u-1)$ with $1/2<u<1$. Consequently $M=1$ reduces to $u(1-u-u^2)=0$. The unique switch is
+\[
+ a_*=\frac{\sqrt{u_*}}{2(2u_*-1)},\qquad u_*=\frac{\sqrt5-1}{2}.
+\]
+At $|\omega|=W$ with $a>1/2$, one stable state remains except at $a_*$, where neither survives. For $a>a_*$ one stable state persists throughout $1<|\omega|<M$.
+
+\newpage
+\section{Relation to earlier work and verification}
+The equal positive coupling bound for a cycle in \cite{cycle} and the results for oriented signed cycles in \cite{signed} address different graph hypotheses. For the reciprocal isosceles network, Zhao and Zhou \cite[Proposition 1]{zhao} treat equal natural frequencies. Taking $K_1=-3a$, $K_2=3$ in their normalization recovers the strict regimes of the zero-detuning slice.
+
+The scalar reduction has a close circuit analogue. A three-junction SQUID can have two identical junctions in series on one arm \cite{zapata}. Equality of their phases selects a scalar motion, as discussed in note 7 of that work. General flux-biased circuit extrema are studied in \cite{miano}. In particular, the scalar relation \eqref{scalar}, its critical cosine and the threshold $M$ already occur in the two-harmonic current law of Goldobin et al.\ \cite[Eqns.\ (19), (20), (23)]{goldobin}, with $g=-a$ and current $\gamma=\omega$.
+
+The distinction for the triangle is the independent perturbation of $t$. Continuing the scalar increasing branch past $x=b$ would admit further roots of positive slope for $a>0$, since $f'(b)=2a$. There the transverse curvature is negative. This accounts for the endpoint at one in \eqref{sum} and explains why a scalar primary critical current alone gives the wrong count.
+
+\subsection*{Scope of the formal proof}
+The accompanying Lean file uses the half-open chart above. The identities \code{node\_model}, \code{edge\_form} and \code{node\_energy} relate the node equations, the edge quadratic form and the tilted energy to the chart. The predicate \code{states} uses positive definiteness for \code{false} and a strict minimum on an open rectangle for \code{true}. Theorems \code{reduction} and \code{count} prove the reduction, finiteness and cardinality. Theorems \code{low\_count}, \code{high\_count}, \code{diagram}, \code{attained} and \code{boundary} give the two regimes, sharp bound and frontier. Theorems \code{Mformula} and \code{crossover} verify the radical expression and the equation for $u_*$. The chart interpretation, the linearization argument, Lemma~\ref{min} and the monotonicity argument for the unique switch are analytic arguments in this note.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cycle} R. Delabays, T. Coletta and P. Jacquod, Multistability of phase-locking and topological winding numbers in locally coupled Kuramoto models on single-loop networks, \href{https://arxiv.org/abs/1512.04266}{arXiv:1512.04266} (2015, revised 2016).
+\bibitem{signed} R. Delabays, P. Jacquod and F. D\"orfler, The Kuramoto model on oriented and signed graphs, \href{https://arxiv.org/abs/1807.11410}{arXiv:1807.11410} (2018, revised 2019).
+\bibitem{zhao} X. Zhao and X. Zhou, Critical points, stability, and basins of attraction of three Kuramoto oscillators with isosceles triangle network, \href{https://arxiv.org/abs/2407.11314}{arXiv:2407.11314} (2024).
+\bibitem{zapata} I. Zapata et al., Voltage rectification by a SQUID ratchet, \href{https://doi.org/10.1103/PhysRevLett.77.2292}{Phys. Rev. Lett. \textbf{77}, 2292} (1996).
+\bibitem{miano} A. Miano et al., Hamiltonian extrema of an arbitrary flux-biased Josephson circuit, \href{https://arxiv.org/abs/2302.03155}{PRX Quantum \textbf{4}, 030324} (2023).
+\bibitem{goldobin} E. Goldobin, D. Koelle, R. Kleiner and A. Buzdin, Josephson junctions with second harmonic in the current-phase relation: Properties of $\varphi$ junctions, \href{https://arxiv.org/abs/0708.2624}{Phys. Rev. B \textbf{76}, 224523} (2007).
+\end{thebibliography}
+\endgroup
+\end{document}
