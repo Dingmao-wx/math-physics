@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,allcolors=MidnightBlue,pdfauthor={},pdftitle={Robust spectral decay with one viscous link}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MidnightBlue}Robust spectral decay with one viscous link}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{MidnightBlue}\LARGE\bfseries Robust spectral decay with one viscous link\par}
+\vspace{5pt}
+{\noindent\large Two grounded oscillators with uncertain stiffness and damping\par}
+\vspace{10pt}
+\begin{abstract}
+A single viscous damper joins two unit masses with distinct grounding
+stiffnesses. We optimize the worst spectral decay rate when the larger
+stiffness lies in an interval and the realized damping lies between two
+fixed multiples of a design variable. The two damping endpoints at the
+smallest stiffness suffice. A continuous scalar equation with a unique
+zero gives the unique design, including at zero uncertainty. The proof
+uses an exact half-plane test and a divided difference. We also isolate
+the unique stiffness ratio for which the nominal optimum has a repeated
+pole. This pole is real and strictly subdominant.
+\end{abstract}
+
+\section{Model and scope}
+Let $q=(q_1,q_2)^\top$ satisfy
+\[
+ \ddot q + c\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\dot q
+ +\begin{pmatrix}1&0\\0&1+2h\end{pmatrix}q=0,\qquad h>0,\quad c\ge0 .
+\]
+Thus $k=1+2h$ and the physical damper force is $c$ times relative velocity.
+Writing $A=1+h$, expansion of the quadratic pencil determinant gives
+\[
+ P(z)=(z^2+1)(z^2+1+2h)+2cz(A+z^2).
+\]
+Define $\rho(h,c)=-\max_{P(z)=0}\Re z$. Our objective for given
+$0<l\le H$ and $R\ge1$ is
+\[
+ \max_{s\ge0}\ \min_{l\le h\le H,\ s\le c\le Rs}\rho(h,c).
+\]
+All uncertainty is in constant parameters. For a realization in
+$[\alpha d,\beta d]$ with $0<\alpha\le\beta$, take $s=\alpha d$ and
+$R=\beta/\alpha$.
+
+Bisegna and Caruso \cite{bc} already treat nominal decay optimization.
+Their S-TMD equations in Section 4, with equal unit masses, unit primary
+stiffness and auxiliary stiffness $k$, give the model above. Their
+classification includes stationary pole real parts and ties between a
+real pole and a conjugate pair. Arnold, Gendelman and Zharnitsky
+\cite{agz} allow a full symmetric damping matrix. The direction of our
+damper is fixed. We address the interval problem and derive its scalar
+design equation directly in physical damping units. The nominal case is
+included to connect this equation to pole collisions.
+
+\newpage
+\section{An exact half-plane test}
+For $r>0$ and $c>2r$ put
+\[
+ F(h,c,r)=4r(c-r)A+\frac{16[r(c-r)]^3}{(c-2r)^2},
+ \qquad G(h,c,r)=P(-r).
+\]
+\begin{theorem}
+For $r>0$ the condition $\rho(h,c)\ge r$ is equivalent to
+\[
+ c>2r,\qquad F(h,c,r)\le h^2,\qquad G(h,c,r)\ge0. \tag{1}
+\]
+Equality in either weak inequality at a feasible point gives $\rho=r$.
+For $c>0$, every multiple root is a real double root strictly to the
+left of the spectral abscissa.
+\end{theorem}
+\begin{proof}
+At $c=0$ the roots are imaginary. For $c>0$ choose $0<a<c/2$, $b=c-a$,
+$p=ab$, $t=4p/(b-a)$ so that
+\[
+ h^2=4pA+t^2p.
+\]
+Such $a$ exists uniquely since $p$ increases strictly and $b-a$ decreases
+strictly as $a$ increases from $0$ to $c/2$. The right side goes from
+zero to infinity. Now $t(b-a)=4ab$ cancels the excess quadratic
+coefficient in the identity
+\[
+ P(z)=\big((z+a)^2+U\big)\big((z+b)^2+V\big),
+ \quad U=A+ta-a^2,\quad V=A-tb-b^2. \tag{2}
+\]
+Indeed the constant term is $A^2-4pA-t^2p=1+2h$ and the linear
+coefficient is $2(a+b)A$. We have $U>0$ since $t>4a$.
+The first pair is nonreal with real part $-a$. The second pair has
+either real part $-b<-a$ or two real roots. Its constant term
+$A-tb$ is positive by the product of constant terms, so all four roots
+are stable. The two factors are coprime. A collision occurs precisely
+at $V=0$ and then the repeated root is $-b$.
+
+The first pair requires $r\le a$, equivalent by the same monotonicity
+to the first two tests in (1), with $F(h,c,a)=h^2$. Then $r<b$, so
+the second factor has both roots in the required half-plane precisely
+when $(b-r)^2+V\ge0$. By (2) this is equivalent to $G\ge0$.
+When equality holds, $-r$ is itself a pole.
+\end{proof}
+
+For each fixed realization the usual first-order state matrix has
+characteristic polynomial $P$. Its Jordan form gives the supremal
+state-norm decay exponent $\rho$. All poles on the leading line are
+simple, so the bound by a constant times $e^{-\rho t}$ holds even at
+the endpoint. The optimization here concerns spectral rates and does
+not optimize the prefactor.
+
+\newpage
+\section{Reduction to two corners}
+\begin{theorem}
+For every $s\ge0$ the worst rate equals
+$\min\{\rho(l,s),\rho(l,Rs)\}$. For $c>0$ the rate is strictly
+increasing in $h$.
+\end{theorem}
+\begin{proof}
+Fix $r>0$ feasible at $(h,c)$. From (1),
+\[
+ 4r(c-r)\le h^2/A<h,\qquad
+ cr\le\frac{(1+r^2)(1+2h+r^2)}{2(1+h+r^2)}<1+r^2 .
+\]
+If $h$ increases to $h'>h$, the increments of $F$ and $G$ are
+$4r(c-r)(h'-h)$ and $2(1+r^2-cr)(h'-h)$, respectively.
+The former is less than $(h')^2-h^2$, and the latter is positive.
+The new tests are strict, allowing a small increase in $r$ by continuity.
+Apply this at $r=\rho(h,c)>0$.
+
+At fixed $h$ and $r$ introduce the positive coordinate $x=c/r-2$.
+Write $D(r,x)=r(x+2)$ and
+\[
+ \begin{aligned}
+ f(x)&=F(h,D(r,x),r)=4r^2(1+x)A+16r^4(1+x)^3/x^2,\\
+ B(x,y)&=A+4r^2\left(1-\frac{3}{xy}-\frac{x+y}{x^2y^2}\right).
+ \end{aligned}
+\]
+For $x,y>0$, direct subtraction gives
+\[
+ f(y)-f(x)=4r^2(y-x)B(x,y). \tag{3}
+\]
+The function $B$ is strictly increasing in each variable, since
+$(x+y)/(x^2y^2)=1/(xy^2)+1/(x^2y)$. Hence for any three ordered
+distinct points the first secant slope is strictly smaller than the
+second. This proves strict convexity of $f$. Also $G$ decreases
+strictly with $c$. Thus if (1) holds at both damping endpoints it
+holds throughout the interval. Apply this to the smaller of the two
+positive endpoint rates at $h=l$. At $s=0$ every rate is zero.
+\end{proof}
+
+The reduction leaves a subtlety at $R=1$. The two endpoint tests
+coincide identically. Equation (3) avoids dividing by a vanishing
+interval length because $4r^2B(x,x)$ is the derivative of $f$.
+The same design rule therefore applies for all $R\ge1$.
+
+\newpage
+\section{An equation for the unique design}
+In this section take $h=l$. For $0<x\le2$, define $y=R(x+2)-2$
+and choose the unique positive $m$ solving
+\[
+ (1+x)^3m^2+A x(1+x)m=h^2 .
+\]
+Put $r=\sqrt{xm}/2$ and $s=D(r,x)$. These choices give $f(x)=h^2$
+and $Rs=D(r,y)$. In the following equation $r$ varies with $x$.
+\begin{theorem}
+There is exactly one $x\in(0,2)$ with
+\[
+ \max\{B(x,y),-G(h,Rs,r)\}=0. \tag{4}
+\]
+Its $s$ is the unique maximizer, and its $r$ is the optimal worst rate.
+For known $k$ and no damping uncertainty take $h=(k-1)/2$, $R=1$.
+Then $c(k)=r(x+2)$.
+\end{theorem}
+\begin{proof}
+The positive quadratic root $m$ extends continuously to $m(0)=h$.
+At zero $G$ tends to $1+2h$. To extend the first entry of the maximum
+continuously, replace it by the sign-equivalent expression
+\[
+ \begin{cases}
+ x^2 B(x,x)=A x^2+m(x^3-3x-2),&R=1,\\[2pt]
+ xy^2 B(x,y)=Axy^2+m(x^2y^2-3xy-x-y),&R>1 .
+ \end{cases}
+\]
+The respective limits are $-2h$ and $-h(2R-2)$.
+At $x=2$, $B(2,y)\ge B(2,2)=A>0$. The modified maximum
+therefore vanishes somewhere in $(0,2)$.
+
+At any such zero $B(x,y)\le0$, so (3) yields $f(y)\le f(x)=h^2$.
+Also $G(h,Rs,r)\ge0$. Both endpoints pass (1), and the lower one
+attains $r$. To compare designs, hold this $r$ fixed. For a smaller
+$s'$ the test fails immediately if $s'\le2r$. Otherwise
+$x'=s'/r-2<x$ and $B(x',x)<B(x,y)\le0$. Hence $f(x')>h^2$.
+
+For a larger $s'$ the upper endpoint fails if $G(h,Rs,r)=0$.
+In the remaining case $B(x,y)=0$ and $f(y)=h^2$. With
+$y'=Rs'/r-2>y$ we have $B(y,y')>0$, so $f(y')>h^2$.
+Every other design thus has strictly lower worst rate. Any two zeros
+must yield the same $s$ and $r$, hence the same $x=s/r-2$.
+\end{proof}
+The scaled maximum can be bisected on $[0,2]$. No quartic root sorting
+or decision about the active constraint is needed.
+
+\newpage
+\section{Exact collision tests}
+At the lower corner of the optimal box, equality $f(x)=h^2$ forces
+$a=r$ in (2). Thus $b=r(1+x)$ and $t=4r(1+x)/x$. The double-root
+condition $V=0$ becomes
+\[
+ A x=r^2(1+x)^2(x+4). \tag{5}
+\]
+At the upper corner a collision requires $B(x,y)=0$ and (5) with
+$y$ replacing $x$, and these conditions suffice. Indeed $G=0$
+would give a real pole $-r>-b$, excluding a collision. Otherwise
+(4) forces $B=0$ and $f(y)=h^2$, permitting the same substitution.
+
+\begin{theorem}
+Let $\xi$ be the positive root of $\xi(\xi+2)^2=8$. Define
+\[
+ \delta=\frac{2(\xi+2)}{\sqrt{1+\xi}\,(\xi+4)} .
+\]
+The nominal optimum has a repeated pole precisely at
+$k=(1+\delta)/(1-\delta)$.
+\end{theorem}
+\begin{proof}
+At a nominal collision $G>0$ and hence $B(x,x)=0$.
+Multiplying by $x^3$ and using (5) gives
+$r^2(1+x)^2[x(x+2)^2-8]=0$. The cubic is strictly increasing for
+positive $x$ and the desired root lies between zero and two.
+Substituting (5) into $f(x)=h^2$ gives $h/A=\delta$.
+The difference $(1+\xi)(\xi+4)^2-4(\xi+2)^2=\xi^3+5\xi^2+8\xi$
+is positive. Thus $0<\delta<1$, giving the stated unique $k$.
+
+Conversely at this $k$ set $x=\xi$ and choose $r>0$ by (5).
+The preceding identities give $f(x)=h^2$ and $B(x,x)=0$.
+In (2) we now have $a=r$, $V=0$, so $G>0$. This is precisely the
+optimal design by (4).
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean file starts from $P$ and its explicit derivative.
+In namespace \code{Link}, \code{region} proves (1), \code{corners} proves
+the box reduction, and \code{optimal} combines existence and global
+uniqueness of the design. The two \code{Rule} collision lemmas test the
+endpoints. Theorems \code{solve}, \code{one\_critical} and \code{subordinate}
+give the nominal criterion in polynomial form, uniqueness of the
+critical $h$ and strict subdominance. The mechanical derivation and
+Jordan-form interpretation are supplied in the text.
+
+\begin{thebibliography}{2}\small
+\bibitem{bc} P. Bisegna and G. Caruso.
+Closed-form formulas for the optimal pole-based design of tuned mass dampers.
+\emph{J. Sound Vib.} 331 (2012), 2291--2314.
+\href{https://doi.org/10.1016/j.jsv.2012.01.005}{doi:10.1016/j.jsv.2012.01.005}.
+\bibitem{agz} M. Dm. Arnold, O. V. Gendelman and V. Zharnitsky.
+Maximal multiplicity method for optimal damping problem.
+\href{https://arxiv.org/abs/2609.25736}{arXiv:2609.25736} (2026).
+\end{thebibliography}
+\end{document}
