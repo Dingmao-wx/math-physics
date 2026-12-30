@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks,pdfauthor={},pdftitle={First Lee-Yang zeros of double stars}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{RGB}{18,66,86}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}First Lee--Yang zeros of double stars}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\sinc}{sinc}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} First Lee--Yang zeros of double stars}\\[7pt]
+{\large Leaf redistribution and the size of the gap}
+\end{center}
+\begin{abstract}
+We compare ferromagnetic double stars with the same number of leaves in a uniform imaginary field. A larger absolute difference between the two leaf counts gives a strictly earlier first zero. For imbalances $d<e$ and total leaf count $n$, the gap is of order $(e^2-d^2)/n^3$, uniformly over all such pairs at fixed positive couplings. We find its limiting coefficient for every pair of limiting proportions, including coincident proportions. In particular, a single transfer from balance has an effect of order $n^{-3}$, while a transfer at positive limiting imbalance fraction has an effect of order $n^{-2}$.
+\end{abstract}
+
+\heading{1\quad The comparison problem}
+Join two hubs by an edge of coupling $K$ and attach $a$ leaves to the first hub and $b$ to the second, each by an edge of coupling $J$. Both couplings are finite and strictly positive. We allow $a,b\geq 0$ and state the extrema also for $a,b\geq 1$. Set
+\[
+ n=a+b,\qquad d=|a-b|,\qquad c=\tanh J,\qquad q=e^{-2K},
+ \qquad B=\arccos(-q).
+\]
+Thus $0<c,q<1$ and $\pi/2<B<\pi$. For the resulting tree $(V,E)$ with couplings $J_{ij}$, put
+\[
+ Z_{a,b}(t)=\sum_{\sigma\in\{-1,1\}^V}
+ \exp\left(\sum_{ij\in E}J_{ij}\sigma_i\sigma_j+
+ it\sum_{j\in V}\sigma_j\right).
+\]
+Write $t_{n,d}$ for the least positive real zero in $t$. The field acts on the hubs as well as the leaves. In an activity convention $e^{2it}$ the angle is twice our parameter.
+
+\begin{theorem}\label{order}
+The first zero exists in $(0,\pi/2)$. At fixed $n$, for all feasible $d<e$ one has $t_{n,d}>t_{n,e}$. Two allocations tie exactly when their unordered pairs of leaf counts agree.
+\end{theorem}
+
+The latest first zero occurs at $d=n\bmod 2$, the earliest at $d=n$ or, with both sides nonempty, $d=n-2$. For odd $n$, moving one leaf between the two nearest balanced allocations just interchanges the hubs. This is the only tie for a single transfer. The unrestricted cases $n=0,1$ and the restricted cases $n=2,3$ each have only one unordered allocation. Equal couplings $J=K$ introduce no further ties.
+
+Watanabe's pendant-leaf calculation \cite[Proposition 5.14]{W} gives the effective angle and covers the balanced case by taking a two-vertex core. Hou, Jiang and Newman \cite{H} study motion under variation of a fixed edge and under common coupling changes on complete graphs. A transfer here removes one edge and adds another. We compare the resulting zeros by retaining the difference of the two hub angles.
+
+\newpage
+\heading{2\quad A common interval for the first zero}
+For $0\leq t<\pi/2$ define
+\[
+ \phi(t)=\arctan(c\tan t),\qquad
+ R(t)=(e^J+e^{-J})\frac{\cos t}{\cos\phi(t)}.
+\]
+Conditional on a hub spin $\sigma$, the two possible spins of one leaf give
+\[
+ \sum_{\tau=\pm1}e^{J\sigma\tau+it\tau}
+ =(e^J+e^{-J})\cos t+i\sigma(e^J-e^{-J})\sin t
+ =R(t)e^{i\sigma\phi(t)}.
+\]
+The real part is positive, so no change of argument branch occurs. The effective hub angles are $t+a\phi(t)$ and $t+b\phi(t)$. Pairing the two equal-spin choices and the two opposite-spin choices gives
+\begin{align}
+ Z_{a,b}(t)&=2e^K R(t)^n F_d(t),\label{reduce}\\
+ F_d(t)&=\cos A(t)+q\cos(d\phi(t)),\qquad
+ A(t)=2t+n\phi(t).\nonumber
+\end{align}
+
+\begin{proof}[Proof of Theorem \ref{order}]
+The phase $\phi$ increases strictly from zero. Since $A(0)=0$ and $A(B/2)\geq B$, there is a unique $T\in(0,B/2]$ with $A(T)=B$. Throughout $[0,T]$,
+\[
+ 0\leq d\phi(t)\leq n\phi(t)\leq A(t)\leq B<\pi.
+\]
+The first cosine decreases strictly and the second is nonincreasing. Moreover $F_d(0)=1+q$ and $F_d(T)=q(\cos(d\phi(T))-1)\leq0$, with equality exactly for $d=0$. The unique zero on this interval is the first one by \eqref{reduce}. If $d<e$, then $F_e(t_{n,d})<F_d(t_{n,d})=0$ by strict decrease of cosine on $[0,B]$. This proves the ordering. The sorted counts are $(n-d)/2$ and $(n+d)/2$, proving the equality assertion.
+\end{proof}
+
+\heading{3\quad The scale of one zero}
+For $0\leq u\leq1$ let $L(u)$ be the unique solution in $(0,B]$ of
+\begin{equation}\label{limit}
+ \cos X+q\cos(uX)=0 .
+\end{equation}
+The left side decreases strictly on $[0,B]$ and has opposite weak signs at the endpoints, with strict positivity at zero. Comparison at a fixed positive root as above shows that $L$ decreases strictly. In particular $L(0)=B$ and $L(1)=\pi/2$.
+
+\begin{lemma}\label{scale}
+If $n\to\infty$ and $d/n\to u$, then $nt_{n,d}\to L(u)/c$.
+\end{lemma}
+\begin{proof}
+Put $t=t_{n,d}$ and $W=n\phi(t)$. Since $0\leq W\leq B$, we have $\phi(t)\to0$ and $t\to0$. Any subsequential limit of $W$ solves \eqref{limit} by \eqref{reduce}. Compactness and uniqueness give $W\to L(u)$. Now $\phi(t)/t\to\phi'(0)=c$.
+\end{proof}
+
+\newpage
+\heading{4\quad A gap formula at all separations}
+Subtracting first-order approximations to two roots loses precision when their limiting proportions agree. We instead take the difference of their equations before passing to the limit. Write $\sinc x=\sin(x)/x$ for $x\ne0$ and $\sinc 0=1$. Define
+\[
+ D(x,y)=\sin\frac{x+y}{2}\,\sinc\frac{x-y}{2},\qquad
+ P(r,s,V)=\frac{qV^2}{2}\,\sinc\frac{(s+r)V}{2}\,\sinc\frac{(s-r)V}{2}.
+\]
+The addition formulas, including the cases of vanishing arguments, yield
+\begin{align}
+ \cos y-\cos x&=(x-y)D(x,y),\label{cos}\\
+ q\{\cos(rV)-\cos(sV)\}&=(s^2-r^2)P(r,s,V).\label{trans}
+\end{align}
+
+\begin{theorem}\label{gap}
+Fix $J,K>0$. For any sequence of feasible pairs $d<e$ with $n\to\infty$, $d/n\to u$ and $e/n\to v$, put $X=L(u)$ and $Y=L(v)$. Then
+\begin{equation}\label{result}
+ \frac{n^3(t_{n,d}-t_{n,e})}{e^2-d^2}
+ \longrightarrow
+ H(u,v):=\frac{P(u,v,Y)}
+ {c\{D(X,Y)+quD(uX,uY)\}}>0.
+\end{equation}
+This includes every point of the diagonal $0\leq u=v\leq1$.
+\end{theorem}
+\begin{proof}
+Set $r=d/n$, $s=e/n$, $t=t_{n,d}$ and $z=t_{n,e}$. By Theorem \ref{order}, $z<t$. Use the abbreviations
+\[
+ W=n\phi(t),\quad V=n\phi(z),\quad A=2t+W,\quad C=2z+V,\quad
+ p=\frac{\phi(t)-\phi(z)}{t-z}.
+\]
+The two zero equations give
+\[
+ \cos C-\cos A+q\{\cos(rV)-\cos(rW)\}
+   = q\{\cos(rV)-\cos(sV)\}.
+\]
+Since $W-V=np(t-z)$, identities \eqref{cos} and \eqref{trans} turn this into
+\begin{equation}\label{exact}
+ n(t-z)\left[\left(\frac2n+p\right)D(A,C)+qrpD(rW,rV)\right]
+ =(s^2-r^2)P(r,s,V).
+\end{equation}
+By Lemma \ref{scale} and its proof, $A,W\to X$ and $C,V\to Y$. The mean value theorem and continuity of $\phi'$ near zero give $p\to c$. Thus the bracket tends to the denominator of \eqref{result}.
+
+Indeed $0<Y\leq X\leq B<\pi$, so $D(X,Y)>0$ and $D(uX,uY)\geq0$. Both sinc arguments in $P(u,v,Y)$ lie in $[0,B]$, where sinc is strictly positive. Division in \eqref{exact} is therefore justified for all sufficiently large $n$. Using $s^2-r^2=(e^2-d^2)/n^2$ proves the claim.
+\end{proof}
+
+\newpage
+\heading{5\quad Consequences for leaf transfers}
+For $u<v$, Lemma \ref{scale} gives $H(u,v)=(X-Y)/(c(v^2-u^2))$. Setting $v=u$ directly in Theorem \ref{gap} gives
+\[
+ H(u,u)=\frac{qX^2\sinc(uX)}{2c\{\sin X+qu\sin(uX)\}},
+ \qquad H(0,0)=\frac{qB^2}{2c\sin B}.
+\]
+These evaluations give three different scales. In the table a transfer increases the imbalance by two whenever the indicated pair is feasible.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Allocations compared & Equivalent of $t_{n,d}-t_{n,e}$\\
+\midrule
+$d=o(n)$, $e=d+2$ & $4(d+1)H(0,0)/n^3$\\
+$d/n\to u>0$, $e=d+2$ & $4uH(u,u)/n^2$\\
+Most balanced and most unequal & $(B-\pi/2)/(cn)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, starting with the nearest balanced allocation and increasing absolute imbalance, the coefficient of $n^{-3}$ is $4H(0,0)$ for even $n$ and $8H(0,0)$ for odd $n$. The odd transfer that only exchanges the hubs has exactly zero gap. The last row holds with either convention on empty sides.
+
+There are constants $0<C_1\leq C_2<\infty$ depending only on the two couplings such that for all feasible $d<e$,
+\[
+ C_1\frac{e^2-d^2}{n^3}\leq t_{n,d}-t_{n,e}
+ \leq C_2\frac{e^2-d^2}{n^3}.
+\]
+Otherwise a sequence of normalized gaps would tend to zero or infinity. Each bounded range of $n$ has only finitely many positive gaps, so we may take $n\to\infty$. Compactness gives a subsequence with both proportions convergent, contradicting Theorem \ref{gap}.
+
+\heading{6\quad Formal verification}
+The companion file \texttt{Bistar.lean} uses global spin reversal to pair opposite field factors into twice a cosine. With the first hub fixed up, an aligned leaf adds $t$ at an up hub and $-t$ at a down hub. The recursion \texttt{leaves} sums alignment and opposition with weights $e^J$ and $e^{-J}$. Theorems \texttt{reduction}, \texttt{existence}, \texttt{ordering} and \texttt{same\_split} give the finite result from this real partition sum. The scaled-root proof uses monotone bounds at fixed test points. Theorems \texttt{Model.identity}, \texttt{asymptotics} and \texttt{Model.coincident} cover \eqref{exact}, \eqref{result} and its diagonal evaluation. The table and compactness corollary above are deductions on paper.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{H} Q. Hou, J. Jiang and C. M. Newman.
+Motion of Lee--Yang zeros. \href{https://arxiv.org/abs/2208.00917}{arXiv:2208.00917} (2022).
+\bibitem{W} Y. Watanabe. A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model. \href{https://arxiv.org/abs/2612.02542}{arXiv:2612.02542} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
