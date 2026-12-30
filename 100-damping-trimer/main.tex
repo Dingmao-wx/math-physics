@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{url}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pdfinfo{/Title (Endpoint damping on a fixed-end trimer) /Author ()}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\pagestyle{myheadings}
+\markright{\footnotesize ENDPOINT DAMPING ON A FIXED-END TRIMER}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries When should endpoint damping be unequal?}\\[5pt]
+{\large A finite test for a fixed-end trimer}
+\end{center}
+\begin{abstract}
+In a chain of three unit masses, hold the middle damper and the sum of the
+endpoint dampers fixed. We give an exact test for whether a small transfer
+of damping between the endpoints speeds up asymptotic decay. A quartic in
+the squared modulus of a boundary root yields at most four positive
+critical values of the squared transfer. One spectral comparison then
+settles local optimality and gives an explicit interval on which the
+answer persists. A common root on the comparison line requires a separate
+argument and implies strict deterioration for every nonzero transfer.
+The test permits multiple roots and ties between modes.
+\end{abstract}
+
+\section{The constrained problem}
+Consider $\ddot x+C_\delta\dot x+Kx=0$ with
+\[
+ K=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix},
+ \qquad C_\delta=\operatorname{diag}(a+\delta,b,a-\delta),
+ \qquad 0\leq\delta\leq a.
+\]
+Here $b$ is the total middle coefficient. For an increment $\beta$ above
+a common level $a$, set $b=a+\beta$. The physical parameters are
+nonnegative, though our comparison allows any real $b$. Following
+\cite{agz}, we minimize the largest real part of the characteristic roots.
+This objective measures the asymptotic exponential rate and does not
+control transient amplification.
+
+Write $t=\delta^2$, $A(z)=z^2+az+2$, $B(z)=z^2+bz+2$. Expanding the
+tridiagonal determinant gives
+\begin{align*}
+ \det(z^2 I+z C_\delta+K)
+ &=(A+\delta z)\big[B(A-\delta z)-1\big]-(A-\delta z)\\
+ &=P_t(z)=P_0(z)-tQ(z),\\
+ P_0&=A(AB-2),\qquad Q=z^2B .
+\end{align*}
+Define $\alpha(t)=\max\{\re z:P_t(z)=0\}$ and $s=\alpha(0)$.
+Thus $s$ needs only a quadratic and a quartic. Reflection exchanges the
+ends, explaining the dependence on $\delta^2$. The case $a=0$ has a
+single feasible choice. We assume $a>0$ below.
+
+The unrestricted symmetric design of \cite{agz} allows couplings absent
+here. The three-mass example in \cite{mnm} has two springs and free ends.
+We use the classical one-parameter $D$-decomposition principle
+\cite{gp} on the line $\re z=s$. The work specific to this chain is the
+reduction below, including the case of a persistent boundary root.
+
+\newpage
+\section{A finite test}
+Call the case exceptional if some $z$ on $\re z=s$ satisfies
+$P_0(z)=Q(z)=0$. Outside this case form
+\begin{align*}
+ J(u)&=u^2+(2bs+b^2-4)u+8s^2+4bs+4,\\
+ F(u)&=\big[(s+a)u^2-2au-2s\big]J(u)
+         +(a-b)u(4s^2-u+2bs+2).
+\end{align*}
+Use $u=s^2$ and all real roots $u>s^2$ of $F$. For each use
+$z=s+i\sqrt{u-s^2}$. Discard $Q(z)=0$. Collect the distinct positive
+real values $P_0(z)/Q(z)$ in a set $D$. Set
+\[
+             m=\min(\{a^2\}\cup D),\qquad h=m/2 .
+\]
+These are exact real comparisons. The definition works when $D$ is empty.
+
+\begin{theorem}\label{test}
+In the exceptional case $\alpha(t)>s$ for all $t>0$. Otherwise $D$ has at
+most four elements and comprises exactly the positive $t$ for which
+$P_t$ has a root on $\re z=s$. Symmetric damping is locally optimal
+precisely when $\alpha(h)>s$. In that case it is strictly optimal on
+$0\leq\delta<\sqrt m$. In the other case $\alpha(h)<s$ and every
+$0<\delta<\sqrt m$ strictly improves decay. The improving transfer has
+direction $(1,0,-1)$, or its negative after reflection.
+\end{theorem}
+
+\noindent
+In particular the test requires no decision about which branch of a
+multiple root to follow. One can compare the six real parts at the test
+parameter, or check whether all zeros of $P_h(s+y)$ lie strictly in the
+left half-plane.
+
+\begin{lemma}
+In the nonexceptional case the stated description and bound for $D$ hold.
+\end{lemma}
+\begin{proof}
+Put $w=\bar z$, $z+w=2s$ and $u=zw$. The identity
+\[
+ P_0(z)Q(w)-P_0(w)Q(z)=2(z-w)F(u)
+\]
+follows by factoring the difference of the two squares involving
+$wA(z)$ and $zA(w)$. Their difference is $(z-w)(u-2)$ and their sum
+is $2[(s+a)u+2s]$. In the remaining terms substitute
+$A(z)=B(z)+(a-b)z$ and use $B(z)B(w)=J(u)$.
+
+A root on the line makes the left side zero by conjugation. For a
+nonreal root, $F(u)=0$ and $u>s^2$. A real root gives $u=s^2$.
+The denominator cannot vanish at a boundary root in this case.
+Substitution proves the converse. The mean real part of the two roots of
+$A$ is $-a/2$, so $s+a\geq a/2>0$. The quartic and the real candidate
+give at most five values of $u$. At least one is used by a rightmost root
+at $t=0$. Each $u$ gives at most one real parameter, leaving at most four
+positive ones.
+\end{proof}
+
+\newpage
+\section{Persistent roots and strict comparisons}
+\begin{lemma}
+A common root on the line forces $\alpha(t)>s$ for every $t>0$.
+\end{lemma}
+\begin{proof}
+Since $P_0(0)=4$, a common root has $B=0$ and hence $A=0$, forcing
+$a=b$. A real common root $r$ would satisfy $r<0$. The function
+$A^2-2$ goes from $-2$ at $r$ to $2$ at zero and would have a root
+strictly to its right. Thus the common root is nonreal and $s=-a/2$.
+Now $P_t=A(A^2-2-tz^2)$. With $z=y-a/2$ the quartic factor becomes
+\[
+ G(y)=(y^2+2-a^2/4)^2-2-t(y-a/2)^2.
+\]
+Its four roots sum to zero. If all had nonpositive real part they would
+all be purely imaginary. But $\im G(iv)=atv$ for $v\in\R$, so each
+would be zero. This contradicts the nonzero linear coefficient $at$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{test}]
+The spectral abscissa is continuous, even at a multiple root. To see
+this, let $t_n\to t$. The polynomials are monic with bounded coefficients,
+so the Cauchy root bound gives a common disk for all their roots.
+Every cluster point of a sequence of rightmost roots is a root of $P_t$.
+This proves $\limsup_n\alpha(t_n)\leq\alpha(t)$. Conversely, fix a
+rightmost root $z$ of $P_t$. If $\alpha(t_n)\leq\alpha(t)-\epsilon$
+for some $\epsilon>0$ along a subsequence, each of the six distances
+from $z$ to the roots at $t_n$ is at least $\epsilon$. Their product is
+$|P_{t_n}(z)|\geq\epsilon^6$, contradicting convergence to zero.
+
+In the nonexceptional case, equality $\alpha(t)=s$ at $t>0$ requires
+$t\in D$. Thus $\alpha(t)-s$ has constant strict sign on each component
+of $(0,\infty)\setminus D$, in particular on $(0,m)$ containing $h$.
+Returning to $\delta$ proves the claim.
+\end{proof}
+
+\paragraph{Larger transfers.}
+The same calculation determines the entire improvement set. Intersect
+each component with $(0,a^2]$ and test any one point of each nonempty
+intersection. At a cut itself a root on the comparison line precludes
+strict improvement. There is equality exactly when no other root lies
+to its right. A cut can therefore occur even while a different mode
+keeps the spectral abscissa strictly above $s$. The bound of four counts
+distinct positive boundary parameters, without any assertion that each
+is a sign change or that the bound is sharp.
+
+\newpage
+\section{Two checks by hand}
+These examples illustrate both outcomes away from degeneracies.
+Put $q=b-a>0$, $c=2-a^2/4$. Suppose $c>0$ and
+$c(c-qa/2)>2$. Under $z=y-a/2$ the factor $AB-2$ is
+\[
+ \det\left(y^2I+y\begin{pmatrix}0&0\\0&q\end{pmatrix}
+       +\begin{pmatrix}c&-\sqrt2\\-\sqrt2&c-qa/2\end{pmatrix}\right).
+\]
+The constant matrix is positive definite. Every nonzero null vector of
+this pencil at a root has nonzero second component by the coupling.
+Multiplying by its conjugate transpose yields a scalar quadratic in $y$
+with three strictly positive real coefficients. Hence every such root
+has $\re y<0$.
+
+The active pair is simple, with upper member $z_0=-a/2+i\sqrt c$.
+The implicit function theorem gives
+\[
+ z'(0)=\frac{Q(z_0)}{P'_0(z_0)}
+       =-\frac{qz_0^3}{2(2z_0+a)},\qquad
+ \re z'(0)=\frac{q(2-a^2)}4 ,
+\]
+where $P'_0$ denotes differentiation in $z$. The conjugate branches
+stay rightmost for small $t$ by the strict gap and local uniqueness
+near the two simple roots. Thus
+\[
+\begin{array}{c|c|c}
+ (a,b)&c(c-qa/2)&\alpha(\delta^2)-s\\ \hline
+ (1,2)&35/16&\delta^2/4+O(\delta^4)\\
+ (3/2,151/100)&3289/1600&-\delta^2/1600+O(\delta^4)
+\end{array}
+\]
+The derivative vanishes at $a^2=2$. Theorem~\ref{test} still applies
+there without a higher-order expansion.
+
+\paragraph{Formal verification.}
+The file \texttt{Damping.lean} starts with the expanded tridiagonal
+determinant (\texttt{pencil}). It proves continuity (\texttt{alpha\_cont}),
+the exception (\texttt{common\_worse}), the crossing equivalence and
+bound (\texttt{cuts\_iff}, \texttt{four}), interval comparison
+(\texttt{interval}), and the local result (\texttt{direction},
+\texttt{main}). The examples and the mechanical interpretation are
+expository. The formal test uses exact real and complex numbers.
+
+\begin{thebibliography}{9}\small
+\bibitem{agz} M. Arnold, O. Gendelman and V. Zharnitsky,
+Maximal multiplicity method for optimal damping problem,
+arXiv:2609.25736 (2026).
+\bibitem{gp} E. N. Gryazina and B. T. Polyak,
+On the root invariant regions structure for linear systems,
+16th IFAC World Congress, Prague (2005).
+\bibitem{mnm} F. Molnar, T. Nishikawa and A. E. Motter,
+Asymmetry underlies stability in power grids,
+\emph{Nature Communications} \textbf{12} (2021),
+doi:10.1038/s41467-021-21290-5.
+\end{thebibliography}
+\end{document}
