@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Static diagonal errors in a four-site transfer chain}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{e_{#1}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Static diagonal errors in a four-site\\[4pt] transfer chain\par}
+\vspace{12pt}
+\end{center}
+\begin{abstract}
+For a path with couplings $1,b,1$, we determine the largest quadratic loss of end-to-end transfer probability under a static real diagonal error of prescribed Euclidean length. The readout time may be chosen separately for each error near the first perfect transfer. The answer is the larger of a time-dependent scalar and a two-dimensional eigenvalue. The unique positive minimizing coupling is $2/\sqrt3$, with coefficient $(11+\sqrt{13})/24$. Its worst error reverses sign under reflection. Every other positive perfect coupling has coefficient greater than one. A Lean proof checks the sharp quadratic coefficient and the minimizing coupling.
+\end{abstract}
+
+\section{The optimization problem}
+Let $H$ be the real symmetric tridiagonal matrix with zero diagonal and upper diagonal $(1,b,1)$. We fix the outer coupling as the unit of energy and put
+\[
+ F(t,d)=\big|\langle e_4,\exp(\ii t(H+\diag d))e_1\rangle\big|^2,
+ \qquad d\in\R^4 .
+\]
+The sign of $\ii$ has no effect on $F$. We call $b$ perfect if $F(T,0)=1$ for some $T>0$, and take the least such $T$. For a fixed sufficiently small $\rho>0$, set
+\[
+ W_b(\epsilon)=\max_{\|d\|_2=\epsilon}\;\min_{|h|\le\rho}
+             \{1-F(T+h,d)\}.
+\]
+The extrema exist by continuity and compactness. The window is local and independent of $\epsilon$. The expansion below is pointwise in the chain parameter. Changing the sign of $b$ conjugates the dynamics by $\diag(1,1,-1,-1)$, which leaves every diagonal error unchanged. We work with $b>0$ since $b=0$ disconnects the chain.
+
+The weighted four-vertex path already appears in the transfer constructions of Ge et al.\ [1], Lemma 13. Kirkland [2] treats time derivatives and individual edge sensitivities. Gordon et al.\ [3] bound changes in probability using perturbation norms. Local magnetic disorder and coupling disorder have also been studied statistically [4,5]. Here we optimize a deterministic joint error on four sites and compare the resulting sharp constants over the entire family of perfect couplings.
+
+\begin{theorem}
+Write $D=\sqrt{b^2+4}$. The positive perfect couplings and their first times are
+\[
+ b=\frac{2p}{\sqrt{q^2-p^2}},\qquad
+ T=\frac{\pi}{2}\sqrt{q^2-p^2},
+\]
+where $0<p<q$ are coprime integers, $p$ odd and $q$ even. With $B=b^2$ and $R=B-1+2/B$, put
+\[
+ A=\frac{R+\sqrt{R^2-4/B}}4,\qquad S=\frac{\pi^2p^2}{(B+4)^2}.
+\]
+Then $W_b(\epsilon)=\max(A,S)\epsilon^2+O_b(\epsilon^4)$. The same coefficient holds for fixed readout at $T$ and for one optimized time common to all errors.
+The minimum over positive perfect couplings is
+\[
+ C_*=\frac{11+\sqrt{13}}{24},\qquad b_*=\frac2{\sqrt3},\qquad T_*=\frac{\pi\sqrt3}{2}.
+\]
+All other positive perfect couplings have coefficient greater than one.
+\end{theorem}
+
+\section{The transfer times}
+Let $J$ reverse the sites. The two reflection sectors have orthonormal bases
+$(e_1+s e_4,e_2+s e_3)/\sqrt2$, for $s=\pm1$. In each sector the matrix is
+\[
+ H_s=\begin{pmatrix}0&1\\1&sb\end{pmatrix},\qquad
+ Z_s=H_s-sbI/2,\qquad Z_s^2=D^2I/4.
+\]
+Consequently $\exp(\ii T H_s)$ equals
+\[
+ e^{\ii sbT/2}\left(\cos(DT/2)I+(2\ii/D)\sin(DT/2)Z_s\right).
+\]
+The inner component must vanish in each sector, and the two outer phases must be opposite. These conditions are sufficient as well. Thus $DT=q\pi$ with $q$ even and $bT=p\pi$ with $p$ odd. In particular $\exp(\ii TH)=cJ$ for some $|c|=1$. Any common divisor of $p,q$ is odd, so reduction preserves the parity constraints. For a fixed ratio $b/D$ every integer representation is an integer multiple of its reduced pair. This proves the first-time formulas.
+
+\section{The local quadratic form}
+Write
+\[
+ d=(u+x,v+y,v-y,u-x),\quad z=v-u,\quad w=u+v.
+\]
+Then $\|d\|_2^2=2(x^2+y^2)+z^2+w^2$. Write $E=\diag d$.
+After multiplication by the inverse unperturbed final evolution, the loss is the squared length of the last three coordinates of the evolved first vector. Its first-order displacement is
+\[
+ \ii(hH+K)e_1,\qquad
+ K=\int_0^T e^{-\ii tH}E e^{\ii tH}\,dt .
+\]
+Indeed the derivative in $E$ solves the inhomogeneous evolution equation with source $\ii E e^{\ii tH}$ and zero initial value. The derivative in time follows by differentiation of the exponential. The matrix exponential is analytic, so the displacement remainder is uniformly $O((|h|+\|d\|_2)^2)$ near zero.
+
+The symmetric part of $E$ restricts to $\diag(u,v)$ in each sector. Its off-diagonal entries in the eigenbasis integrate to zero because the eigenvalue difference is $D$ and $DT$ is a multiple of $2\pi$. The remaining projection onto the span of $I,Z_s$ gives
+\[
+ T\left(\frac w2 I+\frac{sbz}{D^2}Z_s\right),
+ \qquad
+ \operatorname{tr}(Z_s\diag(u,v))=\frac{sbz}{2},\quad
+ \operatorname{tr}(Z_s^2)=\frac{D^2}{2}.
+\]
+Applied to $e_1$ this contributes $Tbz/D^2$ at site 3 and zero at sites 2 and 4.
+
+For the antisymmetric part the block from the negative to the positive sector is $\diag(x,y)$. Put
+\[
+ X=\frac12\begin{pmatrix}(x+y)/b-bx&-x\\x&(x+y)/b\end{pmatrix}.
+\]
+Multiplication gives $H_+X-XH_-=\diag(x,y)$. Differentiating $e^{-\ii tH_+}Xe^{\ii tH_-}$ and using the opposite final phases gives the corresponding block of $K$ as $-2\ii X$. The reverse block is its adjoint. Hence at sites $2,3,4$ the vector $(hH+K)e_1$ has entries
+\[
+ h-\ii x,\qquad Tbz/D^2,\qquad \ii\big((b-1/b)x-y/b\big).
+\]
+In particular the time displacement is perpendicular over the reals to the static displacement on the leakage coordinates. Squaring gives
+\begin{align*}
+ 1-F(T+h,d)&=h^2+Q(d)+O((|h|+\|d\|_2)^3),\\
+ Q(d)&=x^2+\big((b-1/b)x-y/b\big)^2+(Tbz/D^2)^2 .
+\end{align*}
+The constant shift $w$ drops out.
+
+For clarity, a uniform remainder $o(h^2+\|d\|_2^2)$ already suffices for the quadratic claim. Choose a fixed window on which the absolute error is bounded by half this sum for small $d$. Comparing a minimizing time with $h=0$ gives $|h|=O(\|d\|_2)$ uniformly, so the optimized loss is $Q(d)+o(\|d\|_2^2)$.
+For the stronger remainder, conjugation by $\diag(1,-1,1,-1)$ negates $H$ and fixes $E$. Complex conjugation then gives $F(t,d)=F(t,-d)$. The loss has second time derivative $2$ at the origin and remains strictly convex on a small window. The analytic implicit function theorem gives a unique interior minimizing displacement for small $d$. It is even in $d$, hence $O(\|d\|_2^2)$. The minimized loss and the loss at $h=0$ are both even analytic functions with quadratic term $Q$, giving fourth-order remainders uniform on spheres. The common-time optimum lies between the two worst losses.
+
+\section{A sharp comparison}
+On the $(x,y)$ plane the matrix of $Q$ is
+\[
+ M=\begin{pmatrix}1+(b-1/b)^2&1/B-1\\1/B-1&1/B\end{pmatrix}.
+\]
+Its trace is $R$ and its determinant is $1/B$. Since the squared norm on this plane is $2(x^2+y^2)$, its largest quotient is half its larger eigenvalue, namely $A$. The $z$ direction gives $S$, proving the formula. Each winning subspace gives unit maximizers, with their span available in case of equality.
+
+At $(p,q)=(1,2)$ we have $B=4/3$, $A=C_*\in(1/2,2/3)$ and $S=9\pi^2/256<1/2$. The only unit maximizers of $Q$ are
+\[
+ \pm\frac{(1,r,-r,-1)}{\sqrt{2+2r^2}},\qquad r=\frac{2-\sqrt{13}}{3},
+\]
+as follows from $M_{11}=13/12$, $M_{12}=-1/4$. If $p=1$ and $q\ge4$, then $B\le4/15$ and $A\ge 1/(2B)\ge15/8$. If $p\ge3$ and $B\ge4$, then $A\ge(B-1+1/B)/2>3/2$. If $p\ge3$ and $B<4$, then $S\ge9\pi^2/64>1$. These cases prove the strict comparison. They also show that the coefficient is unbounded along $p=1$ as $q$ grows.
+
+\section{Scope of the formal proof}
+The accompanying Lean file uses zero-based indices. The theorem \texttt{phase\_test} checks both phase conditions through exponentiation on explicit eigenvectors. The lemmas \texttt{physical} and \texttt{coordinates} relate the error coordinates to the full Euclidean sphere. Instead of integrating, \texttt{splitD} decomposes the diagonal as $G+[Y,H]$ with $G$ commuting with $H$. Differentiating conjugation by $\exp(tY)$ gives the commutator contribution. The lemma \texttt{uniform} bounds the joint remainder by any prescribed multiple of $\epsilon^2+h^2$ sufficiently close to zero. The theorem \texttt{optimalTime} proves matching bounds for a fixed window, using one worst direction throughout the window for the lower bound. This verifies the quadratic assertion without needing the higher-order refinement.
+
+The theorem \texttt{chain\_theorem} compares all real first-transfer pairs, with \texttt{winner} and \texttt{attained} establishing attainment. Its formal separation for other weights is $>2/3$, sufficient for strict optimality. The reduced-fraction presentation, explicit maximizing vector, stronger separation $>1$ and fourth-order remainder are proved here on paper.
+
+\begin{thebibliography}{9}
+\bibitem{ge} Y. Ge, B. Greenberg, O. Perez and C. Tamon,
+Perfect state transfer, graph products and equitable partitions,
+\href{https://arxiv.org/abs/1009.1340}{arXiv:1009.1340} (2010).
+\bibitem{k} S. Kirkland, Sensitivity analysis of perfect state transfer in quantum spin networks,
+\href{https://www.sciencedirect.com/science/article/pii/S0024379515000427}{Linear Algebra Appl.} (2015).
+\bibitem{g} W. Gordon, S. Kirkland, C.-K. Li, S. Plosker and X. Zhang,
+Bounds on probability of state transfer with respect to readout time and edge weight,
+\href{https://doi.org/10.1103/PhysRevA.93.022309}{Phys. Rev. A 93, 022309} (2016).
+\bibitem{dc} G. De Chiara, D. Rossini, S. Montangero and R. Fazio,
+From perfect to fractal transmission in spin chains,
+\href{https://arxiv.org/abs/quant-ph/0502148}{arXiv:quant-ph/0502148} (2005).
+\bibitem{z} A. Zwick, G. A. \'Alvarez, J. Stolze and O. Osenda,
+Robustness of spin-coupling distributions for perfect quantum state transfer,
+\href{https://doi.org/10.1103/PhysRevA.84.022311}{Phys. Rev. A 84, 022311} (2011).
+\end{thebibliography}
+\end{document}
