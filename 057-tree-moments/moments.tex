@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,59,77}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},pdftitle={Sharp decay of state transfer between two leaves with large equal potentials}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\mathsf T}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp decay of state transfer between two leaves\\[4pt]
+with large equal potentials\par}
+\end{center}
+\begin{abstract}
+Two large equal diagonal entries can localize a continuous-time quantum
+walk on a finite tree. We determine how fast the optimal transfer
+probability vanishes when the two leaves are locally distinguishable
+before their separation distance. If the first differing return count
+occurs one step before that distance, the probability is asymptotic to
+$4/(\Delta^2 Q^2)$, with $\Delta$ the difference in counts. If it occurs
+at least two steps earlier, the probability has order $Q^{-4}$ regardless
+of the remaining distance. A polynomial that cancels both high
+eigenvalues gives the lower bound. A second proof recovers the
+interior transition amplitude by averaging two nearby times. We give
+the full limiting classification in deleted-tree coordinates and a
+Lean verification of the classification and the sharp orders.
+\end{abstract}
+
+\heading{Statement and background}
+Let $u,v$ be distinct leaves in a fixed finite unweighted tree with
+adjacency matrix $A$. Write $d$ for their distance and put
+\[
+ H_Q=A+Q(e_ue_u^\Tr+e_ve_v^\Tr),\qquad
+ f_Q(t)=(\ee^{\ii t H_Q})_{uv},\qquad
+ P(Q)=\sup_{t\geq 0}\abs{f_Q(t)}^2 .
+\]
+We allow $Q$ to tend to $+\infty$ through all real values.
+The supremum need not be attained. Changing the sign of time conjugates
+the amplitude. If $d=1$, the tree is a single edge and
+$f_Q(t)=\ii\ee^{\ii Qt}\sin t$, so $P(Q)=1$.
+
+Suppose $d\geq 2$. Delete $u$ and $v$ and let $B$ denote the adjacency
+matrix of the remaining tree. Write $a,b$ for the respective attachment
+vertices, possibly equal, and set
+\[
+ \ell=d-2,\qquad D_j=(B^j)_{aa}-(B^j)_{bb},\qquad
+ m=\min\{j\geq 0:D_j\ne 0\}.
+\]
+Here $\min\varnothing=\infty$, and $\Delta=D_m$ when $m$ is finite.
+
+\begin{theorem}\label{thm}
+The all-time optimum obeys the following laws. The constants implicit
+in the last line may depend on the fixed tree.
+\[
+\begin{array}{ll}
+\toprule
+\text{First difference} & \text{Transfer law}\\
+\midrule
+m>\ell & P(Q)\longrightarrow 1\\
+m=\ell & P(Q)\longrightarrow 4/(4+\Delta^2)\\
+m+1=\ell & Q^2 P(Q)\longrightarrow 4/\Delta^2\\
+m+2\leq\ell & P(Q)=\Theta(Q^{-4})\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Lin, Lippner and Yau \cite[Theorem 1.3 and Section 3.1]{LLY}
+classified tunneling by local return probabilities for a normalized
+operator. Lippner and Shi \cite[Definitions 2.6--2.7 and Theorem 2.8]{LS}
+state the corresponding adjacency trichotomy in terms of closed walks
+and a liminf of the optimal probability. Their quantitative estimates
+concern transfer approaching one. Kirkland and van Bommel \cite{KvB}
+analyze readout times and fidelity on paths with weighted loops,
+where the endpoints are symmetric.
+
+To compare conventions, put $S=[e_a,e_b]$. The endpoint block of
+$(I-sA)^{-1}$ equals
+\[
+ \bigl(I_2-s^2 S^\Tr (I-sB)^{-1} S\bigr)^{-1}.
+\]
+The difference of its diagonal entries is
+$s^2\sum_{j\geq0}D_js^j$ divided by the determinant of the matrix
+inside the parentheses. That determinant has constant term one.
+Thus the first unequal full-tree return count occurs at $m+2$, with
+difference $\Delta$, or never if $m=\infty$. In particular the
+qualitative classification agrees with \cite{LS}. The critical
+constant follows by taking the squared transition amplitude in the
+limiting two-dimensional eigenbasis from the ratio calculation of
+\cite{LLY}. Our focus is the sharp rate in the two vanishing cases.
+The lower bound matters because contributions from the bounded
+spectrum can dominate the two large eigenvalues.
+
+\heading{What the two large eigenvalues contribute}
+The proof works for any fixed real symmetric $B$ satisfying
+\begin{equation}\label{cross}
+ C_j=(B^j)_{ab}=0\quad (j<\ell),\qquad C_\ell=1.
+\end{equation}
+For a tree these facts count walks along the unique shortest path.
+The matrix in the endpoint and interior coordinates is
+\[
+ H_Q=\begin{pmatrix} QI_2&S^\Tr\\ S&B\end{pmatrix}.
+\]
+Weyl's eigenvalue perturbation bound, applied to
+$\operatorname{diag}(QI_2,0)$ and the fixed remainder, gives exactly
+two eigenvalues $Q+O(1)$ counted with multiplicity. All the others
+remain bounded. For any real unit eigenvector $(x,y,z)$, where $z$
+denotes its interior part, the equations are
+\begin{equation}\label{eig}
+ (\lambda-Q)x=z_a,\qquad(\lambda-Q)y=z_b,\qquad
+ (\lambda I-B)z=xe_a+ye_b .
+\end{equation}
+For bounded eigenvalues, $x,y=O(Q^{-1})$. For either high eigenvalue,
+$\norm z=O(Q^{-1})$ and $x^2+y^2=1+O(Q^{-2})$.
+
+\begin{lemma}\label{mix}
+Let $w=xy$ for either high eigenvector. For all sufficiently large $Q$
+the high eigenvalues $h_1,h_2$ are distinct and
+\begin{equation}\label{peak}
+ \sqrt{P(Q)}=2\abs{w}+O(Q^{-2}).
+\end{equation}
+If $m\geq\ell$ then $w^2\to 1/(4+D_\ell^2)$.
+If $m<\ell$ then $Q^{\ell-m}\abs w\to1/\abs\Delta$.
+\end{lemma}
+\begin{proof}
+Set $R=(\lambda I-B)^{-1}$ at a high eigenvalue.
+Expansion in $\lambda^{-1}$ and \eqref{cross} give
+$\lambda^{\ell+1} R_{ab}\to1$. For finite $m$ we have
+$\lambda^{m+1}(R_{aa}-R_{bb})\to\Delta$. For $m=\infty$ the
+diagonal entries agree. Substitution in \eqref{eig} makes $(x,y)$
+an eigenvector of $S^\Tr R S$ for eigenvalue $\lambda-Q$.
+Since $R_{ab}\ne0$, this eigenspace is one-dimensional.
+The endpoint restriction is injective by \eqref{eig}, proving simplicity.
+Eliminating $\lambda-Q$ yields
+\[
+ (R_{aa}-R_{bb})xy=R_{ab}(x^2-y^2),\qquad
+ w^2=\frac{(x^2+y^2)^2}{4+((R_{aa}-R_{bb})/R_{ab})^2}.
+\]
+The stated limits follow since $\lambda/Q\to1$.
+
+In a real orthonormal eigenbasis, every term in the amplitude has
+the form $xy\ee^{\ii\lambda t}$. The finitely many bounded modes
+contribute $O(Q^{-2})$ uniformly in time. At $t=0$ the amplitude is
+zero, so the two high coefficients sum to $O(Q^{-2})$.
+Consequently, after labeling the coefficient of $h_1$ by $w$,
+\[
+ f_Q(t)=w(\ee^{\ii h_1t}-\ee^{\ii h_2t})+O(Q^{-2})
+\]
+uniformly. The main term has modulus at most $2\abs w$ and reaches it
+at $t=\pi/\abs{h_1-h_2}$. This proves \eqref{peak}.
+\end{proof}
+
+Lemma~\ref{mix} proves the first three lines of Theorem~\ref{thm}
+and the upper bound in the last line. When $\ell-m>2$, the high
+coefficients are both $o(Q^{-2})$. Thus a matching lower bound
+must detect the interior spectrum.
+
+\heading{A lower bound from the shortest walk}
+
+\begin{lemma}\label{floor}
+Under \eqref{cross}, $P(Q)\geq c Q^{-4}$ for some $c>0$ and all
+sufficiently large $Q$.
+\end{lemma}
+\begin{proof}
+Write $E_\theta$ for the orthogonal projection onto the entire
+eigenspace of a distinct eigenvalue $\theta$. Set
+$c_\theta=(E_\theta)_{uv}$. Then
+\begin{equation}\label{extract}
+ \abs{c_\theta}\leq\sup_{t\geq0}\abs{f_Q(t)} .
+\end{equation}
+Indeed, to remove a different frequency $\beta$ set
+$s=\pi/\abs{\theta-\beta}$ and replace the signal $g(t)$ by
+$(g(t)+\ee^{-\ii s\theta}g(t+s))/2$.
+The operation preserves the coefficient at $\theta$, eliminates
+$\beta$ and does not increase the uniform norm on the half-line.
+Repeating for the finitely many other frequencies proves \eqref{extract}.
+
+The monic polynomial
+\[
+ p_Q(X)=X^\ell(X-h_1)(X-h_2)
+\]
+has degree $d=\ell+2$. On the tree, every walk from $u$ to $v$
+of length at most $d$ must be the unique shortest path. The endpoint
+loops play no role. Thus $p_Q(H_Q)_{uv}=1$.
+For a general interior satisfying \eqref{cross}, the same identity
+follows from the endpoint block of $(I-sH_Q)^{-1}$. Its off-diagonal
+entry is $s^2\sum_{j\geq0}C_js^j$ divided by
+$\det((1-sQ)I_2-s^2 S^\Tr(I-sB)^{-1}S)$, whose constant term is one.
+Since the polynomial vanishes on both high eigenvalues,
+\[
+ 1=\left|\sum_{\theta\ \mathrm{bounded}} c_\theta p_Q(\theta)\right|
+ \leq \sqrt{P(Q)}\sum_{\theta\ \mathrm{bounded}}\abs{p_Q(\theta)}
+ \leq C Q^2\sqrt{P(Q)} .
+\]
+The final estimate uses the fixed dimension and bounded low spectrum.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm}. Both decay regimes
+occur. Take a path of length $\ell+2$ with $\ell\geq 2$ and attach
+$k\geq1$ additional leaves at its first interior vertex.
+The original endpoints have $D_0=D_1=0$ and $D_2=k$, by counting
+incident edges in the interior. Thus $\ell=2$ gives limiting
+probability $4/(4+k^2)$, $\ell=3$ gives $P(Q)\sim4/(k^2 Q^2)$,
+and every $\ell\geq4$ gives the same exponent four.
+
+\heading{A short time shift recovers the interior}
+
+Here is a second explanation of the final line, also giving a bound
+on fixed observation intervals. Suppose $\ell\geq m+2$. For each
+fixed real $t$ we claim
+\begin{equation}\label{shift}
+ \frac{Q^2}{2}\bigl(f_Q(t)+f_Q(t+\pi/Q)\bigr)
+ \longrightarrow (\ee^{\ii tB})_{ab}.
+\end{equation}
+The two high terms vanish after averaging. Indeed $Q^2\abs w$ is
+bounded by Lemma~\ref{mix}, and
+$1+\ee^{\ii\pi h_j/Q}\to0$. From any sequence tending to infinity
+extract a subsequence along which the orthonormal eigenbasis and the
+bounded eigenvalues converge, after labeling the two high columns
+first. For a low column let $\theta$ and $z_*$ be the respective
+limits of the eigenvalue and its interior vector.
+Equation~\eqref{eig} gives
+\[
+ Bz_*=\theta z_*,\qquad
+ Qx\to -(z_*)_a,\qquad Qy\to -(z_*)_b .
+\]
+These interior vectors form a full orthonormal basis since there are
+$\dim B$ of them and both endpoint coordinates vanish in the limit.
+The averaged low terms therefore converge to the spectral sum for
+$(\ee^{\ii tB})_{ab}$. This answer is independent of the extracted
+subsequence, giving \eqref{shift}.
+
+For every fixed interval $J\subseteq[0,\infty)$ of positive length,
+both observation times in \eqref{shift} belong to $J$ eventually
+whenever $t$ is interior to $J$. Hence
+\[
+ \liminf_{Q\to\infty} Q^4\sup_{s\in J}\abs{f_Q(s)}^2
+ \ \geq\ \sup_{t\in J}\abs{(\ee^{\ii tB})_{ab}}^2>0.
+\]
+The strict inequality follows from analyticity and the nonzero
+$\ell$th derivative $\ii^\ell$ at zero. This argument gives a lower
+bound without any assumption about arithmetic relations among
+the frequencies. We make no claim that $Q^4P(Q)$ converges.
+
+\heading{Formal verification}
+
+The accompanying Lean file \texttt{Main.lean} defines the amplitude
+by the finite spectral sum for the actual real symmetric matrix
+\texttt{Pair.H}. The theorem \texttt{Pair.halfLine} identifies its
+squared peak with the least upper bound over nonnegative times.
+The input tree is the interior tree, with two new leaves attached at
+specified vertices. This parametrizes every case with $d\geq2$.
+The theorem \texttt{treeOrder} derives \eqref{cross} by counting walks.
+The results \texttt{treeLimits} and \texttt{treePerfect} give the
+classification and sharp orders. The separate theorem \texttt{edge}
+uses the explicit two-site spectral formula.
+
+For clarity, the formal proof makes three changes of method.
+First, compactness along ultrafilters replaces the perturbation bound.
+A limiting column with a nonzero interior coordinate has bounded
+eigenvalue by the interior equation. Its limiting endpoint coordinates
+vanish. The remaining columns each have unit endpoint mass, hence
+there are exactly two by row orthogonality.
+Second, the finite interior recurrence with $Z_j=B^jz$,
+\[
+ \lambda Z_j=B^j(xe_a+ye_b)+Z_{j+1},
+\]
+replaces the resolvent series. Applying it to
+$(Z_j)_a y-(Z_j)_b x$ cancels the common potential.
+The code uses the comparison index $\min(m,\ell)$ and the remainder
+$r=\ell-\min(m,\ell)$, so equality through order $\ell$ requires no
+infinite-moment hypothesis. Finally, the formal lower bound argues
+by contradiction. If $Q^2\sqrt{P(Q)}$ tends to zero along a refining
+filter, the time shift in \eqref{shift} forces a zero low-frequency
+sum for all real $t$. Repeated differentiation contradicts
+$C_\ell=1$. The polynomial proof and the quantitative interval
+refinement are supplementary arguments in this article.
+
+\begin{thebibliography}{9}
+\bibitem{LLY}
+Y. Lin, G. Lippner and S.-T. Yau,
+Quantum tunneling on graphs,
+\emph{Communications in Mathematical Physics} \textbf{311} (2012),
+113--132. \href{https://arxiv.org/abs/1101.2660}{arXiv:1101.2660}.
+\bibitem{LS}
+G. Lippner and Y. Shi,
+Strong quantum state transfer on graphs via loop edges,
+2024. \href{https://arxiv.org/abs/2404.01173}{arXiv:2404.01173}.
+\bibitem{KvB}
+S. Kirkland and C. M. van Bommel,
+State transfer on paths with weighted loops,
+2021. \href{https://arxiv.org/abs/2112.02369}{arXiv:2112.02369}.
+\end{thebibliography}
+\end{document}
