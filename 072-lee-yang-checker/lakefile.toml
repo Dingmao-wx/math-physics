@@ -1,0 +1,14 @@
+name = "checker"
+version = "1.0.0"
+defaultTargets = ["Checker"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Checker"
+
+roots = ["Checker", "CrossCore", "CrossModel", "CrossBlock1", "CrossBlock2", "CrossBlock3", "CrossBlock4", "CrossBlock5", "CrossBlock6"]
