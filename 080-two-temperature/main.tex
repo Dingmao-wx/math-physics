@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks,hypertexnames=false,pdfauthor={},pdftitle={Seven real roots for a two-temperature magnetic response}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{RGB}{22,65,87}
+\definecolor{sea}{RGB}{12,106,104}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two-temperature response}
+\fancyhead[R]{\small\color{ink}Real zeros}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[2]{\par\bigskip\noindent{\large\bfseries\color{ink}#1\quad #2}\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sech}{\operatorname{sech}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\linespread{1.08}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\sffamily\small MATHEMATICAL PHYSICS \quad / \quad RESEARCH NOTE}\par
+\vspace{4mm}
+\noindent{\LARGE\bfseries\color{ink} Seven real roots for a two-temperature\\[3pt] magnetic response}\par
+\vspace{3mm}
+\noindent{\color{sea}\rule{\linewidth}{1pt}}
+
+\noindent\textbf{Abstract.}
+We count all real fixed points of a sum of three hyperbolic tangents.
+The two displaced terms have twice the slope parameter of the central
+term. For arbitrary real mixture weight, field and inverse temperature,
+the sharp bound is seven. The key step is a sum of squares that proves
+strict convexity in a squared hyperbolic coordinate. An explicit family
+attains the bound with equal positive weights. Both bounds have been
+verified in Lean~4.
+
+\sect{1}{The equation and its sharp bound}
+\noindent For $q,\beta,h\in\R$ put
+\begin{equation}
+ F(m)=q\tanh(\beta m)+\frac{1-q}{2}
+ \big[\tanh(2\beta(m+h))+\tanh(2\beta(m-h))\big]-m .
+\end{equation}
+We count distinct zeros, including unstable or degenerate solutions.
+For $0\le q\le1$ each zero lies in $(-1,1)$, since the response
+$F(m)+m$ is a convex combination of values in this interval.
+
+\medskip
+\noindent\textbf{\color{sea}Theorem.}
+\textit{For all real $q,\beta,h$, equation $F(m)=0$ has at most seven
+distinct real solutions. For $q=1/3$, $h=2/3$ and every $\beta\ge48$
+there are exactly seven.}
+
+\medskip
+The symmetric trimodal specialization of the random-field Ising
+equation in Hadjiagapiou~\cite[Eq.~(8)]{H} gives a related response
+with a common slope parameter. Mukherjee and Sumedha~\cite[Eq.~(16)]{M}
+study a spin-one response with a crystal field. Our problem concerns
+the full scalar equation (1) with a fixed ratio of two slope parameters.
+Counting its roots does not determine how many phases minimize a free energy.
+
+For comparison, in the common-slope problem with $\beta\ne0$,
+write $z=e^{2\beta m}$. Each derivative term is a constant times
+$z/(1+c z)^2$ for some $c>0$. Clearing the denominators in the derivative
+of the residual gives a polynomial of degree at most six with nonzero
+constant term. Rolle's theorem then bounds the root count by seven.
+In (1) the two displaced terms instead contribute denominators
+$(1+c z^2)^2$. The same degree count gives only eleven.
+We recover seven by exploiting the reflection symmetry of the pair.
+
+The sharp example has a simple limiting picture. For fixed $0<q<h<1$
+and positive $m$ away from $h$, the response tends to $q$ on $(0,h)$
+and to $1$ on $(h,\infty)$ as $\beta\to+\infty$. The line of slope one
+crosses the two plateaus at $q$ and $1$. At finite, large $\beta$, a
+third crossing occurs where the response rises between the plateaus.
+Section 3 makes the three crossings rigorous at explicit parameter values.
+
+\newpage
+\sect{2}{A rational bound for the derivative}
+\noindent Set
+\[
+ t=2\beta m,\qquad s=2\beta h,\qquad x=\cosh t,\qquad a=\sinh^2s,
+ \qquad D=x^2+a,\quad A=1+2a .
+\]
+The identities $\cosh(t+s)\cosh(t-s)=D$ and
+\[
+ \tfrac12\big[\cosh^2(t+s)+\cosh^2(t-s)\big]
+   =x^2(1+a)+(x^2-1)a=Ax^2-a
+\]
+follow by addition of hyperbolic arguments. Dividing the second by
+$D^2$ gives the mean of the two squared hyperbolic secants. Since
+$\sech^2(t/2)=2/(x+1)$, differentiation gives
+\begin{equation}
+ F'(m)=P(x),\qquad
+ P(x)=\frac{u}{x+1}+v\,\frac{Ax^2-a}{D^2}-1,
+ \qquad u=2\beta q,\quad v=2\beta(1-q).
+\end{equation}
+
+\noindent\textbf{\color{sea}Lemma.}
+\textit{If $a\ge0$ and $u+v\ne0$, the rational function $P$ in (2)
+has at most three distinct zeros on $x>0$.}
+
+\begin{proof}
+To eliminate the constant, differentiate and factor out a positive term,
+\[
+ P'(x)=\frac{x}{D^3}B(x),\qquad
+ B(x)=2v\big[a(A+2)-Ax^2\big]-uH(x),\qquad
+ H(x)=\frac{D^3}{x(x+1)^2}.
+\]
+The first term of $B$ is affine in $x^2$. To control the second, put
+$L=x^{-1}d/dx$, twice the derivative in the coordinate $x^2$. With
+$w=1/[x(x+1)^2]$ one obtains
+\[
+ LD=2,\qquad Lw=-\frac{3x+1}{x^3(x+1)^3},\qquad
+ L^2w=\frac{15x^2+12x+3}{x^5(x+1)^4}.
+\]
+Applying the product rule to $D^3 w$ and completing a square yields
+\begin{align*}
+ L^2 H &=24Dw+12D^2 Lw+D^3 L^2w\\
+ &=\frac{3D}{2x^5(x+1)^4}
+ \left(\big[4x^2(x+1)-(3x+1)D\big]^2+(x+1)^2D^2\right)>0 .
+\end{align*}
+For $u\ne0$, three zeros of $B$ would force two zeros of $LB$ and
+then a zero of $L^2B=-uL^2H$ by Rolle's theorem. When $u=0$, $v\ne0$
+and $B$ is strictly monotone on $x>0$. In either case $P'$ has at
+most two positive zeros. A final application of Rolle's theorem proves
+the lemma.
+\end{proof}
+
+\noindent\textbf{Upper bound.}
+When $\beta=0$ we have $F(m)=-m$. Otherwise $u+v=2\beta\ne0$,
+and $m\mapsto\cosh(2\beta m)$ is strictly increasing on $m>0$ even
+for negative $\beta$. The lemma gives at most three positive zeros of
+$F'$. Four positive roots of $F$, together with $F(0)=0$, would force
+four such zeros. Oddness now gives the asserted bound.
+
+\newpage
+\sect{3}{Seven roots with equal weights}
+\noindent Choose $q=1/3$, $h=2/3$ and $\beta\ge48$. Write $R(m)=F(m)+m$.
+The three terms of $R$ now have equal weights. For $r\ge8$,
+\[
+ e^{2r}\ge1+2r\ge17>15,\qquad
+ \frac78<\tanh r=\frac{e^{2r}-1}{e^{2r}+1}<1.
+\]
+At each sample point below, all three arguments have absolute value
+at least $8$. The signs are listed in the order in (1). Oddness of
+$\tanh$ supplies the bounds for negative arguments.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & Argument signs & Bound on $R(m)$ & Sign of $F(m)$\\
+\midrule
+$1/6$ & $+\, +\, -$ & $R(m)>(7/8+7/8-1)/3=1/4$ & $+$\\
+$1/2$ & $+\, +\, -$ & $R(m)<(1+1-7/8)/3=3/8$ & $-$\\
+$5/6$ & $+\, +\, +$ & $R(m)>7/8$ & $+$\\
+$1$   & $+\, +\, +$ & $R(m)<1$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Continuity yields a root in each of $(1/6,1/2)$, $(1/2,5/6)$ and
+$(5/6,1)$. Reflection and the zero at the origin give seven distinct
+roots, which exhaust the bound. The threshold $48$ is sufficient
+for these elementary estimates. No optimal temperature threshold is claimed.
+
+\sect{4}{Formal verification}
+\noindent In the accompanying Lean development, \texttt{TwoTemp.roots}
+is the set defined by the fixed-point equation. Its extended cardinality
+is infinite for an infinite set, so the upper bound also proves finiteness.
+The files follow the steps of the argument.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{Curvature.lean} verifies the weighted derivatives
+$J=LH$, $K=L^2H$ and proves the lemma as \texttt{noFourProfile}.
+\item \texttt{Response.lean} proves (2) as \texttt{derivF} and
+excludes four ordered positive roots in \texttt{noFour}.
+\item \texttt{Seven.lean} counts the reflected sets and verifies the sign
+estimates and intermediate value arguments. The theorem statements are
+\texttt{TwoTemp.upper} and \texttt{TwoTemp.sharp}.
+\end{itemize}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{H} I.~A. Hadjiagapiou.
+The random field Ising model with an asymmetric trimodal probability distribution.
+\textit{Physica A} \textbf{390} (2011), 2229--2239.
+\href{https://arxiv.org/abs/1304.6855}{arXiv:1304.6855}.
+\bibitem{M} S. Mukherjee and Sumedha.
+Phase transitions in the Blume--Capel model with trimodal and Gaussian random fields.
+\textit{J. Stat. Phys.} \textbf{188} (2022), article 22.
+\href{https://arxiv.org/abs/2203.05330}{arXiv:2203.05330}.
+\end{thebibliography}
+\endgroup
+\end{document}
