@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164B5C}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},pdftitle={A sharp minimum count and a jump test for two-site resetting}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\textsc{Two-site resetting on an interval}}
+\fancyhead[R]{\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\huge\bfseries\color{ink} A sharp minimum count and a jump test\\[3pt]
+for two-site resetting on an interval\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+A Brownian particle restarts at the midpoint or at a second site. We prove that its mean exit time has at most one local minimum at a positive reset rate. Including the zero rate gives a sharp bound of two. For each fixed second site, two coefficients at zero determine whether the optimal rate jumps as the mixing weight increases. A discrete convexity identity controls all higher coefficients. This converts a local expansion into a global test for the transition previously observed numerically in the equivalent ring geometry.
+
+\head{1\quad The transition at fixed sites}
+Let Brownian motion with generator $D\partial_{xx}$, $D>0$, be killed at the ends of $(0,1)$. At time zero and at each event of an independent Poisson clock of rate $r$, draw a fresh position from $q\delta_x+(1-q)\delta_{1/2}$, where $0<x<1$ and $0\le q\le1$. Write $M(r)$ for the mean time to absorption. For $x\ne 1/2$ put
+\[
+ c=(1-2x)^{-2},\qquad t=\frac{r}{4Dc},\qquad f(t)=4Dc\,M(4Dc\,t).
+\]
+Define the polynomials
+\[
+ F(q)=c^2-q-6q(c-q),\qquad G(q)=c^3-q-15q(c-q).
+\]
+\begin{theorem}\label{thm}
+There is at most one positive local minimum of $M$. On $[0,\infty)$ there are at most two local minima. Both bounds are sharp.
+
+If $x=1/2$ or $c\ge5$, zero is the unique optimal rate. For $1<c<5$, let $\alpha$ be the unique root of $F$ in $(0,c/5)$. There is a unique threshold $Q\in(0,\alpha]$. Below $Q$ the unique optimum is zero. Above $Q$ the optimum is positive and unique. At $Q$ the set of optimal dimensionless rates is $\{0,t_*\}$ for some $t_*\ge0$. Every optimal selection has left and right limits $0$ and $t_*$ there, and is continuous elsewhere. Moreover,
+\begin{equation}\label{test}
+ t_*>0\ \Longleftrightarrow\ Q<\alpha\
+ \Longleftrightarrow\ G(\alpha)<0\
+ \Longleftrightarrow\ 2c^3-5c^2+3\alpha<0 .
+\end{equation}
+\end{theorem}
+
+\noindent Thus equality in the last test gives continuous onset. At $c=2$ we have $\alpha<2/5$, so the test gives coexistence of two different global minima. Section 4 characterizes $Q$ by a compact minimization.
+
+\newpage
+\head{2\quad From first passage to a quotient}
+Put $C(u)=\cosh\sqrt u=\sum_{n\ge0}u^n/(2n)!$ for $u\ge0$. For a starting point $y$, let $\tau$ be the exit time without resetting and $s=r/(4D)$. The Laplace transform is
+\[
+ \E_y e^{-r\tau}=\frac{\cosh((1-2y)\sqrt{s})}{C(s)} .
+\]
+Indeed, the stopped process obtained from
+$e^{-ru}\cosh((X_u-1/2)\sqrt{r/D})$ is a bounded martingale until exit, by the exponential martingale formula. Exit occurs almost surely since each independent unit-time increment has a fixed positive probability of absolute value greater than one. Bounded convergence proves the identity.
+
+For $r>0$ write $L=\E e^{-r\tau}$ under the initial mixture. In one trial, exit precedes the independent clock with probability $L$. The expected duration until either event is $(1-L)/r$, by conditioning on $\tau$. The probability of reaching trial $k$ is $(1-L)^{k-1}$, independently of that trial's duration. Summing gives $M(r)=(1-L)/(rL)$. The zero-rate mean is the limit, since $(1-e^{-r\tau})/r$ increases to $\tau$ as $r\downarrow0$.
+
+For $x=1/2$ or $q=0$, $4DM(r)=(C(s)-1)/s$ is strictly increasing by its series. Otherwise $s=ct$, and $L=B(t)/C(ct)$ with $B(t)=1+q(C(t)-1)$. Consequently
+\begin{align}
+ f(t)&=\frac{C(ct)/B(t)-1}{t}=\frac{A(t)}{B(t)},&
+ f(0)&=\frac{c-q}{2},\label{mean}\\
+ A(t)&=\sum_{n\ge0}\frac{c^{n+1}-q}{(2n+2)!}\,t^n,&
+ B(t)&=1+q\sum_{n\ge1}\frac{t^n}{(2n)!}.\nonumber
+\end{align}
+Here the first expression for $f$ is used for $t>0$. The series are entire and $B\ge1$ on the domain.
+
+\subsection*{Relation to previous work}
+The single-site interval problem appears in \cite{pal}. Two-site and distributed resets can lead to competing positive optima in unbounded search \cite{two,distributed}. The direct antecedent here is the ring study \cite{ring}. Cutting the ring at its absorbing target and dividing arc length by circumference identifies the antipodal site with $1/2$. In their Eq.~(31), take $q=m/(1+m)$ and $x=|\pi/2-\phi_2|/(2\pi)$ up to reflection, with time scaled for the change in length. This gives exactly \eqref{mean}. Their Figs.~5--7 describe the transitions numerically and Eq.~(38) locates local degeneracy. Our contribution is a global bound on minima and a proof that the local test decides the order of the transition throughout this geometry. We use a direct series argument related to the general monotonicity and unimodality results in \cite{mao,karp}.
+
+\newpage
+\head{3\quad Why positive minima cannot compete}
+Fix a real level $h$. For $n\ge1$ put $k=n+1$. Multiplying the coefficient of $t^n$ in $A-hB$ by $(2k)!/k$ gives
+\begin{equation}\label{v}
+ v_k=\frac{c^k-q}{k}-2hq(2k-1).
+\end{equation}
+The key point is that the level contributes only an affine term. For $k\ge1$ define $S_k=k(k+1)(k+2)(v_{k+2}-2v_{k+1}+v_k)$, extending \eqref{v} to $k=1$. Direct expansion gives
+\begin{align*}
+ S_k&=c^k\big[k(k+1)c^2-2k(k+2)c+(k+1)(k+2)\big]-2q,\\
+ S_{k+1}-S_k&=c^k(k+1)(k+2)(c-1)^3 .
+\end{align*}
+The polynomial expression gives $S_0=2(1-q)\ge0$, and the difference identity holds from $k=0$. Thus $v_k$ is strictly discretely convex. All its negative entries form a single block if any occur. Eventually $v_k>0$, since $c>1$.
+
+\begin{lemma}\label{dip}
+Let $P$ be a real entire power series with eventually positive coefficients whose negative coefficients form at most one block. If $0<a<b$ and $P(a),P(b)\le0$, then $P(y)<0$ for every $a<y<b$.
+\end{lemma}
+\begin{proof}
+There must be a negative coefficient. Let $i$ be its first index and $j$ the first subsequent index with nonnegative coefficient. In $R(t)=tP'(t)-iP(t)$, the coefficient at index $n$ is the original one times $n-i$. It is nonpositive for $n<j$ and nonnegative for $n>j$. Hence $R(t)/t^j$ is strictly increasing for $t>0$ by termwise comparison, with strictness from the positive tail. If $P(y)\ge0$, the mean value theorem applied to $P(t)/t^i$ on $[a,y]$ and $[y,b]$ gives an earlier nonnegative and a later nonpositive derivative. That derivative equals $R(t)/t^{i+1}$, a contradiction.
+\end{proof}
+
+Suppose $a<b$ are positive local minima. Set $h=\max\{f(a),f(b)\}$ and $J=A-hB$. At either minimum $u$ we have $J'(u)=(f(u)-h)B'(u)\le0$ by stationarity and $B'\ge0$. The coefficients of $P=J'$ have the signs in \eqref{v} for $k\ge2$. Lemma~\ref{dip} gives $J'<0$ throughout $(a,b)$. Thus $J(b)<J(a)\le0$. The higher level must be attained at $a$, so $J(a)=0$ and $f<h$ immediately to its right. This contradicts local minimality. The endpoint can contribute at most one further minimum.
+
+\newpage
+\head{4\quad First contact with the zero-rate value}
+The difference $A(t)-f(0)B(t)$ equals $tH(t,q)$, where
+\begin{equation}\label{H}
+ H(t,q)=\sum_{k=2}^\infty
+ \frac{c^k-q-k(2k-1)q(c-q)}{(2k)!}\,t^{k-2}.
+\end{equation}
+In particular $H(0,q)=F(q)/24$ and $\partial_tH(0,q)=G(q)/720$. For $t>0$ the sign of $H$ decides whether resetting improves upon zero. There exists $T>0$ such that $H(t,q)>0$ for all $t\ge T$ and all weights. Indeed, replacing the two subtracted factors $q$ and $q(c-q)$ by $1$ and $c$ gives a lower series whose coefficients are eventually positive. One sufficiently high positive term dominates the finite initial polynomial as $t\to\infty$. All minimizers therefore lie in $[0,T]$.
+
+The normalized coefficients in \eqref{H} are precisely \eqref{v} with $h=f(0)$, starting at $v_2=F/2$ and $v_3=G/3$. If $c\ge5$, then $F(q)\ge F(1)=(c-1)(c-5)\ge0$, and
+\[
+ 2G-3F=2c^3-3c^2+q-12q(c-q)\ge c(2c^2-3c-12)>0.
+\]
+Discrete convexity now gives $v_k>0$ for all $k\ge3$, proving strict optimality of zero.
+
+Let $1<c<5$. The quadratic $F$ is positive at zero, negative at $c/5$ since $F(c/5)=c(c-5)/25$, and negative at one. It has a unique root $\alpha$ in $(0,c/5)$ and is negative on $(\alpha,1]$. For $0\le q\le\alpha$ both $q$ and $q(c-q)$ increase strictly. Thus $H(t,q)$ decreases strictly in $q$ at every fixed $t\ge0$. Define
+\begin{equation}\label{Q}
+ Q=\min\{q\in[0,\alpha]\mid H(t,q)\le0\text{ for some }t\in[0,T]\}.
+\end{equation}
+This is a projection of a compact sublevel set, nonempty because $H(0,\alpha)=0$. Since $H(t,0)>0$, we have $Q>0$. Continuity gives $H(\cdot,Q)\ge0$ with at least one zero. Below $Q$, zero is uniquely optimal. For $Q<q\le\alpha$, strict decrease yields a negative value, which by continuity can be taken at a positive argument. For $q>\alpha$, use $F(q)<0$ instead. Existence on the compact interval and Section 3 now give a unique positive optimum above $Q$.
+
+If $G(\alpha)\ge0$, then $v_2=0$ and $v_3\ge0$ at $\alpha$, with all subsequent terms positive. Thus $Q=\alpha$ and the only zero of $H(\cdot,Q)$ is $t_*=0$. If $G(\alpha)<0$, the series at $\alpha$ is negative just to the right of zero. Continuity gives $Q<\alpha$, so $H(0,Q)>0$. Every root at contact is positive and optimal, hence unique by Section 3. Finally $2G(\alpha)=2c^3-5c^2+3\alpha$ follows from $F(\alpha)=0$.
+
+\newpage
+\head{5\quad Limits of the minimizing rate}
+For fixed $c$, let $q_j\to q$ and let $t_j$ minimize at $q_j$. Compactness gives a convergent subsequence. For each fixed competitor $u\ge0$ the inequality $f(t_j)\le f(u)$ at weight $q_j$ passes to the limit by joint continuity in weight and rate. Thus every cluster point minimizes at $q$. Wherever the minimizer is unique this proves continuity of every selection.
+
+At $Q$ the left limit is zero. From the right, $t_j>0$ and $H(t_j,q_j)<0$. Every cluster point $t$ must satisfy $H(t,Q)\le0$, hence $t=t_*$ by the unique contact root proved in Section 4. This proves the right limit even when zero and a positive rate tie. In physical units the jump has size $4Dc\,t_*$. Together with the example after Theorem~\ref{thm}, this completes the proof.
+
+\subsection*{Scope of the formal verification}
+The accompanying Lean 4 development starts with the deterministic optimization problem \eqref{mean}. The stopped martingale and renewal calculation in Section 2 provide the probabilistic interpretation. They are outside the formalization. The following names are in the \texttt{Reset} namespace. In the code the arguments of $H$ are ordered as $c,q,t$.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \texttt{formula}, \texttt{fzero} and \texttt{center} identify the quotient and its endpoint and treat the midpoint-only model.
+\item \texttt{convexV}, \texttt{dip}, \texttt{unique} and \texttt{count} prove the discrete convexity, Lemma~\ref{dip}, and the local bounds. \texttt{sharp} exhibits coexistence for $c=2$.
+\item \texttt{bound}, \texttt{firstContact} and \texttt{jumpTest} establish uniform confinement, contact, and the sign test. \texttt{transition} proves the conclusions encoded in \texttt{Diagram}, including both one-sided limits. \texttt{stable} handles unique optima and \texttt{far} handles $c\ge5$.
+\end{itemize}
+
+\begingroup
+\small
+\begin{thebibliography}{6}
+\setlength{\itemsep}{2pt}
+\bibitem{pal} A. Pal and V. V. Prasad. First passage under stochastic resetting in an interval. \arx{1812.03009} (2018).
+\bibitem{two} P. Juli\'an-Salgado, L. Dagdug and D. Boyer. Diffusion with two resetting points. \arx{2311.11897} (2023).
+\bibitem{distributed} P. Juli\'an-Salgado, L. Dagdug and D. Boyer. Abrupt transitions in the optimization of diffusion with distributed resetting. \arx{2507.14483} (2025).
+\bibitem{ring} P. Juli\'an-Salgado, P. Castro-Villarreal, L. Dagdug and D. Boyer. Mirror transitions in diffusion with stochastic resetting confined on a ring. \arx{2605.08414} (2026).
+\bibitem{mao} Z.-X. Mao and J.-F. Tian. Monotonicity rules for the ratio of power series. \arx{2404.18168} (2024).
+\bibitem{karp} D. Karp, A. Vishnyakova and Y. Zhang. Unimodality preservation by ratios of functional series and integral transforms. \arx{2408.01755} (2024).
+\end{thebibliography}
+\endgroup
+\end{document}
