@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={},pdftitle={Local stability of a centered pentagon for Mie pair potentials}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\definecolor{ink}{HTML}{174E5A}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Centered pentagon}}
+\fancyhead[R]{\small\color{ink}Mie pair potentials}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\E}{\mathcal E}
+\newtheorem*{thm}{Theorem}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.09}\renewcommand{\arraystretch}{1.17}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Local stability of a centered pentagon\\[4pt]
+for Mie pair potentials\par}
+\end{center}
+\begin{abstract}
+Six particles interact in the plane through $r^{-2p}-2r^{-p}$. We determine
+when a regular pentagon with a particle at its center is a local minimum
+after optimizing its radius. Two pairs of shape modes change sign, at
+exponents in $(4.552,4.553)$ and $(4.788,4.789)$. At the first exponent
+the Hessian is positive semidefinite, yet a curved perturbation lowers the
+energy at fourth order. A Lean proof checks the sign certificates and the
+local minimum classification for the fifteen pair terms in a rotation slice.
+\end{abstract}
+
+\heading{1. The two thresholds}
+For six distinct points in $\R^2\simeq\C$ consider the energy
+\[
+ \E_p(X)=\sum_{0\le j<k\le5} V_p(|X_j-X_k|),\qquad
+ V_p(r)=r^{-2p}-2r^{-p},\quad p>0 .
+\]
+Place one particle at zero and the others at $R\omega^j$ for $0\le j<5$,
+where $\omega=\exp(2\pi\ii/5)$. All six particles may move. We quotient
+out translations and rotations. At this configuration the five radii, five
+sides and five diagonals have lengths $R,aR,bR$ respectively, where
+\[
+ g=(1+\sqrt5)/2,\qquad i_0=g-1,\qquad a=\sqrt{3-g},\quad b=\sqrt{2+g}.
+\]
+Write $u=a^{-p},\ v=b^{-p},\ T=1+u^2+v^2,\ S=1+u+v$ and $z=S/T$.
+The energy along the radius family is $5[T(R^{-p}-z)^2-S^2/T]$.
+Thus the unique optimal radius is $R=z^{-1/p}$.
+
+\begin{thm}
+At this radius the configuration is stationary for every $p>0$.
+There are exactly two nonrigid degeneracies, at simple zeros $\alpha$ and
+$\beta$ of the respective determinants in Section 3. They satisfy
+\[
+ 4.552<\alpha<4.553,\qquad 4.788<\beta<4.789.
+\]
+There is a strict local minimum precisely for $0<p<\alpha$ and a saddle
+for every $p\ge\alpha$. The nonrigid nullity at each threshold is two.
+\end{thm}
+\begin{center}
+\begin{tabular}{lccccc}\toprule
+Exponent & $(0,\alpha)$ & $\alpha$ & $(\alpha,\beta)$ & $\beta$ & $(\beta,\infty)$\\
+\midrule
+Negative index &0&0&2&2&4\\
+Nonrigid nullity &0&2&0&2&0\\ \bottomrule
+\end{tabular}
+\end{center}
+In particular, the classical $12$--$6$ potential has index four here.
+These conclusions concern local stability in the plane. They do not
+identify the global minimum.
+
+\newpage
+\heading{2. A slice for all planar perturbations}
+Translate the particle at the center back to the origin. For the five
+remaining positions $Z_j$ set $b_j=Z_j/(R\omega^j)$ and
+$m=\sum_j b_j/5$. Near the reference configuration $m$ is nonzero.
+Multiply all positions by $\overline m/|m|$ to make their mean relative
+factor positive real. The resulting outer positions are $Rr(1+W(r))$,
+where $r=\omega^j$ and
+\begin{equation}
+ W(r)=L+Pr+Q\overline r+Ur^2+V\overline r^{\,2},
+ \qquad L\in\R,\quad P,Q,U,V\in\C.                         
+\end{equation}
+Indeed, the coefficients for $k=0,1,-1,2,-2$ are the averages of
+$(b_j\overline m/|m|-1)\omega^{-jk}$. Orthogonality of the fifth roots
+gives the inverse formula and $L=|m|-1$. This smooth slice has nine
+real coordinates. In particular, translation of the outer pentagon
+relative to its center remains available through $Q$.
+
+\paragraph{Reindexing the chords.}
+Write $N(r)=r(1+W(r))$. For each fifth root $r$ take the radius to
+$N(r)$, the side joining $N(r\omega^2)$ to $N(r\omega^{-2})$, and
+the diagonal joining $N(r\omega)$ to $N(r\omega^{-1})$. Each pair appears
+once, since the exponents in a chord have midpoint $j$ modulo five and
+half-difference $\pm 1$ or $\pm 2$. The midpoint is unique because
+$2$ is invertible modulo five.
+
+Divide the displaced complex difference by the reference difference.
+The quotient is $1+\xi$ with
+\[
+ \xi=L+m_1Pr+n_1Q\overline r+m_2Ur^2+n_2V\overline r^{\,2}.
+\]
+Let $\tau$ denote the inverse $p$th power of the reference length
+in units of $R$. The multipliers are
+\begin{center}
+\begin{tabular}{lccccc}\toprule
+Pair type & $\tau$ & $m_1$ & $n_1$ & $m_2$ & $n_2$\\ \midrule
+Radius & $1$ & $1$ & $1$ & $1$ & $1$\\
+Side & $u$ & $-g$ & $0$ & $g$ & $-1$\\
+Diagonal & $v$ & $i_0$ & $0$ & $-i_0$ & $-1$\\ \bottomrule
+\end{tabular}
+\end{center}
+For a chord with endpoints indexed by $rd,r\bar d$, subtract the two
+values of $N$ and divide by $r(d-\bar d)$. The coefficients are
+$d+\bar d,0,(d+\bar d)^2-1,-1$. For $d=\omega^2,\omega$ the first
+coefficient is $-g,i_0$ respectively. These identities follow from
+$1+\omega+\cdots+\omega^4=0$ and $\Re\omega>0$.
+
+\paragraph{First variation.}
+Put $\delta=2\Re\xi+|\xi|^2$. A single pair contributes, after division
+by $z$,
+\begin{equation}
+ z\tau^2(1+\delta)^{-p}-2\tau(1+\delta)^{-p/2}.             
+\end{equation}
+Its linear part is $2p\tau(1-z\tau)\Re\xi$. The average of $\xi$
+over the five roots is $L$ in each row. Summing gives zero since
+$S-zT=0$. This proves stationarity in the full configuration space.
+
+\newpage
+\heading{3. Two repeated real blocks}
+The homogeneous quadratic part of (2) is
+\[
+ \frac{p^2}{2}\big\{C|\xi|^2+(C+F)\Re(\xi^2)\big\},\qquad
+ C=\tau(2z\tau-1),\quad F=2\tau(z\tau-1)/p .
+\]
+This follows by retaining the terms through $\delta^2$ in (2).
+Use the following three values of $C$ and $F$, in the order of the table
+in Section 2, and put $w=z-1$.
+\[
+\begin{aligned}
+ (c,x,y)&=(1+2w,\ u(2zu-1),\ v(2zv-1)),\\
+ (d,-e,-f)&=\tfrac2p(w,\ u(zu-1),\ v(zv-1)).
+\end{aligned}
+\]
+Here $d$ is a real scalar. The identities $c+x+y=S$ and $d=e+f$
+follow by substitution. In particular $c>1$ since $0<u,v<1$.
+Define
+\[
+\begin{aligned}
+ h&=c+g^2x+i_0^2 y, & M&=gx-i_0 y,\\
+ H&=g^2e+i_0^2 f, & K&=c-M+H,\\
+ D&=ch-(c+d)^2, & E&=Sh-K^2 .
+\end{aligned}
+\]
+For the root average $\avg{\cdot}$, one has
+$\avg{r^k}=0$ when $1\le |k|\le4$. Consequently the only cross
+terms in $\avg{\xi^2}$ are $2m_1n_1PQ$ and $2m_2n_2UV$.
+The coefficient of $2\Re(UV)$ after summation is
+$c+d-g(x-e)+i_0(y-f)=K$. The quadratic energy divided by $5zp^2/2$ is
+\begin{align*}
+ &2SL^2+h|P|^2+c|Q|^2+2(c+d)\Re(PQ)\\
+ &\hspace{24mm}{}+h|U|^2+S|V|^2+2K\Re(UV)\\[2pt]
+ &=2SL^2+c\left|Q+\frac{c+d}{c}\overline P\right|^2+\frac Dc|P|^2
+    +S\left|V+\frac KS\overline U\right|^2+\frac ES|U|^2 .
+\end{align*}
+Each complex square is the sum of two real squares. The transformations completing the squares are invertible, and the Hessian is twice the quadratic coefficient. Thus each determinant contributes twice to the inertia. At $D=0$
+the kernel is parametrized by $P\in\C$ and $Q=-(1+d/c)\overline P$.
+At $E=0$ it is parametrized by $U\in\C$ and $V=-(K/S)\overline U$.
+In each description all unlisted coordinates vanish, since the roots
+will be distinct. The full Hessian has the additional two translations
+and one rotation in its kernel by Euclidean invariance and stationarity.
+
+Positive definiteness gives a strict local minimum on the slice.
+The minimum of the quadratic form on the unit sphere is positive, and
+the Taylor remainder after division by squared displacement tends
+uniformly to zero there. A negative direction gives a saddle since
+dilation increases the energy. Only the first degenerate exponent needs
+a higher order test.
+
+\newpage
+\heading{4. Isolating the two zeros}
+Set $A=\log a$, $B=\log b$. To limit cancellation we evaluate
+\begin{align*}
+ w&=\{u(1-u)+v(1-v)\}/T,\\
+ J&=g^2x+i_0^2 y-2d,\qquad N=g^4x+i_0^4 y-2H,\\
+ D&=cJ-d^2,\qquad E=cN+5xy+H(2M-H).
+\end{align*}
+The last line follows by expanding the determinants with $g^2=g+1$.
+Near zero put $U_0=(1-u)/p$, $V_0=(1-v)/p$. Integration of the
+exponentials gives $Au\le U_0\le A$ and $Bv\le V_0\le B$. Use
+$d=2(uU_0+vV_0)/T$, $e=u(2U_0-ud)$ and $f=v(2V_0-vd)$ on the first
+two quarter intervals. This avoids dividing by an interval containing zero.
+
+For the middle interval, $u'=-Au,\ v'=-Bv$, and
+\begin{align*}
+ w'&=\{(1-2zu)u'+(1-2zv)v'\}/T, &d'&=(2w'-d)/p,\\
+ x'&=(4zu-1)u'+2u^2w', &e'&=\{2[(1-2zu)u'-u^2w']-e\}/p .
+\end{align*}
+Interchange $u,v$ to obtain $y',f'$. Differentiate the linear
+combinations $J,N,M,H$ termwise. The two derivative tests use
+\[
+ D'=2w'J+cJ'-2dd',\qquad
+ E'=2w'N+cN'+5(x'y+xy')+2[H'(M-H)+HM'] .
+\]
+The following are strict interval comparisons. Section 6 gives the
+rounding rules and the kernel checks. The first row concerns $p>0$.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Input & Subdivision & Certified inequalities\\ \midrule
+$[0,4]$ & 16 equal parts & $D,E>0$\\
+$[4,5]$ & none & $D',E'<0$\\
+$[5,6]$ & 8 equal parts & $D,E<0$\\
+$4.552,\ 4.553$ & singletons & $D(4.552)>0>D(4.553)$\\
+$4.788,\ 4.789$ & singletons & $E(4.788)>0>E(4.789)$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+For $p\ge6$ monotonicity gives $u<0.38$, $v<0.022$ by evaluation at
+six. Since $5T/4-S=5(u-0.4)^2/4+0.05+5v^2/4-v>0$, we have
+$z<1.25$. Hence $x<0$, $-0.022<y<0$ and $d,e,f>0$. This gives
+$D<0$. To see $E<0$, write it as
+\[
+ x(cg^4+5y)+ci_0^4y+H(2M-H-2c).
+\]
+The first coefficient is positive and $M<0.022$, so all three terms are
+negative. Continuity and strict decrease on $[4,5]$ now give precisely
+the two simple zeros stated in the theorem.
+
+
+\newpage
+\heading{5. A descending arc at the first zero}
+Fix $p=\alpha$ and put $\rho=1+d/c$. The first block supplies a null
+direction. Add a second harmonic of order two to obtain the real arc
+\[
+ L=0,\quad P=\lambda,\quad Q=-\rho\lambda,\qquad
+ U=5\lambda^2,\quad V=-5\lambda^2 .
+\]
+For each row of Section 2 write
+\[
+ \xi=\lambda(lr+k\bar r)+\lambda^2(Xr^2+Y\bar r^2).
+\]
+The coefficients for the three row types are
+\[
+\begin{array}{c|rrrr}
+\tau & l&k&X&Y\\ \hline
+1&1&-\rho&5&-5\\
+u&-g&0&5g&5\\
+v&i_0&0&-5i_0&5
+\end{array}
+\]
+With $T_j=r^j+\bar r^j$, $s_1=l+k$, $j_0=l^2+k^2$ and
+$h_2=lk+X+Y$, the exact squared length change is
+\begin{align*}
+ \delta={}&\lambda s_1T_1+\lambda^2(j_0+h_2T_2)\\
+ &+\lambda^3[(lX+kY)T_1+(lY+kX)T_3]
+   +\lambda^4(X^2+Y^2+XYT_4).
+\end{align*}
+Up to degree four, each odd degree has only nonzero frequencies of
+absolute value less than five. Its average therefore vanishes. At second
+order the linear response to the added harmonic vanishes by stationarity,
+and the remaining quadratic form vanishes by the null direction.
+
+The averages of $T_1^2,T_2^2,T_1^2T_2,T_1^4$ are respectively
+$2,2,2,6$. Applying the Taylor expansion of $(1+\delta)^{-q}$ and
+averaging gives the coefficient of $\lambda^4$ as
+\begin{align*}
+ B_q={}&-q(X^2+Y^2)
+ +\frac{q(q+1)}2\big[j_0^2+2h_2^2+4s_1(lX+kY)\big]\\
+ &-q(q+1)(q+2)s_1^2(j_0+h_2)
+ +\frac{q(q+1)(q+2)(q+3)}4s_1^4 .
+\end{align*}
+For $k=0$ the coefficient is unchanged by $l\mapsto-l$. This explains
+the positive $g$ used for $l$ in the side term of the sign check.
+Direct interval substitution on the entire box $4.552\le p\le4.553$
+with $\rho=1+d/c$ gives
+\[
+ C_4=\sum_{\tau=1,u,v}\tau\big(z\tau B_p-2B_{p/2}\big)<0 .
+\]
+The coefficient in each summand uses its own row. All reference lengths
+are positive, so Taylor expansion is valid in a neighborhood of the
+origin. At $p=\alpha$ the energy change is $5z(C_4\lambda^4+
+o(\lambda^4))$. This is strictly negative for small nonzero $\lambda$.
+Together with the positive radial direction and Section 3, this proves
+the theorem. \hfill$\square$
+
+\newpage
+\heading{6. Reproducibility and scope}
+\paragraph{Rational enclosures.}
+The file \code{Pentagon.lean} evaluates the comparisons using intervals
+with endpoints in $10^{-15}\mathbb Z$. Each sum is exact. For products
+take the extrema of the four endpoint products and round outwards.
+Division multiplies by the outward-rounded reciprocal of a strictly
+positive interval. The Boolean validity flag propagates through all
+operations. A failed positivity check cannot certify a sign.
+
+For $x\ge0$ put $n=2^{20}$, enclose $y=x/n$, and start from
+$1-y\le e^{-y}\le(1+y)^{-1}$, a consequence of $1+t\le e^t$.
+Twenty interval squarings enclose $e^{-x}$. The constant boxes are
+\[
+\begin{aligned}
+ g&\in[1.61803398,1.61803400],\\
+ A&\in[0.161753,0.161754],\qquad
+ B\in[0.642964,0.642967].
+\end{aligned}
+\]
+Check $g$ by its quadratic equation. For $A$ test $(3-g)e^{-2x}-1$
+at its two endpoints and for $B$ test $(2+g)e^{-2x}-1$. Both tests
+give positive then negative signs. Form $u,v$ by the same exponential
+enclosure. Equations in Sections 4 and 5 specify the remaining
+arithmetic. The checked expressions, including their evaluation order,
+are \code{Box.calcDE} and \code{Box.path4}. Integer comparisons use
+\code{decide +kernel}. They cover closed intervals, so no interpolation
+between sampled exponents is required.
+
+\paragraph{What is formalized.}
+\code{Box.radial\_min} proves the scale optimization.
+\code{Grid.covers\_plane} checks the ten real samples of a relative
+displacement, including the imaginary constant mode for rotation.
+The five outer positions in units of $R$ are given by \code{Grid.node}. The
+fifteen Euclidean pair terms form \code{Grid.total}.
+\code{Grid.second\_variation} identifies the scaled quadratic limit,
+and \code{Grid.physical\_threshold} gives local and strict minimality
+in the slice, both block radicals and the descending arc. The inertia
+table counts the independent real squares in Section 3. The translation
+and rotation convention is given explicitly in Section 2.
+
+\paragraph{Context.}
+Luo~\cite{luo} studies global minimizers for four planar points with
+two power laws. Rachinskii, Zagvozdkin and Gendelman~\cite{rzg} analyze
+hysteresis in constrained particle systems. Li~\cite{li} treats the
+classical six- and seven-particle ground states in three dimensions.
+Here the free planar configuration is prescribed, and the exponent
+controls its local stability.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{luo} S. Luo, \emph{How to arrange four points in the plane},
+\href{https://arxiv.org/abs/2611.16990}{arXiv:2611.16990} (2026).
+\bibitem{rzg} D. Rachinskii, A. Zagvozdkin and O. Gendelman,
+\emph{Hysteresis resulting from Lennard-Jones interactions},
+\href{https://arxiv.org/abs/2309.09356}{arXiv:2309.09356} (2023).
+\bibitem{li} X. Li, \emph{Exact Global Optimality and Uniqueness of Six-
+and Seven-Particle Lennard-Jones Clusters via Spectral Gram Relaxations},
+\href{https://arxiv.org/abs/2611.37098}{arXiv:2611.37098} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+
