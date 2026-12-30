@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{url}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Uniform endpoint transfer on a path with one pendant vertex)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Uniform endpoint transfer on a path\\[4pt] with one pendant vertex\par}
+\end{center}
+\begin{abstract}
+A single pendant edge can suppress transfer between two equally weighted endpoints, even if the branching vertex recedes arbitrarily far from both. For adjacency dynamics we show that the difference of the two arm lengths determines the limiting peak probability. Differences zero and one give unit transfer, difference two gives $4/5$, and larger differences give zero. We bound the error in the entire probability curve by $220/Q^2$ for endpoint weight $Q\ge100$, uniformly in both arm lengths. The proof removes equal lengths from the two arms in a transfer matrix identity. It uses the actual spectral gap and requires no relation between graph size and field strength.
+\end{abstract}
+
+\section{The uniform estimate}
+Let $0,\ldots,d$ be the vertices of a path, $d\ge2$. Attach one new vertex by an edge to $j$, where $0<j<d$. All edges have weight one. Write $A$ for the adjacency matrix of the resulting tree and put
+\[
+ H=A+Q(e_0e_0^\top+e_de_d^\top),\qquad
+ P(t)=\big|(\ee^{\ii tH})_{0d}\big|^2,\qquad F=\sup_{t\ge0}P(t).
+\]
+The original path has $n=d+1$ vertices. Define
+\[
+ a=\min(j,d-j),\qquad k=|2j-d|,\qquad
+ L(k)=\begin{cases}
+  1 & k=0,1,\\
+  4/5 & k=2,\\
+  0 & k\ge3.
+ \end{cases}
+\]
+Thus $d=2a+k$. Numbering from the nearer endpoint gives $j=a$. Indeed, reversing the path conjugates $H$ by a permutation and interchanges the two entries of interest. The exponential is symmetric, so their values agree.
+
+\begin{theorem}
+For $Q\ge100$ exactly two eigenvalues of $H$, counted with multiplicities, lie in $[4Q/5,\infty)$. They are distinct. Denote them by $\lambda_1,\lambda_2$. For every real $t$,
+\[
+ \left|P(t)-L(k)\sin^2\!\left(\frac{(\lambda_1-\lambda_2)t}{2}\right)\right|
+ \le \frac{220}{Q^2}.
+ \tag{1}
+\]
+In particular $|F-L(k)|\le 220/Q^2$.
+\end{theorem}
+
+The quantifier over time in (1) relies on keeping the exact frequencies. Even a small error in the gap can accumulate a large phase error. The bound makes no claim about the size of the time needed for readout.
+
+\newpage
+\section{Eliminating the common arm length}
+Let $f$ be a real unit eigenvector with eigenvalue $\lambda\ne0$. Write $x=f_0$, $y=f_d$, $p=xy$ and $m=x^2+y^2$. Introduce the sequence
+\[
+ s_0=0,\qquad s_1=1,\qquad s_{r+2}=\lambda s_{r+1}-s_r .
+\]
+\begin{lemma}
+With the shorter arm on the left,
+\[
+ x^2-y^2=\frac{s_k}{\lambda}xy,\qquad
+ \left(4+\frac{s_k^2}{\lambda^2}\right)p^2=m^2.
+ \tag{2}
+\]
+Every nonzero eigenvalue is simple.
+\end{lemma}
+\begin{proof}
+Extend the path values by $f_{-1}=Qx$ and $f_{d+1}=Qy$, using $d+1$ here as a fictitious path index. The pendant vertex itself has value $f_a/\lambda$. A step from $(f_r,f_{r-1})^\top$ to $(f_{r+1},f_r)^\top$ therefore uses
+\[
+ T=\begin{pmatrix}\lambda&-1\\1&0\end{pmatrix},
+ \qquad D=T-\lambda^{-1}\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\]
+with $D$ used only at $r=a$ and $T$ elsewhere. This includes the steps at the endpoints. Thus
+\[
+ \binom{Qy}{y}=M\binom{x}{Qx},\qquad M=T^a(T^kD)T^a,\qquad \det M=1.
+\]
+For a two by two matrix $B$ put $\sigma(B)=B_{12}+B_{21}$. The two off-diagonal entries of $TBT$ are $B_{21}-\lambda B_{11}$ and $\lambda B_{11}+B_{12}$. It follows that $\sigma(M)=\sigma(T^kD)$ regardless of $a$.
+
+The recurrence gives $(s_{k+1},s_k)^\top$ as the first column of $T^k$. Its negative is the second column of $T^{k+1}$. Hence $\sigma(T^{k+1})=0$ and
+\[
+ \sigma(M)=-s_k/\lambda.
+\]
+The forward and inverse endpoint equations now give
+\[
+ y=(M_{21}+QM_{22})x,\qquad x=(QM_{22}-M_{12})y .
+\]
+Multiplying the second equation by $x$ and the first by $y$ and subtracting gives (2), since $m^2=(x^2-y^2)^2+4p^2$. Finally $x=0$ would force every path coordinate to vanish by the recurrence, then also the leaf coordinate. Evaluation at the first endpoint is injective on the eigenspace.
+\end{proof}
+
+The cancellation in (2) concerns the relative sizes of the endpoint coordinates at a given eigenvalue. The eigenvalue itself may depend on both arms. At $k=2$ the ratio $s_k/\lambda$ is identically one, which accounts for the intermediate probability.
+
+\newpage
+\section{Proof of the uniform estimate}
+Choose a real orthonormal eigenbasis and index its data by $r$. Orthogonality and normalization give
+\[
+ \sum_r m_r=2,\qquad 0\le m_r\le1,\qquad \sum_r p_r=0.
+\]
+Each endpoint has a single neighbor, so $\|(H-QI)e_u\|^2=1$ for $u=0,d$. Expanding both squares in the eigenbasis yields
+\[
+ \sum_r(\lambda_r-Q)^2m_r=2.
+\]
+Call modes with $\lambda_r\ge4Q/5$ high and the others low. The total low mass satisfies $\delta=\sum_{\rm low} m_r\le50/Q^2<1$, forcing at least two high modes. Applying $2uv\le u^2+v^2$ on each edge and using the degree bound three gives $\lambda_r\le Qm_r+3$. Each high mode has $m_r\ge4/5-3/Q>2/3$, so there are exactly two. By Lemma 2 their eigenvalues are distinct. Label these modes $1,2$. Both satisfy $1-\delta\le m_r\le1$.
+
+Put $z_r=\ee^{\ii t\lambda_r}$. The transfer amplitude is
+\[
+ \sum_r p_r z_r=p_1(z_1-z_2)+\sum_{\rm low}p_r(z_r-z_2).
+\]
+Since $2|p_r|\le m_r$, the remainder has modulus at most $\delta$. Both the full amplitude and the first term have modulus at most one. The difference of their squared moduli is therefore at most $2\delta$ in absolute value. In particular
+\[
+ \left|P(t)-4p_1^2\frac{|z_1-z_2|^2}{4}\right|\le 2\delta .
+ \tag{3}
+\]
+
+Evaluate (2) at $\lambda=\lambda_1$. For $k=0,1,2$ the respective values of $s_k/\lambda$ are $0,1/\lambda,1$. Since $1-m_1^2\le2\delta$, we obtain
+\[
+ |4p_1^2-L(k)|\le 2\delta+\lambda^{-2}.
+\]
+Indeed, in the middle case $m_1^2-4p_1^2=p_1^2/\lambda^2$, and in the last case $4p_1^2=4m_1^2/5$. For $k\ge3$ the sequence is nonnegative and nondecreasing by induction, as $\lambda\ge2$. Thus $s_k/\lambda\ge(\lambda^2-1)/\lambda\ge Q/2$, giving $4p_1^2\le16/Q^2$.
+
+In all cases $|4p_1^2-L(k)|\le120/Q^2$. Now $|z_1-z_2|^2/4$ is the squared sine in (1), bounded by one. Combining with (3) proves (1). The time $t=\pi/|\lambda_1-\lambda_2|$ realizes opposite phases, giving the lower bound for $F$. The upper bound holds at every time. \hfill$\square$
+
+\newpage
+\section{Changing the tree with the field}
+\begin{corollary}
+Let the integer arms $a(Q)$ and $a(Q)+k(Q)$ vary arbitrarily with $Q$, with $a(Q)\ge1$ and $k(Q)\ge0$. Then $F(Q)\to c$ if and only if $L(k(Q))=c$ for all sufficiently large $Q$. In particular, asymptotically full transfer occurs exactly when, for all sufficiently large $Q$,
+\[
+ 2\min(j,n-1-j)+2>n-1.
+\]
+\end{corollary}
+\begin{proof}
+Theorem 1 shows that $F(Q)-L(k(Q))\to0$. Distinct levels are separated by at least $1/5$, so a convergent level function is eventually constant. Full transfer means $k\le1$, equivalent to the displayed inequality.
+\end{proof}
+For example, arms of lengths $a$ and $a+2$ give limiting probability $4/5$ even as $a$ grows without bound. Increasing just the longer arm by one forces the limit down to zero. These statements concern a supremum over time followed by a large-field limit. They do not imply perfect transfer at any fixed field.
+
+\section{Relation to earlier work and formal verification}
+Lin, Lippner and Yau [1] classify double wells using local return probabilities for a normalized operator. Here the Hamiltonian uses adjacency, so reaching a vertex of altered degree has no effect on the weight of a walk that stays on the original path. For $k>0$ the first discrepancy in closed-walk counts occurs at length $2a+2$. The additional walk goes to the pendant vertex and back. The shortest crossing has length $2a+k$.
+
+The fixed-tree comparison thus fits the two-well walk expansion of Lippner and Shi [3, Theorem 2.3]. Their Theorem 3.1 gives a high-transfer estimate for local cospectrality $c\ge d$. For $k=1$, $c=d$, and its degree-dependent term grows with $d$ at fixed $Q$. For $k\ge2$ that hypothesis fails. Kirkland and van Bommel [2] analyze the path without the leaf. Our focus is the length-independent error in all three regimes, obtained from (2).
+
+The companion Lean file \texttt{Pendant.lean} defines the propagator entry by the finite spectral sum for the explicit real symmetric matrix. It numbers vertices from a nearer endpoint. Theorems \texttt{uniform} and \texttt{peak} prove the two bounds, using the equivalent phase difference in (3). Theorems \texttt{moving}, \texttt{limit}, \texttt{full\_iff} and \texttt{classification} cover the limiting statements. The file uses the spectral definition directly.
+
+\begingroup\small
+\subsection*{References}
+\noindent [1] Y. Lin, G. Lippner and S.-T. Yau. Quantum tunneling on graphs. arXiv:1101.2660 (2011). doi:10.1007/s00220-012-1453-8.\par
+\noindent [2] S. Kirkland and C. M. van Bommel. State transfer on paths with weighted loops. arXiv:2112.02369 (2021).\par
+\noindent [3] G. Lippner and Y. Shi. Strong quantum state transfer on graphs via loop edges. arXiv:2404.01173 (2024).\par
+\endgroup
+\end{document}
+
+
