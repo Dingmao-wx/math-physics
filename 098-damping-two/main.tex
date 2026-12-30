@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174860}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fixed-budget damping for two coupled masses}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip\noindent}
+\newcommand{\R}{\mathbb R}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}\par
+\bigskip
+\noindent{\LARGE\bfseries Optimal diagonal damping for two coupled\\[3pt] masses under a fixed budget\par}
+\bigskip
+\noindent\textbf{Abstract.}
+For an asymmetric two-mass oscillator we minimize the largest real part of the characteristic roots over nonnegative diagonal damping matrices of prescribed trace. Two distinct allocations are optimal throughout a closed interval of budgets. Beyond a second transition a simple real root determines the unique optimum. Only three budgets admit an optimum with a multiple rightmost root. Allowing a multiple root anywhere adds exactly one budget. We give algebraic proofs and a Lean verification.
+
+\sect{1\quad Problem and exact allocation rule}
+Consider $\ddot u+C\dot u+Ku=0$ with
+\[
+ K=\begin{pmatrix}2&-1\\-1&3\end{pmatrix},\qquad
+ C=\operatorname{diag}(a,b),\qquad a,b\ge0,\quad a+b=c.
+\]
+For $c\ge0$ put $t=c/4$, $d=(b-a)/2$. Thus $(a,b)=(2t-d,2t+d)$ and $|d|\le2t$. Write $P(x)=\det(x^2 I+xC+K)$ and $\alpha=\max_{P(x)=0}\re x$. We optimize the exponential rate $-\alpha$ for this characteristic polynomial. This criterion allows polynomial prefactors in the time response. Set
+\[
+ A=\frac{5+2\sqrt5}{20},\qquad B=\frac{5-\sqrt5}{2},\qquad H=\frac32.
+\]
+\textbf{Theorem 1.} The table lists every minimizer of $\alpha$. Take the union of all applicable rows. In the last row, $r=t-\sqrt{t^2-H}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Budget range & Optimal imbalance $d$ & Minimum $\alpha$\\
+\midrule
+$0\le t^2\le B$ & $0$ & $-t$\\
+$A\le t^2\le H$ & $1/(2t)$ & $-t$\\
+$H<t^2$ & $1/(2r)$ & $-r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In particular, the interval $A\le t^2\le B$ has two optimizers. The best rate increases to $\sqrt H$ and then decreases, since $r=H/(t+\sqrt{t^2-H})$.
+
+\sect{Scope}
+Freitas and Lancaster [1] optimize over symmetric damping matrices. Arnold, Gendelman and Zharnitsky [2,3] study maximal multiplicity, including the attainability of the geometric-mean rate. Here that rate would be $5^{1/4}>\sqrt H$. We fix both the trace and the physical coordinates of the dampers. In modal coordinates this feasible segment generally has off-diagonal entries, since $CK=KC$ holds exactly when $a=b$.
+
+\newpage
+\sect{2\quad Equality in the trace bound}
+Direct expansion gives the useful pair of identities
+\begin{align*}
+ P(x)&=(x^2+ax+2)(x^2+bx+3)-1\\
+     &=(x^2+2tx+5/2)^2-1-(dx+1/2)^2.
+\end{align*}
+The roots sum to $-4t$, so $\alpha\ge-t$. Equality forces all four roots onto the line $\re x=-t$. With $x=z-t$ and $L=5/2-t^2$, the shifted polynomial becomes
+\[
+ P(z-t)=(z^2+L)^2-1-(dz+1/2-dt)^2.
+\]
+If all shifted roots are purely imaginary, the nonzero roots occur in conjugate pairs and the zero root has even multiplicity. The polynomial is then even. Its linear coefficient is $d(2dt-1)$, leaving precisely the two candidates $d=0$ and $dt=1/2$.
+
+For the remainder of this section suppose $t^2\le H$, so $L\ge1$. The even quartic $z^4+Mz^2+N$ has purely imaginary roots exactly when
+\[
+ M\ge0,\qquad N\ge0,\qquad M^2-4N\ge0.
+\]
+Indeed the two roots in $z^2$ must be real and nonpositive. In both candidates below $M>0$, so a repeated root occurs exactly when $N=0$ or $M^2=4N$.
+
+\sect{Equal damping}
+At $d=0$ we have $z^2=-L\pm\sqrt5/2$. Both values are nonpositive exactly for $t^2\le B$. At $t^2=B$ the larger value is zero, giving a double root at $x=-t$. All roots are simple for $t^2<B$.
+
+\sect{Unequal damping}
+The equation $dt=1/2$ requires $t>0$. The budget constraint is equivalent to $t^2\ge1/4$. With $u=t^2$ we obtain
+\[
+ M=2L-\frac1{4u}\ge1,\qquad N=L^2-1\ge0,
+ \qquad 16u^2(M^2-4N)=80u^2-40u+1.
+\]
+The smaller zero of this quadratic is $(5-2\sqrt5)/20<1/4$. The larger is $A$. Consequently this allocation attains the bound exactly for $A\le u\le H$. At $A$ both conjugate roots are double. At $H$ only the zero of the shifted polynomial is double. All four roots are simple in the open interval.
+
+Since $1/4<A<1<B<H$, the two cases cover the whole range under consideration. This also proves that at each of $A$ and $B$ one optimum has simple spectrum and the other has a multiple rightmost root.
+
+\sect{A direct witness for strict inequality}
+For a depressed quartic $z^4+Mz^2+\ell z+N$ with $\ell\ne0$, continuity gives $X>0$ with $X((X+M)^2-4N)=\ell^2$. Put $s=\sqrt X$ and $u_\pm=(X+M\pm\ell/s)/2$. The quartic factors as
+\[
+ (z^2-sz+u_+)(z^2+sz+u_-).
+\]
+The first factor has a root with positive real part. The formal proof uses this witness in place of the sum over the complex roots.
+
+\newpage
+\sect{3\quad The real-axis bound for large budgets}
+Now let $t^2>H$. The smaller root $r=t-\sqrt{t^2-H}$ of $r^2-2tr+H=0$ satisfies $0<r<t$ and $r^2<H$. Substitution in the determinant yields
+\[
+ P(-r)=-(1/2-dr)^2,\qquad P(0)=5.
+\]
+There is a real root in $[-r,0)$ for every feasible allocation. Unless $dr=1/2$ there is one in $(-r,0)$, which excludes equality in $\alpha\ge-r$.
+
+The remaining candidate $d=1/(2r)$ is feasible since $2tr=r^2+H>1/2$. Write $q=2(t-r)>0$. Then
+\[
+ P(z-r)=z\,G(z),\qquad
+ G(z)=z^3+2qz^2+(q^2+2-d^2)z+2q.
+\]
+In particular $G(0)>0$. To locate the other roots, set $m=2q$ and $n=q^2+2-d^2$. Using $rq=H-r^2$ we obtain
+\[
+ r^2(n-1)=(H-r^2)^2+r^2-1/4=(r^2-1)^2+1>0.
+\]
+Thus $m>0$ and $n>1$. The polynomial $G(z)=z^3+mz^2+nz+m$ is positive on the nonnegative real axis. If $G(x+iy)=0$ with $x\ge0$ and $y\ne0$, the imaginary part gives $y^2=3x^2+2mx+n$. The real part then gives
+\[
+ 0=-8x^3-8mx^2-2(n+m^2)x-m(n-1)<0,
+\]
+a contradiction. Hence $-r$ is simple and strictly rightmost. This proves the last row and completes Theorem 1. \hfill$\square$
+
+\sect{4\quad When a multiple-root search succeeds}
+Call a search successful at a budget if at least one global minimizer satisfies the imposed root condition. This convention allows other minimizers to violate it.
+
+\medskip
+\noindent\textbf{Theorem 2.}
+A multiple rightmost root occurs at an optimum exactly for
+\[
+ c\in\{4\sqrt A,\ 4\sqrt B,\ 4\sqrt H\}.
+\]
+A multiple root anywhere in the spectrum occurs at an optimum for these three budgets and one additional budget
+\[
+ c_*=\frac{2(v_*+H)}{\sqrt{v_*}},\qquad
+ 5v_*^4-60v_*^3+64v_*^2-36v_*+4=0,\quad 0<v_*<1.
+\]
+No feasible allocation at any budget has a quadruple root.
+
+\medskip
+\noindent
+The first assertion follows from Sections 2 and 3. For the last assertion, a quadruple root would be $-t$ by the trace and would attain the trace bound. For $t^2\le H$ the equality cases in Section 2 all have $M>0$. For $t^2>H$ we already know $\alpha\ge-r>-t$. It remains to check the other roots of the cubic.
+
+\newpage
+\sect{5\quad An isolated collision away from the spectral abscissa}
+For $t^2>H$ put $v=r^2$ and $k=H-v=rq>0$. With $y=rz+k$ the scaled cubic becomes
+\[
+ r^3G(z)=F(y)=y^3-ky^2+(2v-1/4)y+k/4.
+\]
+The change of variable is invertible. Since $G(0)>0$, every multiple root of $P$ must arise from $F$. Its discriminant expands to
+\begin{align*}
+ D(v)&=k^4+(4v^2-10v-1/2)k^2-4(2v-1/4)^3\\
+     &=5v^4-60v^3+64v^2-36v+4.
+\end{align*}
+For a direct check, in $G$ set $w=3z+m$, $p=3n-m^2$ and $s=2m^3-9mn+27m$. The two equations $G=G'=0$ become
+\[
+ w^2+p=0,\qquad 2pw+s=0.
+\]
+They are soluble exactly when $4p^3+s^2=0$. For $p\ne0$ take $w=-s/(2p)$, and for $p=0$ take $w=0$. Substitution gives $r^6(4p^3+s^2)=-27D(v)$.
+
+On $[0,H]$ one has
+\[
+ D'(v)=20v^3-180v^2+128v-36
+ \le -150v^2+128v-36<0.
+\]
+Since $D(0)=4$ and $D(1)<0$, there is exactly one zero $v_*$ in $(0,H)$ and it lies below $1$. Conversely each $v\in(0,H)$ gives $t=(v+H)/(2\sqrt v)>\sqrt H$ with smaller root $r=\sqrt v$. This proves the stated formula for $c_*$. A multiple root of the real cubic is real by conjugacy. It cannot be triple, since that would force $F(y)=(y-k/3)^3$ with negative constant term. The collision therefore gives a double root strictly to the left of $-r$. \hfill$\square$
+
+\sect{Formal verification}
+The Lean namespace \code{Damping} uses the exact determinant in the coordinates of Section 1. Theorems \code{coordinates}, \code{best} and \code{allocation} certify the parameter change, existence, all optimizers and a strictly worse root for every competing allocation outside the table. Theorem \code{double\_iff} connects a vanishing derivative to a quadratic factor at a root. Theorems \code{split\_spectrum}, \code{failure}, \code{exceptional} and \code{no\_four} give the two multiplicity tests, the unique extra budget in the variable $t$, and exclusion of quadruple roots. The code proves strict decrease of $D$ by a divided difference. The finer descriptions of the colliding roots follow from the displayed factorizations.
+
+\sect{References}
+\small
+\noindent[1] P. Freitas and P. Lancaster. On the optimal value of the spectral abscissa for a system of linear oscillators. \emph{SIAM J. Matrix Anal. Appl.} \textbf{21} (1999), 195--208.\par
+\noindent[2] M. D. Arnold, O. V. Gendelman and V. Zharnitsky. Critical damping in linear system with two degrees of freedom: surprises and pitfalls. arXiv:2608.08656 (2026).\par
+\noindent[3] M. Dm. Arnold, O. V. Gendelman and V. Zharnitsky. Maximal multiplicity method for optimal damping problem. arXiv:2609.25736 (2026).
+\end{document}
