@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,64,85}
+\definecolor{sea}{RGB}{0,100,98}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Thirteen fixed points for the trimodal Blume-Capel equation)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sect}[2]{\par\addvspace{14pt}\noindent
+  {\large\sffamily\bfseries\color{ink}#1\quad #2}\par\nobreak\vspace{4pt}\noindent\ignorespaces}
+\newcommand{\topline}[1]{\noindent{\small\sffamily\color{sea}MEAN-FIELD SPIN SYSTEMS\hfill #1}\par
+  \vspace{-5pt}\noindent{\color{sea}\rule{\linewidth}{.6pt}}\par\vspace{6pt}}
+\newtheorem*{mainthm}{Theorem}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom
+\begin{document}
+\topline{REAL ROOTS}
+\begin{flushleft}
+{\LARGE\sffamily\bfseries\color{ink}Thirteen fixed points for the trimodal\\[3pt]
+Blume--Capel equation}
+\end{flushleft}
+\noindent\textbf{Abstract.}
+We count all real solutions of the spin-one mean-field equation with equal
+field masses at $0,h,-h$. The sharp upper bound is thirteen. We exhibit an
+open set of finite parameters with one root at zero and six pairs of nonzero
+roots, and show that every root is simple whenever the bound is attained.
+The proof combines a degree bound on the derivative numerator with seven
+explicit sign tests. A Lean~4 formalization accompanies the proof.
+
+\sect{1}{The equation and the sharp bound}
+For $a>0$ and $\beta,h\in\R$, write
+\[
+ f_a(x)=\frac{\sinh x}{a+\cosh x},\qquad
+ G(m)=\frac13\sum_{j=1}^3 f_a\bigl(\beta(m+t_j)\bigr)-m,
+ \qquad(t_1,t_2,t_3)=(0,h,-h).
+\]
+A fixed point is a zero of $G$. All such points lie in $(-1,1)$ since
+$|\sinh x|<\cosh x$. Oddness of $f_a$ and symmetry of the shifts give
+$G(-m)=-G(m)$.
+
+\begin{mainthm}
+There are at most thirteen distinct real fixed points. If there are thirteen,
+then $G'$ is nonzero at each one. Equality holds throughout the open set
+\[
+ \mathcal U=\left\{(a,\beta,h)\in\R^3:
+ \ \beta>144,\quad \frac{15}{48}<h<\frac{17}{48},\quad
+ e^{23\beta/48}<a<e^{25\beta/48}\right\}.
+\]
+\end{mainthm}
+\noindent The strict inequalities involve continuous functions, and
+$(e^{75},150,1/3)\in\mathcal U$. The conditions are sufficient.
+We do not classify the entire parameter space.
+
+\sect{2}{Relation to the phase diagram}
+In the conventions of Mukherjee and Sumedha [1, Eq.~(16)], take the central
+mass $p=1/3$, uniform field $H=0$, and crystal field $\Delta$. Their
+parameter $e^{-\beta\Delta}$ gives $a=e^{\beta\Delta}/2$ here.
+Their ground-state analysis [1, Sec.~III] identifies a seven-phase
+coexistence point at $(\Delta,h)=(1/2,1/3)$. This supplies a useful
+choice of scales. For large positive $\beta$, the changes in the three
+responses on the positive axis occur near $1/6$, $1/2$ and $5/6$.
+
+We count stationary points at finite temperature, including unstable ones.
+For instance, when $\beta>0$ the potential
+\[
+ V(m)=\frac{m^2}{2}-\frac{1}{3\beta}\sum_{j=1}^3
+     \log\!\bigl(a+\cosh(\beta(m+t_j))\bigr)
+\]
+satisfies $V'=-G$. The fixed-point count imposes no equal-depth
+condition on the local minima.
+
+\newpage
+\topline{PROOF}
+\sect{3}{At most twelve critical points of the residual}
+If $\beta=0$, then $G(m)=-m$. Otherwise $z=e^{\beta m}$ is injective as
+a function of $m$. For $u_j=e^{\beta t_j}$ and $v_j=u_jz$, put
+\[
+ q_j(z)=1+2av_j+v_j^2,\qquad
+ d_j(z)=\beta\bigl(2av_j+4v_j^2+2av_j^3\bigr).
+\]
+The exponential form of the hyperbolic functions gives
+\[
+ f_a\bigl(\beta(m+t_j)\bigr)=\frac{v_j^2-1}{q_j(z)},\qquad
+ \frac{d}{dm}f_a\bigl(\beta(m+t_j)\bigr)=\frac{d_j(z)}{q_j(z)^2},
+\]
+where the second identity uses $dv_j/dm=\beta v_j$. Since each $q_j$
+is positive for $z>0$, a zero of $G'$ yields a root of
+\[
+ P(z)=\sum_{j=1}^3 d_j(z)\prod_{k\ne j}q_k(z)^2
+              -3\prod_{k=1}^3 q_k(z)^2 .
+\]
+The first three terms have degree at most eleven. The last has degree
+twelve, and $P(0)=-3$. Indices are retained even for coincident shifts.
+Thus $G'$ has at most twelve distinct real zeros.
+
+Between any two consecutive elements of a finite ordered list of distinct
+zeros of $G$, Rolle's theorem gives a zero of $G'$. Fourteen zeros
+would require thirteen distinct derivative zeros. With thirteen zeros,
+all twelve derivative zeros already lie in the intervening open intervals,
+so none can be a zero of $G$.
+
+\sect{4}{Uniform separation from the two response thresholds}
+Fix $(a,\beta,h)\in\mathcal U$. Put $\eta=e^{-\beta/24}$.
+Since $\beta/24>6$ and $e^6\ge 2^6=64$, we have $4\eta<1/12$.
+We need only two estimates, each valid away from the transition regions.
+For $|y|\le21/48$, the lower bound on $a$ gives
+\[
+ |f_a(\beta y)|\le \frac{e^{\beta |y|}}{a}
+ <e^{(21-23)\beta/48}=\eta.
+\]
+For $y\ge27/48$, we have $e^{-\beta y}\le1<a$ and
+$\cosh(\beta y)\ge e^{\beta y}/2$. Hence
+\[
+ 0<1-f_a(\beta y)
+ =\frac{a+e^{-\beta y}}{a+\cosh(\beta y)}
+ <4a e^{-\beta y}<4e^{(25-27)\beta/48}=4\eta.
+\]
+Consequently, at arguments of the first kind the response can be replaced
+by zero with error less than $1/12$. At arguments of the second kind it
+can be replaced by one with the same error bound. Taking a mean of three
+such replacements preserves the strict bound.
+
+\newpage
+\topline{ATTAINMENT AND VERIFICATION}
+\sect{5}{Six disjoint intervals on the positive axis}
+Take $s=k/12$ for $k=1,3,\ldots,13$. The three arguments before
+multiplication by $\beta$, scaled by $48$, are $4k$, $4k+48h$ and
+$4k-48h$. Using $15<48h<17$ places each in $[-21,21]$ or $[27,\infty)$.
+The middle columns give the corresponding replacements for the responses.
+Write $G_*(s)$ for their mean minus $s$.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r@{\quad\quad}ccc@{\quad\quad}rc}
+\toprule
+$12s$ & $s$ & $s+h$ & $s-h$ & $12G_*(s)$ & $\operatorname{sgn}G(s)$\\
+\midrule
+1  &0&0&0& $-1$ & $-$\\
+3  &0&1&0& $+1$ & $+$\\
+5  &0&1&0& $-1$ & $-$\\
+7  &1&1&0& $+1$ & $+$\\
+9  &1&1&0& $-1$ & $-$\\
+11 &1&1&1& $+1$ & $+$\\
+13 &1&1&1& $-1$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signs follow from $|G(s)-G_*(s)|<1/12$. Continuity gives a root
+in each interval
+\[
+ \left(\frac{2j-1}{12},\frac{2j+1}{12}\right),\qquad j=1,\ldots,6.
+\]
+Oddness supplies their negatives and the root at zero. Section~3 forces
+uniqueness in each interval and simplicity at all thirteen roots.
+This proves the theorem. \hfill$\square$
+
+\sect{6}{Scope of the verification}
+The file \texttt{BlumeCapel.lean} uses the parameter order $(a,\beta,h)$,
+with \texttt{b} for $\beta$. In namespace \texttt{BC}, \texttt{Solves}
+is the fixed-point equation and \texttt{residual} is $G$.
+The theorem \texttt{upper} produces a finite set with membership
+equivalent to the equation, proves its cardinality bound and proves
+simplicity in the equality case. The formal polynomial estimate uses
+the sufficient bound $\deg d_j\le4$.
+
+The lemmas \texttt{low} and \texttt{high} prove the response inequalities
+used in the table. The theorem \texttt{witnesses} constructs thirteen
+distinct roots, and \texttt{attained} identifies the size of the complete
+solution set. The combined statement \texttt{BC.sharp} includes openness
+and nonemptiness. The physical interpretation in Section~2 is background
+outside the formal statement.
+
+\sect{}{Reference}
+[1] S.~Mukherjee and Sumedha.
+Phase transitions in the Blume-Capel model with trimodal and Gaussian random
+fields. \emph{Journal of Statistical Physics} \textbf{188}, 22 (2022).
+DOI 10.1007/s10955-022-02949-9. Equation and section numbers follow
+arXiv:2203.05330v3.
+\end{document}
