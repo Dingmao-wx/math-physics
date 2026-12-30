@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt,headsep=13pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (The second localized mode of a chain with two light masses)}
+\definecolor{ink}{RGB}{19,59,78}
+\definecolor{sea}{RGB}{11,100,104}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} HARMONIC CHAINS}
+\fancyhead[R]{\small\sffamily\color{ink} Two light masses}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[2]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\quad #2}\par}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink} The second localized mode of a chain\\[3pt]
+with two light masses\par}
+\smallskip
+\lead{Abstract.} Two light sites in a harmonic chain always produce a mode above
+the phonon band. We determine when a second mode exists and give its frequency
+to leading order with a relative error bound uniform in both masses and their
+separation. The two reciprocal mass deficits enter through their sum in the
+threshold and through their difference in the leading coefficient. A polynomial
+with positive coefficients separates the lower branch from the band edge.
+A Lean proof starts from square summability on the full integer lattice.
+
+\sect{1}{Threshold and frequency law}
+Every spring has stiffness one. Put $m_0=a$, $m_l=b$ with $0<a,b<1$ and
+$l$ a positive integer. All other masses equal one. A localized mode is a nonzero
+$u\in\ell^2(\mathbb Z)$ with positive angular frequency $\omega$ satisfying
+\[
+ 2u_j-u_{j-1}-u_{j+1}=E m_j u_j,\qquad E=\omega^2.
+\]
+The perfect chain has $E=2-2\cos k$ and upper edge $\omega=2$.
+Set
+\[
+ A=\frac1{1-a},\quad B=\frac1{1-b},\quad
+ c=\frac{A+B}{2},\quad d=\frac{A-B}{2},\quad
+ \delta=2l-c,\quad K=l^2+\frac{d^2}{4}.
+\]
+\lead{Theorem.} There is a greatest frequency above the band. There is exactly
+one further frequency $\omega_2>2$ if $A+B<4l$, and none otherwise.
+Each mode is simple. For $0<\delta\le l/4$,
+\begin{equation}
+ \left|\frac{K^2(\omega_2^2-4)}{\delta^2}-1\right|\le 51\frac{\delta}{l},
+ \qquad
+ \left|\frac{4K^2(\omega_2-2)}{\delta^2}-1\right|\le 52\frac{\delta}{l}.
+ \tag{1}
+\end{equation}
+Thus $\omega_2-2\sim\delta^2/(4K^2)$ as $\delta/l\to0^+$, even along families
+with unbounded separation. The relative error order is attained. The numerical
+bounds in (1) are chosen for simplicity.
+
+\lead{Context.} Green functions for defects and their interactions are classical
+[1]. Takeno, Kashiwamura and Teramoto [2, Sec.~3, p.~131] treat identical
+impurities at separation $p\ge2$. With unchanged bonds their second threshold
+is $\epsilon>1/(2p-1)$, where $\epsilon=(1-a)/a$. This gives $A<2p$,
+precisely our equal-mass case. Compressed granular chains [3] can also
+exhibit two defect modes, with contact stiffness affected by the beads.
+Here we keep all springs fixed and quantify the error for independently
+varying masses and separation.
+
+\newpage
+\sect{2}{From the infinite chain to a scalar equation}
+Every $E>4$ has a unique representation
+\[
+ E=2+q+q^{-1}, \qquad 0<q<1,\qquad E-4=(1-q)^2/q .
+\]
+Indeed the expression decreases strictly from infinity to four.
+Write $x=1-q$, $s=1+q$, $r=q^l$. Define
+\[
+ (L_q u)_j=(1+q^2)u_j+q(u_{j-1}+u_{j+1}),\qquad
+ g_i(j)=(-q)^{|j-i|}.
+\]
+The chain equation becomes $L_q u=s^2(1-m)u$. Evaluation at $i$ and
+the free recursion off $i$ give $L_q g_i=(1-q^2)\mathbf 1_{\{i\}}$.
+The two kernels $g_0,g_l$ are independent by their images under $L_q$.
+Both belong to $\ell^2$ by the geometric series.
+
+A bounded solution $v$ of $L_qv=0$ must vanish. Its supremum norm
+$M$ satisfies $(1+q^2)M\le 2qM$, and $(1-q)^2>0$.
+Subtracting the two forced terms from any square-summable solution therefore
+gives
+\[
+ u=U g_0+Vg_l,\qquad
+ AxU=su_0,\qquad BxV=su_l.
+\]
+Conversely these three relations give the chain equation at every site.
+The outer tails have absolute amplitude ratio $q$. Neither tail can vanish
+identically since two consecutive zeros force the entire solution to vanish.
+
+Writing $X=s-cx$, the two endpoint equations have the form
+\[
+ \begin{pmatrix} X-dx & s(-q)^l\\ s(-q)^l & X+dx\end{pmatrix}
+ \binom U V=0 .
+\]
+The off-diagonal is nonzero, so the null space has dimension one precisely
+when
+\begin{equation}
+ X^2=(sr)^2+d^2x^2. \tag{2}
+\end{equation}
+In particular no mode has $X=0$. A real null vector suffices for existence,
+and the same matrix gives simplicity over the complex numbers.
+
+\sect{3}{The higher frequency}
+On $X<0$, equation (2) reduces to
+\[
+ (c-s/x)^2=d^2+(sr/x)^2.
+\]
+On $0\le q\le(c-1)/(c+1)$ the left side decreases strictly and the right
+side increases strictly. Their difference at zero is
+$(c-1)^2-d^2=(A-1)(B-1)>0$, and at the right endpoint it is negative.
+There is exactly one interior root. Since $X$ increases strictly and $E$
+decreases strictly, this root gives a higher frequency than any root on the $X>0$
+branch.
+
+\newpage
+\sect{4}{The lower frequency and the edge}
+Define
+\[
+ P=\sum_{i=0}^{l-1}(q^i+q^{i+1}),\qquad
+ G=X+sr,\qquad F=(P-c)G-d^2x.
+\]
+The identity $xP=s(1-r)$ gives $x(P-c)=X-sr$.
+Hence $xF$ is the left side of (2) minus the right side.
+A root with $X>0$ satisfies $X\ge sr$, equivalently $P\ge c$.
+Conversely $P\ge c$ gives $X\ge sr>0$ for $0<q<1$.
+
+On $[0,1]$ the polynomial $P$ increases strictly from $1$ to $2l$.
+Thus $c\ge2l$ excludes a lower mode. Otherwise there is a unique
+$q_0\in(0,1)$ with $P(q_0)=c$. On $[q_0,1]$, $G$ is positive and
+increasing, so $F$ increases strictly. Since $F(q_0)\le0$ and $F(1)>0$,
+there is exactly one root in $[q_0,1)$. This includes $q=q_0$ when $d=0$.
+
+\lead{The endpoint.} At $E=4$, write $v_j=(-1)^j u_j$. Its first
+difference is constant away from the defects and jumps by $-4v_0/A$
+and $-4v_l/B$ at the respective sites. Boundedness forces both exterior
+slopes to vanish. A nonzero bounded solution can be scaled to $v_0=1$,
+giving $v_l=1-4l/A$. The right slope vanishes exactly when
+$v_l=-B/A$, or $A+B=4l$. This gives a bounded resonance with nonzero
+constant exterior values in $v$. It is outside $\ell^2$.
+
+\sect{5}{Uniform control of the decay parameter}
+On the lower branch let $Z=2l-P$. For $0\le k\le l$, summing the geometric
+progression gives $kxq^k\le 1-q^k\le kx$, hence
+$kx\le (1+lx)(1-q^k)$. The exponents in $P$ sum to $l^2$, so
+\[
+ \frac{l^2x}{1+lx}\le Z\le l^2x,\qquad
+ \delta= Z+\frac{d^2x}{G}.
+\]
+The second identity follows directly from $F=0$. For $0<\delta\le l/4$ we
+obtain $lx\le\delta/(l-\delta)\le1/3$ and $x\le4\delta/(3l^2)$.
+Also $0\le4-G=2x+s(1-r)+cx\le6lx$, so $2\le G\le4$. Consequently
+\[
+ 0\le l^2x-Z\le l^3x^2,\qquad
+ 0\le d^2x(1/G-1/4)\le3l^3x^2
+\]
+using $|d|<c<2l$. Adding the absolute bounds yields
+\begin{equation}
+ |Kx-\delta|\le 4l^3x^2\le 8\delta^2/l. \tag{3}
+\end{equation}
+
+\newpage
+\sect{6}{Converting the estimate to a frequency}
+Put $y=Kx$. By (3), $y+\delta\le4\delta$. Using $lx\le2\delta$
+and $1-x\ge2/3$ gives
+\[
+ \begin{aligned}
+ l\abs{y^2-\delta^2(1-x)}
+ &\le l\abs{y-\delta}(y+\delta)+lx\delta^2\\
+ &\le 34\delta^3 \le 51\delta^3(1-x).
+ \end{aligned}
+\]
+Division by $1-x$ proves the first bound in (1). Write $w=\omega_2$.
+Then $4l^2(w-2)\le K^2(w^2-4)\le14\delta^2$, since $K\ge l^2$.
+Thus $l(w-2)\le\delta$. Finally
+\[
+ (w+2)[4K^2(w-2)-\delta^2]
+ =4[K^2(w^2-4)-\delta^2]-(w-2)\delta^2 .
+\]
+Multiplying by $l$, taking absolute values and dividing by $w+2\ge4$
+gives the second bound. This completes the proof of the estimates.
+
+\lead{Sharpness.} Take $A=B=2l-\delta$ with $\delta\downarrow0$.
+For $l=1$ the equation $P=c$ gives $x=\delta$ and $K=1$.
+The normalized squared gap in (1) before subtracting one is
+$1/(1-\delta)$. The normalized frequency gap differs by the factor
+$4/(w+2)=1+O(\delta^2)$. Thus both relative errors are asymptotic to
+$\delta$. For $l=2$, $P=(1+q)^2$ gives $\delta=4x-x^2$ and
+$(Kx/\delta-1)/(\delta/l)\to1/8$. A uniform little-oh improvement
+of the relative order is impossible in each case.
+
+\sect{7}{Formal verification}
+The accompanying Lean file \texttt{TwoMasses.lean} uses real sequences on
+$\mathbb Z$ and defines locality by summability of their squares.
+In namespace \texttt{PairChain}, \texttt{spectral\_iff} proves the reduction
+in both directions, \texttt{simple} gives the common spanning profile and
+\texttt{count} classifies all squared frequencies above four.
+The results \texttt{edge}, \texttt{sharp} and \texttt{frequency} give
+(3) and the two bounds in (1) after clearing positive factors.
+The endpoint observation and sharpness examples are analytical supplements.
+
+\medskip
+{\sffamily\bfseries\color{ink} References}\par
+\small
+\noindent [1] E. W. Montroll and R. B. Potts, Effect of defects on lattice vibrations,
+\emph{Phys. Rev.} \textbf{100} (1955), 525. DOI 10.1103/PhysRev.100.525.
+
+\noindent [2] S. Takeno, S. Kashiwamura and E. Teramoto, Frequencies of localized
+lattice vibrations in one- and three-dimensional lattices,
+\emph{Prog. Theor. Phys. Suppl.} \textbf{23} (1962), 124. DOI 10.1143/PTPS.23.124.
+
+\noindent [3] G. Theocharis et al., Localized breathing modes in granular crystals
+with defects, \emph{Phys. Rev. E} \textbf{80} (2009), 066601.
+DOI 10.1103/PhysRevE.80.066601.
+\end{document}
