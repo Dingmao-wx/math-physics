@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Optimal resetting with a refractory delay in a disk}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parskip}{2pt}
+\title{\bfseries Optimal resetting with a refractory delay in a disk}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+A particle diffuses in the unit disk until it reaches the circle. After each
+Poisson reset it rests for a fixed time before diffusing again from its
+initial radius. For generator $D\Delta$, starting radius $r<1$ and delay
+$\tau\geq0$, we prove that a positive rate minimizes the mean absorption
+time exactly when $3r^2>1+16D\tau$. The minimizer is unique, including
+on the critical line. The main step shows that the coefficient ratios in
+a quotient of two power series can change direction only once,
+from decreasing to increasing. A comparison at three geometrically spaced
+rates rules out two distinct positive minimizers.
+\end{abstract}
+
+\section{The cost of a reset}
+Consider Brownian motion with generator $D\Delta$, $D>0$, started at
+distance $r$ from the centre of the unit disk. Absorption occurs at the
+first hit of the circle. While the particle moves, an independent Poisson
+clock of rate $\lambda$ triggers resets. At each reset the particle returns to
+its initial position, waits for time $\tau\geq0$, and starts a fresh independent
+round. The clock is inactive during this wait. The first round begins
+immediately. Rotational invariance allows any choice of the restart angle
+independent of the future increments. Write $m(\lambda)$ for the expected
+elapsed time to absorption, including all waits.
+
+\begin{theorem}\label{main}
+For $0\leq r<1$ there is a unique minimizer $\lambda_*$ of $m$ on
+$[0,\infty)$. It satisfies
+\[
+ \lambda_*>0 \quad\Longleftrightarrow\quad 3r^2>1+16D\tau .
+\]
+In particular, $\lambda_*=0$ at equality. If $r=1$ then $m$ vanishes
+identically and every rate is optimal.
+\end{theorem}
+
+For standard planar Brownian motion $D=1/2$, so the critical delay at
+$r>1/\sqrt3$ is $(3r^2-1)/8$. At and below $1/\sqrt3$ even instantaneous
+resets cannot improve the mean. For $\tau\geq1/(8D)$ no interior starting
+point benefits from resetting.
+
+Chen and Huang \cite{CH} give the spherical exit formula and the
+zero-delay threshold $\sqrt{d/(d+4)}$ in dimension $d$ for a unit ball.
+Evans and Majumdar \cite{EM} develop renewal equations with refractory
+periods. Ahmad and Das \cite{AD} investigate time overhead in radial
+problems with two absorbing boundaries and potential bias. Their setting
+illustrates why a local expansion alone need not locate a global transition.
+Here the first derivative gives the candidate critical delay. We prove its
+global validity and uniqueness by controlling every coefficient of the disk
+formula. This approach is related to general results on the preservation
+of unimodality by ratios of series \cite{KVZ}. We give the comparison
+argument explicitly.
+
+\section{From disk exit to a quotient of series}
+Use the variables
+\[
+ q=r^2,\qquad x=\frac{\lambda}{4D},\qquad h=4D\tau,
+ \qquad F(t)=\sum_{n=0}^\infty\frac{t^n}{(n!)^2}.
+\]
+Thus $F(t)=I_0(2\sqrt t)$ for $t\geq0$. Let $T$ be the exit time
+without resetting and $B_t$ the particle position. Stopping the martingale
+$|B_t|^2-4Dt$ at $T\wedge t$ gives $4D\E(T\wedge t)\leq1-q$.
+Monotone convergence implies $T<\infty$ almost surely. Bounded convergence
+of the stopped squared radius then gives $4D\E T=1-q$.
+
+For $\lambda>0$ put $u(z)=F(x|z|^2)/F(x)$. The series and its derivatives
+converge uniformly on compact sets. Since
+$\Delta |z|^{2n}=4n^2|z|^{2n-2}$ for $n\geq1$, we have
+$D\Delta u=\lambda u$ and $u=1$ on the circle. By It\^o's formula
+$e^{-\lambda(t\wedge T)}u(B_{t\wedge T})$ is a bounded local martingale,
+hence a martingale. Taking expectations and passing to the limit gives the
+success probability in a round with independent exponential clock $S$,
+\[
+ p=\Prob(T<S)=\E e^{-\lambda T}=\frac{F(qx)}{F(x)}>0 .
+\]
+The mean active time in a round is
+$\E\min(T,S)=\E\int_0^T e^{-\lambda t}\dd t=(1-p)/\lambda$.
+A wait occurs with probability $1-p$. The probability of reaching round
+$k+1$ is $(1-p)^k$, independently of that round's cost. Summing nonnegative
+costs gives
+\begin{equation}\label{round}
+ m(\lambda)=\sum_{k=0}^\infty(1-p)^k(1-p)(1/\lambda+\tau).
+\end{equation}
+Consequently $M(x)=4D m(4Dx)$ satisfies
+\begin{equation}\label{mean}
+ M(0)=1-q,\qquad
+ M(x)=(1/x+h)\left(\frac{F(x)}{F(qx)}-1\right)\quad(x>0).
+\end{equation}
+If $q=0$, the coefficients of $(1/x+h)(F(x)-1)$ beyond its constant term
+are strictly positive. If $q=1$ the process is already absorbed. We henceforth
+take $0<q<1$.
+
+\section{Global classification}
+Expanding \eqref{mean} and shifting the index in the term divided by $x$
+yields, also at zero,
+\begin{equation}\label{ratio}
+ M(x)=\frac{\sum_{n\geq0} c_n w_n(x)}{\sum_{n\geq0} w_n(x)},\qquad
+ w_n(x)=\frac{(qx)^n}{(n!)^2},\qquad
+ c_n=\frac{q^{-n}-q}{(n+1)^2}+h(q^{-n}-1).
+\end{equation}
+Both series converge absolutely and locally uniformly by comparison with
+a constant multiple of $F(|x|)$. The denominator is at least one on
+the half-line. Moreover $c_n\to\infty$ because exponential growth dominates
+a quadratic. For any $K>0$ take $N$ with $c_n\geq2K$ for $n\geq N$.
+The sum of the first $N$ weights divided by $w_N(x)$ tends to zero
+as $x\to\infty$. The tail therefore carries at least half the total weight
+for all large $x$. Since every $c_n$ is nonnegative, $M(x)\geq K$ there.
+Continuity now gives a global minimum.
+
+\begin{lemma}\label{shape}
+The sequence $q^{n+1}(n+2)^2(c_{n+1}-c_n)$ is strictly increasing.
+Its initial term is $(1-q)(1+4h-3q)$.
+\end{lemma}
+\begin{proof}
+Set $k=n+1$. Subtracting the two expressions in \eqref{ratio} gives
+\[
+ q^k(k+1)^2(c_k-c_{k-1})
+ =(1-q)\bigl(1+h(k+1)^2\bigr)
+ -\left(2+\frac1k\right) q\,\frac{1-q^k}{k}.
+\]
+The last fraction is $1-q$ times the average of $1,q,\ldots,q^{k-1}$.
+Each new entry lies strictly below the preceding average. Thus the
+subtracted product is positive and strictly decreasing, while the first
+term is nondecreasing. Substituting $k=1$ proves the initial value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $3q\leq1+4h$, Lemma~\ref{shape} implies $c_n\geq c_0$ for all $n$
+and $c_2>c_0$. Every positive $x$ gives $w_2(x)>0$, so $M(x)>M(0)$
+even at equality.
+
+Suppose $3q>1+4h$. By \eqref{ratio} the right derivative at zero is
+$q(c_1-c_0)<0$. Thus the global minimum $L$ is strictly below $c_0$,
+and every minimizer is positive. The indices for which $c_n<L$ form
+one finite nonempty block $a\leq n\leq b$ with $a\geq1$. Indeed,
+Lemma~\ref{shape} allows only a change from negative to positive first
+differences, possibly with one zero, and $c_n\to\infty$. An empty block
+would force $M(x)>L$ for every $x$ because $w_0(x)=1$ and $c_0>L$.
+
+Define $G(t)=\sum_{n\geq0}(c_n-L)w_n(t)$. This function is nonnegative
+for $t\geq0$, and its zeros are precisely the minimizers. If $0<u<v$
+were two zeros, take $s=\sqrt{v/u}>1$, $A=s^a$ and $B=s^b$. Absolute
+convergence and $w_n(su)=s^n w_n(u)$ give
+\[
+\begin{aligned}
+ 0&\geq G(v)-(A+B)G(su)+ABG(u)\\
+  &=\sum_{n\geq0}(c_n-L)w_n(u)(s^n-A)(s^n-B)>0 .
+\end{aligned}
+\]
+In fact, the product of the last two factors is nonpositive on the block
+and nonnegative outside. The term at zero is strictly positive because
+$A,B>1$. This contradiction proves uniqueness. Substitution of $q=r^2$
+and $h=4D\tau$ gives the stated criterion.
+\end{proof}
+
+\section{Formal verification}
+The accompanying Lean 4 file \texttt{DiskReset.lean} uses the namespace
+\texttt{Reset}. Its definition \texttt{duration} is the round sum
+\eqref{round} with the explicit disk transform for $p$ and the stated
+mean at zero. The Brownian motion argument deriving these inputs is
+given in Section~2 and lies outside the formalization.
+
+The theorem \texttt{duration\_eq} verifies the reduction to the scaled
+objective. To avoid dividing by $q$, the proof works with
+\[
+ d_n(L)=\frac{1-q^{n+1}}{(n+1)^2}+h(1-q^n)-Lq^n.
+\]
+For $q>0$ this equals $q^n(c_n-L)$. The lemma \texttt{gap\_step}
+computes $(n+2)^2(d_{n+1}(L)-qd_n(L))$, the quantity in
+Lemma~\ref{shape}. The proof of existence uses eventual positivity of
+the coefficients of $G$ at $L=M(0)$ to bound the search by a compact
+interval. The lemmas \texttt{block\_neg} and \texttt{two\_roots}
+implement the block and geometric comparison. The theorem \texttt{disk}
+gives the scaled result. Finally \texttt{optimal} establishes existence,
+uniqueness and the strict threshold in physical units, and
+\texttt{boundary} treats $r=1$.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{CH} H. Chen and F. Huang.
+First passage of a diffusing particle under stochastic resetting in bounded domains with spherical symmetry.
+\emph{Phys. Rev. E} \textbf{105}, 034109 (2022).
+\href{https://arxiv.org/abs/2109.11101}{arXiv:2109.11101}.
+\bibitem{EM} M. R. Evans and S. N. Majumdar.
+Effects of refractory period on stochastic resetting (2018).
+\href{https://arxiv.org/abs/1809.01551}{arXiv:1809.01551}.
+\bibitem{AD} S. Ahmad and D. Das.
+Comparing the roles of time overhead and spatial dimensions on optimal resetting rate vanishing transitions, in Brownian processes with potential bias and stochastic resetting (2023).
+\href{https://arxiv.org/abs/2212.07557}{arXiv:2212.07557}.
+\bibitem{KVZ} D. Karp, A. Vishnyakova and Y. Zhang.
+Unimodality preservation by ratios of functional series and integral transforms (2025).
+\href{https://arxiv.org/abs/2408.01755}{arXiv:2408.01755}.
+\end{thebibliography}
+\end{document}
+
