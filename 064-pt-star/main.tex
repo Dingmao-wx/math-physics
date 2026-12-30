@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{tikz,fancyhdr,array}
+\linespread{1.09}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Optimal complex eigenvalue separation on a double star}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{153657}
+\definecolor{ocean}{HTML}{006C71}
+\definecolor{amber}{HTML}{AA4822}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} SPECTRAL THEORY}
+\fancyhead[R]{\small\sffamily\color{ink} Gain and loss on a double star}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}[1]{\texttt{#1}}
+\newcommand{\sect}[2]{\par\medskip\noindent{\large\bfseries\color{ink}#1\quad #2}\par\smallskip\noindent}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink} Optimal complex eigenvalue separation\\[3pt]
+on a double star with balanced gain and loss\par}
+\medskip
+\noindent\textbf{Abstract.}
+Attach $n$ leaves to each endpoint of a unit edge. The hubs carry potentials
+$\pm\ii\gamma$ and every leaf has the same real potential $u$.
+The four visible eigenvalues are real exactly when $|\gamma|\leq1$, independently of $u$.
+We ask how far apart these modes can be placed in the complex plane after
+symmetry breaking. Nonzero detuning improves the smallest pairwise distance
+exactly when $2n<\gamma^2-1<16n/3$. In this interval a single cubic determines
+both optimal detunings. The joint maximum over gain and detuning is
+$\sqrt{2n}$, attained precisely when the four eigenvalues form a square at
+$u=0$ and $\gamma^2=1+2n$. The accompanying Lean file verifies the results
+from the visible matrix pencil.
+
+\sect{1}{The visible spectrum and its threshold}
+All edge weights are one and the matrix is the adjacency matrix plus the
+diagonal potentials. Take $n\geq1$ and $u,\gamma\in\R$. Within either bundle
+the vectors supported on the leaves with coordinate sum zero are eigenvectors
+of eigenvalue $u$. Together these spaces have dimension $2(n-1)$.
+Their orthogonal complement is invariant because equal leaf amplitudes remain
+equal. In coordinates given by the common left leaf amplitude, the two
+hub amplitudes and the common right leaf amplitude, the restriction is
+\[
+ H=\begin{pmatrix}
+ u&1&0&0\\ n&\ii\gamma&1&0\\ 0&1&-\ii\gamma&n\\ 0&0&1&u
+ \end{pmatrix},\qquad
+ P(z)=\det(zI-H)=\big[z(z-u)-n\big]^2+(\gamma^2-1)(z-u)^2 .
+\]
+The determinant follows by expansion along the first row. Normalizing the
+two leaf vectors gives a chain with hoppings $\sqrt n,1,\sqrt n$. The next
+proposition specializes Barnett and Joglekar \cite[Theorem 1]{BJ}, following
+the central-bond analysis of \cite{JB}. Luck \cite{Luck} treats a different
+setting with binary gain and loss distributed along a chain.
+
+\begin{proposition}
+The visible spectrum is real exactly for $\gamma^2\leq1$. Its breaking
+threshold, the infimum of nonnegative gains with a nonreal eigenvalue, is
+$1$ for every $n,u$. Every $u$ maximizes it, and for every sequence $u_n$
+the threshold tends to $1$.
+\end{proposition}
+\begin{proof}
+For $\gamma^2\leq1$ the two quadratic factors are
+$(z-s)(z-u)-n$ for $s=\pm\sqrt{1-\gamma^2}$. Their discriminants
+$(s-u)^2+4n$ are positive. The factors coincide at equality and otherwise
+cannot share a root, since this would force $z=u$ and $P(u)=n^2$.
+For $\gamma^2>1$ the sum defining $P$ is strictly positive on $\R$.
+Thus the nonnegative gains giving nonreal spectrum form $(1,\infty)$.
+\end{proof}
+
+\newpage
+\sect{2}{Optimal separation after symmetry breaking}
+Write $b=\sqrt{\gamma^2-1}>0$. The four roots $\lambda_j$ of $P$ are
+listed with algebraic multiplicity. Define
+\[
+ \delta(n,b,u)=\min_{1\leq j<k\leq4}|\lambda_j-\lambda_k|.
+\]
+A multiple root makes $\delta$ zero. This measure uses complex distances,
+excludes the leaf difference modes and makes no assertion about eigenvector
+conditioning or perturbation radii.
+
+\begin{theorem}\label{thm}
+For fixed $n$ and $b$, the complete set of maximizers and the optimal
+distance are given below.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Maximizing $u$ & $\max_u\delta$\\
+\midrule
+$0<b^2\leq 2n$ & $0$ & $b$\\
+$2n<b^2<16n/3$ & $\displaystyle\pm\frac{t}{b}\sqrt{b^2-2bt}$ & $b-t$\\
+$b^2\geq16n/3$ & $0$ & $b-\sqrt{b^2-4n}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the middle row $t$ is the unique solution of
+\begin{equation}\label{cubic}
+ (b-t)^2(b+t)=2nb,\qquad 0<t<b/2.
+\end{equation}
+Moreover $\delta\leq\sqrt{2n}$, with equality precisely for $u=0$ and
+$b^2=2n$.
+\end{theorem}
+
+\noindent\textbf{Root coordinates.}
+Factor $P$ into $Q(z)=(z-\ii b)(z-u)-n$ and the polynomial with conjugate
+coefficients. Choose the sign of the square root of the discriminant of $Q$
+so that
+\[
+ (a-\ii t)^2=(u-\ii b)^2+4n,\qquad a\in\R,\quad t\geq0.
+\]
+The roots of $Q$ are $x=(u+a+\ii(b-t))/2$ and
+$y=(u-a+\ii(b+t))/2$. Comparing parts gives $at=bu$ and
+$a^2-t^2=u^2-b^2+4n$. Eliminating $u$ yields
+\begin{equation}\label{curve}
+ (a^2+b^2)(b^2-t^2)=4nb^2 .
+\end{equation}
+Thus $t<b$ and both roots lie in the upper half-plane. Conversely,
+every such $a,t$ satisfying \eqref{curve} gives these roots for $u=at/b$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.96]
+\draw[gray!90,->] (-2.25,0)--(2.8,0) node[right] {\small $\Re z-u/2$};
+\draw[gray!60,dashed] (-1.45,-1.52)--(-1.45,1.52);
+\draw[gray!65,dotted] (-1.45,-1.52)--(1.45,.88);
+\draw[gray!65,dotted] (-1.45,1.52)--(1.45,-.88);
+\draw[ocean,very thick] (-1.45,1.52)--node[above,sloped] {$\sqrt{D}$}(1.45,.88);
+\draw[ocean,very thick] (-1.45,-1.52)--(1.45,-.88);
+\draw[amber,very thick] (1.45,.88)--node[right,pos=.3] {$b-t$}(1.45,-.88);
+\foreach \X/\Y/\lab/\pos in {-1.45/1.52/y/left,1.45/.88/x/above right,-1.45/-1.52/\bar y/left,1.45/-.88/\bar x/below right}
+  \fill[ink] (\X,\Y) circle (2.4pt) node[\pos] {$\lab$};
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{.54\linewidth}
+\small The two \textcolor{ocean}{same-half-plane distances} are
+$\sqrt D=\sqrt{a^2+t^2}$. The \textcolor{amber}{shorter conjugate distance}
+is $\sqrt C=b-t$. The remaining distances are $b+t$ and two copies
+of $\sqrt{a^2+b^2}$. Thus
+\[
+ \boxed{\ \delta^2=\min\{D,C\}\ } .
+\]
+The sketch uses $a>0$ and translates the real coordinate by $-u/2$.
+\end{minipage}
+\end{center}
+
+\newpage
+\sect{3}{The two competing distances}
+\begin{proof}[Proof of Theorem \ref{thm}]
+By \eqref{curve} the full feasible interval for $t$ and the corresponding
+horizontal displacement satisfy
+\[
+ t_0=\sqrt{\max\{0,b^2-4n\}},\qquad t_0\leq t<b,\qquad
+ a^2=\frac{4nb^2}{b^2-t^2}-b^2 .
+\]
+Indeed, $a^2\geq0$ gives the lower endpoint, and the converse construction
+above realizes each value. Both signs of $a$ are allowed. The function
+$a^2$ is strictly increasing, so $|u|^2=t^2a^2/b^2$ increases strictly
+from zero. At $t_0$ either $t=0$ or $a=0$.
+
+The squared distance $D=a^2+t^2$ increases strictly to infinity, while
+$C=(b-t)^2$ decreases strictly to zero. If $D(t_0)\geq C(t_0)$, the
+unique maximum of their minimum is at $t_0$. Otherwise continuity and
+strict monotonicity put that maximum at the unique crossing. To decide
+which event occurs, evaluate the initial pair.
+\begin{itemize}
+\item If $b^2\leq4n$, then $D(t_0)=4n-b^2$ and $C(t_0)=b^2$.
+The endpoint is optimal precisely for $b^2\leq2n$.
+\item If $b^2>4n$, then $D(t_0)=t_0^2$ and $C(t_0)=(b-t_0)^2$.
+The endpoint is optimal precisely for $t_0\geq b/2$, equivalently
+$3b^2\geq16n$.
+\end{itemize}
+In the remaining interval the crossing has $a^2=b^2-2bt$.
+Substitution into \eqref{curve} gives \eqref{cubic}. Its left side equals
+$(b-t)(b^2-t^2)$, strictly decreasing from $b^3$ to $3b^3/8$ on
+$[0,b/2]$. These values strictly bracket $2nb$. Hence the solution is
+interior, and both signs of $a$ give distinct nonzero optimizers.
+The smaller conjugate distance $b-t$ gives the displayed maximum in
+all three cases.
+
+For the joint bound, expand \eqref{curve} to get the identity
+\begin{align*}
+ 4nb^2&=(b^2-t^2)D+(b^2+t^2)C+2bt(b-t)^2\\
+      &\geq 2b^2\delta^2 .
+\end{align*}
+Both weights are positive. Equality requires $D=C$ and $t=0$, so $a^2=b^2$,
+$u=0$ and $b^2=2n$. Conversely these parameters give the roots
+$(\pm b\pm\ii b)/2$ with independent signs. The square has side
+$b=\sqrt{2n}$.
+\end{proof}
+
+\noindent\textbf{Scaling.}
+For fixed $|\gamma|>1$, once $n\geq(\gamma^2-1)/2$ the unique best
+detuning is zero and the best separation is independent of $n$.
+If gain can also vary, the optimal magnitude $\sqrt{1+2n}$ grows as
+$\sqrt{2n}$. At the opposite extreme, rationalizing the last row gives
+$4n/(b+\sqrt{b^2-4n})\sim2n/b$ for fixed $n$ as $b\to\infty$.
+
+\newpage
+\sect{4}{A collision above the threshold}
+At $u=0$ and $b^2=4n$, the discriminant of $Q$ vanishes. Both
+$\ii\sqrt n$ and $-\ii\sqrt n$ have multiplicity two.
+Every visible eigenvalue is nonreal, yet the minimum distance is zero. This
+explains why optimizing the threshold alone gives no information about
+separation. The middle row of Theorem \ref{thm} prescribes two detunings
+which split both pairs simultaneously.
+
+For an exact example take $n=90$ and $b=16$. Then $b^2=256$ lies
+between $180$ and $480$. The solution $t=4$ gives
+$12^2\cdot20=2\cdot90\cdot16$ in \eqref{cubic}. The two optimal
+detunings are $\pm2\sqrt{2}$, and both give separation $12$.
+At zero detuning the separation is $\sqrt{104}$, the distance
+between the two upper roots.
+
+\sect{5}{Formal verification}
+The file \id{Star.lean} starts with the visible pencil $zI-H$ in the
+common-amplitude coordinates of Section 1. It treats $n$ as a positive
+real parameter, which includes every positive integer leaf count.
+The reduction from the full graph and the elementary scaling consequences
+are given in the text. The formal statements use squared distances to
+preserve order without additional square roots.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.44\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}@{}}
+\toprule
+Result & Declarations in namespace \id{Star}\\
+\midrule
+Determinant and reality criterion & \id{formula}, \id{threshold}\\
+Critical gain, optimality and limit & \id{constant\_threshold}, \id{all\_optimal}, \id{asymptotic}\\
+Root coordinates and six distances & \id{chart\_exists}, \id{split}, \id{distances}, \id{spectral\_gap}\\
+Fixed-gain bounds with equality sets & \id{Peak}, \id{low}, \id{middle}, \id{high}\\
+Sharp joint bound and square & \id{joint}, \id{attained}, \id{physical\_joint}, \id{square}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof of \id{spectral\_gap} exhibits the four linear factors for every
+complex argument. It identifies the minimum of the six squared distances
+with \id{gapSq}, including at a collision. The predicate \id{Peak} gives a
+witness $w$ and a bound attained exactly for $u^2=w^2$. The middle case
+also proves $w>0$ and uniqueness of the cubic solution.
+
+\begin{thebibliography}{9}\small
+\bibitem{JB} Y. N. Joglekar and J. L. Barnett.
+Origin of maximal symmetry breaking in even $\mathcal{PT}$-symmetric lattices.
+\emph{Phys. Rev. A} \textbf{84}, 024103 (2011).
+\href{https://doi.org/10.1103/PhysRevA.84.024103}{doi:10.1103/PhysRevA.84.024103}.
+\bibitem{BJ} J. L. Barnett and Y. N. Joglekar.
+Effects of detuning on $\mathcal{PT}$-symmetric, tridiagonal, tight-binding models.
+\href{https://arxiv.org/abs/2302.13204v2}{arXiv:2302.13204v2} (2026).
+\bibitem{Luck} J.-M. Luck.
+An investigation of $\mathcal{PT}$-symmetry breaking in tight-binding chains.
+\href{https://arxiv.org/abs/2110.10968v2}{arXiv:2110.10968v2} (2022).
+\end{thebibliography}
+\end{document}
