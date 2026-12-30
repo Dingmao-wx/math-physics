@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\nofiles
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={Counting strictly stable states on an equilateral theta graph}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\half}{\frac{\pi}{2}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{Counting strictly stable states on an equilateral theta graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+Three labelled paths with the same length $m$ join a pair of vertices.
+For identical Kuramoto oscillators with unit coupling, we give an exact count
+of strictly stable locked states modulo uniform rotation.
+Fixing the largest absolute cycle winding leaves a single interval of integers.
+Its endpoints yield a sum of $\lfloor(m-1)/2\rfloor$ explicit terms.
+A half-open ordering convention accounts for ties, and strict endpoint tests
+remove saturated edges. A Lean proof counts the states in principal edge coordinates.
+\end{abstract}
+
+\section{A finite count by winding}
+Let $P_1,P_2,P_3$ be internally disjoint paths, each with $m\ge1$ edges,
+oriented from $L$ to $R$. For $m=1$ use three parallel edges.
+Each edge contributes separately to the equation at its endpoints,
+\[
+ \dot\theta_i=\omega+\sum_{j\sim i}\sin(\theta_j-\theta_i),
+ \qquad \theta_i\in\R/(2\pi\Z).
+\]
+Summing over vertices shows that every locked state rotates at $\omega$.
+Subtract this rotation. We count equilibria up to common phase, retaining
+all vertex labels. Strict stability means that the Jacobian is negative
+definite on the orthogonal complement of the constant vector.
+
+For an edge $e$, let $d_e\in(-\pi,\pi]$ represent its oriented phase
+increment. Write $S_i=\sum_{e\in P_i}d_e$. The three cycle windings,
+up to orientation, are $(S_i-S_j)/(2\pi)$ for $i<j$.
+Write $b$ for their maximum absolute value. Set
+\[
+ h=\frac{2\pi}{m},\qquad B=\left\lfloor\frac{m-1}{2}\right\rfloor,\qquad
+ K_b=\left\lceil\frac{\arccos\!\big(\max\{-1,-1-\cos(bh)\}\big)}{h}\right\rceil .
+\]
+Here $\arccos$ takes values in $[0,\pi]$, and $[r]_+=\max(0,r)$.
+
+\begin{theorem}
+The number of strictly stable states is
+\[
+ \boxed{\displaystyle N_m=1+6\sum_{b=1}^{B}
+       \min\{b,\pos{2K_b-b-1}\}.}
+\]
+Only synchrony occurs at $b=0$. For each $1\le b\le B$ the summand
+including the factor six counts exactly the states at that winding span.
+Each integer $a$ in
+\[
+ \max(0,b+1-K_b)\le a<\min(b,K_b)
+\]
+contributes six states with absolute windings $a,b-a,b$ as a multiset.
+\end{theorem}
+
+\paragraph{Relation to winding counts.}
+Delabays, Coletta and Jacquod [1] establish uniqueness in a winding
+cell on the principal branch and give a planar upper bound. Their
+Lemma III.4 applies here for $m\ge2$ and restricts stable differences
+to the closed principal branch. Manik, Timme and Witthaut [2]
+study the large-loop count for two cycles with a shared path.
+Ferguson's Theorems 1, 3 and 6 [3] give a lattice correspondence,
+a subdivision asymptotic and a two-cycle volume formula, respectively.
+In the present case both cycles have length $2m$ and the shared part has
+length $m$. Our aim is to evaluate the strict interior count at finite $m$.
+The formula uses one ceiling per span and requires neither inversion of
+a two-dimensional winding map nor numerical solution of equilibrium equations.
+
+\section{From edge coordinates to one sector}
+Three arrays of principal increments represent a state modulo rotation
+exactly when $S_1,S_2,S_3$ agree modulo $2\pi$. Indeed, set the phase
+of $L$ to zero and integrate along each path. Only the phase of $R$
+requires consistency. At a degree-two vertex balance equates the sines
+on successive edges. Thus each path has constant sine and the three
+sines must sum to zero at $L$, which also gives balance at $R$.
+
+\begin{lemma}
+At an equilibrium strict stability is equivalent to $\cos d_e>0$ on
+every edge. In particular the increments are constant on each path.
+\end{lemma}
+\begin{proof}
+Differentiating the sine law gives the negative Jacobian form
+\[
+ Q(u)=\sum_e\cos(d_e)u_e^2,\qquad
+ u_e=\eta_{\mathrm{head}(e)}-\eta_{\mathrm{tail}(e)} .
+\]
+The admissible arrays $u$ have equal real path sums. Integrating from
+$L$ again shows that these are all perturbations modulo constants.
+For $m\ge2$, if $\cos d_e\le0$, put $u_e=1$ and $u_f=-1$ on a
+different edge of the same path, with all other entries zero.
+Equality of sines gives $|\cos d_f|=|\cos d_e|$, so $Q(u)\le0$.
+For $m=1$ the three increments coincide, and taking all perturbation
+entries equal to one forces positivity. Conversely positive coefficients
+give $Q(u)>0$ for every nonzero admissible $u$.
+Now sine is injective on $(-\pi/2,\pi/2)$.
+\end{proof}
+
+Write $x,y,z$ for the three path increments. They lie in
+$(-\pi/2,\pi/2)$, their pairwise differences belong to $h\Z$, and
+$\sin x+\sin y+\sin z=0$. These conditions suffice by reconstruction.
+The only constant triple is $(0,0,0)$.
+Cyclically permuting the entries and simultaneously negating all entries
+are independent symmetries. Every other triple has precisely one image in
+\[
+ x\le y<z .
+\]
+For distinct entries, the three cyclic orders of an increasing list and
+the three cyclic orders of a decreasing list exhaust the six orders.
+For a tie, rotate the equal pair into the first two positions and choose
+the sign making the last entry larger. In either case the six transformations
+give distinct triples. We use these transformations for counting only.
+
+\section{The strict interval}
+In the chosen sector write $y=x+ah$ and $z=x+bh$. Then $a,b$ are
+integers with $0\le a<b$ and $bh<\pi$, or equivalently $b\le B$
+under the ordering constraint. The three absolute windings are
+$a,b,b-a$. Put $u=ah$ and $v=bh$. The remaining equation is
+\[
+ F(x)=\sin x+\sin(x+u)+\sin(x+v)=0,\qquad
+ -\half<x<\half-v .
+\]
+On the closed interval all arguments lie in $[-\pi/2,\pi/2]$.
+Consequently $F$ is continuous and strictly increasing, including at
+the endpoints. Direct evaluation gives
+\begin{align*}
+ F(-\pi/2)&=-(1+\cos u+\cos v),\\
+ F(\pi/2-v)&=1+\cos(v-u)+\cos v .
+\end{align*}
+An interior root exists uniquely if and only if the first value is
+negative and the second positive. Equality would put a whole path at
+zero effective weight.
+
+For $t=a$ and $t=b-a$ the two tests take the same form,
+\[
+ 1+\cos(th)+\cos(bh)>0 \quad\Longleftrightarrow\quad t<K_b .
+\]
+Indeed $0\le th\le bh<\pi$, so $\cos(th)>-1$. We can therefore
+replace the lower threshold $-1-\cos(bh)$ by its maximum with $-1$.
+Cosine decreases strictly on $[0,\pi]$, and for integer $t$ the
+inequality $t<r$ is equivalent to $t<\lceil r\rceil$.
+Intersecting these two strict tests with $0\le a<b$ gives the interval
+in the theorem. Its size is $b$ when $K_b>b$ and $[2K_b-b-1]_+$
+otherwise. Each admissible pair determines one sector triple, and its
+six images retain the same span. Adding synchrony proves the formula.
+
+\paragraph{A boundary check.}
+If $b<m/3$, then $1+2\cos(bh)>0$ and all $b$ representatives occur.
+If $3b=m$, then $K_b=b$ and the representative $a=0$ is lost.
+This gives $N_3=1$, $N_4=7$ and $N_6=13$.
+At $m=6$ the row $b=2$ retains only $a=1$.
+
+\section{Formal statement}
+The file \texttt{Theta.lean} uses $n=m-1$. The predicate
+\texttt{Theta.Locked} takes three arrays indexed by $\mathrm{Fin}(n+1)$.
+It imposes the principal range, balance, congruences and strict quadratic
+test above. The conversion of the vertex ODE to these coordinates is
+the analytic identification given in Section 2.
+The equivalence \texttt{reduction} proves the constant-path reduction,
+and \texttt{sectors} separates synchrony from the six copies.
+The lemmas \texttt{check}, \texttt{root}, \texttt{unique} and
+\texttt{interval} establish the strict test and its integer form.
+The equivalence \texttt{Theta.classify} encodes states by an optional
+pair consisting of a six-valued label and a row with an admissible integer.
+The theorem \texttt{Theta.exact\_count} proves finiteness and the displayed
+cardinality. Natural subtraction implements the positive part.
+The sum includes a harmless zero-width row $b=0$.
+
+\begin{thebibliography}{9}
+\bibitem{dcj} R. Delabays, T. Coletta and P. Jacquod,
+Multistability of phase-locking in equal-frequency Kuramoto models on planar graphs,
+\emph{J. Math. Phys.} \textbf{58} (2017), 032703.
+\href{https://arxiv.org/abs/1609.02359}{arXiv:1609.02359}.
+\bibitem{mtw} D. Manik, M. Timme and D. Witthaut,
+Cycle flows and multistability in oscillatory networks,
+\emph{Chaos} \textbf{27} (2017), 083123.
+\bibitem{fer} T. Ferguson, Topological states in the Kuramoto model,
+\emph{SIAM J. Appl. Dyn. Syst.} \textbf{17} (2018).
+\href{https://arxiv.org/abs/1704.02294}{arXiv:1704.02294}.
+\end{thebibliography}
+\end{document}
