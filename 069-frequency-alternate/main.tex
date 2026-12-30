@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,61,86}
+\definecolor{teal}{RGB}{0,100,96}
+\usepackage[pdfauthor={},pdftitle={Loss of stable windings in alternating Kuramoto rings},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\pagestyle{myheadings}
+\markright{\small\color{teal} ALTERNATING KURAMOTO RINGS\qquad\textnormal{Stable windings}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\small\bfseries PHASE LOCKING \quad / \quad CYCLE NETWORKS\par}
+\vspace{6pt}
+{\color{ink}\LARGE\bfseries Loss of stable windings in alternating\\[3pt] Kuramoto rings\par}
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+Increasing the coupling on every edge of a six-vertex ring can destroy a
+strictly stable winding. We determine exactly when this can happen on an
+even cycle with alternating frequencies and alternating edge strengths.
+Each winding has a single open interval of admissible loads. The outermost
+winding gives a sharp contrast threshold for monotonicity of the stable set,
+its cardinality and its radius. If critical couplings are omitted, simultaneous
+entries and exits yield a different criterion for the cardinality.
+The classification and both criteria have Lean proofs in edge coordinates.
+
+\sect{1 \quad Model and branch formula}
+On the undirected labelled cycle $C_{2m}$, $m\ge2$, consider
+\[
+ \dot\theta_i=\omega_i-K\sum_{j\sim i} w_{ij}\sin(\theta_i-\theta_j),
+ \qquad K>0 .
+\]
+Frequencies alternate between $+\omega$ and $-\omega$, with $\omega\ge0$.
+The edge weights alternate between $1$ and $b>0$. Put
+\[
+ M=\max(1,b),\qquad a=\min(1,b)/M,\qquad u=\omega/(KM).
+\]
+Start at a positive-frequency vertex and traverse a strong edge first,
+breaking ties once and for all. Use source minus target differences in
+$(-\pi,\pi]$. Denote the differences in cell $i$ by $x_i,y_i$ in that order.
+At zero frequency keep the same orientation. We count states up to common
+rotation. Strict stability means negative definiteness of the Jacobian on
+the complement of constants. The common angular velocity vanishes by summing
+the equations.
+
+\begin{theorem}\label{th:windows}
+Write $s_q=2\pi q/m$, $q\in\Z$, and put
+\[
+ (L(s),U(s))=
+ \begin{cases}
+ (-a-\cos s,\ 1+a\cos s),&s\ge0,\\
+ (-1-a\cos s,\ a+\cos s),&s<0 .
+ \end{cases}
+\]
+There is precisely one strictly stable state per element of
+\[
+ \boxed{\W(u)=\{q\in\Z: |s_q|<\pi,\quad L(s_q)<u<U(s_q)\}.}
+\]
+Its winding is $q$. All cells share a single pair $x,y$ with $x+y=s_q$.
+The same formula holds for the shifted closure
+$\sum_i(x_i+y_i)=2\pi q-md$ on replacing $s_q$ by $2\pi q/m-d$.
+The shifted integer is then a label in the chosen coordinates.
+\end{theorem}
+
+\newpage
+\sect{2 \quad Why the open intervals are exhaustive}
+\begin{proof}[Proof of Theorem \ref{th:windows}]
+The unshifted closure follows by telescoping modulo $2\pi$. Conversely, fix the
+first phase and subtract the prescribed differences successively. Closure
+gives the last edge and changing the first phase rotates the whole state.
+For shifted coordinates restore the offsets, totalling $d$ per cell, before
+subtracting. We work with the following balance equations in these coordinates,
+with indices modulo $m$,
+\begin{equation}\label{eq:balance}
+ \sin x_i-a\sin y_i=u=\sin x_{i+1}-a\sin y_i .
+\end{equation}
+These are the equations at the negative vertex and the following positive
+vertex. All strong edges have equal sine, and so do all weak edges.
+
+Let $p_i,r_i$ be the edge differences of a real vertex perturbation.
+The negative Jacobian divided by $KM$ has quadratic form
+\[
+ Q(p,r)=\sum_i\cos x_i\,p_i^2+a\sum_i\cos y_i\,r_i^2,
+ \qquad \sum_i(p_i+r_i)=0 .
+\]
+Indeed each edge contributes its differentiated weight times a squared
+difference. Successive summation realizes every zero-sum array, uniquely
+modulo constant perturbations.
+
+Within each class the cosines have the same absolute value. If a cosine is
+nonpositive, choose a different edge of the same class, possible since $m\ge2$.
+Put $1,-1$ on this pair and zero elsewhere. Then $Q\le0$. Conversely, positive
+cosines make $Q$ positive for every nonzero array. Thus strict stability
+forces all differences into $(-\pi/2,\pi/2)$, where sine is injective.
+Equation \eqref{eq:balance} now gives a common pair $x,y$ and closure fixes
+$s=x+y=s_q$.
+
+It remains to solve
+\[
+ F_s(x)=\sin x-a\sin(s-x)=u,\qquad
+ \max(-\pi/2,s-\pi/2)<x<\min(\pi/2,s+\pi/2).
+\]
+This interval is nonempty exactly for $|s|<\pi$. On its closure $F_s$
+is continuous and strictly increasing by strict increase of sine on the
+closed half-period. Substitution at the left and right endpoints gives
+$L(s),U(s)$, respectively. The intermediate value theorem proves existence
+and uniqueness, and the pair constructs a stable array. At either endpoint
+at least one full class has zero cosine, so the strict inequalities are
+essential.
+\end{proof}
+
+\noindent\textbf{Critical curves.}
+Each positive endpoint $T$ gives $K=\omega/(MT)$ when $\omega>0$.
+Discard branches with $U\le0$. The entry is at $K=\omega/(MU)$ and a finite
+exit occurs exactly when $L>0$, at $K=\omega/(ML)$. Inside a branch,
+$F_s'(x)=\cos x+a\cos y>0$, so $x$ increases smoothly with $u$ and $y$
+decreases. No interior loss of strict stability occurs. For $\omega=0$
+evaluate the open inequalities at zero. At $K=0$ or $b=0$ the coupling
+graph is disconnected and strict stability is impossible.
+
+\newpage
+\sect{3 \quad The sharp contrast threshold}
+Assume $\omega>0$ and return to positive weights and unshifted differences.
+Put
+\[
+ h=\lfloor(m-1)/2\rfloor,\qquad c_j=\cos(2\pi j/m),\quad 0\le j\le h.
+\]
+For $1\le j\le h$, define $D_j=-a-c_j$, $C_j=1+a c_j$ and $B_j=a+c_j$.
+The exact count is
+\begin{equation}\label{eq:count}
+ N(u)={\bf1}_{u<1+a}
+ +\sum_{j=1}^h\left({\bf1}_{D_j<u<C_j}+{\bf1}_{u<B_j}\right).
+\end{equation}
+The terms correspond to $0,+j,-j$, respectively. Indeed $C_j>0$ and
+the lower bound for $-j$ equals $-C_j$. In particular $0$ is present
+whenever any winding is present. With the opposite orientation all
+winding signs reverse.
+
+\begin{theorem}\label{th:threshold}
+The following properties are equivalent as $K$ increases through all
+positive values.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item The sets of stable windings increase by inclusion.
+\item The total number of strictly stable states is nondecreasing.
+\item The largest absolute stable winding is nondecreasing, with value zero
+for the empty set.
+\item $a+c_h\ge0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+As $K$ increases, $u$ decreases through all positive reals.
+The $c_j$ decrease, so $a+c_h\ge0$ gives $D_j\le0$ for every $j$.
+Each indicator in \eqref{eq:count} can only switch on. At equality
+the outer positive branch persists to arbitrarily large finite coupling
+and the corresponding negative branch is absent.
+
+If $a+c_h<0$, take $t=D_h>0$. We have $t<C_h$ since
+$C_h-D_h=(1+a)(1+c_h)>0$. Both outer windings are absent at $u=t$.
+Every winding present there remains present at $t+\eps$ for all
+sufficiently small $\eps>0$, by finiteness and openness. The latter
+set also contains $+h$. Going from $t+\eps$ to $t$ increases $K$ and
+violates each of the three properties.
+\end{proof}
+
+\noindent The threshold $-c_h$ equals $\cos(2\pi/m)$ for even $m$ and
+$\cos(\pi/m)$ for odd $m$. A continuous strictly stable branch itself
+has constant winding, since its principal differences stay acute and
+the winding is integer-valued.
+
+\medskip
+\noindent\textbf{Six vertices.}
+Take $m=3$, $b=1/3$ and $\omega=1$. Winding zero exists for $K>3/4$,
+$+1$ exists exactly for $6/5<K<6$, and $-1$ never occurs. Hence
+doubling $K$ from $4$ to $8$ reduces the count from two to one.
+
+\newpage
+\sect{4 \quad Counting away from critical couplings}
+Call a positive load regular if it equals no endpoint of a branch with
+$|s_q|<\pi$. A count sampled only at regular loads may miss a decrease
+at a single critical point.
+
+\begin{theorem}\label{th:regular}
+Restricted to regular couplings, the count is nondecreasing in $K$
+if and only if, for every $i$ with $1\le i\le h$ and $D_i>0$,
+there is a $j$ with $1\le j\le h$ such that
+\[
+  D_i=B_j,\qquad\text{equivalently}\qquad 2a=-c_i-c_j .
+\]
+\end{theorem}
+\begin{proof}
+As the load falls, exits occur precisely at positive $D_i$. They
+are distinct. The possible entries are $1+a$, the $C_j$ and the
+positive $B_j$. No $C_j$ can coincide with an exit, because
+\[
+ C_j-D_i=(1+c_i)+a(1+c_j)>0 .
+\]
+The same argument with $j=0$ excludes $1+a$. The $B_j$ are distinct.
+At a matched exit exactly one state leaves and exactly one enters.
+Between successive events the count stays constant. Therefore matching
+every exit suffices. An unmatched exit yields a strict decrease between
+nearby regular samples on its two sides, since there are finitely many
+events.
+\end{proof}
+
+\noindent\textbf{A coincidence on ten vertices.}
+For $m=5$ and $a=1/4$, taking real parts in the sum of the fifth roots
+of unity gives $c_1+c_2=-1/2$. We have $c_1>0$, hence $D_1<0$ and
+$D_2=B_1>0$. At the shared event neither $+2$ nor $-1$ is strictly
+stable. Just above it in load there is $+2$, and just below it there
+is $-1$. The regular count passes the test of Theorem \ref{th:regular}
+while the all-coupling count fails Theorem \ref{th:threshold}.
+
+\sect{5 \quad Relation to cycle-flow results}
+Delabays, Coletta and Jacquod \cite{dcj} studied winding numbers and
+monotonicity for rings with equal capacities. Our example changes the
+ratio of capacities from that setting and then scales both together.
+Xi, Dubbeldam and Lin \cite{xi} derived the two-angle equations and
+a count for equal capacities and alternating injections. Setting $a=1$
+recovers the interior condition $u<1+\cos s_q$.
+Strict stability excludes equality even when an endpoint falls exactly
+on the winding lattice.
+
+Manik, Timme and Witthaut \cite{mtw} give a general count for normal
+operation on a single cycle. The pair test in Section 2 makes that regime
+exhaustive here. The two thresholds and the matching criterion concern
+how the entire count varies under common rescaling. This question differs
+from synchronization on oriented cycles \cite{djd} and from flux-driven
+extrema of Josephson circuits \cite{miano}.
+
+\newpage
+\sect{6 \quad A negative edge class}
+For $b<0$ normalize with $|b|$ and subtract $\pi$ on every negative
+edge, taking the principal representative afterwards. Both sine and
+cosine change sign. Thus the balance and quadratic form above apply with
+$d=\pi$ and $s_q=2\pi q/m-\pi$. Only $1\le q\le m-1$ can occur.
+Theorem \ref{th:windows} gives the count and all strict stability boundaries.
+For $\omega>0$ the criterion for nesting of the labels and monotonicity
+of the count becomes
+\[
+ a+\cos(\pi-2\pi/m)\ge0 .
+\]
+Indeed the grid is symmetric about zero with largest point $\pi-2\pi/m$.
+For nonpositive points the lower endpoint is negative, and on the
+nonnegative grid it increases with $s$. The same finite open-set
+argument at the largest point proves necessity.
+
+Let $z$ be the effective difference on a negative edge. Restoring $\pi$
+requires subtracting $2\pi$ exactly when $z>0$. The physical winding is
+therefore $q-m{\bf1}_{z>0}$. On a strong negative edge $x$ decreases with
+$K$ and crosses zero at $u=-a\sin s$ for $-\pi/2<s<0$. On a weak negative
+edge $y$ increases with $K$ and crosses zero at $u=\sin s$ for $0<s<\pi/2$.
+These conditions follow by setting the relevant difference to zero in
+the scalar equation and requiring the other to be acute. They are interior
+crossings. The two ranges $q$ and $q-m$ are disjoint and each determines
+$q$, so such a jump destroys nesting of physical windings. For odd $m$
+the grid contains $\pm\pi/m$, and for even $m\ge6$ it contains
+$\pm2\pi/m$. Only $m=2,4$ avoid the jumps and both satisfy the label
+criterion.
+
+\sect{7 \quad Formal scope}
+The Lean file starts with the local equations, full closure and strict
+positivity on zero-sum edge perturbations. It proves classification,
+uniqueness and counting, the three equivalences of Theorem \ref{th:threshold},
+and the regular criterion in the equivalent form that each positive lower
+endpoint equals an upper endpoint. It also checks branch order and the
+two zero-crossing equations. The passage from vertex dynamics to edge
+coordinates, the signed interpretation and numerical examples are
+analytic arguments in this paper. See the accompanying audit for names.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{dcj} R. Delabays, T. Coletta and P. Jacquod.
+Multistability of phase-locking and topological winding numbers in locally coupled
+Kuramoto models on single-loop networks. \emph{J. Math. Phys.} 57, 032701 (2016).
+\bibitem{xi} K. Xi, J. L. A. Dubbeldam and H. Lin.
+Synchronization of cyclic power grids: equilibria and stability of the synchronous state.
+\emph{Chaos} 27 (2017), doi:10.1063/1.4973770. See arXiv:1610.01003, Sec.~3.1.
+\bibitem{mtw} D. Manik, M. Timme and D. Witthaut.
+Cycle flows and multistability in oscillatory networks. \emph{Chaos} 27, 083123 (2017).
+See arXiv:1611.09825, Theorem 12.
+\bibitem{djd} R. Delabays, P. Jacquod and F. D\"orfler.
+The Kuramoto model on oriented and signed graphs. arXiv:1807.11410.
+\bibitem{miano} A. Miano et al.
+Hamiltonian extrema of an arbitrary flux-biased Josephson circuit.
+\emph{PRX Quantum} 4, 030324 (2023).
+\end{thebibliography}
+\endgroup
+\end{document}
