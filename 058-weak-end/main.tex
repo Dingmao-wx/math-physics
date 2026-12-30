@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{deep}{HTML}{133D52}
+\definecolor{accent}{HTML}{036D70}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=deep,
+ pdfauthor={},pdftitle={Opposite detuning at the weak ends of a path}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{deep}Opposite detuning at the weak ends of a path}
+\fancyhead[R]{\small\color{accent}Quantum transport}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\thesection}{\arabic{section}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.2em#1}}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{deep}#1}{#1}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{deep}\LARGE\bfseries Opposite detuning at the weak ends of a path\par}
+\vspace{5pt}
+{\color{accent}\large A uniform parity law and the first transfer peak\par}
+\vspace{11pt}
+\noindent\textbf{Abstract.}
+Consider a path with terminal hopping strengths $\eps,b\eps$ and opposite endpoint potentials. An even path tolerates detuning of order $\eps^2$. An odd path on $2m+1$ sites tolerates detuning of order $\eps/\sqrt m$. We give finite error bounds for both transitions. In the odd case the first macroscopic peak occurs when the two extreme effective eigenvalues first regain the same phase, even when the two gaps differ. Explicit corrections to the endpoint vectors give a probability error of order $m\eps^2$ on bounded scaled intervals and a suppression estimate valid for arbitrarily late readout. We also prove that the length condition for convergence of the entire initial profile is sharp.
+
+\sect{The transition scales}
+Let $H$ be the real symmetric Hamiltonian on $n\ge3$ consecutive sites. Its first and last bonds have weights $\eps$ and $b\eps$, where $\eps,b>0$. The remaining bonds have weight one. The diagonal is zero except for $\delta$ at $L$ and $-\delta$ at $R$, the left and right ends. Write
+\[
+ P(t)=|\langle R,e^{-\ii tH}L\rangle|^2,\qquad
+ c=\delta/g,\quad \tau=gt,\quad h=(1+b)\eps\sqrt m,\quad k=1+b+|c|.
+\]
+Site labels also denote unit vectors. We use the following scales and matrices, with the endpoints in the first and last positions.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+ n & g & K\\ \midrule
+ 2m+2 & \eps^2 & \begin{pmatrix}c&b\\b&-c\end{pmatrix}\\[8pt]
+ 2m+1 & \eps/\sqrt m & \begin{pmatrix}c&1&0\\1&0&b\\0&b&-c\end{pmatrix}\\[4pt]
+\bottomrule
+\end{array}\qquad m\ge1 .
+\]
+\begin{theorem}\label{main}
+Put $F(\tau)=|(e^{-\ii\tau K})_{RL}|^2$. For all real times,
+\begin{align}
+ |P(t)-F(\tau)|&\le 2h^2(2+k|\tau|)^2, \label{est}\\
+ \sqrt{P(t)}&\le h+\frac{(1+h)J}{2|c|}\quad(c\ne0),\qquad
+ J=\begin{cases}2b& n\text{ even},\\ 1+b& n\text{ odd}.\end{cases} \label{off}
+\end{align}
+\end{theorem}
+In particular, for $b$ in a compact subinterval of $(0,\infty)$ and $m\eps^2\to0$, the transition is resolved on the scale $g$. If $|c|\to\infty$, even the supremum over all times vanishes. For bounded $c$, the first peak has positive limiting size as detailed below. For $c\to0$, the additional probability error in using the zero-field curve is at most $2|\tau c|$, by differentiating the product of the two unitary flows at complementary times.
+
+\newpage
+\sect{Exact corrections and the cost of leakage}
+Changing individual site signs affects only the overall sign of the transfer amplitude. Starting from $L$, choose these signs so that in the ordering
+\[
+ L,A_1,B_1,A_2,B_2,\ldots,R
+\]
+each bond $A_jB_j$ has weight $-1$, each $B_jA_{j+1}$ has weight $1$, and both terminal bonds stay positive. There are $m$ sites $A_j$ and either $m$ or $m-1$ sites $B_j$. In the odd case set $Z=m^{-1/2}\sum_{j=1}^m A_j$.
+
+Let $P_0$ embed the effective coordinates isometrically as $L,R$ or $L,Z,R$. Define $D$ by its two endpoint columns $E,G$, with a zero middle column when present. In the even case take
+\[
+ E=\eps\sum_{j=1}^m B_j,\qquad G=b\eps\sum_{j=1}^m A_j.
+\]
+In the odd case take
+\[
+ E=\eps\sum_{j=1}^{m-1}(1-j/m) B_j,\qquad
+ G=-b\eps\sum_{j=1}^{m-1}(j/m) B_j .
+\]
+Then $P_0^*D=0$ and $\norm D\le\norm E+\norm G\le h$. The key equality is
+\begin{equation}\label{identity}
+ H(P_0+D)=gP_0K .
+\end{equation}
+Indeed, in the even case telescoping gives $HE=-\eps A_1+b\eps^2R$ and $HG=-b\eps B_m+b\eps^2L$. In the odd case $HB_j=A_{j+1}-A_j$, so summation by parts gives
+\[
+ HE=\eps(Z/\sqrt m-A_1),\quad HG=b\eps(Z/\sqrt m-A_m),\quad HZ=g(L+bR).
+\]
+These identities include $m=1$ with empty sums.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Write $U(s)=e^{-\ii sH}$, $V(s)=e^{-\ii sgK}$ and $\Pi=P_0P_0^*$. For a unit vector $y$, put $a(s)=P_0^*U(s)y$, $d(s)=D^*U(s)y$. By \eqref{identity},
+\[
+ (a+d)'=-\ii gKa,\qquad
+ \frac{d}{ds}\big[V(t-s)(a+d)(s)\big]=\ii gV(t-s)Kd(s).
+\]
+The absolute row sums bound $\norm K$ by $k$. Integration between $0$ and $t$ gives
+\[
+ \norm{a(t)-V(t)a(0)}
+ \le (2+k|\tau|)\sup_{s\text{ between }0,t}\norm{d(s)}.
+\]
+First let $\Pi y=0$. This bounds $\norm{P_0^*U(t)(1-\Pi)}$ by $h(2+k|\tau|)$. Taking the adjoint at $-t$ gives the reverse leakage bound. Now let $y=L$. Since $D^*\Pi=0$, the supremum above is at most $h^2(2+k|\tau|)$. Squaring amplitudes of modulus at most one costs a factor of two, proving \eqref{est}.
+
+For \eqref{off} write $H(L+E)/g=cL+X$, $H(R+G)/g=-cR+Y$, where $(X,Y)$ equals $(bR,bL)$ or $(Z,bZ)$. Commuting $H$ through $U=U(t)$ yields
+\[
+ c\big(2\langle R,UL\rangle+\langle G,UL\rangle+\langle R,UE\rangle\big)
+ =\langle Y,U(L+E)\rangle-\langle R+G,UX\rangle .
+\]
+Use $\norm X+\norm Y=J$ and $\norm E+\norm G\le h$ to obtain \eqref{off}.
+\end{proof}
+
+\newpage
+\sect{The first macroscopic peak}
+We use a phase $x=\nu\tau$ chosen so that the first peak occurs at $x=\pi$. Let $f(x)=F(x/\nu)$. By the first lobe we mean the interval from zero to the first subsequent minimum of this effective curve. The microscopic probability may have small oscillations within that interval.
+
+\paragraph{Even paths.}
+Set $w=\sqrt{b^2+c^2}$, $\nu=2w$. Since $K^2=w^2I$,
+\[
+ f(x)=(b/w)^2\sin^2(x/2),\qquad X=2\pi,\qquad H_*=(b/w)^2 ,
+\]
+where $X$ denotes the lobe endpoint and $H_*=f(\pi)$.
+
+\paragraph{Odd paths.}
+Write $\lambda_1<\lambda_2<\lambda_3$ for the roots of
+\[
+ p(s)=s^3-(1+b^2+c^2)s+c(b^2-1).
+\]
+Expanding $\det(sI-K)$ gives $p$. The eigenspaces are one-dimensional because the first entry of an eigenvector determines all its entries by the row equations. Symmetry therefore guarantees three simple real roots. Put
+\[
+ u=\lambda_2-\lambda_1,\quad v=\lambda_3-\lambda_2,\quad
+ \nu=(u+v)/2,\quad \alpha=\frac{u}{u+v},\quad\beta=\frac{v}{u+v},\quad C=\frac b{uv}.
+\]
+\begin{theorem}\label{peak}
+On an odd path the effective curve is
+\begin{equation}\label{profile}
+ f(x)=C^2\left|\beta e^{2\ii\alpha x}+\alpha e^{-2\ii\beta x}-1\right|^2 .
+\end{equation}
+It increases strictly up to $\pi$ and decreases strictly from $\pi$ to $X=\pi/\max(\alpha,\beta)$. Its first peak has height
+\[
+ H_*=4C^2\sin^2(\pi\alpha).
+\]
+Thus the leading physical readout time is $2\pi/[g(\lambda_3-\lambda_1)]$.
+\end{theorem}
+\begin{proof}
+The projection onto the $\lambda_j$ eigenspace is $\prod_{i\ne j}(K-\lambda_i I)/p'(\lambda_j)$. Its $RL$ entry is $b/p'(\lambda_j)$. Factoring out the phase of $\lambda_2$ gives \eqref{profile}. Since $\alpha+\beta=1$, expansion gives
+\[
+ f(x)=2C^2\big[\beta(1-\cos 2\alpha x)+\alpha(1-\cos 2\beta x)
+               -\alpha\beta(1-\cos 2x)\big].
+\]
+Using the addition formulas we obtain
+\[
+ f'(x)=16 C^2\alpha\beta\sin(\alpha x)\sin(\beta x)\sin x.
+\]
+The first two sines are positive for $0<x<X$ and $\pi<X\le 2\pi$. This proves both strict monotonicities. At $\pi$ the two outer phases agree, giving the stated height.
+\end{proof}
+For $c=0$ one has $\nu=\sqrt{1+b^2}$, $H_*=4b^2/(1+b^2)^2$. For $b=1$ one has $\nu=\sqrt{2+c^2}$, $H_*=4/(2+c^2)^2$. For unequal gaps a later lobe may be higher. The theorem concerns the first one.
+
+
+\newpage
+\sect{Finite readout bounds and the length window}
+Let $\widehat x$ be the earliest maximizer of $P(x/(\nu g))$ on $[0,X]$. It exists because the set of maximizers is nonempty and compact. Put $\widehat H=P(\widehat x/(\nu g))$ and define
+\[
+ \mathcal E=2h^2(2+kX/\nu)^2.
+\]
+With $\rho=\min(\alpha,\beta)$ for odd paths, use the following radii and loss coefficients.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ & r_0 & L_*\\ \midrule
+\text{even} & \pi/2 & H_* /(2\pi) \\[2pt]
+\text{odd} & \pi\rho/2 & 16 C^2\alpha\beta\rho^2/\pi\\
+\bottomrule
+\end{array}
+\]
+\begin{theorem}\label{loc}
+One has $|\widehat H-H_*|\le\mathcal E$. If $2\mathcal E<L_*r_0^2$, then
+\[
+ \left|\frac{\widehat x}{\nu g}-\frac{\pi}{\nu g}\right|
+ \le\frac{1}{\nu g}\sqrt{\frac{2\mathcal E}{L_*}}.
+\]
+\end{theorem}
+\begin{proof}
+For $|x-\pi|\le r_0$ one has $|\sin x|\ge 2|x-\pi|/\pi$. In the odd case both $\alpha x$ and $\beta x$ belong to $[\pi\rho/2,\pi-\pi\rho/2]$, so their sines are at least $\rho$ by the chord bound. This interval about the peak lies within $[0,X]$. Integrating the derivative from Section 3, or $H_*\sin(x)/2$ in the even case, and using monotonicity outside this interval gives
+\[
+ H_*-f(x)\ge L_*\min\{|x-\pi|,r_0\}^2\qquad(0\le x\le X).
+\]
+The uniform error on this lobe is at most $\mathcal E$ by \eqref{est}. Comparing $x=\pi$ and $x=\widehat x$ gives the height bound and $H_*-f(\widehat x)\le2\mathcal E$. The loss estimate now proves the claim.
+\end{proof}
+
+\paragraph{Uniformity.}
+For $b$ in a positive compact interval and bounded $c$, all simple ordered roots vary continuously, so $L_*$ and $r_0$ stay bounded away from zero. The phase error is $O(h)$ and the height error is $O(h^2)$. Even for unbounded $c$ the latter absolute estimate holds. Indeed $k/\nu$ stays bounded, since in the odd case the spectral diameter dominates the largest absolute eigenvalue by trace zero, and $\mathrm{tr}(K^2)=2(1+b^2+c^2)$. More generally \eqref{est} suffices whenever $h(2+k|\tau|)\to0$.
+
+\paragraph{Why the length restriction is necessary.}
+Fix $b>0$, $c=0$ and let $\eps\to0$. If $m\eps^2$ fails to tend to zero, pass to a fixed-parity subsequence with $m\eps^2\ge\eta>0$. Then $m\to\infty$ and $(n-1)g$ is bounded below. Choose a fixed $\tau>0$ small enough that $2\mathrm e\tau/g\le(n-1)/2$ and $F(\tau)>0$. Eventually $\norm H\le2$, and $(H^j)_{RL}=0$ for $j<n-1$. By $j!\ge(j/\mathrm e)^j$, the absolute transfer amplitude is at most $\sum_{j\ge n-1}2^{-j}\to0$. Thus convergence on every bounded initial time interval in scaled units requires $m\eps^2\to0$. This argument leaves open the best growing time interval.
+
+\newpage
+\sect{A scalar proof and the formal result}
+The Lean proof uses a second estimate, with larger explicit constants. It works entirely in real spectral coordinates. Diagonalize $H/g$ orthogonally, write $w_i$ for its eigenvalues, and use the same letters for the transformed vectors. Define the bilinear amplitude
+\[
+ W(X,Y,s)=\sum_i X_iY_i e^{-\ii w_i s}.
+\]
+The vectors of individual sites are orthonormal. In these coordinates the path equations are the row recurrences, for example $g w_i(B_j)_i=(A_{j+1})_i-(A_j)_i$ for an interior pair. They are precisely the input used in \texttt{EvenPath} and \texttt{OddPath}. At the left boundary the missing preceding $B$ coordinate is replaced by $\eps L$. At the right boundary the next $A$ is $b\eps R$ for even paths, and the missing $B$ is $-b\eps R$ for odd paths. Thus $W(L,R,\tau)$ is the physical amplitude up to the fixed gauge sign.
+
+Pad the even matrix by a zero middle row and column, and use $Z=0$ there. Write
+\[
+ K=\begin{pmatrix}c&a&d\\a&0&B\\d&B&-c\end{pmatrix},\qquad
+ (a,B,d)=\begin{cases}(0,0,b)&\text{even},\\(1,b,0)&\text{odd}.\end{cases}
+\]
+Set $S=a^2+B^2+d^2+c^2$. The three roots of $p(x)=x^3-Sx+c(B^2-a^2)$ are distinct. For each root put
+\[
+ A=x^2+cx-B^2,\quad D_x=aB+dx,\quad
+ P_x=AL+a(x+c)Z+D_x R,\quad Q_x=AE+D_xG .
+\]
+By \eqref{identity} and $p(x)=0$ one has $w_i(P_x+Q_x)_i=x(P_x)_i$. Consequently
+\[
+ \frac{d}{ds}\left[e^{\ii xs}W(P_x+Q_x,Y,s)\right]
+ =\ii x e^{\ii xs}W(Q_x,Y,s).
+\]
+Subtracting the endpoint corrections after integration bounds the deviation of $W(P_x,Y,s)$ from $e^{-\ii xs}W(P_x,Y,0)$ by
+\[
+ (2+|x|T)\sup_{0\le v\le s}|W(Q_x,Y,v)|,\qquad 0\le s\le T.
+\]
+Quadratic interpolation gives $L=\sum_{p(x)=0}P_x/p'(x)$ by comparing leading coefficients. The corresponding effective evolution uses the factors $e^{-\ii xs}$, since the coefficient triple of $P_x$ is the first column of $K^2+xK+(x^2-S)I$. Dividing by $p'(x)$ gives the spectral projection. Direct expansion gives
+\[
+ A^2+a^2(x+c)^2+D_x^2=A p'(x).
+\]
+Hence $|A|,|D_x|\le|p'(x)|$. Also $|x|\le\sqrt{2S}$ by the sum of squared eigenvalues. Summing the preceding deviations after division by $|p'(x)|$ costs at most
+\[
+ M=6(2+\sqrt{2S}\,T)
+\]
+times the largest $|W(E,Y,v)|$ or $|W(G,Y,v)|$ on the interval.
+
+\newpage
+First interchange the two ends, swapping $a,B$ and replacing $c$ by $-c$. Take $Y=E$ or $G$. All initial effective overlaps vanish, and Cauchy--Schwarz bounds the tail pairings by $h^2$. Thus the amplitudes from either correction into $R$ are bounded by $Mh^2$. Returning to the original order and using symmetry of $W$ with $Y=R$ gives an amplitude error at most $U=M^2h^2$. The true amplitude has modulus at most one, so
+\[
+ \big|P(t)-F(gt)\big|\le U(2+U),\qquad 0\le gt\le T.
+\]
+This is the uniform estimate in \texttt{finite\_window}. It gives the same length scale as \eqref{est}. The formal readout bound also retains the individual spectral coefficients before the replacement by $M$. With either uniform error bound $E_0$, a radius $0<r\le\min(\pi,X-\pi)$ localizes $\widehat x$ to $|\widehat x-\pi|<r$ whenever both $H_*-f(\pi\pm r)>2E_0$.
+
+\paragraph{Verification scope.}
+\texttt{WeakEnds.lean} proves the finite statements in spectral coordinates, starting with the orthonormal sites and nearest-neighbor equations. It constructs the corrections and the roots, proves the profiles, strict lobe monotonicity, earliest readout and radius test, and verifies the quadratic losses and \eqref{off}. The standard orthogonal change of basis from a real symmetric matrix, the sharper operator estimate \eqref{est}, the asymptotic deductions and the converse in Section 4 are analytic arguments in this paper.
+
+\sect{Relation to earlier work}
+The zero-field parity effect and the scale $\eps\sqrt n$ already appear for equal attachments in \cite{wire}. The distinction between resonant and nonresonant transport, including tuning the terminal frequencies, is developed in \cite{multi}. The two- and three-state reductions are discussed explicitly in \cite{bruderer}. Kay and Tamon \cite{kt} give a rigorous weak-coupling framework. Their Theorem 4.1 uses inverse matrix elements and a condition number, and their Section 5.1 treats a simple zero mode. For a long even interior path the inverse gap grows linearly in its length. Here explicit boundary corrections have norm only of order $\eps\sqrt m$, and controlling the leakage twice gives a uniform probability estimate. The opposite potentials and unequal attachments also produce two generally different resonant gaps, whose first peak is determined by their sum. Large common endpoint loop weights \cite{loops,strong} provide another way to create end-localized states with different scales.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{wire} A. W\'ojcik, T. \L uczak, P. Kurzy\'nski, A. Grudka, T. Gdala and M. Bednarska.
+Unmodulated spin chains as universal quantum wires (2005). \arx{quant-ph/0505097}.
+\bibitem{multi} A. W\'ojcik, T. \L uczak, P. Kurzy\'nski, A. Grudka, T. Gdala and M. Bednarska.
+Multiuser quantum communication networks (2006). \arx{quant-ph/0608107}.
+\bibitem{bruderer} M. Bruderer, K. Franke, S. Ragg, W. Belzig and D. Obreschkow.
+Exploiting boundary states of imperfect spin chains for high-fidelity state transfer (2012). \arx{1112.4503}.
+\bibitem{kt} A. Kay and C. Tamon. The strength of weak coupling (2025). \arx{2512.08141}.
+\bibitem{loops} S. Kirkland and C. M. van Bommel. State transfer on paths with weighted loops (2021). \arx{2112.02369}.
+\bibitem{strong} G. Lippner and Y. Shi. Strong quantum state transfer on graphs via loop edges (2024). \arx{2404.01173}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
