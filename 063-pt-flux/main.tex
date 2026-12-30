@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={No spectral re-entry in a detuned magnetic four-cycle},pdfauthor={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\pagestyle{myheadings}
+\markright{\small Magnetic four-cycle \hfill Spectral windows and degeneracies\quad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries No spectral re-entry in a detuned\\[4pt] magnetic four-cycle\par}
+\end{center}
+
+\begin{abstract}
+A ring with balanced gain and loss on opposite sites and a common real potential on the remaining sites has a single closed interval of gain strengths with entirely real spectrum. We give its endpoint by a unique positive root and prove that any nontrivial magnetic twist strictly reduces this endpoint. At half flux the interval collapses to the Hermitian point. A second collision can occur after the spectrum has ceased to be real. We classify all multiple roots, including nonreal collisions, and give matrix certificates for the orders of the exceptional points.
+\end{abstract}
+
+\section{Model and threshold}
+Use the common positive hopping magnitude as the energy unit. Diagonal changes of phase along a spanning tree leave one edge carrying the total phase $w=e^{\ii\phi}$. In the order gain, loss, passive, passive the matrix is
+\[
+ H=\begin{pmatrix}
+ \ii\gamma&0&1&1\\0&-\ii\gamma&1&w\\
+ 1&1&u&0\\1&\bar w&0&u
+ \end{pmatrix},\qquad
+ v=|u|,\quad t=\gamma^2,\quad s=2-w-\bar w=4\sin^2(\phi/2).
+\]
+Here $u,\gamma,\phi\in\R$. We count roots with multiplicity. Reality includes defective boundary points and implies no assertion of bounded time evolution.
+
+\begin{theorem}
+For $v=s=0$ put $B(v,s)=4$. Otherwise there is a unique $y>0$ with
+\begin{equation}
+ y^4-vy^3-2vy=s,\qquad
+ B(v,s)=\frac{(2+vy-y^2)(2y-v)}{y}. \tag{1}
+\end{equation}
+All eigenvalues are real exactly when $|\gamma|\le\sqrt{B(v,s)}$. For each $v$, $B$ is continuous and strictly decreasing in $s\in[0,4]$, with $B(v,4)=0$.
+\end{theorem}
+
+Thus zero flux modulo $2\pi$ uniquely maximizes both the first threshold and the largest gain magnitude attainable with real spectrum. At $t=0$ all fluxes work. For $0<t\le B(v,0)$ the admissible fluxes modulo $2\pi$ form the closed arc
+\[
+ |\phi|\le 2\arcsin(\sqrt{s_*}/2),\qquad B(v,s_*)=t,\qquad -\pi\le\phi\le\pi.
+\]
+Above this range the set is empty. At the upper endpoint the arc is a singleton.
+
+\paragraph{Relation to earlier results.}
+Jin and Song \cite{JS} give the magnetic four-site diagram for $u=0$, including the third-order block. The real-hopping ring of Ortega, Benet and Larralde \cite{OBL} includes $s=0$ upon subtracting $uI$ and taking their real impurity energy to be $-u$. Their inverse transitions on rings motivate asking whether the full spectrum can return to reality here. Gain profiles and detuned chains are studied in \cite{Luck,BJ}. Our argument treats detuning and twist simultaneously.
+
+\newpage
+\section{A test on one half-axis}
+
+Write $x=E-u$. Direct expansion gives the characteristic determinant
+\begin{equation}
+ P_{u,t,s}(x)=\det((x+u)I-H)=(x^2+ux-2)^2+t x^2+s-4. \tag{2}
+\end{equation}
+Indeed, for $x\ne0$ eliminating the passive coordinates leaves, after multiplication by $x$, the two by two matrix
+\[
+ K(x)=\begin{pmatrix}
+ x^2+ux-2-\ii\gamma x & -(1+\bar w)\\
+ -(1+w)&x^2+ux-2+\ii\gamma x
+ \end{pmatrix}.
+\]
+The factors of $x$ cancel in the determinant, and polynomial identity extends (2) to zero. Since $P_{-v,t,s}(x)=P_{v,t,s}(-x)$, take $u=v$ below and write $P=P_{v,t,s}$. For negative $u$ reflect every reported displacement and energy.
+
+\begin{proof}[Proof of Theorem 1]
+If $v=s=0$, $P=x^2(x^2+t-4)$. Otherwise divide the first equation of (1) by $y^3$ and move all terms to the left. The function
+\[
+ y-v-2v/y^2-s/y^3
+\]
+increases strictly from $-\infty$ to $+\infty$ with derivative at least one. Its root satisfies $y>v$. Also $(y^2-vy-2)(y^2+2)=s-4$, so $B\ge0$, with equality exactly at $s=4$. Expansion using (1) gives
+\begin{equation}
+ P(-z)=(z-y)^2\left(z^2+2(y-v)z+\frac{s}{y^2}\right)+(t-B)z^2. \tag{3}
+\end{equation}
+The bracket is positive for $z>0$. Four real roots require a negative root, since their sum is $-2v$ and four zeros would force $v=s=0$. Thus $t\le B$.
+
+Conversely let $t\le B$. Then $P(-y)\le0$. Take $r>0$ with $r^2+vr=2$. We claim $P(\min(r,y))\le P(-y)$. For $y\le r$ use
+\[
+ P(y)-P(-y)=4vy(y^2-2)\le0.
+\]
+For $r<y$ the squared term in (2) vanishes at $r$, and $tr^2\le ty^2$. Since the quartic tends to $+\infty$ at both ends, it has roots $i<0<j$. After removing $(x-i)(x-j)$ the remaining monic quadratic has constant term $s/(ij)\le0$. Both of its roots are real, even in the limiting case $s=0$.
+
+Finally take $s_1<s_2$ and set $t=B(v,s_2)$. At the negative contact for $s_2$ the polynomial for $s_1$ takes the strictly negative value $s_1-s_2$. Formula (3) forces $t<B(v,s_1)$, also immediate from the separate origin formula if $v=s_1=0$. Continuity follows from the nonzero derivative above, with $B(0,s)=4-2\sqrt{s}$ covering the origin.
+\end{proof}
+
+The strict inequality also shows why optimizing over all real-spectrum windows gives the same answer as following the spectrum from zero gain.
+
+\newpage
+\section{All collisions}
+
+\begin{theorem}
+The table lists every repeated displacement for $u=v\ge0$. Each listed nonzero root is double. Rows may apply simultaneously.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameters & Squared gain & Repeated $x$\\
+\midrule
+$(v,s)\ne(0,0)$ & $B$ & $-y$ from (1)\\
+$s>0$ & $A$ & $a$ from (4)\\
+$v=0,\ s>0$ & $4+2\sqrt{s}$ & $\pm\ii s^{1/4}$\\
+$v=s=0$ & any $t$ & $0$ (fourfold at $t=4$, else double)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second level is determined by
+\begin{equation}
+ a^4+va^3+2va=s,\quad a>0,\qquad
+ A=\frac{(2-va-a^2)(2a+v)}{a}. \tag{4}
+\end{equation}
+When $s>0$ we have $A\ge B$, with equality precisely if $v=0$ or $s=4$.
+
+\begin{proof}
+For any real or complex $x$,
+\[
+ xP'(x)-2P(x)=2(x^4+vx^3+2vx-s).
+\]
+Thus at $x=-y<0$ multiplicity requires (1), and at $x=a>0$ it requires (4), using $P'=0$ for the levels. The positive equation has exactly one solution for $s>0$ by strict increase, and none for $s=0$. At the indicated levels (3) and its counterpart
+\[
+ P(z)=(z-a)^2\left(z^2+2(a+v)z+s/a^2\right)+(t-A)z^2
+\]
+give exactly double roots. In particular $A\ge B$ by the positive witness from the previous proof at $t=B$. For $v>0$ and $s<4$ this witness is strictly negative. Indeed $y^2<2$ gives $P(y)<P(-y)$, while $y^2\ge2$ implies $r<y$ and $Br^2<By^2$. Thus $A>B$. If $v=0$ both levels equal $4-2\sqrt{s}$. If $s=4$, both levels vanish since $(a^2+va-2)(a^2+2)=s-4$.
+
+A nonreal multiple root forces a conjugate double pair. The quartic is then $(x^2+vx+k)^2$ with $k>0$, by the cubic coefficient and the product of the conjugates. The linear coefficient gives $2vk=-4v$, hence $v=0$. The other coefficients give $s=k^2$ and $t=4+2k$, sufficient as well. At zero, $P(0)=s$ and $P'(0)=-4v$ give exactly the last row.
+\end{proof}
+
+For $0<s<4$ and $v>0$, between $B$ and $A$ the two surviving real roots are positive. At $A$ they merge and above $A$ none remain. This second collision cannot restore reality. For $s=0<v$ one simple root remains pinned at zero and $P'(0)<0$ ensures a positive root for every $t$.
+
+\newpage
+\section{Jordan orders and verification}
+
+We call a defective eigenvalue an exceptional point of order $m$ when its largest Jordan block has size $m$.
+\begin{theorem}
+Every nonzero repeated displacement gives an exceptional point of order two except at $s=4,\ t=0$, where both double eigenvalues are semisimple. At $v=s=0$ the repeated zero is semisimple for $t\ne4$ and has block sizes $3,1$ for $t=4$.
+\end{theorem}
+\begin{proof}
+For $x\ne0$ the eigenspace is isomorphic to $\ker K(x)$. At a root, $K$ has rank one unless it vanishes. Vanishing requires $w=-1$ from the off-diagonal entries and $\gamma=0$ from the difference of the diagonal entries. Conversely at these parameters (2) is a square, and each root has a two-dimensional eigenspace. Equivalently, $M=uI-H$ satisfies $M^2-uM=2I$ there, a square-free annihilating relation.
+
+At $u=s=0$ we have $w=1$. Direct multiplication gives
+\[
+ M^3=(4-t)M,\qquad (M^2)_{33}=2
+\]
+in one-based indexing. The annihilator has simple roots when $t\ne4$. When $t=4$, the nilpotency index is exactly three. In dimension four this forces the partition $3+1$.
+\end{proof}
+
+If the common hopping magnitude is $J>0$, apply the formulas to $u/J,\gamma/J$ and rescale energies by $J$. At $J=0$ the diagonal matrix has real spectrum exactly at zero gain and has no defective eigenvalues.
+
+\paragraph{Formal certificates.}
+The accompanying Lean file uses $p+\ii q=w$ on the unit circle. Its pencil \code{L} is $xI+M$. In namespace \code{Flux}, \code{classification} gives the unique threshold with reality encoded by a monic factorization for all real arguments. This is polynomial equality over the infinite field $\R$. The lemmas \code{strictFlux} and \code{half} prove optimization. The proofs of \code{branches}, \code{realPeak}, \code{flip}, \code{atZero}, and \code{offAxis} classify the zeros of the first two Taylor coefficients. The identity \code{expand} fixes the normalization. For a double root, \code{nonzeroEP} certifies a nonzero adjugate and the exact quadratic leading term. The identities \code{originOrder} and \code{halfOrder} certify the two exceptional parameter cases. The interpretation by Jordan theory, the gauge choice and the angular parametrization are given here.
+
+\begin{thebibliography}{9}\small
+\bibitem{JS} L. Jin and Z. Song, Parity-time symmetry under magnetic flux, \emph{Phys. Rev. A} \textbf{93}, 062110 (2016), \href{https://arxiv.org/abs/1605.08953}{arXiv:1605.08953}.
+\bibitem{OBL} A. Ortega, L. Benet and H. Larralde, Spectra, eigenstates and transport properties of a $\mathcal{PT}$-symmetric ring, \href{https://arxiv.org/abs/2107.00286}{arXiv:2107.00286} (2021).
+\bibitem{Luck} J.-M. Luck, An investigation of $\mathcal{PT}$-symmetry breaking in tight-binding chains, \emph{J. Stat. Mech.} 013302 (2022), \href{https://arxiv.org/abs/2110.10968}{arXiv:2110.10968}.
+\bibitem{BJ} J. L. Barnett and Y. N. Joglekar, Effects of detuning on $\mathcal{PT}$-symmetric, tridiagonal, tight-binding models, \href{https://arxiv.org/abs/2302.13204}{arXiv:2302.13204} (2023, revised 2026).
+\end{thebibliography}
+\end{document}
