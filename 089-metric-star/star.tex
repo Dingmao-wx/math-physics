@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Two competing maxima of the fundamental gap on a three-arm metric star},pdfauthor={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Fundamental gap on a three-arm metric star}
+\fancyhead[R]{\small\thepage}
+\setlength{\headsep}{7mm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\gap}{G}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Two competing maxima of the fundamental gap\\[4pt] on a three-arm metric star\par}
+\end{center}
+\begin{abstract}
+Consider the Laplacian on a star with arm lengths $x,x,1-2x$, Dirichlet leaves
+and a central $\delta$ interaction of strength $\al\ge0$. For every finite
+strength, its fundamental gap has a smooth local maximum, a smooth local minimum
+and a second maximum at the equilateral configuration, in that order.
+The smooth extrema are nondegenerate. The height of the first peak increases
+strictly with the coupling, while the equilateral peak decreases to zero.
+Consequently the global maximizer changes exactly once. We prove uniqueness
+of the smooth extrema by comparing the curvatures of two spectral branches
+only where their velocities agree. The classification is verified in Lean~4.
+\end{abstract}
+
+\section{The optimization problem}
+Let $0<x<1/2$ and put $b=1-2x$. On each arm use the coordinate $s$
+increasing away from the central vertex. The operator acts as $-f''$,
+has Dirichlet conditions at the leaves, and imposes
+\[
+ f_1(0)=f_2(0)=f_3(0)=C,\qquad
+ f'_1(0)+f'_2(0)+f'_3(0)=\al C .
+\]
+We write $G(x,\al)=\la_2-\la_1$, with eigenvalues in increasing order
+including multiplicities. Set $c=1/3$. Throughout, a prime denotes
+differentiation with respect to $x$ at fixed $\al$.
+
+\begin{theorem}\label{thm}
+For each $\al\ge0$ there are exactly two stationary points
+$p=p(\al)<q=q(\al)$, both in $(0,c)$. The derivative has the signs
+\[
+\begin{array}{c@{\qquad}cccc}
+\toprule
+ x &(0,p)&(p,q)&(q,c)&(c,1/2)\\
+\midrule
+ \operatorname{sign}G' &+&-&+&-\\
+\bottomrule
+\end{array}
+\]
+One has $G''(p)<0<G''(q)$, and $c$ is a strict corner maximum.
+The limits at $0$ and $1/2$ are respectively $3\pi^2$ and $0$.
+The infimum is unattained. There is a unique $\al_*>0$ satisfying
+$G(p(\al_*),\al_*)=G(c,\al_*)$. The full set of global maximizers is
+\[
+ \begin{cases}
+ \{c\} & 0\le\al<\al_*,\\
+ \{p(\al_*),c\} & \al=\al_*,\\
+ \{p(\al)\} & \al>\al_* .
+ \end{cases}
+\]
+\end{theorem}
+
+Band and L\'evy \cite{BL} optimize the spectral gap under changes of
+edge lengths for Neumann graphs, where the ground state is constant.
+Ahrami et al.\ \cite{AEHK} vary the potential on a fixed graph.
+Cao \cite{Cao} gives eigenvalue bounds with $\delta$ conditions, and
+Kennedy and Lang \cite{KL} study large complex couplings, including
+an auxiliary estimate for stars with Dirichlet leaves. Here the
+ground-state energy varies with the shape. The result concerns the given
+one-parameter family and makes no assertion about arbitrary triples of lengths.
+
+\section{Spectral branches and their velocities}
+The quadratic form is $\sum_i\int |f_i'|^2+\al |C|^2$ on continuous
+edgewise $H^1$ functions vanishing at the leaves. Compact embedding
+on the three intervals gives discrete spectrum. The form is positive
+on every nonzero function. We may use real modes since the problem has
+real coefficients. If $C\ne0$, the solution on an arm of length $\ell$
+is $C\sin(k(\ell-s))/\sin(k\ell)$ with $\la=k^2$ and $k>0$. Thus
+\begin{equation}\label{sec}
+ 2\cot(kx)+\cot(kb)+\al/k=0.
+\end{equation}
+If $C=0$, only resonant arms with $k\ell\in\pi\mathbb N$ can contribute.
+With $d$ such arms the derivative sum removes one degree of freedom,
+leaving dimension $d-1$ when $d\ge1$.
+
+The left side of \eqref{sec} decreases strictly from positive infinity
+to negative infinity between consecutive distinct poles, including
+the interval starting at zero. Let $k_i=\sqrt{\la_i}$. The first root
+$k_1$ lies below $\min(\pi/b,\pi/x)$ and is simple. For $x<c$,
+\[
+ \pi/b<k_2<\min(2\pi/b,\pi/x),
+\]
+with $k_2$ the unique root there. For $x\ge c$, $k_2=\pi/x$,
+with multiplicity two at $c$ and one for $x>c$.
+This proves continuity at $c$ by squeezing from the left. The roots
+are analytic away from the branch change by the implicit function theorem,
+and $k_1$ is analytic through $c$.
+
+As $x\downarrow0$, both $k_i$ are bounded and $\cot(k_ix)$ tends to
+positive infinity. Equation \eqref{sec} forces $k_ib\to i\pi$.
+At the other end $k_1b\to0$ forces $k_1x\to\pi$.
+This proves the endpoint and infimum assertions.
+
+At a root of \eqref{sec} put
+\begin{align*}
+ u&=-k\cot(kx), & v&=k\cot(kb)=2u-\al,\\
+ A&=\la+u^2, &D&=v^2-u^2=(3u-\al)(u-\al),\\
+ T&=A+\al+bD &&=2xA+b(\la+v^2)+\al>0 .
+\end{align*}
+Subscripts denote evaluation at the two roots. Differentiating yields
+\begin{equation}\label{vel}
+ \la'=\frac{4\la D}{T},\qquad \partial_\al\la=\frac{2\la}{T}.
+\end{equation}
+Since $T+2xD=\la+v^2+\al>0$, we have $\la'_1>-2\la_1/x$.
+Thus $G'<-2G/x<0$ for $x>c$. On the left, $k_1x<k_1b<\pi$
+implies $u_1<\al/3$ and $D_1>0$. At $c$, $u_1=\al/3$ and
+$\la'_1=0$. As $x\uparrow c$, $u_2\to+\infty$, so
+$D_2/T_2\to3/(1+3c)$. The one-sided derivatives of $G$ at $c$
+are $54\pi^2$ on the left and $-54\pi^2$ on the right.
+
+\subsection*{Two search intervals}
+Write $a=k_2x$ and $B=k_2b-\pi$ on the left. Both are in $(0,\pi)$
+and $k_2=2a+\pi+B$. The equations $u_2=\al/3$ and $u_2=\al$
+amount to $B=a$ and $B=\pi-a$, respectively. Their locations $s,t$
+are given by the following two separate scalar problems on
+$\pi/2\le a<\pi$.
+\begin{align*}
+ \al&=3(\pi+3a)\tan(a-\pi/2), &s&=a/(\pi+3a),\\
+ \al&=(2\pi+a)\tan(a-\pi/2), &t&=a/(2\pi+a).
+\end{align*}
+Each right side for $\al$ increases from zero to infinity, and
+substitution verifies the window and \eqref{sec}. Since $u_2$ ranges
+continuously from $-\infty$ to $+\infty$ we have $s\le t$, with equality
+only for $\al=0$, when $s=t=1/5$. Also $s<1/4$ and $t\ge1/5$.
+On $[s,t]$ we have $D_2\le0$, so $G'<0$. Before $s$ we have
+$u_2<\al/3$, and after $t$ we have $u_2>\al$.
+At $x\downarrow0$ both $u_i\to-\infty$, hence $D_i/T_i\to3/4$
+and $G'\to9\pi^2$. Together with the corner limit this gives a stationary
+point in each of $(0,s)$ and $(t,c)$.
+
+
+\section{Comparison at a stationary point}
+On either search interval $D_1,D_2>0$. Define
+\[
+ W=\frac{A+\al}{D},\quad Q=(3W-1)u-2\al W,\quad
+ H(W)=\frac{W(W+1)}{W+b},\quad
+ m=1-\frac{\al-2u/(W+1)}{A+\al}.
+\]
+Here $m>0$ because $k>\pi/2$ and $A+2u/(W+1)>0$. Indeed, at
+$k\le\pi/2$ both cotangents would be positive. If $u<\al/3$ then $m\le1$.
+The useful identities are
+\begin{align}
+ \la'&=4\la/(W+b), &
+ u'&=A+(xA+u)\la'/(2\la)=D H(W)m,\label{uprime}\\
+ W'&=4\la/T-2QH(W)m, &
+ \la''&=(\la')^2(6-W')/(4\la),\label{wprime}\\
+ Q^2&=\al^2W(W+1)+(3W-1)(\la+\al). \label{qsquare}
+\end{align}
+For \eqref{uprime} differentiate $-k\cot(kx)$ and use $2x+b=1$.
+For \eqref{wprime} use $D'=(6u-4\al)u'$ and $b'=-2$.
+Completing the square in $(3W-1)u^2-4\al Wu+\al^2 W=\la+\al$
+gives \eqref{qsquare}.
+
+Write $r=\la_2/\la_1>1$, $z=W_1$, $w=W_2$ and $H_i=H(W_i)$.
+The stationary equation and curvature test become
+\begin{equation}\label{station}
+ w+b=r(z+b),\qquad
+ \operatorname{sign}G''=\operatorname{sign}S,\qquad
+ S=6(1-r)+rW'_1-W'_2 .
+\end{equation}
+Indeed the common velocity is positive, so the omitted factor is
+$(\la'_1)^2/(4\la_2)>0$. Once uniqueness is shown,
+\eqref{sec} and \eqref{station} specify $p$ and $q$ without any
+choice among competing numerical roots. All terminating decimals
+in the estimates below are exact rationals. We use $3.14<\pi<3.1416$.
+
+\begin{lemma}\label{early}
+At every stationary point in $(0,s)$ one has $S<0$.
+\end{lemma}
+\begin{proof}
+Here $b>1/2$, $v_2<0$ and $B>\pi/2$. Thus
+$\sqrt r>(\pi+B)/\pi>3/2$. Since $D_2>0$, $k_2$ increases from $2\pi$.
+Also $2x<b$ implies $k_1x<\pi/2$ and $u_1<0$.
+Equation \eqref{sec} gives $\cot(k_1b)<-\cot(k_1x)$, so $k_1>\pi$.
+By \eqref{station},
+\[
+ w>5/8,\quad w(w+1)\ge r^2z(z+1),\quad
+ 3w-1>r(3z-1),\quad H_2\ge rH_1.
+\]
+The second inequality follows by squaring $w+1/2\ge r(z+1/2)$.
+We have $Q_2<0$ from $3u_2<\al$ and $w>1/3$.
+
+For a uniform lower bound on $m_2$, let $N=A_2+\al$.
+The two square inequalities $2k_2u_2\le N$ and
+$-2k_2v_2\le\la_2+v_2^2\le N(1+1/w)$ give
+\[
+ k_2\left(\al-\frac{2u_2}{w+1}\right)
+ \le N\left(\frac{w}{w+1}+\frac{1+1/w}{2}\right)\le 2N .
+\]
+The last inequality is $w^2+2w-1\ge0$. Consequently $m_2>0.68$.
+Using $\la_1/T_1<1$, $m_1\le1$ and $rH_1\le H_2$ we get
+\[
+ S\le 6-2r-2H_2\bigl(|Q_2|m_2-|Q_1|\bigr).
+\]
+If $z\le1/3$, \eqref{qsquare} yields $|Q_1|\le |Q_2|/r$ and
+$|Q_2|>6.28\sqrt{7/8}>5.8$. Since $H_2\ge w$, the quantity
+subtracted from $6-2r$ exceeds $2(5/8)(5.8)(0.68-4/9)>1.5$.
+
+If $z>1/3$, then $D_1<3(A_1+\al)$ and $u_1<0$ imply
+$\al^2<3\la_1+3\al$. As $\la_1>\pi^2>9.85$, this forces
+$\al<3\la_1/4$. In \eqref{qsquare} the first term for root one
+is at most $1/r^2$ times that for root two. For the remaining term use
+\[
+ (3w-1)(\la_2+\al)>r^2(3z-1)\la_1 .
+\]
+It follows that $|Q_1|/|Q_2|\le\sqrt{7/4}/r<0.59$.
+Now $w>11/8$ and $|Q_2|>6.28\sqrt{25/8}>11$.
+The subtracted quantity exceeds $2(11/8)11(0.68-0.59)>1.5$.
+In both cases $6-2r<1.5$.
+\end{proof}
+
+\section{The minimum before the corner}
+\begin{lemma}\label{late}
+At every stationary point in $(t,c)$ one has $S>0$.
+\end{lemma}
+\begin{proof}
+Here $1/3<b<3/5$ and $u_2>\al$. Abbreviate $k=k_2$.
+At $t$ the second frequency is $2\pi+a\ge5\pi/2$.
+It increases thereafter. Since $v_2>u_2$, we have $B<\pi-a$,
+and hence $7.85<5\pi/2<k<3\pi<9.43$.
+The bound $D_2\le3u_2^2$ gives
+\begin{equation}\label{angle}
+ w>1/3,\qquad k^2/D_2\le w-1/3,\qquad k^2\le(3w-1)u_2^2 .
+\end{equation}
+Also $Q_2>0$, by
+\[
+ D_2Q_2=(3u_2-2\al)(\la_2+\al)+\al u_2(2u_2-\al).
+\]
+For $w\le1$ we have $m_2\ge1$, and always
+$m_2\ge1-1/(2k)>0.93$ since $\al<u_2$.
+
+\paragraph{Reduction to two bounds.}
+Let
+\[
+ F(w)=\frac{9w+5-2/(3w)}{1+w},\qquad
+ P=\frac{r\max(Q_1,0)H_1}{H_2}.
+\]
+As $(r-1)(w+b)\le (w/b)(w+b)\le w(3w+1)$,
+equation \eqref{angle} gives
+\[
+ \frac{3(r-1)+2\la_2/T_2}{H_2}\le F(w).
+\]
+Thus $S>0$ follows from $Q_2m_2>F(w)+P$ using \eqref{wprime}
+and $0<m_1\le1$. The function $F$ increases and is bounded above by $9$.
+
+\paragraph{The first root.}
+Put $y=\max(-u_1,0)$. If $Q_1>0$, then $u_1<0$ by $3u_1<\al$.
+In this case
+\[
+ Q_1=y-(3y+2\al)z
+ \le\frac{\al y(2y+\al)}{3y^2+4\al y+\al^2}\le 2\al/3 ,
+\]
+where we used $z\ge y^2/D_1$. Substitution gives
+$Q_1\le y(1-3z)/(1+3z)$. Since $H_1\le3z$ and the maximum of
+$h(1-h)/(1+h)$ for $h\ge0$ is $3-2\sqrt2<0.172$, we obtain
+$\max(Q_1,0)H_1\le0.172y$.
+From \eqref{station}, $H_2/r\ge bw(w+1)/(w+b)^2$.
+This last expression is at least $0.30$ for $w\ge1/3$ and at least
+$1/3$ for $w\ge1/2$. Indeed its minimum over $b$ is at one of
+$1/3,3/5$, where both claims follow by multiplication.
+Consequently
+\begin{equation}\label{penalty}
+ P\le0.574y,\quad\text{and}\quad P\le0.516y\ \text{if }w\ge1/2 .
+\end{equation}
+We always have $y<1/x<5$ by $\tan u>u$ on $(0,\pi/2)$.
+
+\paragraph{The range $w\le1$.}
+Write $R=\sqrt r\le\sqrt{1+3w}$. Then $y/k=\max(0,\cot(a/R)/R)$.
+This is nondecreasing in $R$, since $u\cot u$ decreases strictly
+on $(0,\pi)$ by $\sin(2u)<2u$. As $a>\pi/2$, \eqref{angle} implies
+$a\ge3\pi/4$ for $w\le2/3$, and $a>2\pi/3$ for $w\le1$.
+The following bounds are deliberately rounded outwards.
+\[
+\begin{array}{cccccc}
+\toprule
+\text{range of } w & R\le & y/k\le Y & d & Q_2> & F(w)+P<\\
+\midrule
+(1/3,1/2] &5/3 &0.17&0.75&6.7&6.38\\
+(1/2,2/3] &1.95&0.22&0.64&8&7.20\\
+(2/3,1]   &2   &0.29&0.42&8.8&8.25\\
+\bottomrule
+\end{array}
+\]
+For the third column evaluate at the indicated upper bound on $R$.
+The resulting argument is at least $5\pi/12,3\pi/8,\pi/3$, respectively.
+Use $\cot(5\pi/12)=2-\sqrt3<0.28$,
+$\cot(3\pi/8)=\sqrt2-1<0.42$ and $\cot(\pi/3)<0.58$.
+
+To check the fourth and fifth columns, note that
+$D_1\le(\al+2y)^2$ and $rz<w$ give
+$k^2=r\la_1\le w(\al+2y)^2$.
+Each row with right endpoint $V$ satisfies $4VY^2\le(1-d)^2$,
+so $\sqrt w\,\al\ge dk$. Hence \eqref{qsquare} implies
+\[
+ Q_2^2\ge\bigl[d^2(w+1)+3w-1\bigr]k^2.
+\]
+The listed lower bounds follow at the left endpoints with $k>7.85$.
+For the last column use $F(V)+0.574Y\cdot9.43$.
+Since $m_2\ge1$, this proves the desired comparison.
+
+\paragraph{The range $w\ge1$.}
+Here $P<2.58$ by \eqref{penalty}. For $1\le w\le3/2$ we have
+$Q_2m_2>0.93(7.85)\sqrt2>F(3/2)+2.58$.
+For $w\ge3/2$ the lower bound becomes $0.93(7.85)\sqrt{7/2}>9+2.58$.
+This completes the proof.
+\end{proof}
+
+
+\section{Selection of the global maximum}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Every zero of $G'$ in the first search interval is a strictly downward
+crossing by Lemma~\ref{early}. Every zero in the last search interval
+is a strictly upward crossing by Lemma~\ref{late}. There is exactly one
+in each. Indeed, between any two such zeros the zero set is compact
+and discrete, and consecutive zeros cannot have the same crossing direction.
+The velocity signs established in Section~2 now give all four monotonicity
+intervals.
+
+The stationary points depend locally analytically on $\al$ by
+nondegeneracy. Write $M(\al)=G(p(\al),\al)$ and $C(\al)=G(c,\al)$.
+At fixed $x$, the function $-k\cot(kx)$ increases for $0<kx<\pi$
+since $\sin(2kx)<2kx$. Thus at $p$ one has $u_1<u_2<\al/3$,
+which implies $D_1>D_2>0$. Let $L$ denote the common positive
+velocity at $p$. By \eqref{vel} and stationarity,
+\[
+ \frac{\dd M}{\dd\al}=\frac L2\left(\frac1{D_2}-\frac1{D_1}\right)>0.
+\]
+On the other hand $C(\al)=9\pi^2-\la_1(c,\al)$ decreases strictly
+by \eqref{vel}. For $\al=0$ the equilateral peak is $27\pi^2/4$,
+and $M(0)<k_2(1/5,0)^2=25\pi^2/4$. As $\al\to\infty$ the
+equilateral root satisfies $3\cot(k_1/3)=-\al/k_1$, so $k_1\to3\pi$
+and $C(\al)\to0$. Strict monotonicity and continuity give precisely one
+exchange, proving the global assertion.
+\end{proof}
+
+\section{Scope of the formal verification}
+The accompanying Lean development uses the real differential equation
+with a nonzero vector of junction Cauchy data. Uniqueness for the
+constant-coefficient initial value problem identifies this convention
+with a nonzero mode. The spectral ordering is formulated directly
+for these solutions. The usual operator interpretation via the
+quadratic form is supplied above.
+
+\begin{itemize}
+\item \texttt{Star} constructs the two frequency windows, proves
+root uniqueness and obtains derivatives by passing to limits in divided
+differences.
+\item \texttt{Branches} proves the curvature identities, separates the
+phase intervals and gives the crossing argument. It tests the early
+positive velocity at $x=1/12$.
+\item \texttt{Theorems} proves both curvature signs, the exchange
+criterion and the equivalence with the boundary-value problem.
+For monotonicity of $M$ it compares nearby peak values at a fixed
+test location, using continuity of the peak location.
+\item \texttt{MetricStar} contains \texttt{StarGap.star\_gap}
+and \texttt{StarGap.corner}. They cover the ordered eigenvalue pair,
+the derivative signs and strict monotonicity intervals,
+nondegeneracy, endpoint values, the unattained infimum,
+the optimizer sets and nondifferentiability at $c$.
+The numerical left slope at $c$ and local analyticity are
+additional observations in the written proof.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{AEHK}
+M.~Ahrami, Z.~El Allali, E.~M.~Harrell II and J.~B.~Kennedy,
+\emph{Optimizing the fundamental eigenvalue gap of quantum graphs},
+\href{https://arxiv.org/abs/2401.04344}{arXiv:2401.04344} (2024).
+\bibitem{BL}
+R.~Band and G.~L\'evy,
+\emph{Quantum graphs which optimize the spectral gap},
+\href{https://arxiv.org/abs/1608.00520}{arXiv:1608.00520} (2016, revised 2017).
+\bibitem{Cao}
+D.~H.~Cao, \emph{Eigenvalue bounds for Schr\"odinger operators on
+quantum graphs with $\delta$-coupling conditions},
+\href{https://arxiv.org/abs/2503.09235}{arXiv:2503.09235} (2025).
+\bibitem{KL}
+J.~B.~Kennedy and R.~Lang,
+\emph{On the eigenvalues of quantum graph Laplacians with large complex
+$\delta$ couplings},
+\href{https://arxiv.org/abs/2001.10244}{arXiv:2001.10244} (2020).
+\end{thebibliography}
+\end{document}
+
